@@ -1,0 +1,245 @@
+# Historial de versiones — Nothink AI
+
+Cada versión estable se guarda como una copia independiente en la carpeta `versiones/` antes o después de cada mejora, mientras que `index.html` siempre contiene la **versión activa actual**.
+
+Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de vuelta a `index.html` (o abrir cualquier versión de `versiones/` directamente en el navegador para comparar).
+
+---
+
+## v1.0 — Base original
+- **Archivo de respaldo:** `versiones/v1.0-original.html`
+- **Descripción:** Versión inicial intacta proporcionada por el usuario en un solo archivo HTML.
+- **Módulos actuales:** Dashboard, Cotizador, Producción (Kanban), Inventario, Clientes, Catálogo (admin + vista pública) y Configuración.
+
+## v1.1 — Seguridad de datos y confirmaciones
+- **Archivo de respaldo:** `versiones/v1.1-seguridad-datos.html`
+- **Cambios:**
+  - Modal de confirmación antes de eliminar pedidos, inventario, clientes, productos, categorías vacías o restaurar datos de ejemplo.
+  - Medidor de espacio usado en `localStorage` (en Configuración) y aviso si el almacenamiento se llena.
+  - Migración automática segura de datos (`migrateDb`) e inicialización idempotente al importar respaldos.
+
+## v1.2 — Inventario y Clientes mejorados
+- **Archivo de respaldo:** `versiones/v1.2-inventario-clientes.html`
+- **Cambios:**
+  - Edición completa de artículos de inventario (con decimales en costo/stock) y de clientes (incluyendo campo de notas y sincronización al renombrar).
+  - Buscadores y filtros por estado en Inventario y por segmento en Clientes.
+  - Formato inteligente de WhatsApp (`formatWa`) que evita duplicar la lada `52`.
+
+## v1.3 — Producción (Kanban) editable y Drag & Drop
+- **Archivo de respaldo:** `versiones/v1.3-produccion-kanban.html`
+- **Cambios:**
+  - Drawer completo para crear y editar pedidos: folio automático, cliente con autocompletado, técnica, etapa, horas estimadas, fecha de entrega, prioridad y notas de taller.
+  - Arrastrar y soltar tarjetas entre columnas (manteniendo los botones `◀` / `▶`).
+  - Etiquetas de técnica, urgencia y alertas de atraso/entrega hoy, además de buscador y filtro por técnica.
+
+## v1.4 — Cotizador completo e historial
+- **Archivo de respaldo:** `versiones/v1.4-cotizador-completo.html`
+- **Cambios:**
+  - Inclusión del costo de electricidad (`kWh`), utilidad neta estimada, horas reales de producción y porcentaje de anticipo configurable.
+  - Vínculo opcional con artículos del Inventario (autocompleta costo y descuenta existencias al confirmar venta).
+  - Botón directo de envío por WhatsApp, guardado de cotizaciones como borrador o venta confirmada y nueva pestaña de Historial para recargar, confirmar o reenviar operaciones.
+
+## v1.5 — Dashboard conectado a datos reales y equipos
+- **Archivo de respaldo:** `versiones/v1.5-dashboard-real.html`
+- **Cambios:**
+  - KPIs reales de ventas confirmadas, utilidad neta, margen real, horas activas y alertas de inventario.
+  - Gráfica mensual (6M / 12M) y dona de mezcla de ingresos alimentadas directamente desde tus ventas confirmadas.
+  - Gestión de equipos en Configuración (nombre, horas acumuladas, intervalo de servicio y consumo en kW) con registro automático de horas al marcar pedidos como `Listo`.
+
+## v1.6 — Catálogo público avanzado y carrito WhatsApp
+- **Archivo de respaldo:** `versiones/v1.6-catalogo-publico.html`
+- **Cambios:**
+  - Carrito de pedido múltiple en el catálogo público (botón superior + botón flotante) para solicitar varios productos en un solo mensaje por WhatsApp.
+  - Captura de teléfono y notas de personalización en solicitudes del catálogo (visibles y gestionables en la pestaña Solicitudes, con acceso directo a WhatsApp y borrado con confirmación).
+  - Botón **Copiar enlace** en el administrador de Catálogo (`?catalogo=1`).
+  - Corrección de zona horaria (`parseLocalDate`) para evitar desfase de 1 día en fechas de vigencia de precios.
+
+## v1.7 — Cotización imprimible/PDF, Gastos y Modo oscuro rápido
+- **Archivo de respaldo:** `versiones/v1.7-pdf-gastos-oscuro.html`
+- **Cambios:**
+  - **Modo oscuro rápido** (`☾ / ☀`) en la barra superior (admin y catálogo público) que alterna entre `Midnight` y tu último tema claro.
+  - **Cotización imprimible / PDF** desde el Cotizador y desde cada fila del Historial, con hoja limpia de impresión (`@media print`) sin depender de ventanas emergentes.
+  - **Módulo de Gastos** con creación, edición, borrado confirmado, filtros por categoría y métricas del mes; conectado al Dashboard para calcular tu **utilidad neta real** y reflejarla en la gráfica mensual.
+  - Archivo `.gitignore` listo para conectar el proyecto en **GitHub Desktop**.
+
+## v1.8 — Cotizador de precisión + Tickets JPEG y PDF comercial
+- **Archivo de respaldo:** `versiones/v1.8-cotizador-precision.html`
+- **Cambios:**
+  - **Costeo integral de precisión**: tiempo de uso de máquina, desgaste por hora configurable por equipo (`$/h`), gasto de luz según precio del `kWh` y consumo del equipo, mano de obra, materia prima + consumibles.
+  - **Abastecimiento y logística**: selector *Tengo en stock* vs. *Comprar con proveedor* (con alerta automática si el inventario vinculado es insuficiente), sumando tiempo de traslado/compra y costo de gasolina calculado por kilómetros, rendimiento (`km/L`) y precio por litro (`$/L`).
+  - **Sección Cliente**: margen de ganancia %, selector de cliente con botón `+` para crear cliente al vuelo, fecha de entrega tentativa y porcentaje de anticipo con cálculo de saldo contra entrega.
+  - **Tickets digitales descargables**: descarga directa en **JPEG** de alta resolución (sin exponer costos internos) y **PDF estilo nota comercial** sin la palabra "factura" y con aclaración de documento sin valor fiscal, disponibles tanto en vivo como en el Historial.
+
+## v1.9 — Cotizador Wizard paso a paso, Inventario por máquina, EPSON/Bambu Lab, Asistente de desgaste y Servicios
+- **Archivo de respaldo:** `versiones/v1.9-cotizador-wizard-servicios.html`
+- **Cambios:**
+  - **Cotizador rediseñado en 4 pasos independientes**: *1. Técnica / Servicio → 2. Insumos y Máquina → 3. Logística y Cliente → 4. Resumen y Ticket*, con barra de total/utilidad en vivo.
+  - **Inventario asignado por máquina**: cada artículo se clasifica por máquina/área y el Cotizador solo muestra los insumos que corresponden al equipo seleccionado.
+  - **Stickers y Vinil de alta precisión**: modo **Impresión EPSON** (tipo y medida de hoja, precio de paquete, cantidad de hojas por paquete, hojas usadas y tinta/laminado) vs. **Vinil compra online** (costo total + envío, largo total comprado en cm y cm usados).
+  - **Bambu Lab (3D)**: control de gramos usados por pieza, merma/purga y cálculo en vivo de **cuántos gramos te quedan en la bobina**, descontando los gramos exactos del inventario al confirmar la venta.
+  - **Asistente de desgaste de máquina**: calculadora integrada `(Precio equipo + Mantenimiento − Reventa) ÷ Vida útil` aplicable a la cotización o guardable en el perfil de cada equipo.
+  - **Nuevo apartado "Servicios"**: configuración y cotización en 1 clic de **Renta de Espejo (1.85 m × 85 cm)** con extras opcionales de personalizado con vinil y luz LED, e **Impresión DTF** con proveedor (formatos/hojas editables, distancia y gasolina, y cobro por **espacio completo** o **solo por sticker**).
+
+## v2.0 — Estética minimalista, 4 asistentes nuevos, gráficas orbitales y sidebar animada
+- **Archivo de respaldo:** `versiones/v2.0-minimal-asistentes-orbital.html`
+- **Cambios:**
+  - **Cotizador minimalista sin bordes pesados** (estilo editorial igual al Dashboard): avance automático en el Paso 1 al elegir máquina o modalidad, sin barra flotante inferior y sin caja editable de texto en el Paso 4 (el mensaje se genera automáticamente al copiar o enviar por WhatsApp).
+  - **Servicios integrado solo en el Cotizador**: se retiró de la barra lateral y los formatos DTF se editan directo desde su drawer en el Paso 2.
+  - **4 nuevos asistentes de cálculo**: **Consumibles**, **Luz LED (Espejo)**, **Uso de vinil (Espejo)** y **Mano de obra por adornar/pegar frase**.
+  - **Dashboard con gráficas animadas**: curva de ventas suave con pulso luminoso viajero, línea de utilidad con flujo continuo y **gráfica orbital animada** con anillos y satélites en Mezcla de ingresos.
+  - **Barra lateral interactiva**: píldora activa deslizante con animación elástica y micro-animaciones en íconos al pasar y seleccionar.
+
+## v2.1 — Stickers EPSON por hoja/unidad, DTF dentro de Stickers, Pódium animado y limpieza global sin bordes
+- **Archivo de respaldo:** `versiones/v2.1-stickers-dtf-limpio.html`
+- **Cambios:**
+  - **DTF movido a Stickers y Vinil**: las 3 modalidades viven juntas (*Impresión EPSON*, *Vinil de corte online* e *Impresión DTF con proveedor*), mientras *Servicios · Espejo* avanza directo en 1 clic a Renta de Espejo.
+  - **Stickers EPSON exactos**: defines cuántos stickers caben por hoja y cuántos venderás, eligiendo entre cobrar **hoja(s) completa(s)** o **solo los stickers vendidos** (mostrando cuántos stickers sobrantes te quedan para tu **stock personal** y descontando las hojas impresas al confirmar venta).
+  - **Dashboard 100% animado**: Pódium con medallas flotantes, brillo ascendente y elevación interactiva; barras de Salud operativa con reflejo continuo; indicadores de estado con pulso suave; y anillos KPI con brillo respiratorio.
+  - **Limpieza global sin bordes**: estética minimalista y aireada en toda la aplicación (paneles, tarjetas, inputs, tablas, Kanban, catálogo y drawers sin bordes pesados, usando superficies sutiles y sombras suaves).
+
+## v2.2 — Sidebar auto-ocultable, Perfil + Reseñas moderadas, Pódium público, Segmentos con beneficios y Festividades MX
+- **Archivo de respaldo:** `versiones/v2.2-personalizacion-resenas-podium.html`
+- **Cambios:**
+  - **Barra lateral auto-ocultable**: pantalla completa limpia; aparece suavemente al acercar el cursor al borde izquierdo o pulsar `☰` y se oculta sola al salir.
+  - **Mezcla de ingresos rotando cada 5 segundos**: muestra automáticamente cada máquina y su porcentaje en el centro de la gráfica orbital (pausando al pasar el cursor por la leyenda).
+  - **Foto de perfil editable + calificación bajo el nombre**: sube tu propia foto/logo en Configuración y muestra el promedio de estrellas debajo del nombre tanto en el panel como en el catálogo público.
+  - **Reseñas y comentarios moderados por ti**: zona al final del Catálogo público para que tus clientes califiquen y comenten; llegan en estado *Pendiente* a *Catálogo → Reseñas* para que tú las apruebes, ocultes o elimines.
+  - **Pódium Top Clientes en Catálogo público**: muestra el pódium animado y el mensaje de beneficio de temporada que tú eliges y editas cuando quieras.
+  - **Gastos categorizados por máquina**: selector de máquina/área en el registro, columna de etiqueta y filtro por máquina (al igual que Inventario).
+  - **Segmentos de clientes editables con beneficios**: agrega, edita o elimina segmentos asignando su promoción/beneficio visible en el directorio.
+  - **Temas personalizables + Festividades de México**: crea tu tema con color principal/secundario y modo claro/oscuro, y activa/desactiva la adaptación automática a festividades mexicanas actuales.
+  - **Paso 1 del Cotizador minimalista**: solo ícono alusivo + nombre de la máquina, y tarjeta **Servicios** mostrando únicamente esa palabra hasta hacer clic y descubrir la renta de espejo.
+
+## v2.2.1 — Corrección de barra lateral y sombra en borde derecho
+- **Archivo de respaldo:** `versiones/v2.2.1-fix-sidebar-sombra.html`
+- **Cambios:**
+  - Corregido el apilamiento (`z-index`) entre `.shell`, `.mo` y `.sb` para que todos los botones de la barra lateral respondan al instante (y el botón `☰` ahora abre/cierra).
+  - Ocultada por completo la sombra (`box-shadow` y `visibility: hidden`) en los drawers y la barra lateral cuando están cerrados, eliminando el difuminado que aparecía en el borde derecho.
+
+## v2.3 — Despliegue de productos por máquina en el Cotizador
+- **Archivo de respaldo:** `versiones/v2.3-productos-por-maquina.html`
+- **Cambios:**
+  - **Despliegue dinámico por máquina en Paso 1**: al entrar al Cotizador se muestran limpiamente las máquinas (*Atomstack A10 Pro*, *Cricut / EPSON*, *Bambu Lab A1* y *Servicios*) y, al seleccionar cualquiera, se despliegan suavemente debajo sus productos disponibles (con miniatura, precio de referencia, stock disponible si coincide en inventario y opción *Personalizado / libre*).
+  - **Prellenado automático al elegir producto**: al hacer clic en un producto, carga automáticamente su nombre, insumo de inventario vinculado (y costo unitario/bobina), anticipo % y fecha tentativa de entrega, avanzando directo al Paso 2.
+  - **Máquina e insumo vinculado en Productos**: al crear o editar un producto en *Catálogo → Productos* (o directo con el botón `+ Agregar producto` en el Cotizador), ahora puedes asignarle su máquina correspondiente y opcionalmente vincularlo a un artículo de inventario. Migración automática (`migrateDb`) para productos ya existentes.
+
+## v2.4 — Cotizador Modo Enfoque (Estilo Typeform)
+- **Archivo de respaldo:** `versiones/v2.4-cotizador-enfoque.html`
+- **Cambios:**
+  - **Lienzo centrado de 1 decisión a la vez**: reemplaza el encabezado pesado de pasos por una línea finísima de progreso superior con brillo suave y puntos de navegación discretos (`Máquina · Insumos · Cliente · Ticket`) que siguen permitiendo saltar o regresar en 1 clic.
+  - **Transiciones direccionales suaves**: al avanzar las tarjetas se deslizan suavemente hacia arriba y al retroceder hacia abajo, expandiendo el lienzo al llegar al Ticket final.
+  - **Superficies limpias y vista previa discreta**: bloques flotantes sin bordes pesados, ficha rápida de máquina/producto elegido en el Paso 2 y una píldora discreta (`Est. $...`) en los pasos intermedios sin perder ninguno de los asistentes, cálculos ni descargas JPEG/PDF.
+
+## v2.4.1 — Cotizador 100% libre de bordes y cajas
+- **Archivo de respaldo:** `versiones/v2.4.1-cotizador-sin-bordes.html`
+- **Cambios:**
+  - **Cero cajas contenedoras**: eliminados los cuadros `.zblock`, contornos de tarjetas (`.tc`, `.pcard`, `.vmode-btn`), líneas punteadas (`.pcard.custom` y total interno), divisores verticales/horizontales (`.sum-right`, `.stt`, `.qlog`, `.chk-card`) y la línea inferior de la barra superior (`.tb`).
+  - **Campos estilo Typeform puro**: inputs y selectores dentro del Cotizador sin recuadros grises, usando únicamente una línea base finísima que se ilumina con el color acento al escribir.
+  - **Botones suaves sin bordes**: botones secundarios, tabs y acción de WhatsApp con rellenos traslúcidos suaves en lugar de cajas con sombra o borde.
+
+## v2.5 — Paso 1 Estilo Editorial / Lista Limpia (Cero cajas)
+- **Archivo de respaldo:** `versiones/v2.5-paso1-editorial.html`
+- **Cambios:**
+  - **Tira limpia de máquinas sin cajas**: eliminados los 4 rectángulos y los cuadritos internos; ahora los 4 íconos flotan directo sobre el fondo con brillo suave al pasar/seleccionar y una línea luminosa centrada debajo de la máquina activa (mientras las demás se atenúan suavemente).
+  - **Lista editorial de productos**: reemplaza la cuadrícula asimétrica de tarjetas y letras cuadradas (`T`, `L`, `+`) por filas limpias a ancho completo con foto real (si tiene) o un punto luminoso sutil, variantes, stock/días, precio alineado y flecha `→` animada al pasar el cursor.
+  - **Modalidad Stickers/Vinil limpia**: pestañas ligeras en línea (*Impresión EPSON · Vinil de corte · Impresión DTF*) sin cajas ni bordes.
+
+## v2.6 — Gestión dinámica de máquinas + parámetros predeterminados por producto
+- **Archivo de respaldo:** `versiones/v2.6-maquinas-dinamicas.html`
+- **Cambios:**
+  - **Agregar, editar y eliminar máquinas**: desde *Configuración → Equipos y mantenimiento* (y con el acceso rápido `+ Máquina` en el Cotizador) ahora puedes agregar nuevas máquinas con su nombre, ícono visual (8 opciones), tipo de cálculo (*Por pieza/artículo*, *Stickers/Vinil/DTF* o *Impresión 3D*), tarifa ($/min), consumo (kW), desgaste ($/h con asistente) e intervalo de servicio, o eliminar cualquiera con confirmación.
+  - **Sincronización automática en toda la app**: al agregar, renombrar o quitar una máquina se actualizan automáticamente la tira del Cotizador, los selectores y filtros de *Productos*, *Inventario*, *Gastos*, *Producción*, y la gráfica orbital de *Mezcla de ingresos* y *Salud operativa* en el Dashboard.
+  - **Parámetros de cotización por producto**: en *Catálogo → Productos* ahora puedes guardar opcionalmente el tiempo de máquina (min c/u), mano de obra (min c/u), costo base y consumibles extra para que se carguen solos al elegir el producto en el Cotizador.
+
+## v2.7 — Configuración en Modo Enfoque Editorial (Cero cajas)
+- **Archivo de respaldo:** `versiones/v2.7-configuracion-editorial.html`
+- **Cambios:**
+  - **Misma estética limpia del Cotizador**: lienzo centrado sin cajas ni bordes, con tira superior de 5 apartados flotantes (*Máquinas · Tarifas · Negocio · Apariencia · Respaldo*) con ícono luminoso y línea activa.
+  - **Lista editorial de Máquinas**: cada equipo aparece en una fila limpia con ícono, tipo, tarifa, kW, desgaste y horas; al hacer clic se despliegan suavemente sus campos estilo Typeform (línea base sin recuadros) para editar sin ruido visual.
+  - **Campos y acciones ligeras**: inputs sin cajas en todos los apartados y botones traslúcidos suaves conservando el 100% de las funciones (tarifas, foto de perfil, temas propios, festividades MX, respaldo JSON y medidor de espacio).
+
+## v2.8 — Catálogo en Modo Enfoque Editorial (Cero cajas)
+- **Archivo de respaldo:** `versiones/v2.8-catalogo-editorial.html`
+- **Cambios:**
+  - **Tira superior flotante de 6 apartados**: *Productos · Categorías · Solicitudes · Reseñas (con badge solo cuando hay pendientes) · Precios · Apariencia* con íconos flotantes, brillo y línea luminosa activa.
+  - **Lista editorial en Productos y Categorías**: eliminadas las filas con líneas divisorias, los cuadritos con letras y las tarjetas punteadas de categorías; ahora todo se presenta en filas limpias clicables con miniatura real (o punto luminoso), máquina, precio, visibilidad y acciones sutiles.
+  - **Precios y Apariencia sin cajas ni bordes**: inputs estilo Typeform, switches limpios sin líneas divisorias y estado de vigencia flotando sobre el fondo limpio. También se aisló el selector de pestañas de Catálogo para no interferir con otros módulos.
+
+## v2.9 — Apariencia unificada en Configuración, Fondos Blur/Mesh Glow, 14 Temas y Estudio de Partículas
+- **Archivo de respaldo:** `versiones/v2.9-apariencia-fondos-particulas.html`
+- **Cambios:**
+  - **Apariencia movida 100% a Configuración**: se retiró la pestaña *Apariencia* de *Catálogo* (que queda más limpio con 5 apartados) y se integraron todos los controles visuales y del catálogo público dentro de *Configuración → Apariencia*.
+  - **9 estilos de fondo atmosféricos**: agregados **Mesh Glow**, **Blur Orbs** (orbes desenfocados flotando suavemente detrás de la app), **Aurora**, **Nebula**, **Spotlight**, **Grid** y **Minimal**, junto a **Mesh** y **Glow**.
+  - **14 temas visuales (claros, oscuros y personalizado)**: añadidos *Obsidian*, *Deep Ocean*, *Velvet*, *Amber Studio*, *Nord Frost*, *Sage* y *Pearl* con soporte inteligente del botón rápido día/noche (`☾ / ☀`).
+  - **Estudio avanzado de partículas**: funciona todo el año (o ligado a festividades) con controles en vivo para **estilo** (automático, puntos bokeh, estrellas, burbujas, nieve, corazones, pétalos o símbolos/emojis propios), **dirección** (caída, flotar hacia arriba o deriva zen), **cantidad**, **tamaño**, **velocidad**, **opacidad**, **desenfoque blur bokeh** y **modo de color** (tema, mezcla dual, multicolor o color propio).
+
+## v3.0 — Gastos Editorial Completo (Presupuesto, Gastos Fijos, Inventario, Tickets y Exportación)
+- **Archivo de respaldo:** `versiones/v3.0-gastos-editorial-completo.html`
+- **Cambios:**
+  - **Diseño editorial limpio sin cajas**: tira superior flotante de 3 apartados (*Movimientos · Gastos fijos [badge pendientes] · Análisis*), KPIs abiertos con proporción **Gastos vs. Ventas**, inputs estilo Typeform y filas clicables limpias.
+  - **Presupuesto mensual con barra animada**: define tu límite mensual (botón *Editar límite*) y la barra cambia automáticamente de verde → ámbar (≥75%) → rojo (≥100%).
+  - **Gastos fijos / recurrentes (1 clic)**: guarda pagos repetitivos (luz, internet, renta, mantenimiento) con día de pago, indicador de *Pagado este mes ✓ / Pendiente*, y registro individual o masivo en 1 clic.
+  - **Conexión directa con Inventario**: al registrar un gasto puedes activar *Sumar compra al inventario automáticamente*, eligiendo el artículo, cantidad comprada y opcionalmente actualizando su costo unitario.
+  - **Proveedor, método de pago y foto de ticket**: agrega proveedor, método (*Transferencia / Efectivo / Tarjeta*) y adjunta foto comprimida del comprobante con visor ampliado (`Ticket`).
+  - **Análisis visual y exportación**: filtro de periodo (*Este mes · Mes pasado · 3 meses · Todo*), gráficas animadas por máquina, categoría, Gastos vs. Ventas y ranking de proveedores, más descarga directa a **Excel (CSV con acentos UTF-8)** y **Reporte PDF imprimible**.
+
+## v3.1 — Producción Editorial Completo (Centro de Taller)
+- **Archivo de respaldo:** `versiones/v3.1-produccion-taller-completo.html`
+- **Cambios:**
+  - **Diseño editorial limpio con 4 apartados**: *Tablero Kanban · Agenda por entrega · Carga por máquina · Entregados (con contador)* y 4 KPIs abiertos (*Pedidos activos · Urgentes · Hoy/atrasados · Horas pendientes*).
+  - **Cronómetro real de taller (`▶ / ⏸`)**: mide el tiempo real en vivo sobre cada tarjeta (persistente en `localStorage`), mueve automáticamente de *En cola → Producción* al iniciar y suma las horas reales al contador de mantenimiento de la máquina al terminar.
+  - **Checklist de avance por pedido**: editor de pasos dentro del pedido con botón **Cargar pasos sugeridos** según la máquina y barrita de progreso visible en el Kanban.
+  - **Aviso WhatsApp en 1 clic (`WA`)**: mensaje personalizado automáticamente según la etapa del pedido (incluyendo saldo pendiente si ya está listo).
+  - **Foto de diseño / referencia y estado de pago**: sube el mockup aprobado (con visor ampliado al tocarlo), controla estado *Anticipo / Liquidado / Pendiente* + saldo, y sincroniza saldo/checklist automáticamente al confirmar ventas desde el Cotizador.
+  - **Entregados + Orden de trabajo PDF**: marca pedidos listos como **Entregar ✓** para despejar el tablero diario (conservándolos en *Entregados* con opción de *Reabrir*) e imprime una **Orden de trabajo** limpia con checklist y foto de referencia.
+
+## v3.2 — Alineación en Catálogo Admin + Catálogo Público Editorial
+- **Archivo de respaldo:** `versiones/v3.2-catalogo-publico-editorial.html`
+- **Cambios:**
+  - **Alineación exacta en Catálogo → Productos**: las columnas de estado (`Visible / Oculto`), precio y acciones ahora usan una rejilla fija (`72px · 104px · 86px`) para que todos los renglones queden alineados verticalmente al píxel.
+  - **Catálogo Público en estilo editorial limpio**: héroe centrado *Piezas hechas a tu medida*, categorías flotantes sin cajas, buscador/ordenamiento estilo Typeform, galería sin bordes ni cajas pesadas alrededor de los productos, Pódium Top Clientes y formulario de reseñas limpios flotando sobre el fondo.
+
+## v3.3 — Encabezado limpio en barra lateral + Catálogo Público interactivo
+- **Archivo de respaldo:** `versiones/v3.3-sidebar-y-catalogo-interactivo.html`
+- **Cambios:**
+  - **Encabezado de barra lateral rediseñado**: avatar centrado de 54px con resplandor suave, nombre limpio, calificación `★ 5.0` y etiqueta de temporada/edición en 1 sola línea (sin saltos apretados de 4 renglones).
+  - **Comparador lado a lado (`⇄`)**: los clientes pueden marcar hasta 3 productos en el catálogo público y compararlos en una vista limpia (precio, entrega, anticipo, técnica y variantes) con botón directo a elegir.
+  - **Favoritos (`♡ / ♥`) + Compartir producto**: guarda los favoritos del cliente en su navegador con filtro rápido `♥ Favoritos` y botón para compartir enlace de un producto específico.
+  - **Mayoreo automático + Banner promocional editable**: descuento progresivo en vivo (5% desde 5 pzs, 10% desde 10 pzs, 15% desde 25 pzs) con sugerencia de cuántas piezas faltan para el siguiente nivel, banner editable desde *Configuración → Apariencia* y etiquetas `★ Más pedido` / `⚡ Entrega rápida`.
+  - **Confianza y claridad**: nuevas secciones editoriales *¿Cómo funciona tu pedido?* (3 pasos) y *Preguntas frecuentes* desplegables.
+
+## v3.4 — Dashboard Meta Mensual + Radar de Hoy, Mayoreo/Menudeo configurable, Frases animadas y Barra lateral en 1 línea
+- **Archivo de respaldo:** `versiones/v3.4-dashboard-meta-mayoreo-frases.html`
+- **Cambios:**
+  - **Barra lateral ultra-compacta en 1 sola línea**: avatar circular de `34px` + `Nothink AI` + `★ 5.0` alineado a la derecha, eliminando la pila vertical y la etiqueta duplicada de temporada.
+  - **Dashboard mejorado (Meta Mensual + Radar "Hoy en tu taller")**:
+    - Reemplazada la dona redundante de *Mezcla de ingresos* por el **Anillo Orbital de Meta del Mes** (ventas del mes vs. tu meta mensual editable en 1 clic, presupuesto de gastos usado y ganancia neta real del mes).
+    - Nueva tira **Hoy en tu taller** en la parte superior del Dashboard con accesos directos en 1 clic a pedidos atrasados/para hoy, gastos fijos pendientes, inventario bajo, solicitudes nuevas y reseñas por aprobar.
+  - **Reglas configurables de Mayoreo / Menudeo**: en *Configuración → Tarifas* (con acceso directo desde *Apariencia*) ahora eliges entre **Menudeo y Mayoreo**, **Solo Menudeo** o **Solo Mayoreo** (definiendo cantidad mínima obligatoria) y personalizas los 3 escalones de descuento por volumen (piezas + %), aplicados en vivo tanto en el detalle del producto como en el carrito y los mensajes de WhatsApp.
+  - **Frases animadas en el Catálogo Público**: reemplaza el título estático *"Piezas hechas a tu medida"* por un rotador con transición suave cada 4.5 s; desde *Configuración → Apariencia* puedes elegir **Automáticas por festividad**, **Solo tus frases personales** (1 por renglón) o **Mezclar ambas**.
+
+## v3.5 — Beneficios del Top ($200 mín.), Píldoras Menudeo/Mayoreo, Cliente rápido e Inventario avanzado de Filamento y Vinil
+- **Archivo de respaldo:** `versiones/v3.5-podium-mayoreo-filamento-vinil.html`
+- **Cambios:**
+  - **Beneficios del Top 3 elegibles + Pedido mínimo de $200**:
+    - En *Configuración → Apariencia → Pódium Top Clientes y beneficios* (y con accesos directos **Beneficios Top** desde *Dashboard* y *Clientes*) ahora eliges con píldoras clicables de qué gozan tus clientes Top (`10% / 15% de descuento`, `Envío local gratis`, `Regalo sorpresa`, `Grabado extra gratis`, `Prioridad entrega rápida`, `Diseño gratis`, `Stickers de cortesía`) más nota opcional.
+    - Nuevo parámetro **Pedido mínimo para contar en el Top ($ MXN)** (por defecto `$200`): al confirmar ventas solo suman como 1 pedido válido para el Pódium los pedidos iguales o mayores a ese monto, y la regla se muestra claramente en el Catálogo Público.
+  - **Títulos actualizados y píldoras en Configuración**:
+    - *Equipos y mantenimiento* → **Máquinas disponibles**.
+    - *Tarifas globales del taller* → **Tarifas globales por máquina**.
+    - *Reglas de Mayoreo y Menudeo* → **Reglas menudeo / mayoreo** usando píldoras limpias (**Menudeo** · **Mayoreo** · **Ambas**) en lugar de lista desplegable.
+  - **Cliente rápido en el Cotizador**: opción predeterminada **Cliente (sin registrar / cotización rápida)** con campo opcional de nombre solo para el ticket (sin saturar tu directorio), junto al botón **+ Dar de alta** que registra un cliente nuevo y lo selecciona automáticamente en la cotización.
+  - **Inventario inteligente de Filamento 3D y Vinil con retazos reciclables**:
+    - **Filamento 3D**: captura en **gramos (g)** o **kilos (kg)**, selector de tipo de carrete (**1 kg · ½ kg · ¼ kg · Parcial**), material, color con muestra visual y cálculo bidireccional entre **precio por kilo ($/kg)**, costo del carrete y **costo exacto por gramo ($/g)** conectado directo al Cotizador.
+    - **Vinil / Rollo**: captura en **centímetros (cm)** o **metros (m)**, color con muestra visual, ancho del rollo, **precio por metro ($/m)** con cálculo automático por cm y cm², y gestor de **♻️ Retazos reciclables (ancho × alto cm)** seleccionables directo en el Cotizador (con opción de cobrar costo proporcional o `$0` por retazo reciclado y descontar el retazo usado al confirmar venta).
+
+## v3.6 — Estándar de moneda + divisas independientes, distintivos elegibles por producto y ajuste responsivo Tablet/Celular
+- **Archivo de respaldo:** `versiones/v3.6-monedas-distintivos-responsivo.html`
+- **Cambios:**
+  - **Estándar de moneda (base MXN) + múltiples divisas independientes**:
+    - En **Configuración → Tarifas → Moneda estándar y divisas** defines tu moneda estándar del panel administrativo, la moneda predeterminada del catálogo público (independiente), las divisas activas (`MXN`, `USD`, `EUR`, `CAD`, `GTQ`, `COP`, `PEN`, `ARS`) y sus tipos de cambio editables sin internet.
+    - Selector rápido de moneda en la barra superior del panel (`admin`) y otro **100% independiente** en la barra del **Catálogo Público** para que tus clientes cambien a `MXN / USD / EUR / ...` sin afectar la moneda de tu administración.
+  - **Distintivos elegibles por producto en Catálogo**:
+    - Al crear o editar cualquier producto ahora eliges con píldoras qué distintivos mostrará: **★ Más pedido**, **🔥 Promoción**, **% Descuento**, **⚡ Entrega rápida**, **✨ Nuevo** y **⏳ Limitado**, más un campo opcional de **Precio anterior / tachado** que calcula automáticamente el `% de ahorro` y lo muestra en las tarjetas, detalle y filtro rápido **🔥 Promociones** del Catálogo Público.
+  - **Pulido responsivo para Laptop, Tablet y Celular**:
+    - Ajustes dedicados para tablet (`≤1024px`) y celular (`≤660px`): barra superior adaptable sin recortes, tablas con desplazamiento táctil horizontal, drawers a ancho completo en celular y barra del comparador acomodada limpiamente.
