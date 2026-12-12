@@ -329,3 +329,15 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Split-Screen con Ticket fijo en vivo (escritorio) + barra flotante (móvil)**:
     - En laptop/escritorio, los controles van a la izquierda y el **Ticket + Total + Ganancia + Botones de WhatsApp/JPEG/PDF/Confirmar** permanecen fijos a la derecha mientras cotizas, sin necesidad de bajar hasta el fondo.
     - En tablet/celular se apila limpiamente en 1 columna manteniendo la barra flotante de Total en vivo en la parte inferior.
+
+## v4.5 — Configuración Unificada por Estaciones (4 pestañas) + Asistente Guiado de 5 Pasos y Mini-Asistentes
+- **Archivo de respaldo:** `versiones/v4.5-configuracion-estaciones-asistentes.html`
+- **Cambios:**
+  - **Configuración simplificada de 6 a 4 pestañas sin duplicados**: se unificaron *Máquinas*, *Tarifas* y *Costos base* en una sola pestaña **`Taller y Costos`** (junto a **`Negocio`**, **`Apariencia`** y **`Respaldo`**) y se eliminaron los campos repetidos de `$/min` en Tarifas.
+  - **Configuración por Estaciones (espejo del Cotizador)**:
+    - **Costos generales del taller**: Mano de obra (`$/h`), Luz CFE (`$/kWh`), Gasolina y rendimiento (con indicador automático `$/km`), Margen habitual, Anticipo habitual y Vigencia.
+    - **Cada Estación de máquina reúne TODO lo suyo en un solo lugar**: tarifa, consumo, desgaste + sus materiales fijos (consumibles láser en Atomstack; EPSON + Vinil + DTF con costo real por hoja/cm en Cricut; `$/kg` + merma + costo por gramo en Bambu Lab) y **Estación Servicios (Espejo)** abajo con sus asistentes.
+    - **Reglas menudeo / mayoreo** y **Moneda estándar / divisas** plegadas limpiamente al final de *Taller y Costos*.
+  - **✨ Asistente Guiado de Costos del Taller (5 pasos)**:
+    - Recalibra todo tu taller con preguntas claras en 5 pasos: *(1) Meta mensual → Mano de obra `$/h` y margen/anticipo, (2) Recibo CFE y gasolina → `$/kWh` y `$/km`, (3) Costo y vida útil de tus máquinas → Desgaste `$/h` y `$/min`, (4) Materiales base EPSON/Vinil/3D, (5) Servicios Espejo/DTF + Resumen final listo para aplicar*.
+  - **Nuevos Mini-Asistentes integrados**: **Asistente de Mano de obra** (meta mensual + presets *Emprendedor / Profesional / Especializado*) y **Asistente de Recibo CFE** (recibo ÷ kWh + tarifas promedio CFE México), más conexión directa de los asistentes de **Desgaste**, **Consumibles**, **Vinil**, **Luz LED** y **Mano de obra frase** desde cada estación.

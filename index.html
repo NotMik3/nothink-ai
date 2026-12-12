@@ -983,6 +983,25 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
  .st-head{padding:13px 14px;border-radius:16px}
 }
 
+/* CONFIGURACIÓN UNIFICADA POR ESTACIONES + ASISTENTE GUIADO v4.5 */
+.ws-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,rgba(var(--ar),.14),rgba(var(--ar),.05));margin-bottom:22px}
+.ws-banner-t{font-size:15px;font-weight:800;color:var(--t);letter-spacing:-.015em}
+.ws-banner-s{font-size:12px;color:var(--m);margin-top:3px;line-height:1.45;max-width:520px}
+.ws-sec{margin-top:26px}
+.mac-sub-blk{margin-top:18px;padding-top:16px;border-top:1px solid var(--l)}
+.mac-sub-t{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--a);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dr.wide{width:min(540px,100%)}
+.wzw-prog{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 16px}
+.wzw-dots{display:flex;gap:6px;flex:1}
+.wzw-dot{height:6px;flex:1;border-radius:99px;background:var(--sr);border:0;padding:0;cursor:pointer;transition:background .2s}
+.wzw-dot.done{background:rgba(var(--ar),.45)}
+.wzw-dot.on{background:var(--a)}
+.wzw-step{display:none}
+.wzw-step.on{display:block;animation:fadeIn .2s var(--e)}
+.wzw-card{padding:14px 16px;border-radius:16px;background:var(--sr);margin-bottom:12px}
+.wzw-card h4{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--t);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wzw-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--l)}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1926,17 +1945,9 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
     </div>
 
     <div class="mac-strip has-pick" id="setStrip">
-      <button class="mac-btn on" data-set="machines" type="button" onclick="setTab('machines',this)">
+      <button class="mac-btn on" data-set="workshop" type="button" onclick="setTab('workshop',this)">
         <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v6m0 4v2m-7 6h14M7 16l5-4 5 4M9 5l3 3 3-3"/></svg></span>
-        <strong>Máquinas</strong>
-      </button>
-      <button class="mac-btn" data-set="rates" type="button" onclick="setTab('rates',this)">
-        <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v20M17 6.5c0-2-2.2-3.5-5-3.5S7 4.5 7 6.5 9.2 10 12 10s5 1.5 5 3.5-2.2 3.5-5 3.5-5-1.5-5-3.5"/></svg></span>
-        <strong>Tarifas</strong>
-      </button>
-      <button class="mac-btn" data-set="costs" type="button" onclick="setTab('costs',this)">
-        <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.5"/></svg></span>
-        <strong>Costos base</strong>
+        <strong>Taller y Costos</strong>
       </button>
       <button class="mac-btn" data-set="brand" type="button" onclick="setTab('brand',this)">
         <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg></span>
@@ -1952,69 +1963,114 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
       </button>
     </div>
 
-    <!-- MÁQUINAS -->
-    <div class="set-panel on" id="set-machines">
-      <div class="phead">
+    <!-- TALLER Y COSTOS UNIFICADOS POR ESTACIONES -->
+    <div class="set-panel on" id="set-workshop">
+      <div class="ws-banner">
         <div>
-          <div class="st">Máquinas disponibles</div>
-          <div class="ss">Haz clic en cualquier máquina para editar sus costos, consumo o horas.</div>
+          <div class="ws-banner-t">✨ Asistente guiado de costos del taller</div>
+          <div class="ws-banner-s">Responde 5 preguntas simples (sueldo, recibo de luz CFE, costo de tus máquinas y materiales) y calculamos todas tus tarifas automáticamente.</div>
         </div>
-        <button class="padd-lnk" type="button" onclick="openMachineDrawer()">+ Agregar máquina</button>
-      </div>
-      <div id="machineSettings" class="plist"></div>
-    </div>
-
-    <!-- TARIFAS GLOBALES -->
-    <div class="set-panel" id="set-rates">
-      <div class="phead" style="padding:0;margin-bottom:22px">
-        <div>
-          <div class="st">Tarifas globales por máquina</div>
-          <div class="ss">Base de cálculo para mano de obra, electricidad, gasolina y vigencia.</div>
-        </div>
-      </div>
-      <div class="fg two" style="gap:22px 28px">
-        <div><label class="lb">Mano de obra ($/hora)</label><input id="sLabor" class="fd" type="number" oninput="saveSet()"></div>
-        <div><label class="lb">Electricidad ($/kWh)</label><input id="sKwh" class="fd" type="number" step=".01" oninput="saveSet()"></div>
-        <div><label class="lb">Gasolina ($/litro)</label><input id="sGasPrice" class="fd" type="number" step=".1" oninput="saveSet()"></div>
-        <div><label class="lb">Rendimiento vehículo (km/L)</label><input id="sKmPerL" class="fd" type="number" step=".5" oninput="saveSet()"></div>
-        <div><label class="lb">Vigencia cotización (días)</label><input id="sDays" class="fd" type="number" oninput="saveSet()"></div>
-        <div><label class="lb">Láser ($/minuto)</label><input id="sLaser" class="fd" type="number" step=".1" oninput="saveSet()"></div>
-        <div><label class="lb">Cricut ($/minuto)</label><input id="sVinyl" class="fd" type="number" step=".1" oninput="saveSet()"></div>
-        <div><label class="lb">3D ($/minuto)</label><input id="s3d" class="fd" type="number" step=".1" oninput="saveSet()"></div>
+        <button class="p1 sm" type="button" onclick="openWorkshopWizard()">Iniciar asistente →</button>
       </div>
 
-      <div style="margin-top:38px">
-        <div class="st" style="margin-bottom:4px">Reglas menudeo / mayoreo</div>
-        <div class="ss" style="margin-bottom:18px">Elige cómo vendes en tu catálogo público y los descuentos automáticos por cantidad.</div>
-        <div class="fg two" style="gap:20px 28px;align-items:end">
-          <div>
-            <label class="lb">Modalidad de venta</label>
-            <div class="pill-grp" id="saleModePills">
-              <button class="pill-opt" type="button" data-sm="retail" onclick="setSaleMode('retail')">Menudeo</button>
-              <button class="pill-opt" type="button" data-sm="wholesale" onclick="setSaleMode('wholesale')">Mayoreo</button>
-              <button class="pill-opt on" type="button" data-sm="both" onclick="setSaleMode('both')">Ambas</button>
+      <!-- 1. TALLER GENERAL -->
+      <details class="acc" id="accWsGeneral" open>
+        <summary>
+          <div><div class="acc-t">Costos generales del taller</div><div class="acc-s" id="wsGenSummary">Mano de obra, luz CFE, gasolina, margen y anticipo habitual</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="fg two" style="gap:18px 28px">
+            <div>
+              <label class="lb">Mano de obra ($/hora)</label>
+              <div class="qrow"><input id="sLabor" class="fd" type="number" step="1" min="0" oninput="saveSet()"><button class="alnk" type="button" onclick="openLaborAssist()">Asistente</button></div>
             </div>
-            <div class="ss" id="saleModeDesc" style="margin-top:8px">Desde 1 pieza + descuentos automáticos por volumen.</div>
-          </div>
-          <div id="whMinWrap" style="display:none">
-            <label class="lb">Cantidad mínima de mayoreo (pzs)</label>
-            <input id="whMinQty" class="fd" type="number" min="2" value="6" oninput="saveWholesaleCfg()">
-          </div>
-        </div>
-        <div id="bulkTiersWrap" style="margin-top:22px">
-          <div class="lb" style="margin-bottom:10px">Escalones de descuento por volumen</div>
-          <div class="fg two" style="gap:16px 28px">
-            <div><label class="lb">Nivel 1 · Desde (pzs)</label><input id="bk1Qty" class="fd" type="number" min="2" value="5" oninput="saveWholesaleCfg()"></div>
-            <div><label class="lb">Nivel 1 · Descuento (%)</label><input id="bk1Pct" class="fd" type="number" min="0" max="60" value="5" oninput="saveWholesaleCfg()"></div>
-            <div><label class="lb">Nivel 2 · Desde (pzs)</label><input id="bk2Qty" class="fd" type="number" min="2" value="10" oninput="saveWholesaleCfg()"></div>
-            <div><label class="lb">Nivel 2 · Descuento (%)</label><input id="bk2Pct" class="fd" type="number" min="0" max="60" value="10" oninput="saveWholesaleCfg()"></div>
-            <div><label class="lb">Nivel 3 · Desde (pzs)</label><input id="bk3Qty" class="fd" type="number" min="2" value="25" oninput="saveWholesaleCfg()"></div>
-            <div><label class="lb">Nivel 3 · Descuento (%)</label><input id="bk3Pct" class="fd" type="number" min="0" max="60" value="15" oninput="saveWholesaleCfg()"></div>
+            <div>
+              <label class="lb">Electricidad CFE ($/kWh)</label>
+              <div class="qrow"><input id="sKwh" class="fd" type="number" step=".01" min="0" oninput="saveSet()"><button class="alnk" type="button" onclick="openKwhAssist()">Asistente CFE</button></div>
+            </div>
+            <div><label class="lb">Gasolina ($/litro)</label><input id="sGasPrice" class="fd" type="number" step=".1" min="0" oninput="saveSet()"></div>
+            <div>
+              <label class="lb">Rendimiento vehículo (km/L)</label>
+              <div class="qrow"><input id="sKmPerL" class="fd" type="number" step=".5" min="1" oninput="saveSet()"><span class="mono" id="sGasKmLbl" style="font-size:11.5px;font-weight:700;color:var(--a);white-space:nowrap">$2.04/km</span></div>
+            </div>
+            <div><label class="lb">Margen de ganancia habitual (%)</label><input id="scDefMar" class="fd" type="number" min="1" max="89" value="42" oninput="saveQuoteDefaults()"></div>
+            <div><label class="lb">Anticipo habitual (%)</label><input id="scDefDep" class="fd" type="number" min="0" max="100" value="50" oninput="saveQuoteDefaults()"></div>
+            <div><label class="lb">Vigencia cotización (días)</label><input id="sDays" class="fd" type="number" min="1" oninput="saveSet()"></div>
           </div>
         </div>
+      </details>
+
+      <!-- 2. ESTACIONES DE MÁQUINA Y SERVICIOS (TODO UNIFICADO SIN REPETIR) -->
+      <div class="ws-sec">
+        <div class="phead" style="padding:0;margin-bottom:12px">
+          <div>
+            <div class="st">Estaciones de máquina y sus costos base</div>
+            <div class="ss">Cada estación concentra su tarifa, desgaste y materiales fijos en un solo lugar (sin repetir).</div>
+          </div>
+          <button class="padd-lnk" type="button" onclick="openMachineDrawer()">+ Agregar máquina</button>
+        </div>
+        <div id="machineSettings" class="plist"></div>
+
+        <!-- ESTACIÓN SERVICIOS (ESPEJO) -->
+        <details class="acc" id="accWsService" style="margin-top:8px">
+          <summary>
+            <div><div class="acc-t">Estación · Servicios (Renta de Espejo 1.85 × 85)</div><div class="acc-s" id="wsSvcSummary">Base $450 · Vinil frase $140 · Luz LED $160</div></div>
+            <span class="acc-r"><span class="acc-chev">›</span></span>
+          </summary>
+          <div class="acc-body fg two" style="gap:16px 24px">
+            <div><label class="lb">Renta base espejo ($)</label><input id="scMirBase" class="fd" type="number" step="10" min="0" value="450" oninput="saveQuoteDefaults()"></div>
+            <div>
+              <label class="lb">Vinil frase espejo ($)</label>
+              <div class="qrow"><input id="scMirVinyl" class="fd" type="number" step="5" min="0" value="140" oninput="saveQuoteDefaults()"><button class="alnk" type="button" onclick="openMirVinylAssist()">Asistente</button></div>
+            </div>
+            <div>
+              <label class="lb">Accesorio luz LED espejo ($)</label>
+              <div class="qrow"><input id="scMirLed" class="fd" type="number" step="5" min="0" value="160" oninput="saveQuoteDefaults()"><button class="alnk" type="button" onclick="openLedAssist()">Asistente</button></div>
+            </div>
+            <div style="display:flex;align-items:flex-end"><button class="p2 sm" type="button" onclick="openMirLaborAssist()">Asistente mano de obra (frase)</button></div>
+          </div>
+        </details>
       </div>
 
-      <details class="acc" style="margin-top:34px">
+      <!-- 3. REGLAS MENUDEO / MAYOREO -->
+      <details class="acc" style="margin-top:20px">
+        <summary>
+          <div><div class="acc-t">Reglas menudeo / mayoreo</div><div class="acc-s">Modalidad de venta y descuentos automáticos por volumen en el catálogo.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="fg two" style="gap:20px 28px;align-items:end">
+            <div>
+              <label class="lb">Modalidad de venta</label>
+              <div class="pill-grp" id="saleModePills">
+                <button class="pill-opt" type="button" data-sm="retail" onclick="setSaleMode('retail')">Menudeo</button>
+                <button class="pill-opt" type="button" data-sm="wholesale" onclick="setSaleMode('wholesale')">Mayoreo</button>
+                <button class="pill-opt on" type="button" data-sm="both" onclick="setSaleMode('both')">Ambas</button>
+              </div>
+              <div class="ss" id="saleModeDesc" style="margin-top:8px">Desde 1 pieza + descuentos automáticos por volumen.</div>
+            </div>
+            <div id="whMinWrap" style="display:none">
+              <label class="lb">Cantidad mínima de mayoreo (pzs)</label>
+              <input id="whMinQty" class="fd" type="number" min="2" value="6" oninput="saveWholesaleCfg()">
+            </div>
+          </div>
+          <div id="bulkTiersWrap" style="margin-top:20px">
+            <div class="lb" style="margin-bottom:10px">Escalones de descuento por volumen</div>
+            <div class="fg two" style="gap:14px 24px">
+              <div><label class="lb">Nivel 1 · Desde (pzs)</label><input id="bk1Qty" class="fd" type="number" min="2" value="5" oninput="saveWholesaleCfg()"></div>
+              <div><label class="lb">Nivel 1 · Descuento (%)</label><input id="bk1Pct" class="fd" type="number" min="0" max="60" value="5" oninput="saveWholesaleCfg()"></div>
+              <div><label class="lb">Nivel 2 · Desde (pzs)</label><input id="bk2Qty" class="fd" type="number" min="2" value="10" oninput="saveWholesaleCfg()"></div>
+              <div><label class="lb">Nivel 2 · Descuento (%)</label><input id="bk2Pct" class="fd" type="number" min="0" max="60" value="10" oninput="saveWholesaleCfg()"></div>
+              <div><label class="lb">Nivel 3 · Desde (pzs)</label><input id="bk3Qty" class="fd" type="number" min="2" value="25" oninput="saveWholesaleCfg()"></div>
+              <div><label class="lb">Nivel 3 · Descuento (%)</label><input id="bk3Pct" class="fd" type="number" min="0" max="60" value="15" oninput="saveWholesaleCfg()"></div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 4. MONEDA Y DIVISAS -->
+      <details class="acc">
         <summary>
           <div><div class="acc-t">Moneda estándar y divisas</div><div class="acc-s">Panel administrativo y catálogo público independientes (base MXN).</div></div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
@@ -2038,77 +2094,6 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
               <div class="fg two" id="fxRatesGrid" style="gap:14px 28px"></div>
             </div>
           </div>
-        </div>
-      </details>
-    </div>
-
-    <!-- COSTOS BASE FIJOS PARA EL COTIZADOR -->
-    <div class="set-panel" id="set-costs">
-      <div class="phead" style="padding:0;margin-bottom:20px">
-        <div>
-          <div class="st">Costos base y valores fijos del Cotizador</div>
-          <div class="ss">Configúralos una sola vez aquí; el Cotizador los cargará en automático para que cotices en segundos.</div>
-        </div>
-      </div>
-
-      <div class="fg two" style="gap:18px 28px;margin-bottom:10px">
-        <div><label class="lb">Margen de ganancia habitual (%)</label><input id="scDefMar" class="fd" type="number" min="1" max="89" value="42" oninput="saveQuoteDefaults()"></div>
-        <div><label class="lb">Anticipo habitual (%)</label><input id="scDefDep" class="fd" type="number" min="0" max="100" value="50" oninput="saveQuoteDefaults()"></div>
-        <div><label class="lb">Tiempo máquina base (min c/u)</label><input id="scDefMin" class="fd" type="number" step="0.5" min="0" value="8" oninput="saveQuoteDefaults()"></div>
-        <div><label class="lb">Mano de obra base (min c/u)</label><input id="scDefLab" class="fd" type="number" step="0.5" min="0" value="5" oninput="saveQuoteDefaults()"></div>
-        <div><label class="lb">Consumibles extra láser ($ c/u)</label><input id="scDefCon" class="fd" type="number" step="0.5" min="0" value="8" oninput="saveQuoteDefaults()"></div>
-      </div>
-
-      <details class="acc">
-        <summary>
-          <div><div class="acc-t">Stickers EPSON (hojas y tinta)</div><div class="acc-s">Precio del paquete, cantidad de hojas y tinta/laminado por hoja.</div></div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body fg two" style="gap:16px 24px">
-          <div><label class="lb">Tipo de hoja habitual</label><select id="scEpType" class="fd" onchange="saveQuoteDefaults()"><option>Vinil imprimible brillante</option><option>Vinil imprimible mate</option><option>Papel fotográfico adhesivo</option><option>Vinil transparente</option><option>Holográfico adhesivo</option><option>Kraft adhesivo</option></select></div>
-          <div><label class="lb">Medida habitual</label><select id="scEpSize" class="fd" onchange="saveQuoteDefaults()"><option>Carta (21.5 × 28 cm)</option><option>Tabloide (28 × 43 cm)</option><option>A4 (21 × 29.7 cm)</option><option>A3 (29.7 × 42 cm)</option><option>Personalizada</option></select></div>
-          <div><label class="lb">Precio paquete de hojas ($)</label><input id="scEpPackPrice" class="fd" type="number" step="0.5" min="0" value="180" oninput="saveQuoteDefaults()"></div>
-          <div><label class="lb">Hojas por paquete</label><input id="scEpPackQty" class="fd" type="number" min="1" value="20" oninput="saveQuoteDefaults()"></div>
-          <div><label class="lb">Tinta y laminado por hoja ($)</label><input id="scEpInk" class="fd" type="number" step="0.5" min="0" value="5" oninput="saveQuoteDefaults()"></div>
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>
-          <div><div class="acc-t">Vinil de corte (rollo y transfer)</div><div class="acc-s">Costo de compra habitual, largo del rollo y transfer extra.</div></div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body fg two" style="gap:16px 24px">
-          <div><label class="lb">Costo habitual del rollo ($)</label><input id="scVrCost" class="fd" type="number" step="1" min="0" value="220" oninput="saveQuoteDefaults()"></div>
-          <div><label class="lb">Largo del rollo (cm · ej. 300 = 3m)</label><input id="scVrTotalCm" class="fd" type="number" min="1" value="300" oninput="saveQuoteDefaults()"></div>
-          <div><label class="lb">Transfer / consumibles extra ($)</label><input id="scVrExtra" class="fd" type="number" step="0.5" min="0" value="15" oninput="saveQuoteDefaults()"></div>
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>
-          <div><div class="acc-t">Impresión 3D (filamento y merma)</div><div class="acc-s">Precio estándar por kilo, purga/soportes y extras.</div></div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body fg two" style="gap:16px 24px">
-          <div><label class="lb">Costo estándar por kilo ($/kg)</label><input id="sc3dKgCost" class="fd" type="number" step="1" min="0" value="420" oninput="saveQuoteDefaults()"></div>
-          <div><label class="lb">Purga / merma habitual (g)</label><input id="sc3dWaste" class="fd" type="number" step="0.5" min="0" value="6" oninput="saveQuoteDefaults()"></div>
-          <div><label class="lb">Consumibles extra por pieza ($)</label><input id="sc3dExtra" class="fd" type="number" step="0.5" min="0" value="0" oninput="saveQuoteDefaults()"></div>
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>
-          <div><div class="acc-t">Servicios: Renta de Espejo y DTF</div><div class="acc-s">Tarifas fijas de espejo, vinil frase, LED y traslado a proveedor DTF.</div></div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body fg two" style="gap:16px 24px">
-          <div><label class="lb">Renta base espejo ($)</label><input id="scMirBase" class="fd" type="number" step="10" min="0" value="450" oninput="saveQuoteDefaults()"></div>
-          <div><label class="lb">Vinil frase espejo ($)</label><input id="scMirVinyl" class="fd" type="number" step="5" min="0" value="140" oninput="saveQuoteDefaults()"></div>
-          <div><label class="lb">Accesorio luz LED espejo ($)</label><input id="scMirLed" class="fd" type="number" step="5" min="0" value="160" oninput="saveQuoteDefaults()"></div>
-          <div><label class="lb">Traslado DTF (min)</label><input id="scDtfMin" class="fd" type="number" step="5" min="0" value="40" oninput="saveQuoteDefaults()"></div>
-          <div><label class="lb">Distancia proveedor DTF (km)</label><input id="scDtfKm" class="fd" type="number" step="1" min="0" value="16" oninput="saveQuoteDefaults()"></div>
-          <div style="display:flex;align-items:flex-end"><button class="p2 sm" type="button" onclick="openDtfDrawer()">Editar formatos / precios DTF</button></div>
         </div>
       </details>
     </div>
@@ -2759,6 +2744,171 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
   <button class="p1" style="width:100%" onclick="closeDrawers();fillDtfSelect();calc()">Listo</button>
 </aside>
 
+<!-- ASISTENTE DE MANO DE OBRA ($/HORA) -->
+<aside class="dr" id="laborDrawer">
+  <button class="ic dcl" onclick="closeDrawers()">×</button>
+  <h2>Asistente de mano de obra</h2><p class="dd">Calcula cuánto vale tu hora de trabajo según lo que deseas ganar al mes.</p>
+  <div class="ds fg">
+    <div>
+      <label class="lb">Atajos rápidos</label>
+      <div class="pill-grp" style="margin:0">
+        <button class="pill-opt sm" type="button" onclick="pickLaborPreset(12000,5,6)">Emprendedor</button>
+        <button class="pill-opt sm" type="button" onclick="pickLaborPreset(18000,5,6)">Profesional</button>
+        <button class="pill-opt sm" type="button" onclick="pickLaborPreset(26000,5,6)">Especializado</button>
+      </div>
+    </div>
+    <div class="fg two">
+      <div style="grid-column:1/-1"><label class="lb">Sueldo / meta mensual deseada ($ MXN)</label><input id="laGoal" class="fd" type="number" step="500" min="1000" value="15000" oninput="calcLaborAssist()"></div>
+      <div><label class="lb">Días que trabajas / semana</label><input id="laDays" class="fd" type="number" min="1" max="7" value="5" oninput="calcLaborAssist()"></div>
+      <div><label class="lb">Horas productivas / día</label><input id="laHrs" class="fd" type="number" step="0.5" min="1" max="16" value="6" oninput="calcLaborAssist()"></div>
+    </div>
+    <div class="pn">
+      <div class="sr"><span>Horas productivas al mes</span><b class="mono" id="laMonthHrs">130 h</b></div>
+      <div class="sr"><span>Costo por minuto</span><b class="mono" id="laMinRate">$2.00 / min</b></div>
+      <div class="stt" style="margin:6px 0"><span>Tu mano de obra sugerida</span><strong class="mono" id="laHrRes">$115 / h</strong></div>
+    </div>
+    <button class="p1" style="width:100%" onclick="applyLaborAssist()">Aplicar al taller</button>
+  </div>
+</aside>
+
+<!-- ASISTENTE DE RECIBO CFE ($/kWh) -->
+<aside class="dr" id="kwhDrawer">
+  <button class="ic dcl" onclick="closeDrawers()">×</button>
+  <h2>Asistente de luz (CFE)</h2><p class="dd">Saca tu tarifa real usando tu último recibo o elige un promedio de CFE México.</p>
+  <div class="ds fg">
+    <div>
+      <label class="lb">Tarifas promedio CFE México</label>
+      <div class="pill-grp" style="margin:0;flex-wrap:wrap">
+        <button class="pill-opt sm" type="button" onclick="pickKwhPreset(1.05)">Básica $1.05</button>
+        <button class="pill-opt sm" type="button" onclick="pickKwhPreset(1.35)">Intermedia $1.35</button>
+        <button class="pill-opt sm" type="button" onclick="pickKwhPreset(4.80)">Negocio $4.80</button>
+        <button class="pill-opt sm" type="button" onclick="pickKwhPreset(6.15)">DAC $6.15</button>
+      </div>
+    </div>
+    <div class="fg two">
+      <div><label class="lb">Total pagado en tu recibo ($)</label><input id="kwBill" class="fd" type="number" step="10" min="0" value="640" oninput="calcKwhAssist()"></div>
+      <div><label class="lb">Consumo del recibo (kWh)</label><input id="kwUsed" class="fd" type="number" step="1" min="1" value="475" oninput="calcKwhAssist()"></div>
+    </div>
+    <div class="pn">
+      <div class="stt" style="margin:6px 0"><span>Tu precio real de luz</span><strong class="mono" id="kwRes">$1.35 / kWh</strong></div>
+    </div>
+    <button class="p1" style="width:100%" onclick="applyKwhAssist()">Aplicar al taller</button>
+  </div>
+</aside>
+
+<!-- ✨ ASISTENTE GUIADO DE COSTOS DEL TALLER (5 PASOS) -->
+<aside class="dr wide" id="wsWizDrawer">
+  <button class="ic dcl" onclick="closeDrawers()">×</button>
+  <h2>✨ Asistente de costos del taller</h2>
+  <p class="dd" id="wzwSub">Paso 1 de 5 · Tu tiempo y margen de ganancia</p>
+  <div class="wzw-prog">
+    <div class="wzw-dots" id="wzwDots">
+      <button class="wzw-dot on" type="button" onclick="goWsWiz(1)"></button>
+      <button class="wzw-dot" type="button" onclick="goWsWiz(2)"></button>
+      <button class="wzw-dot" type="button" onclick="goWsWiz(3)"></button>
+      <button class="wzw-dot" type="button" onclick="goWsWiz(4)"></button>
+      <button class="wzw-dot" type="button" onclick="goWsWiz(5)"></button>
+    </div>
+  </div>
+
+  <!-- PASO 1: TIEMPO Y MARGEN -->
+  <div class="wzw-step on" id="wzw-1">
+    <div class="wzw-card">
+      <h4><span>1. ¿Cuánto vale tu hora de trabajo?</span><span class="mono" style="color:var(--a)" id="wzLabPreview">$120 / h</span></h4>
+      <div class="fg two">
+        <div style="grid-column:1/-1"><label class="lb">Meta de ingreso mensual ($)</label><input id="wzGoal" class="fd" type="number" step="500" min="1000" value="15000" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Días / semana</label><input id="wzDays" class="fd" type="number" min="1" max="7" value="5" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Horas / día</label><input id="wzHrs" class="fd" type="number" step="0.5" min="1" max="16" value="6" oninput="calcWsWiz()"></div>
+      </div>
+    </div>
+    <div class="wzw-card">
+      <h4><span>2. Ganancia y anticipo habitual</span></h4>
+      <div class="fg two">
+        <div><label class="lb">Margen habitual (%)</label><input id="wzMar" class="fd" type="number" min="5" max="85" value="42" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Anticipo habitual (%)</label><input id="wzDep" class="fd" type="number" min="0" max="100" value="50" oninput="calcWsWiz()"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 2: LUZ Y GASOLINA -->
+  <div class="wzw-step" id="wzw-2">
+    <div class="wzw-card">
+      <h4><span>1. Recibo de luz (CFE)</span><span class="mono" style="color:var(--a)" id="wzKwhPreview">$1.35 / kWh</span></h4>
+      <div class="pill-grp" style="margin:0 0 10px;flex-wrap:wrap">
+        <button class="pill-opt sm" type="button" onclick="wzPickKwh(1.05)">Básica $1.05</button>
+        <button class="pill-opt sm" type="button" onclick="wzPickKwh(1.35)">Intermedia $1.35</button>
+        <button class="pill-opt sm" type="button" onclick="wzPickKwh(4.80)">Negocio $4.80</button>
+        <button class="pill-opt sm" type="button" onclick="wzPickKwh(6.15)">DAC $6.15</button>
+      </div>
+      <div class="fg two">
+        <div><label class="lb">Total de tu último recibo ($)</label><input id="wzBill" class="fd" type="number" step="10" min="0" value="640" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Consumo en kWh del recibo</label><input id="wzBillKwh" class="fd" type="number" step="1" min="1" value="475" oninput="calcWsWiz()"></div>
+      </div>
+    </div>
+    <div class="wzw-card">
+      <h4><span>2. Gasolina y traslados</span><span class="mono" style="color:var(--a)" id="wzGasPreview">$2.04 / km</span></h4>
+      <div class="fg two">
+        <div><label class="lb">Precio gasolina ($/litro)</label><input id="wzGasP" class="fd" type="number" step="0.1" min="0" value="24.5" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Rendimiento vehículo (km/L)</label><input id="wzKmL" class="fd" type="number" step="0.5" min="1" value="12" oninput="calcWsWiz()"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 3: TUS MÁQUINAS -->
+  <div class="wzw-step" id="wzw-3">
+    <p class="ss" style="margin:0 0 10px">Escribe cuánto te costó cada máquina y su vida útil; calculamos automáticamente su desgaste por hora y tarifa por minuto.</p>
+    <div id="wzMachinesList"></div>
+  </div>
+
+  <!-- PASO 4: MATERIALES BASE -->
+  <div class="wzw-step" id="wzw-4">
+    <div class="wzw-card">
+      <h4><span>Stickers EPSON</span><span class="mono" style="color:var(--a)" id="wzEpPreview">$14.00 / hoja</span></h4>
+      <div class="fg two">
+        <div><label class="lb">Precio paquete de hojas ($)</label><input id="wzEpP" class="fd" type="number" step="1" min="0" value="180" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Hojas por paquete</label><input id="wzEpQ" class="fd" type="number" min="1" value="20" oninput="calcWsWiz()"></div>
+        <div style="grid-column:1/-1"><label class="lb">Tinta y laminado por hoja ($)</label><input id="wzEpInk" class="fd" type="number" step="0.5" min="0" value="5" oninput="calcWsWiz()"></div>
+      </div>
+    </div>
+    <div class="wzw-card">
+      <h4><span>Vinil de corte</span><span class="mono" style="color:var(--a)" id="wzVrPreview">$0.73 / cm</span></h4>
+      <div class="fg two">
+        <div><label class="lb">Costo habitual del rollo ($)</label><input id="wzVrP" class="fd" type="number" step="1" min="0" value="220" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Largo del rollo (metros)</label><input id="wzVrM" class="fd" type="number" step="0.5" min="0.5" value="3" oninput="calcWsWiz()"></div>
+        <div style="grid-column:1/-1"><label class="lb">Transfer / extras ($)</label><input id="wzVrEx" class="fd" type="number" step="0.5" min="0" value="15" oninput="calcWsWiz()"></div>
+      </div>
+    </div>
+    <div class="wzw-card">
+      <h4><span>Impresión 3D y Láser</span><span class="mono" style="color:var(--a)" id="wz3dPreview">$0.42 / g</span></h4>
+      <div class="fg two">
+        <div><label class="lb">Filamento 3D ($/kg)</label><input id="wz3dKg" class="fd" type="number" step="10" min="0" value="420" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Merma / purga 3D (g)</label><input id="wz3dW" class="fd" type="number" step="0.5" min="0" value="6" oninput="calcWsWiz()"></div>
+        <div style="grid-column:1/-1"><label class="lb">Consumibles extra láser ($ c/u)</label><input id="wzCon" class="fd" type="number" step="0.5" min="0" value="8" oninput="calcWsWiz()"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 5: SERVICIOS Y RESUMEN FINAL -->
+  <div class="wzw-step" id="wzw-5">
+    <div class="wzw-card">
+      <h4><span>Servicios (Espejo y traslado DTF)</span></h4>
+      <div class="fg two">
+        <div><label class="lb">Renta base espejo ($)</label><input id="wzMirB" class="fd" type="number" step="10" min="0" value="450" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Vinil frase espejo ($)</label><input id="wzMirV" class="fd" type="number" step="5" min="0" value="140" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Accesorio luz LED ($)</label><input id="wzMirL" class="fd" type="number" step="5" min="0" value="160" oninput="calcWsWiz()"></div>
+        <div><label class="lb">Distancia proveedor DTF (km)</label><input id="wzDtfKm" class="fd" type="number" step="1" min="0" value="16" oninput="calcWsWiz()"></div>
+        <div style="grid-column:1/-1"><label class="lb">Tiempo compra proveedor DTF (min)</label><input id="wzDtfMin" class="fd" type="number" step="5" min="0" value="40" oninput="calcWsWiz()"></div>
+      </div>
+    </div>
+    <div class="pn" id="wzSummaryBox"></div>
+  </div>
+
+  <div class="wzw-foot">
+    <button class="gh sm" id="wzwPrevBtn" type="button" onclick="goWsWiz(wsWizStep-1)">← Anterior</button>
+    <button class="p1 sm" id="wzwNextBtn" type="button" onclick="wsWizNext()">Siguiente →</button>
+  </div>
+</aside>
+
 <aside class="dr" id="expDrawer">
   <button class="ic dcl" onclick="closeDrawers()">×</button>
   <h2 id="expTitle">Registrar gasto</h2><p class="dd">Se descuenta automáticamente de tu utilidad neta y puede sumar stock al inventario.</p>
@@ -3101,7 +3251,7 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v4.4";
+var KEY="nothink_ai_v4",APP_VERSION="v4.5";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -5049,7 +5199,13 @@ function calcConsAssist(){
 }
 function applyConsAssist(){
  var val=calcConsAssist();
- var el=$(consTargetId);if(el)el.value=val;
+ if(String(consTargetId||"").indexOf("qd:")===0){
+  var k=consTargetId.slice(3);
+  updateQuoteDefault(k,val);
+  renderMachineSettings();
+ }else{
+  var el=$(consTargetId);if(el)el.value=val;
+ }
  closeDrawers();calc();toast("Consumibles aplicados: $"+val.toFixed(2));
 }
 
@@ -5067,7 +5223,7 @@ function calcLedAssist(){
 function applyLedAssist(){
  var val=calcLedAssist();
  $("qMirLedCost").value=val;
- db.services.mirrorLed=val;save();
+ db.services.mirrorLed=val;save();fillQuoteDefaultsSettings();
  closeDrawers();calc();toast("Costo de luz LED aplicado: "+mx(val));
 }
 
@@ -5089,8 +5245,223 @@ function calcMirVinylAssist(){
 function applyMirVinylAssist(){
  var val=calcMirVinylAssist();
  $("qMirVinylCost").value=val;
- db.services.mirrorVinyl=val;save();
+ db.services.mirrorVinyl=val;save();fillQuoteDefaultsSettings();
  closeDrawers();calc();toast("Costo de vinil aplicado: "+mx(val));
+}
+
+/* ASISTENTE DE MANO DE OBRA ($/HORA) */
+function openLaborAssist(){
+ var cur=+db.settings.labor||120;
+ $("laDays").value=5;$("laHrs").value=6;
+ $("laGoal").value=Math.round(cur*130/500)*500||15000;
+ calcLaborAssist();openDrawer("laborDrawer");
+}
+function pickLaborPreset(goal,days,hrs){
+ $("laGoal").value=goal;$("laDays").value=days;$("laHrs").value=hrs;
+ calcLaborAssist();
+}
+function calcLaborAssist(){
+ var goal=Math.max(0,+$("laGoal").value||0);
+ var days=Math.max(1,+$("laDays").value||5);
+ var hrs=Math.max(1,+$("laHrs").value||6);
+ var mHrs=Math.round(days*4.33*hrs);
+ var hrRate=mHrs>0?Math.round(goal/mHrs):0;
+ $("laMonthHrs").textContent=mHrs+" h";
+ $("laMinRate").textContent="$"+(hrRate/60).toFixed(2)+" / min";
+ $("laHrRes").textContent="$"+hrRate+" / h";
+ return hrRate;
+}
+function applyLaborAssist(){
+ var val=calcLaborAssist();
+ db.settings.labor=val;
+ if($("sLabor"))$("sLabor").value=val;
+ save();updateWorkshopSummaries();calc();closeDrawers();
+ toast("Mano de obra aplicada: $"+val+"/h");
+}
+
+/* ASISTENTE DE RECIBO CFE ($/kWh) */
+function openKwhAssist(){
+ var cur=+db.settings.kwh||1.35;
+ $("kwUsed").value=400;
+ $("kwBill").value=Math.round(cur*400);
+ calcKwhAssist();openDrawer("kwhDrawer");
+}
+function pickKwhPreset(rate){
+ $("kwUsed").value=400;$("kwBill").value=Math.round(rate*400);
+ calcKwhAssist();
+}
+function calcKwhAssist(){
+ var bill=Math.max(0,+$("kwBill").value||0);
+ var used=Math.max(1,+$("kwUsed").value||1);
+ var rate=+(bill/used).toFixed(2);
+ $("kwRes").textContent="$"+rate.toFixed(2)+" / kWh";
+ return rate;
+}
+function applyKwhAssist(){
+ var val=calcKwhAssist();
+ db.settings.kwh=val;
+ if($("sKwh"))$("sKwh").value=val;
+ if($("qKwh")){$("qKwh").value=val;delete $("qKwh").dataset.edited}
+ save();updateWorkshopSummaries();syncQuoteDefaults();calc();closeDrawers();
+ toast("Tarifa CFE aplicada: $"+val.toFixed(2)+"/kWh");
+}
+
+/* ✨ ASISTENTE GUIADO DE COSTOS DEL TALLER (5 PASOS) */
+var wsWizStep=1,wsWizMacDraft=[];
+var WZ_SUBS=[
+ "Paso 1 de 5 · Tu tiempo y margen de ganancia",
+ "Paso 2 de 5 · Luz (CFE) y gasolina",
+ "Paso 3 de 5 · Desgaste y tarifa de tus máquinas",
+ "Paso 4 de 5 · Materiales base (EPSON, Vinil y 3D)",
+ "Paso 5 de 5 · Servicios y resumen final"
+];
+function openWorkshopWizard(){
+ var s=db.settings,qd=getQuoteDefaults(),sv=db.services||seed.services;
+ $("wzDays").value=5;$("wzHrs").value=6;
+ $("wzGoal").value=Math.round((+s.labor||120)*130/500)*500||15000;
+ $("wzMar").value=qd.mar||42;$("wzDep").value=qd.dep!=null?qd.dep:50;
+ $("wzBillKwh").value=400;$("wzBill").value=Math.round((+s.kwh||1.35)*400);
+ $("wzGasP").value=s.gasPrice!=null?s.gasPrice:24.5;
+ $("wzKmL").value=s.kmPerL!=null?s.kmPerL:12;
+ $("wzEpP").value=qd.epPackPrice||180;$("wzEpQ").value=qd.epPackQty||20;$("wzEpInk").value=qd.epInk!=null?qd.epInk:5;
+ $("wzVrP").value=qd.vrCost||220;$("wzVrM").value=+((qd.vrTotalCm||300)/100).toFixed(2);$("wzVrEx").value=qd.vrExtra!=null?qd.vrExtra:15;
+ $("wz3dKg").value=qd.tdKgCost||420;$("wz3dW").value=qd.tdWaste!=null?qd.tdWaste:6;$("wzCon").value=qd.con!=null?qd.con:8;
+ $("wzMirB").value=sv.mirrorBase!=null?sv.mirrorBase:450;
+ $("wzMirV").value=sv.mirrorVinyl!=null?sv.mirrorVinyl:140;
+ $("wzMirL").value=sv.mirrorLed!=null?sv.mirrorLed:160;
+ $("wzDtfKm").value=sv.dtfKm!=null?sv.dtfKm:16;
+ $("wzDtfMin").value=sv.dtfMin!=null?sv.dtfMin:40;
+ var defPrices={laser:9500,vinyl:6500,"3d":11500};
+ wsWizMacDraft=(db.machines||[]).map(function(m){
+  var buy=m.buyPrice||defPrices[m.tech]||8500;
+  var life=m.service||2500;
+  var wear=m.wearHr!=null?m.wearHr:+(buy/life).toFixed(2);
+  var rate=m.rateMin!=null?m.rateMin:1.5;
+  return {id:m.id,name:m.name,tech:m.tech,buy:buy,life:life,wear:wear,rate:rate};
+ });
+ renderWzMachines();
+ calcWsWiz();
+ goWsWiz(1);
+ openDrawer("wsWizDrawer");
+}
+function renderWzMachines(){
+ var box=$("wzMachinesList");if(!box)return;
+ box.innerHTML=wsWizMacDraft.map(function(m,i){
+  return '<div class="wzw-card">'+
+   '<h4><span>'+esc(m.name)+'</span><span class="mono" style="color:var(--a)" data-wzm-lbl="'+i+'">$'+m.wear.toFixed(2)+'/h · $'+m.rate+'/min</span></h4>'+
+   '<div class="fg two">'+
+   '<div><label class="lb">Costo del equipo ($)</label><input class="fd" type="number" step="500" min="0" value="'+m.buy+'" oninput="updateWzMac('+i+',\'buy\',+this.value||0)"></div>'+
+   '<div><label class="lb">Horas de vida útil</label><input class="fd" type="number" step="100" min="100" value="'+m.life+'" oninput="updateWzMac('+i+',\'life\',Math.max(100,+this.value||100))"></div>'+
+   '<div><label class="lb">Desgaste calculado ($/h)</label><input class="fd" type="number" step="0.5" min="0" data-wzm-w="'+i+'" value="'+m.wear+'" oninput="updateWzMac('+i+',\'wear\',+this.value||0)"></div>'+
+   '<div><label class="lb">Tarifa uso ($/min)</label><input class="fd" type="number" step="0.1" min="0" data-wzm-r="'+i+'" value="'+m.rate+'" oninput="updateWzMac('+i+',\'rate\',+this.value||0)"></div>'+
+   '</div></div>';
+ }).join("")||'<div class="emp">No tienes máquinas registradas.</div>';
+}
+function updateWzMac(i,k,val){
+ var m=wsWizMacDraft[i];if(!m)return;
+ m[k]=val;
+ if(k==="buy"||k==="life"){
+  m.wear=+((m.buy*1.15)/Math.max(100,m.life)).toFixed(2);
+  m.rate=+Math.max(0.5,(m.wear/60)*4.5).toFixed(2);
+  var wEl=document.querySelector('[data-wzm-w="'+i+'"]');if(wEl)wEl.value=m.wear;
+  var rEl=document.querySelector('[data-wzm-r="'+i+'"]');if(rEl)rEl.value=m.rate;
+ }
+ var lbl=document.querySelector('[data-wzm-lbl="'+i+'"]');
+ if(lbl)lbl.textContent="$"+Number(m.wear||0).toFixed(2)+"/h · $"+Number(m.rate||0).toFixed(2)+"/min";
+ calcWsWiz();
+}
+function wzPickKwh(rate){
+ $("wzBillKwh").value=400;$("wzBill").value=Math.round(rate*400);
+ calcWsWiz();
+}
+function calcWsWiz(){
+ var mHrs=Math.max(1,Math.round((+$("wzDays").value||5)*4.33*(+$("wzHrs").value||6)));
+ var labHr=Math.round((+$("wzGoal").value||0)/mHrs);
+ var kwh=+((+$("wzBill").value||0)/Math.max(1,+$("wzBillKwh").value||1)).toFixed(2);
+ var gasP=Math.max(0,+$("wzGasP").value||0),kmL=Math.max(1,+$("wzKmL").value||12);
+ var gasKm=gasP/kmL;
+ var epSheet=((+$("wzEpP").value||0)/Math.max(1,+$("wzEpQ").value||1))+(+$("wzEpInk").value||0);
+ var vrCm=(+$("wzVrP").value||0)/Math.max(10,(+$("wzVrM").value||1)*100);
+ var tdG=(+$("wz3dKg").value||0)/1000;
+ if($("wzLabPreview"))$("wzLabPreview").textContent="$"+labHr+" / h";
+ if($("wzKwhPreview"))$("wzKwhPreview").textContent="$"+kwh.toFixed(2)+" / kWh";
+ if($("wzGasPreview"))$("wzGasPreview").textContent="$"+gasKm.toFixed(2)+" / km";
+ if($("wzEpPreview"))$("wzEpPreview").textContent="$"+epSheet.toFixed(2)+" / hoja";
+ if($("wzVrPreview"))$("wzVrPreview").textContent="$"+vrCm.toFixed(2)+" / cm";
+ if($("wz3dPreview"))$("wz3dPreview").textContent="$"+tdG.toFixed(2)+" / g";
+ if($("wzSummaryBox")){
+  var macRows=wsWizMacDraft.map(function(m){
+   return '<div class="sr"><span>'+esc(m.name)+'</span><b class="mono">$'+Number(m.rate).toFixed(2)+'/min · $'+Number(m.wear).toFixed(2)+'/h</b></div>';
+  }).join("");
+  $("wzSummaryBox").innerHTML=
+   '<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--a);margin-bottom:8px">Resumen listo para aplicar</div>'+
+   '<div class="sr"><span>Mano de obra · Margen · Anticipo</span><b class="mono">$'+labHr+'/h · '+(+$("wzMar").value||42)+'% · '+(+$("wzDep").value||50)+'%</b></div>'+
+   '<div class="sr"><span>Luz CFE · Gasolina</span><b class="mono">$'+kwh.toFixed(2)+'/kWh · $'+gasKm.toFixed(2)+'/km</b></div>'+
+   macRows+
+   '<div class="sr"><span>EPSON · Vinil · 3D</span><b class="mono">$'+epSheet.toFixed(2)+'/hoja · $'+vrCm.toFixed(2)+'/cm · $'+tdG.toFixed(2)+'/g</b></div>'+
+   '<div class="sr"><span>Espejo (Base / Vinil / LED)</span><b class="mono">$'+(+$("wzMirB").value||0)+' / $'+(+$("wzMirV").value||0)+' / $'+(+$("wzMirL").value||0)+'</b></div>';
+ }
+ return {labHr:labHr,kwh:kwh,gasP:gasP,kmL:kmL};
+}
+function goWsWiz(n){
+ wsWizStep=Math.max(1,Math.min(5,n));
+ for(var i=1;i<=5;i++){
+  var st=$("wzw-"+i);if(st)st.classList.toggle("on",i===wsWizStep);
+ }
+ var dots=document.querySelectorAll("#wzwDots .wzw-dot");
+ for(var d=0;d<dots.length;d++){
+  dots[d].classList.toggle("on",d+1===wsWizStep);
+  dots[d].classList.toggle("done",d+1<wsWizStep);
+ }
+ if($("wzwSub"))$("wzwSub").textContent=WZ_SUBS[wsWizStep-1];
+ if($("wzwPrevBtn"))$("wzwPrevBtn").style.visibility=wsWizStep===1?"hidden":"visible";
+ if($("wzwNextBtn"))$("wzwNextBtn").textContent=wsWizStep===5?"Guardar y aplicar al taller ✓":"Siguiente →";
+ if(wsWizStep===5)calcWsWiz();
+}
+function wsWizNext(){
+ if(wsWizStep<5)goWsWiz(wsWizStep+1);
+ else applyWorkshopWizard();
+}
+function applyWorkshopWizard(){
+ var res=calcWsWiz();
+ db.settings.labor=res.labHr;
+ db.settings.kwh=res.kwh;
+ db.settings.gasPrice=res.gasP;
+ db.settings.kmPerL=res.kmL;
+ var qd=getQuoteDefaults();
+ qd.mar=Math.min(89,Math.max(1,+$("wzMar").value||42));
+ qd.dep=Math.min(100,Math.max(0,+$("wzDep").value||50));
+ qd.con=Math.max(0,+$("wzCon").value||0);
+ qd.epPackPrice=Math.max(0,+$("wzEpP").value||0);
+ qd.epPackQty=Math.max(1,+$("wzEpQ").value||1);
+ qd.epInk=Math.max(0,+$("wzEpInk").value||0);
+ qd.vrCost=Math.max(0,+$("wzVrP").value||0);
+ qd.vrTotalCm=Math.max(10,Math.round((+$("wzVrM").value||3)*100));
+ qd.vrExtra=Math.max(0,+$("wzVrEx").value||0);
+ qd.tdKgCost=Math.max(0,+$("wz3dKg").value||0);
+ qd.tdWaste=Math.max(0,+$("wz3dW").value||0);
+ db.settings.quoteDefaults=qd;
+ if(!db.services)db.services=JSON.parse(JSON.stringify(seed.services));
+ db.services.mirrorBase=Math.max(0,+$("wzMirB").value||0);
+ db.services.mirrorVinyl=Math.max(0,+$("wzMirV").value||0);
+ db.services.mirrorLed=Math.max(0,+$("wzMirL").value||0);
+ db.services.dtfKm=Math.max(0,+$("wzDtfKm").value||0);
+ db.services.dtfMin=Math.max(0,+$("wzDtfMin").value||0);
+ for(var i=0;i<wsWizMacDraft.length;i++){
+  var dm=wsWizMacDraft[i];
+  var real=(db.machines||[]).filter(function(x){return x.id===dm.id})[0];
+  if(real){
+   real.buyPrice=dm.buy;real.service=dm.life;real.wearHr=dm.wear;real.rateMin=dm.rate;
+   if(real.tech==="laser")db.settings.laser=dm.rate;
+   if(real.tech==="vinyl")db.settings.vinyl=dm.rate;
+   if(real.tech==="3d")db.settings.td=dm.rate;
+  }
+ }
+ if($("qKwh"))delete $("qKwh").dataset.edited;
+ if($("qWearHr"))delete $("qWearHr").dataset.edited;
+ save();fillSettings();applyQuoteCostDefaults(true);syncQuoteDefaults();renderStep1Machines();renderStep1Products();calc();
+ closeDrawers();
+ toast("✓ Costos del taller actualizados");
 }
 
 /* ASISTENTE MANO DE OBRA FRASE / ADORNO */
@@ -7738,10 +8109,16 @@ function renderPublicReviews(){
 }
 
 /* CONFIGURACIÓN */
+function updateWorkshopSummaries(){
+ var s=db.settings,qd=getQuoteDefaults(),sv=db.services||seed.services;
+ var gp=(s.gasPrice!=null?s.gasPrice:24.5),kl=Math.max(1,s.kmPerL!=null?s.kmPerL:12);
+ if($("sGasKmLbl"))$("sGasKmLbl").textContent="$"+(gp/kl).toFixed(2)+"/km";
+ if($("wsGenSummary"))$("wsGenSummary").textContent="Mano de obra $"+(s.labor||0)+"/h · Luz $"+Number(s.kwh||0).toFixed(2)+"/kWh · Margen "+qd.mar+"% · Anticipo "+qd.dep+"%";
+ if($("wsSvcSummary"))$("wsSvcSummary").textContent="Base $"+(sv.mirrorBase!=null?sv.mirrorBase:450)+" · Vinil frase $"+(sv.mirrorVinyl!=null?sv.mirrorVinyl:140)+" · Luz LED $"+(sv.mirrorLed!=null?sv.mirrorLed:160);
+}
 function fillSettings(){
  var s=db.settings;
- $("sLabor").value=s.labor;$("sKwh").value=s.kwh;$("sLaser").value=s.laser;
- $("sVinyl").value=s.vinyl;$("s3d").value=s.td;$("sDays").value=s.days;
+ $("sLabor").value=s.labor;$("sKwh").value=s.kwh;$("sDays").value=s.days;
  $("sGasPrice").value=s.gasPrice!=null?s.gasPrice:24.5;
  $("sKmPerL").value=s.kmPerL!=null?s.kmPerL:12;
  $("sName").value=s.name;$("sWa").value=s.wa;
@@ -7762,47 +8139,53 @@ function fillSettings(){
 function fillQuoteDefaultsSettings(){
  var qd=getQuoteDefaults(),sv=db.services||seed.services;
  var setV=function(id,val){if($(id))$(id).value=val};
- setV("scDefMar",qd.mar);setV("scDefDep",qd.dep);setV("scDefMin",qd.min);setV("scDefLab",qd.lab);setV("scDefCon",qd.con);
- setV("scEpType",qd.epType);setV("scEpSize",qd.epSize);setV("scEpPackPrice",qd.epPackPrice);setV("scEpPackQty",qd.epPackQty);setV("scEpInk",qd.epInk);
- setV("scVrCost",qd.vrCost);setV("scVrTotalCm",qd.vrTotalCm);setV("scVrExtra",qd.vrExtra);
- setV("sc3dKgCost",qd.tdKgCost);setV("sc3dWaste",qd.tdWaste);setV("sc3dExtra",qd.tdExtra);
+ setV("scDefMar",qd.mar);setV("scDefDep",qd.dep);
  setV("scMirBase",sv.mirrorBase!=null?sv.mirrorBase:450);
  setV("scMirVinyl",sv.mirrorVinyl!=null?sv.mirrorVinyl:140);
  setV("scMirLed",sv.mirrorLed!=null?sv.mirrorLed:160);
- setV("scDtfMin",sv.dtfMin!=null?sv.dtfMin:40);
- setV("scDtfKm",sv.dtfKm!=null?sv.dtfKm:16);
+ updateWorkshopSummaries();
 }
 function saveQuoteDefaults(){
  var qd=getQuoteDefaults();
  if($("scDefMar"))qd.mar=Math.min(89,Math.max(1,+$("scDefMar").value||42));
  if($("scDefDep"))qd.dep=Math.min(100,Math.max(0,+$("scDefDep").value||0));
- if($("scDefMin"))qd.min=Math.max(0,+$("scDefMin").value||0);
- if($("scDefLab"))qd.lab=Math.max(0,+$("scDefLab").value||0);
- if($("scDefCon"))qd.con=Math.max(0,+$("scDefCon").value||0);
- if($("scEpType"))qd.epType=$("scEpType").value;
- if($("scEpSize"))qd.epSize=$("scEpSize").value;
- if($("scEpPackPrice"))qd.epPackPrice=Math.max(0,+$("scEpPackPrice").value||0);
- if($("scEpPackQty"))qd.epPackQty=Math.max(1,+$("scEpPackQty").value||1);
- if($("scEpInk"))qd.epInk=Math.max(0,+$("scEpInk").value||0);
- if($("scVrCost"))qd.vrCost=Math.max(0,+$("scVrCost").value||0);
- if($("scVrTotalCm"))qd.vrTotalCm=Math.max(1,+$("scVrTotalCm").value||1);
- if($("scVrExtra"))qd.vrExtra=Math.max(0,+$("scVrExtra").value||0);
- if($("sc3dKgCost"))qd.tdKgCost=Math.max(0,+$("sc3dKgCost").value||0);
- if($("sc3dWaste"))qd.tdWaste=Math.max(0,+$("sc3dWaste").value||0);
- if($("sc3dExtra"))qd.tdExtra=Math.max(0,+$("sc3dExtra").value||0);
  db.settings.quoteDefaults=qd;
  if(!db.services)db.services=JSON.parse(JSON.stringify(seed.services));
  if($("scMirBase"))db.services.mirrorBase=Math.max(0,+$("scMirBase").value||0);
  if($("scMirVinyl"))db.services.mirrorVinyl=Math.max(0,+$("scMirVinyl").value||0);
  if($("scMirLed"))db.services.mirrorLed=Math.max(0,+$("scMirLed").value||0);
- if($("scDtfMin"))db.services.dtfMin=Math.max(0,+$("scDtfMin").value||0);
- if($("scDtfKm"))db.services.dtfKm=Math.max(0,+$("scDtfKm").value||0);
+ save();updateWorkshopSummaries();applyQuoteCostDefaults(true);renderStep1Machines();renderStep1Products();calc();
+}
+function updateQuoteDefault(key,val){
+ var qd=getQuoteDefaults();
+ qd[key]=val;
+ db.settings.quoteDefaults=qd;
+ save();applyQuoteCostDefaults(true);updateWorkshopSummaries();calc();
+ var epBadge=document.querySelector('[data-mac-ep-cost]');
+ if(epBadge){
+  var epC=((+qd.epPackPrice||0)/Math.max(1,+qd.epPackQty||1))+(+qd.epInk||0);
+  epBadge.textContent="Costo real: $"+epC.toFixed(2)+"/hoja";
+ }
+ var vrBadge=document.querySelector('[data-mac-vr-cost]');
+ if(vrBadge){
+  var vrC=(+qd.vrCost||0)/Math.max(1,+qd.vrTotalCm||1);
+  vrBadge.textContent="Costo real: $"+vrC.toFixed(2)+"/cm";
+ }
+ var tdBadge=document.querySelector('[data-mac-3d-cost]');
+ if(tdBadge){
+  tdBadge.textContent="Costo real: $"+((+qd.tdKgCost||0)/1000).toFixed(2)+"/g";
+ }
+}
+function updateServiceDefault(key,val){
+ if(!db.services)db.services=JSON.parse(JSON.stringify(seed.services));
+ db.services[key]=Math.max(0,+val||0);
  if($("svDtfKm"))$("svDtfKm").value=db.services.dtfKm;
  if($("svDtfMin"))$("svDtfMin").value=db.services.dtfMin;
- save();applyQuoteCostDefaults(true);renderStep1Products();calc();
+ save();fillDtfSelect();updateWorkshopSummaries();calc();
 }
 var openSetMacId=null;
 function setTab(k,btn){
+ if(k==="machines"||k==="rates"||k==="costs")k="workshop";
  var btns=document.querySelectorAll("#setStrip [data-set]");
  for(var i=0;i<btns.length;i++)btns[i].classList.toggle("on",btns[i].getAttribute("data-set")===k);
  var panels=document.querySelectorAll("#v-settings .set-panel");
@@ -7812,11 +8195,58 @@ function setTab(k,btn){
   if(on){void panels[j].offsetWidth;panels[j].classList.add("on")}
  }
  if(k==="theme")renderAppearance();
- if(k==="costs")fillQuoteDefaultsSettings();
+ if(k==="workshop"){fillQuoteDefaultsSettings();renderMachineSettings();}
 }
 function toggleSetMac(id){
  openSetMacId=(openSetMacId===id)?null:id;
  renderMachineSettings();
+}
+function renderStationCostsHtml(ct){
+ var qd=getQuoteDefaults(),sv=db.services||seed.services;
+ if(ct==="vinyl"){
+  var epC=((+qd.epPackPrice||0)/Math.max(1,+qd.epPackQty||1))+(+qd.epInk||0);
+  var vrC=(+qd.vrCost||0)/Math.max(1,+qd.vrTotalCm||1);
+  var epTypes=["Vinil imprimible brillante","Vinil imprimible mate","Papel fotográfico adhesivo","Vinil transparente","Holográfico adhesivo","Kraft adhesivo"];
+  var epSizes=["Carta (21.5 × 28 cm)","Tabloide (28 × 43 cm)","A4 (21 × 29.7 cm)","A3 (29.7 × 42 cm)","Personalizada"];
+  return '<div class="mac-sub-blk">'+
+   '<div class="mac-sub-t"><span>Stickers EPSON (valores base)</span><span class="mono" data-mac-ep-cost>Costo real: $'+epC.toFixed(2)+'/hoja</span></div>'+
+   '<div class="fg two" style="gap:14px 22px">'+
+   '<div><label class="lb">Tipo de hoja habitual</label><select class="fd" onchange="updateQuoteDefault(\'epType\',this.value)">'+epTypes.map(function(o){return '<option'+(qd.epType===o?' selected':'')+'>'+o+'</option>'}).join("")+'</select></div>'+
+   '<div><label class="lb">Medida habitual</label><select class="fd" onchange="updateQuoteDefault(\'epSize\',this.value)">'+epSizes.map(function(o){return '<option'+(qd.epSize===o?' selected':'')+'>'+o+'</option>'}).join("")+'</select></div>'+
+   '<div><label class="lb">Precio paquete ($)</label><input class="fd" type="number" step="0.5" min="0" value="'+qd.epPackPrice+'" oninput="updateQuoteDefault(\'epPackPrice\',+this.value||0)"></div>'+
+   '<div><label class="lb">Hojas por paquete</label><input class="fd" type="number" min="1" value="'+qd.epPackQty+'" oninput="updateQuoteDefault(\'epPackQty\',Math.max(1,+this.value||1))"></div>'+
+   '<div style="grid-column:1/-1"><label class="lb">Tinta y laminado por hoja ($)</label><div class="qrow"><input class="fd" type="number" step="0.5" min="0" value="'+qd.epInk+'" oninput="updateQuoteDefault(\'epInk\',+this.value||0)"><button class="alnk" type="button" onclick="openConsAssist(\'qd:epInk\')">Asistente</button></div></div>'+
+   '</div></div>'+
+   '<div class="mac-sub-blk">'+
+   '<div class="mac-sub-t"><span>Vinil de corte (valores base)</span><span class="mono" data-mac-vr-cost>Costo real: $'+vrC.toFixed(2)+'/cm</span></div>'+
+   '<div class="fg two" style="gap:14px 22px">'+
+   '<div><label class="lb">Costo del rollo ($)</label><input class="fd" type="number" step="1" min="0" value="'+qd.vrCost+'" oninput="updateQuoteDefault(\'vrCost\',+this.value||0)"></div>'+
+   '<div><label class="lb">Largo del rollo (cm · 300 = 3m)</label><input class="fd" type="number" min="1" value="'+qd.vrTotalCm+'" oninput="updateQuoteDefault(\'vrTotalCm\',Math.max(1,+this.value||1))"></div>'+
+   '<div style="grid-column:1/-1"><label class="lb">Transfer / extras ($)</label><div class="qrow"><input class="fd" type="number" step="0.5" min="0" value="'+qd.vrExtra+'" oninput="updateQuoteDefault(\'vrExtra\',+this.value||0)"><button class="alnk" type="button" onclick="openConsAssist(\'qd:vrExtra\')">Asistente</button></div></div>'+
+   '</div></div>'+
+   '<div class="mac-sub-blk">'+
+   '<div class="mac-sub-t"><span>Impresión DTF (proveedor)</span><button class="alnk" type="button" onclick="openDtfDrawer()">Editar formatos DTF</button></div>'+
+   '<div class="fg two" style="gap:14px 22px">'+
+   '<div><label class="lb">Distancia proveedor (km)</label><input class="fd" type="number" step="1" min="0" value="'+(sv.dtfKm!=null?sv.dtfKm:16)+'" oninput="updateServiceDefault(\'dtfKm\',+this.value||0)"></div>'+
+   '<div><label class="lb">Tiempo compra / traslado (min)</label><input class="fd" type="number" step="5" min="0" value="'+(sv.dtfMin!=null?sv.dtfMin:40)+'" oninput="updateServiceDefault(\'dtfMin\',+this.value||0)"></div>'+
+   '</div></div>';
+ }
+ if(ct==="3d"){
+  return '<div class="mac-sub-blk">'+
+   '<div class="mac-sub-t"><span>Filamento y merma (valores base)</span><span class="mono" data-mac-3d-cost>Costo real: $'+((+qd.tdKgCost||0)/1000).toFixed(2)+'/g</span></div>'+
+   '<div class="fg two" style="gap:14px 22px">'+
+   '<div><label class="lb">Costo estándar por kilo ($/kg)</label><input class="fd" type="number" step="1" min="0" value="'+qd.tdKgCost+'" oninput="updateQuoteDefault(\'tdKgCost\',+this.value||0)"></div>'+
+   '<div><label class="lb">Purga / merma habitual (g)</label><input class="fd" type="number" step="0.5" min="0" value="'+qd.tdWaste+'" oninput="updateQuoteDefault(\'tdWaste\',+this.value||0)"></div>'+
+   '<div style="grid-column:1/-1"><label class="lb">Consumibles extra por pieza ($)</label><div class="qrow"><input class="fd" type="number" step="0.5" min="0" value="'+qd.tdExtra+'" oninput="updateQuoteDefault(\'tdExtra\',+this.value||0)"><button class="alnk" type="button" onclick="openConsAssist(\'qd:tdExtra\')">Asistente</button></div></div>'+
+   '</div></div>';
+ }
+ return '<div class="mac-sub-blk">'+
+  '<div class="mac-sub-t"><span>Valores base por pieza</span></div>'+
+  '<div class="fg two" style="gap:14px 22px">'+
+  '<div><label class="lb">Tiempo máquina base (min c/u)</label><input class="fd" type="number" step="0.5" min="0" value="'+qd.min+'" oninput="updateQuoteDefault(\'min\',+this.value||0)"></div>'+
+  '<div><label class="lb">Mano de obra base (min c/u)</label><input class="fd" type="number" step="0.5" min="0" value="'+qd.lab+'" oninput="updateQuoteDefault(\'lab\',+this.value||0)"></div>'+
+  '<div style="grid-column:1/-1"><label class="lb">Consumibles extra ($ c/u)</label><div class="qrow"><input class="fd" type="number" step="0.5" min="0" value="'+qd.con+'" oninput="updateQuoteDefault(\'con\',+this.value||0)"><button class="alnk" type="button" onclick="openConsAssist(\'qd:con\')">Asistente</button></div></div>'+
+  '</div></div>';
 }
 function renderMachineSettings(){
  var el=$("machineSettings");if(!el)return;
@@ -7828,14 +8258,14 @@ function renderMachineSettings(){
  el.innerHTML=list.map(function(m,idx){
   var isOpen=openSetMacId===m.id;
   var rate=(m.rateMin!=null?m.rateMin:1.5),wear=(m.wearHr!=null?m.wearHr:10);
-  var sub=calcTypeLabel(m.calcType)+' · $'+rate+'/min · '+m.kw+' kW · $'+wear+'/h desgaste';
+  var sub=stationTagLabel(m)+' · $'+rate+'/min · '+m.kw+' kW · $'+wear+'/h desgaste';
   var row='<button class="prow'+(isOpen?' on':'')+'" type="button" onclick="toggleSetMac(\''+m.id+'\')">'+
-   '<div class="prow-l"><span class="prow-mark" style="width:28px;height:28px">'+machineIconSvg(m.icon)+'</span>'+
+   '<div class="prow-l"><span class="prow-mark" style="width:32px;height:32px">'+machineIconSvg(m.icon)+'</span>'+
    '<div class="prow-info"><div class="prow-name" data-smn="'+m.id+'">'+esc(m.name)+'</div><div class="prow-sub" data-sms="'+m.id+'">'+sub+'</div></div></div>'+
    '<div class="prow-r"><span class="prow-meta">'+Number(m.used).toFixed(1)+' / '+m.service+' h</span><span class="prow-arr" style="'+(isOpen?'transform:rotate(90deg);color:var(--a);opacity:1':'')+'">→</span></div></button>';
   if(!isOpen)return row;
   return row+'<div class="mac-ed">'+
-   '<div class="fg two" style="gap:18px 26px">'+
+   '<div class="fg two" style="gap:16px 24px">'+
    '<div><label class="lb">Nombre del equipo</label><input class="fd" value="'+esc(m.name)+'" oninput="updateMachine('+idx+',\'name\',this.value)"></div>'+
    '<div><label class="lb">Tarifa uso ($/min)</label><input class="fd" type="number" step="0.1" min="0" value="'+rate+'" oninput="updateMachine('+idx+',\'rateMin\',+this.value||0)"></div>'+
    '<div><label class="lb">Consumo eléctrico (kW)</label><input class="fd" type="number" step="0.01" min="0" value="'+m.kw+'" oninput="updateMachine('+idx+',\'kw\',+this.value||0)"></div>'+
@@ -7843,6 +8273,7 @@ function renderMachineSettings(){
    '<div><label class="lb">Horas usadas</label><input class="fd" type="number" step="0.1" min="0" value="'+m.used+'" oninput="updateMachine('+idx+',\'used\',+this.value||0)"></div>'+
    '<div><label class="lb">Intervalo servicio (h)</label><input class="fd" type="number" min="1" value="'+m.service+'" oninput="updateMachine('+idx+',\'service\',+this.value||100)"></div>'+
    '</div>'+
+   renderStationCostsHtml(m.calcType||"piece")+
    '<div class="mac-ed-act">'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p2 sm" type="button" onclick="openMachineDrawer(\''+m.id+'\')">Cambiar ícono / tipo</button><button class="gh sm" type="button" onclick="resetMachineService('+idx+')">Reiniciar horas</button></div>'+
    '<button class="gh sm" type="button" style="color:var(--b)" onclick="deleteMachine(\''+m.id+'\')">Eliminar máquina</button>'+
@@ -7922,12 +8353,12 @@ function updateMachine(idx,key,val){
  var m=db.machines[idx];
  m[key]=val;
  if(key==="rateMin"){
-  if(m.tech==="laser"){db.settings.laser=val;if($("sLaser"))$("sLaser").value=val}
-  if(m.tech==="vinyl"){db.settings.vinyl=val;if($("sVinyl"))$("sVinyl").value=val}
-  if(m.tech==="3d"){db.settings.td=val;if($("s3d"))$("s3d").value=val}
+  if(m.tech==="laser")db.settings.laser=val;
+  if(m.tech==="vinyl")db.settings.vinyl=val;
+  if(m.tech==="3d")db.settings.td=val;
  }
  var nEl=document.querySelector('[data-smn="'+m.id+'"]');if(nEl)nEl.textContent=m.name||"Sin nombre";
- var sEl=document.querySelector('[data-sms="'+m.id+'"]');if(sEl)sEl.textContent=calcTypeLabel(m.calcType)+' · $'+(m.rateMin!=null?m.rateMin:1.5)+'/min · '+m.kw+' kW · $'+(m.wearHr!=null?m.wearHr:10)+'/h desgaste';
+ var sEl=document.querySelector('[data-sms="'+m.id+'"]');if(sEl)sEl.textContent=stationTagLabel(m)+' · $'+(m.rateMin!=null?m.rateMin:1.5)+'/min · '+m.kw+' kW · $'+(m.wearHr!=null?m.wearHr:10)+'/h desgaste';
  save();syncTechCards();syncQuoteDefaults();calc();
 }
 function resetMachineService(idx){
@@ -7937,8 +8368,7 @@ function resetMachineService(idx){
  });
 }
 function saveSet(){
- db.settings=Object.assign({},db.settings,{labor:+$("sLabor").value||0,kwh:+$("sKwh").value||0,laser:+$("sLaser").value||0,
- vinyl:+$("sVinyl").value||0,td:+$("s3d").value||0,days:+$("sDays").value||7,
+ db.settings=Object.assign({},db.settings,{labor:+$("sLabor").value||0,kwh:+$("sKwh").value||0,days:+$("sDays").value||7,
  gasPrice:+$("sGasPrice").value||24.5,kmPerL:Math.max(1,+$("sKmPerL").value||12),
  name:$("sName").value||"Nothink",wa:$("sWa").value||"",
  social:$("sSocial")?$("sSocial").value.trim():(db.settings.social||""),
@@ -7946,12 +8376,8 @@ function saveSet(){
  clabe:$("sClabe")?$("sClabe").value.trim():(db.settings.clabe||""),
  holder:$("sHolder")?$("sHolder").value.trim():(db.settings.holder||""),
  catalogUrl:$("sCatalogUrl")?$("sCatalogUrl").value.trim():(db.settings.catalogUrl||"")});
- var ml=getMachine("laser"),mv=getMachine("vinyl"),m3=getMachine("3d");
- if(ml)ml.rateMin=db.settings.laser;
- if(mv)mv.rateMin=db.settings.vinyl;
- if(m3)m3.rateMin=db.settings.td;
  if($("qKwh"))delete $("qKwh").dataset.edited;
- save();renderProfileAndRating();renderMachineSettings();syncQuoteDefaults();calc();
+ save();updateWorkshopSummaries();renderProfileAndRating();syncQuoteDefaults();calc();
 }
 function exportData(){
  var blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
