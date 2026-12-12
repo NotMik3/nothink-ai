@@ -351,3 +351,19 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Cotizador — Paso 3 (Compositor con Color del Inventario, Acordeón Plegable y Foco Atenuado)**:
     - El bloque principal (*Producto predeterminado, Cantidad `− / +`, Color disponible según tu inventario con círculo de color y stock real, y Margen %*) ahora es **expandible / minimizable** igual que los demás acordeones y sincroniza el inventario al tocar un color.
     - **Efecto de Foco Activo**: al trabajar dentro de cualquier acordeón del Cotizador, los demás se atenúan suavemente (`opacity` reducida) para destacar exactamente la sección en la que estás trabajando, manteniendo siempre el Ticket en vivo nítido a la derecha.
+
+## v4.7 — Blur Real en Toda la App, Cotizador Ultralimpio, Colores en Círculo, Temas Personalizados Reparados y Tickets Sin Marcas ni Firmas
+- **Archivo de respaldo:** `versiones/v4.7-blur-global-cotizador-limpio-tickets-formales.html`
+- **Cambios:**
+  - **Efecto Blur real y visible en todos los cuadros de la app**: todas las tarjetas, paneles, acordeones, estaciones, tickets, cajones y modales usan ahora fondo translúcido (`46–48%`) con desenfoque fuerte (`backdrop-filter: blur(26px) saturate(165%)`) para que el fondo se vea borroso detrás de cada cuadro.
+  - **Cotizador — Paso 1 limpio con icono Reiniciar siempre visible**: se retiraron las pestañas superiores (*Nueva cotización · Historial · Cobros · + Máquina*) y queda únicamente el botón circular **`↻` Reiniciar** siempre visible arriba a la derecha (Historial y Cobros siguen accesibles desde enlaces discretos al pie y desde Dashboard).
+  - **Cotizador — Paso 2 con tinte de color por máquina y sin precio**: al entrar a una máquina, su cabecera toma un tinte glass distintivo según la estación (*Ámbar* láser, *Violeta* vinil, *Cian* 3D, *Rosa* servicios) y las tarjetas de producto ya no muestran precio.
+  - **Cotizador — Paso 3 minimalista y colores en círculos puros**:
+    - Se quitaron el título y el resumen de la primera sección (`#accQEss`), dejando solo el control plegable.
+    - Selector **`COLOR DISPONIBLE`** únicamente con círculos de color (sin texto ni cantidad).
+    - Acordeones simplificados: **Material e insumo** (sin cambios), **Uso de máquina**, y **Cliente / Anticipo**.
+  - **Total al cliente y Tickets profesionales (sin marcas ni firmas)**:
+    - Botones renombrados a **`Ticket Digital`** (JPEG) y **`Cotización Formal`** (PDF), eliminando *Copiar mensaje* y *Guardar borrador*.
+    - Tanto el Ticket Digital como la Cotización Formal muestran solo la técnica genérica (*Grabado láser, Corte en vinil (plotter), Impresión y corte de stickers, Impresión DTF, Impresión 3D, Renta de espejo personalizado*), nunca nombres ni marcas de tus máquinas.
+    - La **Cotización Formal (PDF)** ya no incluye líneas de firma; muestra únicamente la vigencia exacta hasta la fecha correspondiente.
+  - **Temas Personalizados reparados**: ahora aplican `--a`, `--ar`, `--a2`, `--as` y fondo oscuro armónico en `<html>` y `<body>` sin ser sobreescritos por Aurora, funcionando en `oninput` y `onchange` (iOS/Android/Desktop) más 6 combinaciones rápidas en 1 clic.
