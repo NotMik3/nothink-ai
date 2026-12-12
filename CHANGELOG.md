@@ -319,3 +319,13 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Nueva pestaña `Configuración → Costos base`**:
     - Todos los costos fijos y valores habituales del taller ahora se configuran una sola vez aparte: *Margen habitual, Anticipo habitual, Tiempo de máquina y mano de obra base, Consumibles láser, Paquete/hojas/tinta EPSON, Rollo/largo/transfer de Vinil, Precio por kilo/merma/extras de Impresión 3D, y Tarifas fijas de Espejo (base, vinil frase, LED) y traslado a proveedor DTF*.
     - El Cotizador carga estos valores en automático y deja visibles solo los campos variables del pedido (piezas, gramos, cm, hojas o días), plegando cualquier ajuste puntual dentro de bloques discretos *"Ajustar costos fijos solo en esta cotización"* con enlace directo `Costos fijos ⚙`.
+
+## v4.4 — Cotizador estilo Estaciones de Taller (SendCutSend / Xometry) + Split-Screen en vivo
+- **Archivo de respaldo:** `versiones/v4.4-estaciones-taller.html`
+- **Cambios:**
+  - **Portada por Estaciones de Taller**: al abrir el Cotizador ves tus máquinas y Servicios como estaciones independientes en cuadrícula limpia (2 columnas en escritorio / 1 columna en celular), cada una con su especialidad, vista previa de productos asignados (o gramos de filamento en stock), tarifa técnica (`$/min · kW · $/h desgaste`) y botón **`Abrir estación →`**.
+  - **Calculadora a la medida dentro de cada estación**:
+    - Cabecera de estación con botón **`← Estaciones`**, ícono, datos técnicos, acceso rápido **`Costos fijos ⚙`** y **píldoras horizontales para cambiar entre los productos de esa máquina en 1 clic** (más `+ Trabajo libre` y `+ Nuevo en catálogo`, y sub-modos *EPSON / Vinil de corte / DTF* dentro de tu estación de vinil).
+  - **Split-Screen con Ticket fijo en vivo (escritorio) + barra flotante (móvil)**:
+    - En laptop/escritorio, los controles van a la izquierda y el **Ticket + Total + Ganancia + Botones de WhatsApp/JPEG/PDF/Confirmar** permanecen fijos a la derecha mientras cotizas, sin necesidad de bajar hasta el fondo.
+    - En tablet/celular se apila limpiamente en 1 columna manteniendo la barra flotante de Total en vivo en la parte inferior.
