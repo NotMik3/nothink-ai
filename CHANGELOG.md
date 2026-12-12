@@ -302,3 +302,10 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - **3. Fondo atmosférico**: simplificado a los 6 estilos más limpios (*Mesh Glow, Blur Orbs, Aurora, Nebula, Spotlight, Limpio*).
   - **Dashboard Móvil rediseñado desde cero (`≤720px`)**: reemplaza las gráficas densas en pantalla chica por una vista instantánea estilo app financiera: tarjeta principal **Ventas de este mes + barra de meta editable + Ganancia neta y Gastos**, 2 botones grandes (**+ Nueva cotización** / **+ Registrar gasto**), tira deslizable de **Pendientes** (solo si existen), 3 mosaicos tocables (**Por cobrar · En stock · Ventas totales**) y acordeón de **Top 3 Clientes**.
   - Corrección menor: al cambiar de moneda desde la barra superior estando en Dashboard, ahora refresca las cifras al instante (`startDash()`).
+
+## v4.2 — Cotizador Fluido en 1 Pantalla + Bloques Técnicos Plegables y Barra de Precio en Vivo
+- **Archivo de respaldo:** `versiones/v4.2-cotizador-fluido-1-pantalla.html`
+- **Cambios:**
+  - **Cotización en 5 segundos en 1 sola pantalla**: al elegir máquina y producto se despliega de inmediato la tarjeta esencial con **solo 3 datos**: *Trabajo/producto*, *Cantidad* (con botones táctiles `− / +`) y *Margen de ganancia %* con **barra deslizable en vivo** mostrando al instante *Precio unitario · Costo real · Tu ganancia*.
+  - **Detalles técnicos plegados con costo resumido**: los parámetros de *Material e insumo* (inventario, filamento 3D, vinil/retazos, EPSON, DTF o espejo), *Máquina, desgaste, mano de obra y luz*, y *Cliente, anticipo y proveedor/gasolina* viven en 3 acordeones limpios que ya muestran su costo total en vivo (y se abren solos únicamente cuando eliges 3D, Vinil, Espejo o trabajo personalizado).
+  - **Barra flotante de Total en vivo + Ticket directo**: barra fija en la parte inferior con el **Total y Ganancia en vivo** y botones directos a **Ticket ↓** y **WhatsApp**, más el bloque final del Ticket con *Confirmar venta, WhatsApp, JPEG, PDF, Copiar y Borrador* y el desglose interno de costos colapsable.

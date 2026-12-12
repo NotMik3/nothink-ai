@@ -895,6 +895,34 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
  .md-rk{width:26px;height:26px;border-radius:99px;background:rgba(var(--ar),.14);color:var(--a);font-size:12px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
 }
 
+/* COTIZADOR FLUIDO 1 PANTALLA v4.2 */
+.q-picked{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(var(--ar),.09);margin-bottom:14px}
+.q-picked strong{font-size:13.5px;color:var(--t);display:block}
+.q-picked span{font-size:11.5px;color:var(--m)}
+.q-ess{padding:20px 22px;border-radius:20px;background:color-mix(in srgb,var(--s) 74%,transparent);box-shadow:var(--sh);margin-bottom:14px}
+.q-step-qty{display:flex;align-items:center;gap:8px}
+.q-step-qty button{width:38px;height:38px;border:0;border-radius:12px;background:var(--sr);color:var(--t);font-size:18px;font-weight:800;display:grid;place-items:center;flex-shrink:0;transition:background .15s}
+.q-step-qty button:hover{background:rgba(var(--ar),.14);color:var(--a)}
+.q-step-qty input{text-align:center;font-weight:800;font-size:18px!important}
+.q-mar-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--l)}
+.q-mar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.q-mar-top .q-mar-num{width:76px;text-align:right;font-weight:800;font-size:16px!important}
+.q-ess-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--l)}
+.q-ess-i span{display:block;font-size:10.5px;color:var(--m);font-weight:600}
+.q-ess-i b{display:block;font-size:15.5px;font-weight:800;margin-top:2px}
+.q-acc-val{font-size:12px;font-weight:800;color:var(--a);padding:3px 10px;border-radius:99px;background:rgba(var(--ar),.1);white-space:nowrap}
+.q-ticket-card{margin-top:18px;padding:24px;border-radius:22px;background:color-mix(in srgb,var(--s) 84%,transparent);box-shadow:var(--sh)}
+.q-sticky{position:sticky;bottom:14px;z-index:30;margin-top:18px;padding:12px 16px;border-radius:18px;background:color-mix(in srgb,var(--s) 94%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 14px 36px rgba(10,12,17,.2),inset 0 0 0 1px var(--l);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.q-sticky-l span{display:block;font-size:10.5px;color:var(--m);font-weight:700}
+.q-sticky-l strong{font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--t)}
+.q-sticky-l small{font-size:11.5px;font-weight:700;color:var(--g);margin-left:8px}
+@media(max-width:720px){
+ .q-ess{padding:16px 15px}
+ .q-ticket-card{padding:18px 15px}
+ .q-sticky{bottom:82px;padding:10px 14px}
+ .q-sticky-l strong{font-size:18px}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1065,24 +1093,14 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
   </div>
 
   <div class="cs on" id="q-calc">
-    <div class="zen-stage" id="zenStage" data-step="1">
-      <div class="zrail"><div class="zrail-fill" id="zRailFill"></div></div>
-      <div class="znav">
-        <div class="zdots">
-          <button class="ws on" id="ws1" type="button" onclick="goStep(1)"><i class="zdot"></i><span>Máquina</span></button>
-          <button class="ws" id="ws2" type="button" onclick="goStep(2)"><i class="zdot"></i><span>Insumos</span></button>
-          <button class="ws" id="ws3" type="button" onclick="goStep(3)"><i class="zdot"></i><span>Cliente</span></button>
-          <button class="ws" id="ws4" type="button" onclick="goStep(4)"><i class="zdot"></i><span>Ticket</span></button>
-        </div>
-        <div class="zlive mono" id="zLivePill">Est. <span id="ws4Sub">$0</span></div>
-      </div>
+    <div class="zen-stage" id="zenStage" style="max-width:780px">
 
-      <!-- PASO 1 (Enfoque: Máquinas -> despliegue de productos disponibles) -->
-      <div class="wstep on" id="wstep-1">
-        <div class="zhead center">
-          <div class="zstep-num">Paso 01 / 04</div>
-          <h1 class="ztitle">¿Qué máquina o servicio usarás hoy?</h1>
-          <p class="zdesc">Elige una máquina para desplegar sus productos disponibles.</p>
+      <!-- 1. SELECTOR DE MÁQUINA Y PRODUCTO -->
+      <div id="qPickerWrap">
+        <div class="zhead center" style="margin-bottom:20px">
+          <div class="zstep-num">Cotizador rápido</div>
+          <h1 class="ztitle">¿Qué vas a cotizar hoy?</h1>
+          <p class="zdesc">Elige máquina y producto — tu precio y ganancia se calculan al instante.</p>
         </div>
         <div class="wcard">
           <div class="wsec">
@@ -1102,7 +1120,7 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
             <div class="phead">
               <div>
                 <div class="st" id="prodPickerTitle">Productos disponibles</div>
-                <div class="ss" id="prodPickerSub">Elige un producto para pasar directo a los insumos.</div>
+                <div class="ss" id="prodPickerSub">Toca un producto para ver su precio al instante.</div>
               </div>
               <button class="padd-lnk" type="button" onclick="openProduct(null,tech)">+ Agregar producto</button>
             </div>
@@ -1122,36 +1140,73 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
         </div>
       </div>
 
-      <!-- PASO 2 (Enfoque: Insumos y Máquina) -->
-      <div class="wstep" id="wstep-2">
-        <div class="zhead">
-          <div class="zstep-num">Paso 02 / 04</div>
-          <h2 class="ztitle">Ajusta los materiales y tiempos</h2>
-          <div class="zctx"><strong id="ws1Sub">Selecciona una máquina</strong><button type="button" onclick="goStep(1)">Cambiar</button></div>
+      <!-- 2. COMPOSITOR FLUIDO EN 1 PANTALLA -->
+      <div id="qCompose" style="display:none">
+        <div class="q-picked" id="qPickedBar">
+          <div>
+            <strong id="ws1Sub">Selecciona una máquina</strong>
+            <span id="qTechLbl">Grabado láser</span>
+          </div>
+          <button class="p2 sm" type="button" onclick="goStep(1)">Cambiar</button>
         </div>
-        <div class="zstack">
-          <div class="zblock" id="qInvWrap">
-            <div class="st" style="margin-bottom:4px">Insumo del inventario</div>
-            <div class="ss" style="margin-bottom:12px" id="qInvLabel">Solo insumos compatibles con la máquina elegida</div>
-            <select id="qInv" class="fd" onchange="pickInvItem()"></select>
-            <div class="qhint" id="qStockHint"><span id="qStockHintTxt"></span><button class="p2 sm" type="button" onclick="setSupply('provider');goStep(3)">Ir a proveedor</button></div>
-            <label id="qDeductWrap" style="display:none;margin-top:10px;font-size:12px;color:var(--m);align-items:center;gap:8px"><input id="qDeduct" type="checkbox" checked> <span id="qDeductLbl">Descontar cantidad del inventario al confirmar venta</span></label>
+
+        <!-- LO ESENCIAL (3 DATOS) -->
+        <div class="q-ess">
+          <div class="fg two" style="gap:16px 24px;align-items:end">
+            <div>
+              <label class="lb">Trabajo / producto</label>
+              <input id="qProd" class="fd" value="Termo acero 20 oz" oninput="calc()">
+            </div>
+            <div>
+              <label class="lb" id="qQtyLbl">Cantidad (pzs)</label>
+              <div class="q-step-qty">
+                <button type="button" onclick="stepQty(-1)">−</button>
+                <input id="qQty" class="fd mono" type="number" min="1" value="10" oninput="calc()">
+                <button type="button" onclick="stepQty(1)">+</button>
+              </div>
+            </div>
           </div>
 
-          <div class="zblock">
-            <div class="fg two">
-              <div><label class="lb">Descripción del producto / trabajo</label><input id="qProd" class="fd" value="Termo acero 20 oz" oninput="calc()"></div>
-              <div><label class="lb" id="qQtyLbl">Cantidad (pzs)</label><input id="qQty" class="fd" type="number" min="1" value="10" oninput="calc()"></div>
+          <div class="q-mar-wrap">
+            <div class="q-mar-top">
+              <label class="lb" style="margin:0">Tu margen de ganancia (%)</label>
+              <div style="display:flex;align-items:center;gap:4px">
+                <input id="qMar" class="fd mono q-mar-num" type="number" min="1" max="89" value="42" oninput="syncMarSlider('num')">
+                <span style="font-weight:800;color:var(--m)">%</span>
+              </div>
+            </div>
+            <input id="qMarRng" class="rng" type="range" min="10" max="80" step="1" value="42" oninput="syncMarSlider('rng')">
+          </div>
+
+          <div class="q-ess-strip">
+            <div class="q-ess-i"><span>Precio unitario</span><b class="mono" id="qEssUnit">$0</b></div>
+            <div class="q-ess-i"><span>Tu costo real</span><b class="mono" id="qEssCost">$0</b></div>
+            <div class="q-ess-i"><span>Tu ganancia</span><b class="mono" id="qEssProf" style="color:var(--g)">$0</b></div>
+          </div>
+        </div>
+
+        <!-- ACORDEÓN 1: MATERIAL E INSUMO -->
+        <details class="acc" id="accQMat">
+          <summary>
+            <div><div class="acc-t">Material e insumo</div><div class="acc-s" id="qInvLabel">Insumo del inventario, filamento, vinil, DTF o espejo</div></div>
+            <span class="acc-r"><span class="q-acc-val mono" id="accQMatVal">$0</span><span class="acc-chev">›</span></span>
+          </summary>
+          <div class="acc-body">
+            <div id="qInvWrap" style="margin-bottom:16px">
+              <label class="lb">Cargar desde tu inventario (opcional)</label>
+              <select id="qInv" class="fd" onchange="pickInvItem()"></select>
+              <div class="qhint" id="qStockHint"><span id="qStockHintTxt"></span><button class="p2 sm" type="button" onclick="setSupply('provider');goStep(3)">Ir a proveedor</button></div>
+              <label id="qDeductWrap" style="display:none;margin-top:10px;font-size:12px;color:var(--m);align-items:center;gap:8px"><input id="qDeduct" type="checkbox" checked> <span id="qDeductLbl">Descontar cantidad del inventario al confirmar venta</span></label>
             </div>
 
             <!-- LÁSER -->
-            <div id="blk-laser" class="fg two" style="margin-top:16px">
+            <div id="blk-laser" class="fg two">
               <div><label class="lb">Materia prima / artículo (c/u)</label><input id="qMat" class="fd" type="number" step="0.01" min="0" value="115" oninput="calc()"></div>
               <div><label class="lb">Consumibles extra (c/u)</label><div class="qrow"><input id="qCon" class="fd" type="number" step="0.01" min="0" value="8" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qCon')">Asistente</button></div></div>
             </div>
 
             <!-- STICKERS EPSON -->
-            <div id="blk-epson" style="display:none;margin-top:16px" class="fg">
+            <div id="blk-epson" style="display:none" class="fg">
               <div class="fg two">
                 <div><label class="lb">Tipo de hoja</label><select id="qEpType" class="fd" onchange="calc()"><option>Vinil imprimible brillante</option><option>Vinil imprimible mate</option><option>Papel fotográfico adhesivo</option><option>Vinil transparente</option><option>Holográfico adhesivo</option><option>Kraft adhesivo</option></select></div>
                 <div><label class="lb">Medida de la hoja</label><select id="qEpSize" class="fd" onchange="calc()"><option>Carta (21.5 × 28 cm)</option><option>Tabloide (28 × 43 cm)</option><option>A4 (21 × 29.7 cm)</option><option>A3 (29.7 × 42 cm)</option><option>Personalizada</option></select></div>
@@ -1171,7 +1226,7 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
             </div>
 
             <!-- VINIL ROLLO / ONLINE -->
-            <div id="blk-roll" style="display:none;margin-top:16px" class="fg">
+            <div id="blk-roll" style="display:none" class="fg">
               <div id="qVrInvMeta" class="info-pill" style="display:none"></div>
               <div id="qVrScrapsWrap" style="display:none">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
@@ -1203,7 +1258,7 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
             </div>
 
             <!-- IMPRESIÓN 3D BAMBU LAB -->
-            <div id="blk-3d" style="display:none;margin-top:16px" class="fg">
+            <div id="blk-3d" style="display:none" class="fg">
               <div id="q3dInvMeta" class="info-pill" style="display:none"></div>
               <div class="fg two">
                 <div><label class="lb">Filamento disponible en bobina (g)</label><input id="q3dSpoolG" class="fd" type="number" min="0" value="850" oninput="calc()"></div>
@@ -1217,7 +1272,7 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
             </div>
 
             <!-- SERVICIO: RENTA ESPEJO -->
-            <div id="blk-mirror" style="display:none;margin-top:16px" class="fg">
+            <div id="blk-mirror" style="display:none" class="fg">
               <div class="info-pill"><span><b>Espejo de cuerpo completo 1.85 m × 85 cm</b></span><span>Renta por evento</span></div>
               <div class="fg two">
                 <div><label class="lb">Eventos / días de renta</label><input id="qMirDays" class="fd" type="number" min="1" value="1" oninput="calc()"></div>
@@ -1244,7 +1299,7 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
             </div>
 
             <!-- SERVICIO: IMPRESIÓN DTF -->
-            <div id="blk-dtf" style="display:none;margin-top:16px" class="fg">
+            <div id="blk-dtf" style="display:none" class="fg">
               <div class="fg two">
                 <div><label class="lb">Tipo de hoja / formato DTF</label><div class="qrow"><select id="qDtfType" class="fd" onchange="pickDtfType()"></select><button class="alnk" type="button" onclick="openDtfDrawer()">Formatos</button></div></div>
                 <div><label class="lb">Precio que me da el proveedor ($)</label><input id="qDtfProvPrice" class="fd" type="number" step="1" min="0" value="260" oninput="calc()"></div>
@@ -1261,13 +1316,18 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
                 <div id="qDtfFitWrap" style="display:none"><label class="lb">¿Cuántos stickers caben en esa hoja?</label><input id="qDtfFit" class="fd" type="number" min="1" value="12" oninput="calc()"></div>
                 <div><label class="lb">Prenda / artículo base (c/u, opcional $)</label><input id="qDtfGarment" class="fd" type="number" step="1" min="0" value="0" oninput="calc()"></div>
               </div>
-              <div class="info-pill" id="qDtfInfo">Impresión DTF incluye traslado y gasolina a proveedor en el Paso 3.</div>
+              <div class="info-pill" id="qDtfInfo">Impresión DTF incluye traslado y gasolina a proveedor abajo.</div>
             </div>
           </div>
+        </details>
 
-          <!-- TIEMPOS, DESGASTE Y LUZ -->
-          <div class="zblock" id="blk-machine">
-            <div class="st" style="margin-bottom:14px" id="blkMacTitle">Uso de máquina, desgaste y energía</div>
+        <!-- ACORDEÓN 2: MÁQUINA, DESGASTE Y LUZ -->
+        <details class="acc" id="accQMac">
+          <summary>
+            <div><div class="acc-t" id="blkMacTitle">Máquina, desgaste, mano de obra y luz</div><div class="acc-s">Ya viene precalculado; ábrelo solo si cambia el tiempo</div></div>
+            <span class="acc-r"><span class="q-acc-val mono" id="accQMacVal">$0</span><span class="acc-chev">›</span></span>
+          </summary>
+          <div class="acc-body" id="blk-machine">
             <div class="fg two">
               <div id="qMinWrap"><label class="lb" id="qMinLbl">Tiempo uso máquina (min c/u)</label><input id="qMin" class="fd" type="number" step="0.5" min="0" value="8" oninput="calc()"></div>
               <div><label class="lb" id="qLabLbl">Mano de obra (min c/u)</label><div class="qrow"><input id="qLab" class="fd" type="number" step="0.5" min="0" value="5" oninput="calc()"><button class="alnk" id="qLabAssistBtn" style="display:none" type="button" onclick="openMirLaborAssist()">Asistente</button></div></div>
@@ -1275,77 +1335,79 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
               <div id="qKwhWrap"><label class="lb">Precio de luz ($/kWh)</label><input id="qKwh" class="fd" type="number" step="0.01" min="0" value="1.35" oninput="this.dataset.edited='1';calc()"></div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="wnav">
-          <button class="gh" type="button" onclick="goStep(1)">← Cambiar máquina o producto</button>
-          <button class="p1" type="button" onclick="goStep(3)">Continuar a logística y cliente →</button>
-        </div>
-      </div>
-
-      <!-- PASO 3 (Enfoque: Logística y Cliente) -->
-      <div class="wstep" id="wstep-3">
-        <div class="zhead">
-          <div class="zstep-num">Paso 03 / 04</div>
-          <h2 class="ztitle">¿Cómo se surte y para quién es?</h2>
-          <p class="zdesc">Define si tienes stock o vas con proveedor, elige al cliente y tu margen.</p>
-        </div>
-        <div class="zstack">
-          <div class="zblock">
-            <div class="st" style="margin-bottom:12px" id="qLogTitle">Logística, proveedor y gasolina</div>
-            <div class="tq2">
-              <button class="tc on" id="supStock" type="button" onclick="setSupply('stock')"><strong id="supStockT">Tengo en stock</strong><span id="supStockS">Sin traslado de compra · $0 extra</span></button>
-              <button class="tc" id="supProv" type="button" onclick="setSupply('provider')"><strong id="supProvT">Comprar con proveedor</strong><span id="supProvS">Suma tiempo de traslado y gasolina</span></button>
-            </div>
-            <div class="qlog" id="qLogBox">
-              <div class="fg two">
-                <div><label class="lb">Tiempo de traslado / compra (min)</label><input id="qTripMin" class="fd" type="number" step="5" min="0" value="0" oninput="calc()"></div>
-                <div><label class="lb">Distancia ida y vuelta (km)</label><input id="qDistKm" class="fd" type="number" step="0.5" min="0" value="0" oninput="calcGasFromKm()"></div>
-              </div>
-              <div class="fg two" style="margin-top:12px">
-                <div><label class="lb">Gasolina total ($ MXN)</label><input id="qGas" class="fd" type="number" step="0.5" min="0" value="0" oninput="calc()"></div>
-                <div style="display:flex;align-items:flex-end"><div class="ss" id="qGasHint" style="padding-bottom:9px">Calculado según rendimiento y precio/L en Configuración.</div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="zblock">
-            <div class="st" style="margin-bottom:14px">Cliente, margen y fecha de entrega</div>
-            <div class="fg two">
+        <!-- ACORDEÓN 3: CLIENTE, ENTREGA Y PROVEEDOR / GASOLINA -->
+        <details class="acc" id="accQCli">
+          <summary>
+            <div><div class="acc-t">Cliente, anticipo y proveedor / gasolina</div><div class="acc-s">Opcional: elige cliente, fecha de entrega o suma traslado</div></div>
+            <span class="acc-r"><span class="q-acc-val" id="accQCliVal">Cliente · En stock</span><span class="acc-chev">›</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="fg two" style="gap:16px 24px">
               <div>
                 <label class="lb">Cliente</label>
                 <div class="qrow">
                   <select id="qCli" class="fd" onchange="onQuoteClientChange()"></select>
-                  <button class="alnk" type="button" title="Dar de alta nuevo cliente" onclick="openClient(null,true)">+ Dar de alta</button>
+                  <button class="alnk" type="button" title="Dar de alta nuevo cliente" onclick="openClient(null,true)">+ Alta</button>
                 </div>
                 <div id="qCliTempWrap" style="margin-top:10px">
                   <input id="qCliTemp" class="fd" placeholder="Nombre rápido para ticket (opcional, sin registrar)" oninput="calc()">
                 </div>
               </div>
-              <div><label class="lb">Margen de ganancia %</label><input id="qMar" class="fd" type="number" min="1" max="90" value="42" oninput="calc()"></div>
-              <div><label class="lb">Fecha de entrega tentativa</label><input id="qDue" class="fd" type="date" onchange="calc()"></div>
-              <div><label class="lb">Anticipo %</label><input id="qDepPct" class="fd" type="number" min="0" max="100" value="50" oninput="calc()"></div>
+              <div class="fg two" style="gap:12px">
+                <div><label class="lb">Anticipo %</label><input id="qDepPct" class="fd" type="number" min="0" max="100" value="50" oninput="calc()"></div>
+                <div><label class="lb">Entrega tentativa</label><input id="qDue" class="fd" type="date" onchange="calc()"></div>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--l)">
+              <label class="lb" id="qLogTitle" style="margin-bottom:8px">Abastecimiento y gasolina</label>
+              <div class="tq2">
+                <button class="tc on" id="supStock" type="button" onclick="setSupply('stock')"><strong id="supStockT">Tengo en stock</strong><span id="supStockS">Sin traslado · $0 extra</span></button>
+                <button class="tc" id="supProv" type="button" onclick="setSupply('provider')"><strong id="supProvT">Comprar con proveedor</strong><span id="supProvS">Suma traslado y gasolina</span></button>
+              </div>
+              <div class="qlog" id="qLogBox">
+                <div class="fg two">
+                  <div><label class="lb">Tiempo de traslado / compra (min)</label><input id="qTripMin" class="fd" type="number" step="5" min="0" value="0" oninput="calc()"></div>
+                  <div><label class="lb">Distancia ida y vuelta (km)</label><input id="qDistKm" class="fd" type="number" step="0.5" min="0" value="0" oninput="calcGasFromKm()"></div>
+                </div>
+                <div class="fg two" style="margin-top:12px">
+                  <div><label class="lb">Gasolina total ($ MXN)</label><input id="qGas" class="fd" type="number" step="0.5" min="0" value="0" oninput="calc()"></div>
+                  <div style="display:flex;align-items:flex-end"><div class="ss" id="qGasHint" style="padding-bottom:9px">Calculado según rendimiento y precio/L en Configuración.</div></div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="wnav">
-          <button class="gh" type="button" onclick="goStep(2)">← Volver a insumos</button>
-          <button class="p1" type="button" onclick="goStep(4)">Ver ticket final →</button>
-        </div>
-      </div>
+        <!-- 3. TICKET Y ACCIONES DIRECTAS -->
+        <div class="q-ticket-card" id="qTicketCard">
+          <div class="pnh" style="margin-bottom:10px">
+            <div><div class="st">Total al cliente</div><div class="ss" id="oCliSub">Listo para enviar o confirmar</div></div>
+            <span class="bg ok" id="oHrs">1.3 h</span>
+          </div>
+          <div class="stt" style="margin-top:0"><span>Total sugerido</span><strong class="mono" id="oTot">$0</strong></div>
+          <div class="sr"><span>Precio unitario</span><b class="mono" id="oUni">$0</b></div>
+          <div class="sr"><span>Anticipo <span id="oDepLbl">50%</span></span><b class="mono" id="oDep">$0</b></div>
+          <div class="sr"><span>Saldo contra entrega</span><b class="mono" id="oBal">$0</b></div>
+          <div id="oExtraNote" style="margin-top:10px"></div>
 
-      <!-- PASO 4 (Enfoque: Ticket final limpio) -->
-      <div class="wstep" id="wstep-4">
-        <div class="zhead center">
-          <div class="zstep-num">Paso 04 / 04 · Listo</div>
-          <h2 class="ztitle">Tu cotización está lista</h2>
-          <p class="zdesc" id="oCliSub">Listo para descargar o enviar</p>
-        </div>
-        <div class="zblock">
-          <div class="sum-grid">
-            <div>
-              <div class="pnh"><div><div class="st">Desglose interno de costos</div><div class="ss" id="qTechLbl">Grabado láser</div></div><span class="bg ac" id="oHrs">1.3 h</span></div>
+          <div class="fg two" style="margin-top:18px;gap:10px">
+            <button class="p1" type="button" onclick="saveQuote(true)">Confirmar venta</button>
+            <button class="p2" type="button" style="color:#169447;background:rgba(31,168,85,.12)" onclick="waQuote()">Enviar por WhatsApp</button>
+            <button class="p2" type="button" onclick="downloadCurrentJpeg()">Ticket JPEG</button>
+            <button class="p2" type="button" onclick="printCurrentQuote()">Ticket PDF</button>
+            <button class="gh" type="button" onclick="copyQuote()">Copiar mensaje</button>
+            <button class="gh" type="button" onclick="saveQuote(false)">Guardar borrador</button>
+          </div>
+
+          <details class="acc" style="margin-top:16px">
+            <summary>
+              <div><div class="acc-t" style="font-size:12.5px">Ver desglose interno de costos</div><div class="acc-s">Solo visible para ti (no sale en el ticket)</div></div>
+              <span class="acc-r"><span class="acc-chev">›</span></span>
+            </summary>
+            <div class="acc-body">
               <div class="sr"><span>Materia prima / servicio base</span><b class="mono" id="oMat">$0</b></div>
               <div class="sr"><span>Uso de máquina</span><b class="mono" id="oMac">$0</b></div>
               <div class="sr"><span>Desgaste de máquina</span><b class="mono" id="oWear">$0</b></div>
@@ -1353,32 +1415,22 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
               <div class="sr"><span>Mano de obra</span><b class="mono" id="oLab">$0</b></div>
               <div class="sr"><span>Traslado / logística</span><b class="mono" id="oTrip">$0</b></div>
               <div class="sr"><span>Gasolina</span><b class="mono" id="oGas">$0</b></div>
-              <div class="sr" style="margin-top:12px;padding-top:12px"><span><b>Costo total real</b></span><b class="mono" id="oCost">$0</b></div>
+              <div class="sr" style="margin-top:8px;padding-top:8px"><span><b>Costo total real</b></span><b class="mono" id="oCost">$0</b></div>
               <div class="sr"><span>Utilidad neta estimada</span><b class="mono" style="color:var(--g)" id="oProf">$0</b></div>
-              <div id="oExtraNote" style="margin-top:14px"></div>
             </div>
-
-            <div class="sum-right">
-              <div class="pnh"><div><div class="st">Resumen al cliente</div><div class="ss">Descarga tu ticket o confirma la venta</div></div><span class="bg ok">Listo</span></div>
-              <div class="stt" style="margin-top:0"><span>Total sugerido</span><strong class="mono" id="oTot">$0</strong></div>
-              <div class="sr"><span>Precio unitario</span><b class="mono" id="oUni">$0</b></div>
-              <div class="sr"><span>Anticipo <span id="oDepLbl">50%</span></span><b class="mono" id="oDep">$0</b></div>
-              <div class="sr"><span>Saldo contra entrega</span><b class="mono" id="oBal">$0</b></div>
-              <div class="fg two" style="margin-top:20px">
-                <button class="p2" onclick="downloadCurrentJpeg()">Ticket JPEG</button>
-                <button class="p2" onclick="printCurrentQuote()">Ticket PDF</button>
-                <button class="p2" onclick="copyQuote()">Copiar mensaje</button>
-                <button class="p2" style="color:#169447;background:rgba(31,168,85,.11)" onclick="waQuote()">Enviar WhatsApp</button>
-                <button class="p2" onclick="saveQuote(false)">Guardar borrador</button>
-                <button class="p1" onclick="saveQuote(true)">Confirmar venta</button>
-              </div>
-            </div>
-          </div>
+          </details>
         </div>
 
-        <div class="wnav">
-          <button class="gh" type="button" onclick="goStep(3)">← Editar logística y cliente</button>
-          <button class="gh" type="button" onclick="resetQuote()">Empezar otra cotización</button>
+        <!-- BARRA FLOTANTE DE PRECIO EN VIVO -->
+        <div class="q-sticky" id="qStickyBar">
+          <div class="q-sticky-l">
+            <span>Total en vivo</span>
+            <div><strong class="mono" id="qBarTot">$0</strong><small class="mono" id="qBarProf">+$0</small></div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="p2 sm" type="button" onclick="goStep(4)">Ticket ↓</button>
+            <button class="p1 sm" type="button" onclick="waQuote()">WhatsApp</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2893,7 +2945,7 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v4.1";
+var KEY="nothink_ai_v4",APP_VERSION="v4.2";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -3922,27 +3974,41 @@ function quoteTab(t,btn){
  if(t==="hist")renderQuotes();
  if(t==="cobros")renderProdCobros();
 }
+function stepQty(d){
+ var el=$("qQty");if(!el)return;
+ el.value=Math.max(1,(+el.value||1)+d);
+ calc();
+}
+function syncMarSlider(src){
+ var num=$("qMar"),rng=$("qMarRng");if(!num||!rng)return;
+ if(src==="rng"){num.value=rng.value}
+ else{var v=Math.min(89,Math.max(1,+num.value||42));rng.value=Math.min(80,Math.max(10,v))}
+ calc();
+}
 function goStep(n){
- var prev=wizStep;
  wizStep=Math.max(1,Math.min(4,n));
- var goingBack=wizStep<prev;
- if($("zenStage"))$("zenStage").setAttribute("data-step",String(wizStep));
- if($("zRailFill"))$("zRailFill").style.width=(wizStep*25)+"%";
- if($("zLivePill"))$("zLivePill").classList.toggle("on",wizStep>1&&wizStep<4);
- for(var i=1;i<=4;i++){
-  var st=$("wstep-"+i),btn=$("ws"+i);
-  if(st){
-   st.classList.remove("on","back");
-   if(i===wizStep){
-    void st.offsetWidth;
-    if(goingBack)st.classList.add("back");
-    st.classList.add("on");
-   }
+ var pick=$("qPickerWrap"),comp=$("qCompose");
+ if(wizStep===1){
+  if(pick)pick.style.display="block";
+  if(comp)comp.style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"});
+ }else{
+  if(pick)pick.style.display="none";
+  if(comp)comp.style.display="block";
+  var ct=machineCalcType(tech);
+  var needMatOpen=(ct==="3d"||ct==="vinyl"||isMirrorMode()||selectedProdId==="custom");
+  if(wizStep===2){
+   if($("accQMat"))$("accQMat").open=needMatOpen;
+   if($("accQMac"))$("accQMac").open=false;
+   if($("accQCli"))$("accQCli").open=isDtfMode();
+   window.scrollTo({top:0,behavior:"smooth"});
+  }else if(wizStep===3){
+   if($("accQCli")){$("accQCli").open=true;$("accQCli").scrollIntoView({behavior:"smooth",block:"center"})}
+  }else if(wizStep===4){
+   if($("qTicketCard"))$("qTicketCard").scrollIntoView({behavior:"smooth",block:"start"});
   }
-  if(btn){btn.classList.toggle("on",i===wizStep);btn.classList.toggle("done",i<wizStep)}
  }
  calc();
- window.scrollTo({top:0,behavior:"smooth"});
 }
 function isDtfMode(){return (machineCalcType(tech)==="vinyl"&&vinylMode==="dtf")||(tech==="service"&&serviceType==="dtf")}
 function isMirrorMode(){return tech==="service"&&serviceType==="mirror"}
@@ -4563,7 +4629,14 @@ function calc(){
  $("oBal").textContent=mx(bal);
  $("oHrs").textContent=(hours>0?hours.toFixed(1):"0.0")+" h"+(tripMin>0?" +"+tripMin+"m":"");
  if($("oExtraNote"))$("oExtraNote").innerHTML=summaryNote?'<div class="note">'+esc(summaryNote)+'</div>':"";
- if($("ws4Sub"))$("ws4Sub").textContent=mx(total);
+ if($("qEssUnit"))$("qEssUnit").textContent=mx(unit);
+ if($("qEssCost"))$("qEssCost").textContent=mx(cost);
+ if($("qEssProf"))$("qEssProf").textContent=mx(profit);
+ if($("accQMatVal"))$("accQMatVal").textContent=mx(materials);
+ if($("accQMacVal"))$("accQMacVal").textContent=mx(machine+wear+elec+labor);
+ if($("qBarTot"))$("qBarTot").textContent=mx(total);
+ if($("qBarProf"))$("qBarProf").textContent="+"+mx(profit)+" gan.";
+ if($("qMarRng"))$("qMarRng").value=Math.min(80,Math.max(10,mar));
 
  // Smart inventory stock hint
  var invId=$("qInv")?$("qInv").value:"";
@@ -4580,6 +4653,7 @@ function calc(){
 
  var cli=getQuoteClientName();
  var due=$("qDue").value;
+ if($("accQCliVal"))$("accQCliVal").textContent=cli+(supplyMode==="provider"?(" · Prov. +"+mx(trip+gas)):" · En stock");
  if($("oCliSub"))$("oCliSub").textContent=cli+(due?" · Entrega "+parseLocalDate(due).toLocaleDateString("es-MX",{day:"2-digit",month:"short"}):" · Mensaje listo automático");
  var prodLine=$("qProd").value+(isMirror&&summaryNote?"\nDetalle: "+summaryNote:"");
  lastQuoteMsg="Hola "+cli+", gracias por tu interés.\n\nCotización: "+prodLine+
