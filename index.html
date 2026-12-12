@@ -4,8 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nothink AI">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0f6f66">
+<meta name="theme-color" id="metaThemeColor" content="#0f6f66">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>Nothink AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -527,6 +532,12 @@ body.pub .cfab.has{display:inline-flex}
   .pscond{margin-top:22px;padding:12px 14px;border-left:3px solid #0f6f66;background:#f6f9f8;font-size:11px;color:#444;line-height:1.55}
   .pssign{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
   .psline{padding-top:8px;border-top:1px solid #888;text-align:center;font-size:10.5px;color:#555}
+  .pslogo{width:54px;height:54px;border-radius:14px;object-fit:cover;margin-right:14px}
+  .psh-l{display:flex;align-items:center}
+  .pspro{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:12px 14px;border:1px solid #ddd;border-radius:10px;background:#fafbfc}
+  .psbank{font-size:11px;line-height:1.55;color:#222}
+  .psqr{display:flex;align-items:center;gap:10px;text-align:right}
+  .psqr img{width:84px;height:84px;border-radius:6px;border:1px solid #e2e5ea;background:#fff;padding:3px}
   .psf{margin-top:24px;padding-top:12px;border-top:1px solid #ddd;color:#666;font-size:10px;display:flex;justify-content:space-between}
 }
 .mo{display:block;position:fixed;inset:0;z-index:45;opacity:0;pointer-events:none;background:rgba(10,12,17,.18);transition:.22s}
@@ -718,6 +729,20 @@ body.sbo .mo{opacity:1;pointer-events:auto}
  .tst{bottom:86px;max-width:calc(100vw - 28px);text-align:center}
  body.pub .tst{bottom:24px}
 }
+/* PIN KEYPAD Y PWA v3.8 */
+.pin-box{max-width:340px;width:92vw;text-align:center;padding:28px 22px 24px}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin:18px 0 10px}
+.pin-dot{width:14px;height:14px;border-radius:50%;background:var(--l);border:1.5px solid var(--m);transition:all .18s var(--e)}
+.pin-dot.on{background:var(--a);border-color:var(--a);transform:scale(1.12);box-shadow:0 0 12px rgba(var(--ar),.45)}
+.pin-err{min-height:18px;font-size:12px;font-weight:700;color:var(--b);margin-bottom:12px}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:250px;margin:0 auto 14px}
+.pin-key{height:54px;border-radius:16px;border:0;background:var(--sr);color:var(--t);font-size:20px;font-weight:800;display:grid;place-items:center;transition:transform .12s,background .15s}
+.pin-key:hover{background:var(--as);color:var(--a)}
+.pin-key:active{transform:scale(.93)}
+.pin-key.muted{background:transparent;color:var(--m);font-size:15px}
+.sb-act-row{display:flex;gap:6px;margin-top:8px}
+.sb-act-row button{flex:1;min-height:30px;font-size:11px;border-radius:9px}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -754,6 +779,10 @@ body.sbo .mo{opacity:1;pointer-events:auto}
     <button class="nb" data-r="settings" onclick="route('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l2-1.5-2-3.5-2.5 1A8 8 0 0 0 14 5l-.5-2h-3L10 5a8 8 0 0 0-2.5 1.5L5 5.5 3 9l2 1.5v3L3 15l2 3.5 2.5-1A8 8 0 0 0 10 19l.5 2h3l.5-2a8 8 0 0 0 2.5-1.5l2.5 1 2-3.5-2-1.5Z"/></svg>Configuración</button>
   </nav>
   <div class="sf"><span class="ld"></span><span id="sfText">v1.1 · Datos locales · Auto-guardado</span></div>
+  <div class="sb-act-row">
+    <button class="gh sm" id="pwaInstallBtn" style="display:none;color:var(--a)" type="button" onclick="triggerPwaInstall()">Instalar app</button>
+    <button class="gh sm" id="sbLockBtn" style="display:none" type="button" onclick="lockAdminNow()">🔒 Bloquear</button>
+  </div>
 </aside>
 
 <main class="mn">
@@ -767,7 +796,7 @@ body.sbo .mo{opacity:1;pointer-events:auto}
 </header>
 <header class="tb ptb">
   <div class="pbr-wrap">
-    <div class="pbr-av" id="pubAvatar">N</div>
+    <div class="pbr-av" id="pubAvatar" onclick="tapPubAvatar()" title="Nothink">N</div>
     <div style="min-width:0">
       <div class="pbr" id="pubBrand">Nothink <span>|</span> Catálogo</div>
       <div class="rat-line" id="pubRating" style="margin-top:0">★ 5.0 <span>(0 opiniones)</span></div>
@@ -777,7 +806,7 @@ body.sbo .mo{opacity:1;pointer-events:auto}
     <select id="pubCurSel" class="cur-sel" title="Cambiar moneda del catálogo" onchange="setPubCurrency(this.value)"></select>
     <button class="ic" id="pubDarkBtn" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button>
     <button class="p1 sm" onclick="openCart()"><span class="mob-hide">Tu pedido </span>(<span id="cartCount">0</span>)</button>
-    <button class="p2 sm" onclick="closePublic()">Admin</button>
+    <button class="p2 sm" id="pubAdminBtn" onclick="requestClosePublic()">Admin</button>
   </div>
 </header>
 
@@ -1627,6 +1656,45 @@ body.sbo .mo{opacity:1;pointer-events:auto}
       <div class="fg two" style="gap:22px 28px">
         <div><label class="lb">Nombre público</label><input id="sName" class="fd" oninput="saveSet()"></div>
         <div><label class="lb">WhatsApp con lada</label><input id="sWa" class="fd" oninput="saveSet()"></div>
+        <div><label class="lb">Instagram / TikTok (para tickets)</label><input id="sSocial" class="fd" placeholder="Ej. @nothink.studio" oninput="saveSet()"></div>
+        <div><label class="lb">Enlace de tu Catálogo Público (para el QR)</label><input id="sCatalogUrl" class="fd" placeholder="Automático desde tu URL actual" oninput="saveSet()"></div>
+      </div>
+
+      <div style="margin-top:34px">
+        <div class="st" style="margin-bottom:4px">Tickets JPEG y PDF profesionales</div>
+        <div class="ss" style="margin-bottom:16px">Incluye tu logotipo, datos de transferencia para anticipo y código QR directo a tu catálogo.</div>
+        <div class="set-row"><span>Mostrar datos de transferencia / CLABE en tickets</span><button class="sw" id="swTicketBank" type="button" onclick="toggleTicketBank()"></button></div>
+        <div class="set-row"><span>Mostrar código QR del catálogo público en tickets</span><button class="sw" id="swTicketQr" type="button" onclick="toggleTicketQr()"></button></div>
+        <div class="fg two" style="gap:18px 28px;margin-top:14px">
+          <div><label class="lb">Banco / Institución</label><input id="sBank" class="fd" placeholder="Ej. BBVA / Nu / Mercado Pago" oninput="saveSet()"></div>
+          <div><label class="lb">Titular de la cuenta</label><input id="sHolder" class="fd" placeholder="Nombre del titular" oninput="saveSet()"></div>
+          <div style="grid-column:1/-1"><label class="lb">CLABE o número de tarjeta para anticipos</label><input id="sClabe" class="fd mono" placeholder="Ej. 0123 4567 8901 2345 67" oninput="saveSet()"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:34px">
+        <div class="st" style="margin-bottom:4px">Seguridad y acceso al panel Admin</div>
+        <div class="ss" style="margin-bottom:16px">Evita que clientes entren a tu panel desde tu catálogo público (?catalogo=1).</div>
+        <div class="set-row"><div><span>Ocultar botón "Admin" al abrir el enlace público (?catalogo=1)</span><div class="ss">Tip: si necesitas entrar tú desde el catálogo, toca 3 veces tu foto de perfil.</div></div><button class="sw" id="swHidePubAdmin" type="button" onclick="toggleHidePubAdmin()"></button></div>
+        <div class="fg two" style="gap:18px 28px;margin-top:16px;align-items:end">
+          <div><label class="lb">PIN de administrador (4 dígitos · vacío = sin PIN)</label><input id="sAdminPin" class="fd mono" type="password" inputmode="numeric" maxlength="4" placeholder="Ej. 1234" oninput="saveAdminPin(this.value)"></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="p2 sm" id="btnLockNow" type="button" style="display:none" onclick="lockAdminNow()">🔒 Probar bloqueo ahora</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pwaCfgBox" style="margin-top:34px">
+        <div class="st" style="margin-bottom:4px">Instalar como App (Celular, Tablet y Laptop)</div>
+        <div class="ss" style="margin-bottom:14px">Ábrela en pantalla completa sin barra de navegador y funciona incluso sin internet.</div>
+        <div class="ta" style="margin-bottom:10px">
+          <button class="p1 sm" id="pwaInstallBtn2" type="button" style="display:none" onclick="triggerPwaInstall()">Instalar Nothink AI en este dispositivo</button>
+        </div>
+        <div class="ss" style="line-height:1.6">
+          • <b>iPhone / iPad (Safari):</b> toca el botón <b>Compartir (↑)</b> → <b>Agregar a pantalla de inicio</b>.<br>
+          • <b>Android (Chrome):</b> toca el menú <b>⋮</b> → <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.<br>
+          • <b>Laptop (Chrome / Edge):</b> haz clic en el ícono de <b>Instalar</b> en la barra de dirección.
+        </div>
       </div>
     </div>
 
@@ -2408,11 +2476,37 @@ body.sbo .mo{opacity:1;pointer-events:auto}
   </button>
 </nav>
 
+<div class="modal" id="pinModal" onclick="if(event.target===this)closePinModal()">
+  <div class="mbox pin-box">
+    <div style="font-size:24px;margin-bottom:4px">🔒</div>
+    <h3 id="pinTitle" style="margin:0 0 6px">Acceso de administrador</h3>
+    <p id="pinDesc" style="margin:0">Ingresa tu PIN de 4 dígitos para abrir el panel.</p>
+    <div class="pin-dots" id="pinDots">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+    <div class="pin-err" id="pinErr"></div>
+    <div class="pin-pad">
+      <button class="pin-key" type="button" onclick="pinKey('1')">1</button>
+      <button class="pin-key" type="button" onclick="pinKey('2')">2</button>
+      <button class="pin-key" type="button" onclick="pinKey('3')">3</button>
+      <button class="pin-key" type="button" onclick="pinKey('4')">4</button>
+      <button class="pin-key" type="button" onclick="pinKey('5')">5</button>
+      <button class="pin-key" type="button" onclick="pinKey('6')">6</button>
+      <button class="pin-key" type="button" onclick="pinKey('7')">7</button>
+      <button class="pin-key" type="button" onclick="pinKey('8')">8</button>
+      <button class="pin-key" type="button" onclick="pinKey('9')">9</button>
+      <button class="pin-key muted" type="button" onclick="closePinModal()">Cancelar</button>
+      <button class="pin-key" type="button" onclick="pinKey('0')">0</button>
+      <button class="pin-key muted" type="button" onclick="pinBack()">⌫</button>
+    </div>
+  </div>
+</div>
+
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v3.7";
+var KEY="nothink_ai_v4",APP_VERSION="v3.8";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -2475,7 +2569,7 @@ function defaultReviews(){
  ];
 }
 var seed={
-settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:4000,salesGoal:15000,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"5213310000000",avatar:""},
+settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:4000,salesGoal:15000,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"5213310000000",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:""},
 look:{theme:"aurora",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#77c8ba"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubPromo:"✨ Descuentos por mayoreo desde 5 piezas · Envíos y entrega local",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",autoFestMx:false,custom:{a:"#0f6f66",a2:"#77c8ba",base:"light"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
 clients:[{id:"cl1",name:"Carlos A.",phone:"8441000001",tier:"VIP / Revendedor",spent:6840,orders:8},
 {id:"cl2",name:"Mariana R.",phone:"8441000002",tier:"Frecuente",spent:4120,orders:5},
@@ -2630,6 +2724,15 @@ function migrateDb(d){
  if(d.look.podiumMinOrder==null)d.look.podiumMinOrder=200;
  if(!Array.isArray(d.look.podiumPerks))d.look.podiumPerks=["10% de descuento","Regalo sorpresa"];
  if(!d.settings.salesGoal)d.settings.salesGoal=15000;
+ if(d.settings.social==null)d.settings.social="";
+ if(d.settings.bank==null)d.settings.bank="";
+ if(d.settings.clabe==null)d.settings.clabe="";
+ if(d.settings.holder==null)d.settings.holder="";
+ if(d.settings.catalogUrl==null)d.settings.catalogUrl="";
+ if(d.settings.ticketBank==null)d.settings.ticketBank=true;
+ if(d.settings.ticketQr==null)d.settings.ticketQr=true;
+ if(d.settings.adminPin==null)d.settings.adminPin="";
+ if(d.settings.hideAdminInPublic==null)d.settings.hideAdminInPublic=true;
  if(!d.settings.currency)d.settings.currency="MXN";
  if(!Array.isArray(d.settings.enabledCurrencies)||!d.settings.enabledCurrencies.length)d.settings.enabledCurrencies=["MXN","USD","EUR","CAD"];
  if(d.settings.enabledCurrencies.indexOf("MXN")<0)d.settings.enabledCurrencies.unshift("MXN");
@@ -2885,7 +2988,7 @@ function openPublic(){
  stopDashAnim();
  document.body.classList.add("pub");
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
- $("pubView").classList.add("on");sidebar(false);window.scrollTo(0,0);syncCurrencyUI();renderPublicAll();startPubPhraseCycle();
+ $("pubView").classList.add("on");sidebar(false);window.scrollTo(0,0);syncPublicAdminBtn();syncCurrencyUI();renderPublicAll();startPubPhraseCycle();
 }
 function closePublic(){stopPubPhraseCycle();route("catalog");syncCurrencyUI();refreshActiveCurrencyViews()}
 
@@ -4284,6 +4387,129 @@ function delQuote(id){
   db.quotes=db.quotes.filter(function(x){return x.id!==id});save();renderQuotes();toast("Registro eliminado");
  });
 }
+/* QR OFFLINE ISO/IEC 18004 (V1-V6, ECC L, Byte) */
+function makeQrMatrix(text){
+ var bytes=[];
+ for(var i=0;i<text.length;i++){
+  var c=text.charCodeAt(i);
+  if(c<128)bytes.push(c);
+  else if(c<2048){bytes.push(192|(c>>6),128|(c&63))}
+  else{bytes.push(224|(c>>12),128|((c>>6)&63),128|(c&63))}
+ }
+ var specs=[null,
+  {sz:21,data:19,ec:7,blocks:1,align:[]},
+  {sz:25,data:34,ec:10,blocks:1,align:[6,18]},
+  {sz:29,data:55,ec:15,blocks:1,align:[6,22]},
+  {sz:33,data:80,ec:20,blocks:1,align:[6,26]},
+  {sz:37,data:108,ec:26,blocks:1,align:[6,30]},
+  {sz:41,data:136,ec:18,blocks:2,align:[6,34]}
+ ];
+ var ver=0;
+ for(var v=1;v<=6;v++)if(bytes.length+2<=specs[v].data){ver=v;break}
+ if(!ver)return null;
+ var sp=specs[ver],sz=sp.sz,bits=[];
+ function pushB(val,len){for(var k=len-1;k>=0;k--)bits.push((val>>k)&1)}
+ pushB(4,4);pushB(bytes.length,8);
+ for(var i=0;i<bytes.length;i++)pushB(bytes[i],8);
+ var cap=sp.data*8;
+ for(var t=0;t<4&&bits.length<cap;t++)bits.push(0);
+ while(bits.length%8)bits.push(0);
+ var cw=[];
+ for(var i=0;i<bits.length;i+=8){var b=0;for(var k=0;k<8;k++)b=(b<<1)|bits[i+k];cw.push(b)}
+ var pad=[0xec,0x11],pi=0;
+ while(cw.length<sp.data){cw.push(pad[pi]);pi^=1}
+ var exp=new Array(512),log=new Array(256),x=1;
+ for(var i=0;i<255;i++){exp[i]=x;log[x]=i;x<<=1;if(x&256)x^=0x11d}
+ for(var i=255;i<512;i++)exp[i]=exp[i-255];
+ function gMul(a,b){return (a&&b)?exp[log[a]+log[b]]:0}
+ function rsGen(deg){
+  var p=[1];
+  for(var i=0;i<deg;i++){
+   var nx=[];for(var z=0;z<=p.length;z++)nx.push(0);
+   for(var j=0;j<p.length;j++){nx[j]^=p[j];nx[j+1]^=gMul(p[j],exp[i])}
+   p=nx;
+  }
+  return p;
+ }
+ function rsEnc(data,ecLen){
+  var gen=rsGen(ecLen),res=data.slice();
+  for(var z=0;z<ecLen;z++)res.push(0);
+  for(var i=0;i<data.length;i++){var co=res[i];if(co)for(var j=0;j<gen.length;j++)res[i+j]^=gMul(gen[j],co)}
+  return res.slice(data.length);
+ }
+ var blkD=sp.data/sp.blocks,dB=[],eB=[];
+ for(var b=0;b<sp.blocks;b++){var sl=cw.slice(b*blkD,(b+1)*blkD);dB.push(sl);eB.push(rsEnc(sl,sp.ec))}
+ var stream=[];
+ for(var i=0;i<blkD;i++)for(var b=0;b<sp.blocks;b++)stream.push(dB[b][i]);
+ for(var i=0;i<sp.ec;i++)for(var b=0;b<sp.blocks;b++)stream.push(eB[b][i]);
+ var m=[],fn=[];
+ for(var r=0;r<sz;r++){var mr=[],fr=[];for(var c=0;c<sz;c++){mr.push(0);fr.push(false)}m.push(mr);fn.push(fr)}
+ function setF(r,c,v){if(r>=0&&r<sz&&c>=0&&c<sz){m[r][c]=v?1:0;fn[r][c]=true}}
+ function finder(r0,c0){
+  for(var dr=-1;dr<=7;dr++)for(var dc=-1;dc<=7;dc++){
+   var r=r0+dr,c=c0+dc;if(r<0||r>=sz||c<0||c>=sz)continue;
+   var in7=dr>=0&&dr<=6&&dc>=0&&dc<=6,ring=dr===0||dr===6||dc===0||dc===6,core=dr>=2&&dr<=4&&dc>=2&&dc<=4;
+   setF(r,c,in7&&(ring||core));
+  }
+ }
+ finder(0,0);finder(0,sz-7);finder(sz-7,0);
+ for(var i=8;i<sz-8;i++){setF(6,i,i%2===0);setF(i,6,i%2===0)}
+ if(sp.align.length){
+  var ac=sp.align[1];
+  for(var dr=-2;dr<=2;dr++)for(var dc=-2;dc<=2;dc++)setF(ac+dr,ac+dc,Math.abs(dr)===2||Math.abs(dc)===2||(dr===0&&dc===0));
+ }
+ for(var i=0;i<=8;i++){if(!fn[8][i])setF(8,i,0);if(!fn[i][8])setF(i,8,0)}
+ for(var i=sz-8;i<sz;i++){setF(8,i,0);setF(i,8,0)}
+ setF(sz-8,8,1);
+ var bIdx=0,totB=stream.length*8,up=true;
+ for(var col=sz-1;col>=1;col-=2){
+  if(col===6)col--;
+  for(var step=0;step<sz;step++){
+   var row=up?(sz-1-step):step;
+   for(var dx=0;dx<2;dx++){
+    var c=col-dx;
+    if(!fn[row][c]){
+     var bit=bIdx<totB?((stream[bIdx>>3]>>(7-(bIdx&7)))&1):0;bIdx++;
+     m[row][c]=((row+c)%2===0)?(bit^1):bit;
+    }
+   }
+  }
+  up=!up;
+ }
+ var fData=(1<<3)|0,rem=fData<<10;
+ for(var i=14;i>=10;i--)if((rem>>i)&1)rem^=(0x537<<(i-10));
+ var fmt=((fData<<10)|rem)^0x5412,fb=[];
+ for(var i=0;i<15;i++)fb.push((fmt>>i)&1);
+ var c1=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+ for(var i=0;i<15;i++)m[c1[i][0]][c1[i][1]]=fb[14-i];
+ for(var i=0;i<7;i++)m[sz-1-i][8]=fb[14-i];
+ for(var i=0;i<8;i++)m[8][sz-8+i]=fb[7-i];
+ return m;
+}
+function getCatalogQrUrl(){
+ var custom=(db.settings&&db.settings.catalogUrl||"").trim();
+ if(custom)return custom;
+ if(location.protocol.indexOf("http")===0)return location.origin+location.pathname+"?catalogo=1";
+ return "https://notmik3.github.io/nothink-ai/?catalogo=1";
+}
+function drawQrOnCtx(ctx,text,x,y,size,fg){
+ var mat=makeQrMatrix(text);if(!mat)return false;
+ var n=mat.length,q=2,cell=size/(n+q*2);
+ ctx.fillStyle="#ffffff";ctx.fillRect(x,y,size,size);
+ ctx.fillStyle=fg||"#18191d";
+ for(var r=0;r<n;r++)for(var c=0;c<n;c++){
+  if(mat[r][c])ctx.fillRect(x+(c+q)*cell,y+(r+q)*cell,Math.ceil(cell),Math.ceil(cell));
+ }
+ return true;
+}
+function qrDataUrl(text,size){
+ var cv=document.createElement("canvas");cv.width=size||180;cv.height=size||180;
+ if(!drawQrOnCtx(cv.getContext("2d"),text,0,0,cv.width,"#18191d"))return "";
+ return cv.toDataURL("image/png");
+}
+function hasTicketBankInfo(){
+ return !!(db.settings.ticketBank!==false&&(db.settings.bank||db.settings.clabe||db.settings.holder));
+}
 function buildPrintHtml(q){
  var today=q.dateIso?parseLocalDate(q.dateIso):new Date();
  var validUntil=new Date(today.getTime()+(+db.settings.days||7)*86400000);
@@ -4291,10 +4517,26 @@ function buildPrintHtml(q){
  var depPct=q.depPct!=null?+q.depPct:50,dep=tot*(depPct/100),bal=tot-dep;
  var c=db.clients.filter(function(x){return x.name===q.client})[0];
  var docType=q.status==="Confirmada"?"NOTA DE PEDIDO":"NOTA DE COTIZACIÓN";
- return '<div class="psh"><div><div class="psb">'+esc(db.settings.name)+'</div>'+
+ var curCode=getAdminCurrency();
+ var logoHtml=db.settings.avatar?'<img class="pslogo" src="'+db.settings.avatar+'" alt="Logo">':"";
+ var socialHtml=db.settings.social?' · '+esc(db.settings.social):"";
+ var showBank=hasTicketBankInfo(),showQr=db.settings.ticketQr!==false;
+ var qrSrc=showQr?qrDataUrl(getCatalogQrUrl(),180):"";
+ var proBlock="";
+ if(showBank||qrSrc){
+  proBlock='<div class="pspro">'+
+  (showBank?'<div class="psbank"><div style="font-size:10px;text-transform:uppercase;color:#666;font-weight:800;letter-spacing:.06em;margin-bottom:3px">Datos para transferencia (anticipo)</div>'+
+   (db.settings.bank?'<div><b>Banco:</b> '+esc(db.settings.bank)+'</div>':'')+
+   (db.settings.holder?'<div><b>Titular:</b> '+esc(db.settings.holder)+'</div>':'')+
+   (db.settings.clabe?'<div><b>CLABE / Tarjeta:</b> <span style="font-family:monospace;font-weight:700">'+esc(db.settings.clabe)+'</span></div>':'')+
+  '</div>':'<div></div>')+
+  (qrSrc?'<div class="psqr"><div style="font-size:10.5px;color:#555"><b style="color:#18191d;display:block;font-size:11.5px">Explora nuestro catálogo</b>Escanea el código QR<br>para ver productos y precios</div><img src="'+qrSrc+'" alt="QR Catálogo"></div>':'')+
+  '</div>';
+ }
+ return '<div class="psh"><div class="psh-l">'+logoHtml+'<div><div class="psb">'+esc(db.settings.name)+'</div>'+
  '<span class="psbadge">'+docType+'</span>'+
  '<div class="psm">Taller creativo · Personalización y fabricación</div>'+
- '<div class="psm">WhatsApp de atención: '+esc(db.settings.wa||"—")+'</div></div>'+
+ '<div class="psm">WhatsApp: '+esc(db.settings.wa||"—")+socialHtml+'</div></div></div>'+
  '<div class="psbox"><div style="font-size:10px;text-transform:uppercase;color:#666;font-weight:800;letter-spacing:.08em">Folio de referencia</div>'+
  '<div style="font-size:20px;font-weight:800;margin-top:2px">'+esc(q.folio||"NT-0000")+'</div>'+
  '<div class="psm">Emisión: '+today.toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"})+'</div>'+
@@ -4315,13 +4557,13 @@ function buildPrintHtml(q){
  '<td style="text-align:right"><b>'+mx(tot)+'</b></td></tr></tbody></table>'+
  '<div class="pss">'+
  '<div class="psr"><span>Subtotal</span><b>'+mx(tot)+'</b></div>'+
- '<div class="psr tot"><span>Total MXN</span><span>'+mx(tot)+'</span></div>'+
+ '<div class="psr tot"><span>Total '+curCode+'</span><span>'+mx(tot)+'</span></div>'+
  (depPct>0?'<div class="psr" style="margin-top:6px"><span>Anticipo requerido ('+depPct+'%)</span><b>'+mx(dep)+'</b></div>':'')+
  (depPct>0&&depPct<100?'<div class="psr" style="border:0"><span>Saldo contra entrega</span><b>'+mx(bal)+'</b></div>':'')+
- '</div>'+
+ '</div>'+proBlock+
  '<div class="pscond"><b>Condiciones comerciales:</b><br>'+
  '• El tiempo de producción inicia una vez recibido el anticipo y aprobado el diseño.<br>'+
- '• Los precios son en pesos mexicanos (MXN) y tienen vigencia de '+(db.settings.days||7)+' días naturales.<br>'+
+ '• Los precios están expresados en '+curCode+' y tienen vigencia de '+(db.settings.days||7)+' días naturales.<br>'+
  '• Nota comercial / presupuesto de servicio. Este documento es de carácter informativo y no constituye comprobante fiscal.</div>'+
  '<div class="pssign"><div class="psline">Autorización del cliente</div><div class="psline">'+esc(db.settings.name)+'</div></div>'+
  '<div class="psf"><span>Documento digital generado por '+esc(db.settings.name)+'</span><span>Folio '+esc(q.folio||"")+' · '+APP_VERSION+'</span></div>';
@@ -4347,10 +4589,21 @@ function rrect(ctx,x,y,w,h,r){
  ctx.lineTo(x,y+rad);ctx.quadraticCurveTo(x,y,x+rad,y);ctx.closePath();
 }
 function downloadQuoteJpeg(q){
- var cv=document.createElement("canvas"),W=900,H=1080;
+ if(db.settings.avatar){
+  var img=new Image();
+  img.onload=function(){renderQuoteJpegCanvas(q,img)};
+  img.onerror=function(){renderQuoteJpegCanvas(q,null)};
+  img.src=db.settings.avatar;
+ }else renderQuoteJpegCanvas(q,null);
+}
+function renderQuoteJpegCanvas(q,logoImg){
+ var showBank=hasTicketBankInfo(),showQr=db.settings.ticketQr!==false;
+ var hasProBlock=showBank||showQr;
+ var cv=document.createElement("canvas"),W=900,H=hasProBlock?1260:1080;
  cv.width=W;cv.height=H;
  var ctx=cv.getContext("2d");
  var acc=cssVar("--a")||"#0f6f66";
+ var curCode=getAdminCurrency();
  var today=q.dateIso?parseLocalDate(q.dateIso):new Date();
  var validUntil=new Date(today.getTime()+(+db.settings.days||7)*86400000);
  var qty=Math.max(1,+q.qty||1),tot=+q.total||0,unit=tot/qty;
@@ -4366,13 +4619,25 @@ function downloadQuoteJpeg(q){
 
  // Top accent band
  ctx.fillStyle=acc;
- rrect(ctx,36,36,W-72,150,[26,26,0,0]);ctx.fill();
- ctx.fillStyle="#ffffff";ctx.font="800 38px Inter, Arial, sans-serif";ctx.textAlign="left";
- ctx.fillText(db.settings.name||"Nothink",76,104);
- ctx.fillStyle="rgba(255,255,255,0.86)";ctx.font="700 15px Inter, Arial, sans-serif";
- ctx.fillText(docType,76,136);
- ctx.fillStyle="rgba(255,255,255,0.75)";ctx.font="600 14px Inter, Arial, sans-serif";
- ctx.fillText("WhatsApp: "+(db.settings.wa||"—"),76,162);
+ rrect(ctx,36,36,W-72,158,[26,26,0,0]);ctx.fill();
+
+ // Real Logo / Monogram on top left
+ var textX=76;
+ if(logoImg){
+  ctx.save();
+  rrect(ctx,74,66,94,94,22);ctx.clip();
+  ctx.drawImage(logoImg,74,66,94,94);
+  ctx.restore();
+  ctx.strokeStyle="rgba(255,255,255,0.4)";ctx.lineWidth=2;rrect(ctx,74,66,94,94,22);ctx.stroke();
+  textX=188;
+ }
+ ctx.fillStyle="#ffffff";ctx.font="800 36px Inter, Arial, sans-serif";ctx.textAlign="left";
+ ctx.fillText((db.settings.name||"Nothink").slice(0,20),textX,106);
+ ctx.fillStyle="rgba(255,255,255,0.88)";ctx.font="700 14.5px Inter, Arial, sans-serif";
+ ctx.fillText(docType,textX,136);
+ ctx.fillStyle="rgba(255,255,255,0.78)";ctx.font="600 14px Inter, Arial, sans-serif";
+ var contactLine="WhatsApp: "+(db.settings.wa||"—")+(db.settings.social?"  ·  "+db.settings.social:"");
+ ctx.fillText(contactLine.slice(0,48),textX,164);
 
  // Folio badge on top right
  ctx.textAlign="right";
@@ -4381,10 +4646,10 @@ function downloadQuoteJpeg(q){
  ctx.fillStyle="#ffffff";ctx.font="800 30px Inter, Arial, sans-serif";
  ctx.fillText(q.folio||"NT-0000",W-76,130);
  ctx.fillStyle="rgba(255,255,255,0.85)";ctx.font="500 14px Inter, Arial, sans-serif";
- ctx.fillText(today.toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}),W-76,158);
+ ctx.fillText(today.toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}),W-76,160);
 
  // Client & Delivery info box
- var y=220;
+ var y=224;
  ctx.fillStyle="#f8f9fb";
  rrect(ctx,76,y,W-152,138,16);ctx.fill();
  ctx.strokeStyle="#e7eaef";ctx.lineWidth=1.5;ctx.stroke();
@@ -4402,14 +4667,14 @@ function downloadQuoteJpeg(q){
  ctx.fillText("Vigencia: "+validUntil.toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}),W/2+20,y+100);
 
  // Table header
- y=402;
+ y=406;
  ctx.fillStyle="#707580";ctx.font="800 13px Inter, Arial, sans-serif";
  ctx.textAlign="left";ctx.fillText("CONCEPTO",76,y);
  ctx.textAlign="center";ctx.fillText("CANT.",540,y);
  ctx.textAlign="right";ctx.fillText("UNITARIO",690,y);ctx.fillText("IMPORTE",W-76,y);
  ctx.strokeStyle="#18191d";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(76,y+14);ctx.lineTo(W-76,y+14);ctx.stroke();
 
- // Item row (with wrap support for long product names)
+ // Item row
  y+=52;
  ctx.textAlign="left";ctx.fillStyle="#18191d";ctx.font="700 20px Inter, Arial, sans-serif";
  var prodTxt=String(q.product||"Servicio personalizado");
@@ -4438,14 +4703,45 @@ function downloadQuoteJpeg(q){
   y+=big?52:38;
  }
  tRow("Subtotal",mx(tot),false);
- tRow("TOTAL MXN",mx(tot),true,acc);
+ tRow("TOTAL "+curCode,mx(tot),true,acc);
  if(depPct>0){
   tRow("Anticipo para iniciar ("+depPct+"%)",mx(dep),false,"#14805b");
   if(depPct<100)tRow("Saldo contra entrega",mx(bal),false,"#18191d");
  }
 
+ // Bank Transfer & Scannable Catalog QR block
+ if(hasProBlock){
+  var py=H-385;
+  ctx.fillStyle="#f8f9fb";
+  rrect(ctx,76,py,W-152,164,18);ctx.fill();
+  ctx.strokeStyle="#e5e9f0";ctx.lineWidth=1.5;ctx.stroke();
+  if(showBank){
+   ctx.textAlign="left";
+   ctx.fillStyle=acc;ctx.font="800 12.5px Inter, Arial, sans-serif";
+   ctx.fillText("DATOS PARA TRANSFERENCIA (ANTICIPO)",102,py+34);
+   var by=py+64;
+   ctx.fillStyle="#18191d";ctx.font="700 17px Inter, Arial, sans-serif";
+   if(db.settings.bank){ctx.fillText("Banco: "+db.settings.bank,102,by);by+=28}
+   if(db.settings.holder){ctx.fillStyle="#4b505c";ctx.font="600 15.5px Inter, Arial, sans-serif";ctx.fillText("Titular: "+db.settings.holder,102,by);by+=28}
+   if(db.settings.clabe){ctx.fillStyle="#18191d";ctx.font="800 16.5px monospace";ctx.fillText("CLABE: "+db.settings.clabe,102,by)}
+  }else if(showQr){
+   ctx.textAlign="left";
+   ctx.fillStyle=acc;ctx.font="800 13px Inter, Arial, sans-serif";
+   ctx.fillText("CATÁLOGO EN LÍNEA",102,py+48);
+   ctx.fillStyle="#18191d";ctx.font="800 21px Inter, Arial, sans-serif";
+   ctx.fillText("Escanea para ver más productos",102,py+82);
+   ctx.fillStyle="#5f6470";ctx.font="500 14.5px Inter, Arial, sans-serif";
+   ctx.fillText("Precios actualizados, mayoreo y pedidos por WhatsApp.",102,py+112);
+  }
+  if(showQr){
+   var qrSize=128,qx=W-76-qrSize-20,qy=py+18;
+   drawQrOnCtx(ctx,getCatalogQrUrl(),qx,qy,qrSize,"#18191d");
+   ctx.strokeStyle="#dfe4ec";ctx.lineWidth=1.5;ctx.strokeRect(qx,qy,qrSize,qrSize);
+  }
+ }
+
  // Bottom note box
- y=H-205;
+ y=H-196;
  ctx.fillStyle="#f8f9fb";
  rrect(ctx,76,y,W-152,112,14);ctx.fill();
  ctx.textAlign="center";
@@ -4453,7 +4749,7 @@ function downloadQuoteJpeg(q){
  ctx.fillText("¡Gracias por tu preferencia!",W/2,y+36);
  ctx.fillStyle="#6c717d";ctx.font="500 13.5px Inter, Arial, sans-serif";
  ctx.fillText("Nota digital de cotización / pedido · Vigencia "+(db.settings.days||7)+" días · Documento sin valor fiscal",W/2,y+64);
- ctx.fillText((db.settings.name||"Nothink")+" · Atención por WhatsApp: "+(db.settings.wa||"—"),W/2,y+90);
+ ctx.fillText((db.settings.name||"Nothink")+" · WhatsApp: "+(db.settings.wa||"—")+(db.settings.social?" · "+db.settings.social:""),W/2,y+90);
 
  var a=document.createElement("a");
  a.href=cv.toDataURL("image/jpeg",0.94);
@@ -6004,6 +6300,8 @@ function applyThemeVisuals(){
  if($("dashEd"))$("dashEd").textContent=label;
  if($("edSub"))$("edSub").textContent=label+" · Resumen financiero, producción y catálogo en vivo.";
  syncDarkBtn();particles();
+ var mt=$("metaThemeColor");
+ if(mt)mt.setAttribute("content",cssVar("--bg")||"#0f6f66");
 }
 function renderAppearance(){
  var cu=db.look.custom||{a:"#0f6f66",a2:"#77c8ba",base:"light"};
@@ -6364,6 +6662,13 @@ function fillSettings(){
  $("sGasPrice").value=s.gasPrice!=null?s.gasPrice:24.5;
  $("sKmPerL").value=s.kmPerL!=null?s.kmPerL:12;
  $("sName").value=s.name;$("sWa").value=s.wa;
+ if($("sSocial"))$("sSocial").value=s.social||"";
+ if($("sBank"))$("sBank").value=s.bank||"";
+ if($("sClabe"))$("sClabe").value=s.clabe||"";
+ if($("sHolder"))$("sHolder").value=s.holder||"";
+ if($("sCatalogUrl"))$("sCatalogUrl").value=s.catalogUrl||"";
+ if($("sAdminPin"))$("sAdminPin").value=s.adminPin||"";
+ syncSecurityUI();
  renderProfileAndRating();
  renderAppearance();
  syncWholesaleUI();
@@ -6508,7 +6813,12 @@ function saveSet(){
  db.settings=Object.assign({},db.settings,{labor:+$("sLabor").value||0,kwh:+$("sKwh").value||0,laser:+$("sLaser").value||0,
  vinyl:+$("sVinyl").value||0,td:+$("s3d").value||0,days:+$("sDays").value||7,
  gasPrice:+$("sGasPrice").value||24.5,kmPerL:Math.max(1,+$("sKmPerL").value||12),
- name:$("sName").value||"Nothink",wa:$("sWa").value||""});
+ name:$("sName").value||"Nothink",wa:$("sWa").value||"",
+ social:$("sSocial")?$("sSocial").value.trim():(db.settings.social||""),
+ bank:$("sBank")?$("sBank").value.trim():(db.settings.bank||""),
+ clabe:$("sClabe")?$("sClabe").value.trim():(db.settings.clabe||""),
+ holder:$("sHolder")?$("sHolder").value.trim():(db.settings.holder||""),
+ catalogUrl:$("sCatalogUrl")?$("sCatalogUrl").value.trim():(db.settings.catalogUrl||"")});
  var ml=getMachine("laser"),mv=getMachine("vinyl"),m3=getMachine("3d");
  if(ml)ml.rateMin=db.settings.laser;
  if(mv)mv.rateMin=db.settings.vinyl;
@@ -6891,6 +7201,109 @@ function refreshCounts(){
  $("catCount").textContent=db.products.filter(function(p){return p.vis}).length;
 }
 
+/* SEGURIDAD PIN, CATÁLOGO PROTEGIDO Y PWA */
+var deferredPwaPrompt=null,pinBuffer="",pinCallback=null,pubTapCount=0,pubTapTimer=null;
+var isPublicUrlMode=location.search.indexOf("catalogo=1")>=0;
+function hasAdminPin(){return !!(db.settings&&/^\d{4}$/.test(String(db.settings.adminPin||"")))}
+function isAdminUnlocked(){
+ if(!hasAdminPin())return true;
+ try{return sessionStorage.getItem("nothink_pin_ok")===String(db.settings.adminPin)}catch(e){return false}
+}
+function syncSecurityUI(){
+ if($("swTicketBank"))$("swTicketBank").classList.toggle("on",db.settings.ticketBank!==false);
+ if($("swTicketQr"))$("swTicketQr").classList.toggle("on",db.settings.ticketQr!==false);
+ if($("swHidePubAdmin"))$("swHidePubAdmin").classList.toggle("on",db.settings.hideAdminInPublic!==false);
+ var onPin=hasAdminPin();
+ if($("btnLockNow"))$("btnLockNow").style.display=onPin?"inline-flex":"none";
+ if($("sbLockBtn"))$("sbLockBtn").style.display=onPin?"inline-flex":"none";
+ syncPublicAdminBtn();
+}
+function syncPublicAdminBtn(){
+ var btn=$("pubAdminBtn");if(!btn)return;
+ var hide=isPublicUrlMode&&db.settings.hideAdminInPublic!==false;
+ btn.style.display=hide?"none":"inline-flex";
+}
+function toggleTicketBank(){db.settings.ticketBank=!(db.settings.ticketBank!==false);save();syncSecurityUI()}
+function toggleTicketQr(){db.settings.ticketQr=!(db.settings.ticketQr!==false);save();syncSecurityUI()}
+function toggleHidePubAdmin(){db.settings.hideAdminInPublic=!(db.settings.hideAdminInPublic!==false);save();syncSecurityUI()}
+function saveAdminPin(val){
+ var clean=String(val||"").replace(/\D/g,"").slice(0,4);
+ if($("sAdminPin")&&$("sAdminPin").value!==clean)$("sAdminPin").value=clean;
+ db.settings.adminPin=clean;
+ if(clean.length===4){
+  try{sessionStorage.setItem("nothink_pin_ok",clean)}catch(e){}
+  toast("PIN de 4 dígitos activado");
+ }else if(!clean){
+  try{sessionStorage.removeItem("nothink_pin_ok")}catch(e){}
+ }
+ save();syncSecurityUI();
+}
+function tapPubAvatar(){
+ pubTapCount++;
+ clearTimeout(pubTapTimer);
+ pubTapTimer=setTimeout(function(){pubTapCount=0},1500);
+ if(pubTapCount>=3){pubTapCount=0;requestClosePublic()}
+}
+function requestClosePublic(){
+ if(isAdminUnlocked()){closePublic();return}
+ openPinModal(function(){closePublic()});
+}
+function openPinModal(onOk){
+ pinBuffer="";pinCallback=onOk||null;
+ updatePinDots();
+ if($("pinErr"))$("pinErr").textContent="";
+ if($("pinModal"))$("pinModal").classList.add("on");
+}
+function closePinModal(){
+ pinBuffer="";pinCallback=null;
+ if($("pinModal"))$("pinModal").classList.remove("on");
+}
+function updatePinDots(){
+ var ds=document.querySelectorAll("#pinDots .pin-dot");
+ for(var i=0;i<ds.length;i++)ds[i].classList.toggle("on",i<pinBuffer.length);
+}
+function pinKey(d){
+ if(pinBuffer.length>=4)return;
+ pinBuffer+=String(d);
+ updatePinDots();
+ if($("pinErr"))$("pinErr").textContent="";
+ if(pinBuffer.length===4){
+  if(pinBuffer===String(db.settings.adminPin)){
+   try{sessionStorage.setItem("nothink_pin_ok",pinBuffer)}catch(e){}
+   var cb=pinCallback;closePinModal();
+   if(cb)cb();
+   toast("Acceso concedido");
+  }else{
+   if($("pinErr"))$("pinErr").textContent="PIN incorrecto";
+   setTimeout(function(){pinBuffer="";updatePinDots()},320);
+  }
+ }
+}
+function pinBack(){if(!pinBuffer.length)return;pinBuffer=pinBuffer.slice(0,-1);updatePinDots()}
+function lockAdminNow(){
+ if(!hasAdminPin())return toast("Primero configura un PIN de 4 dígitos");
+ try{sessionStorage.removeItem("nothink_pin_ok")}catch(e){}
+ openPublic();
+ toast("Panel bloqueado con PIN");
+}
+function triggerPwaInstall(){
+ if(!deferredPwaPrompt)return toast("Usa el menú de tu navegador → Agregar a pantalla de inicio");
+ deferredPwaPrompt.prompt();
+ deferredPwaPrompt.userChoice.then(function(){
+  deferredPwaPrompt=null;
+  if($("pwaInstallBtn"))$("pwaInstallBtn").style.display="none";
+  if($("pwaInstallBtn2"))$("pwaInstallBtn2").style.display="none";
+ });
+}
+window.addEventListener("beforeinstallprompt",function(e){
+ e.preventDefault();deferredPwaPrompt=e;
+ if($("pwaInstallBtn"))$("pwaInstallBtn").style.display="inline-flex";
+ if($("pwaInstallBtn2"))$("pwaInstallBtn2").style.display="inline-flex";
+});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+ window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});
+}
+
 /* BOOT */
 function boot(){
  document.body.setAttribute("data-bg",db.look.bg);
@@ -6907,15 +7320,29 @@ function boot(){
   wrap.addEventListener("mouseleave",lineOut);
   wrap.addEventListener("touchmove",function(e){if(e.touches[0])lineHover(e.touches[0])},{passive:true});
  }
- if(location.search.indexOf("catalogo=1")>=0)openPublic();
- else route("dashboard");
+ if(isPublicUrlMode){
+  openPublic();
+ }else if(hasAdminPin()&&!isAdminUnlocked()){
+  openPublic();
+  openPinModal(function(){route("dashboard")});
+ }else{
+  route("dashboard");
+ }
  setTimeout(moveNavPill,60);
 }
 window.addEventListener("resize",function(){
  moveNavPill();
  if($("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock)}
 });
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closeDrawers()}});
+document.addEventListener("keydown",function(e){
+ if($("pinModal")&&$("pinModal").classList.contains("on")){
+  if(/^\d$/.test(e.key)){e.preventDefault();pinKey(e.key);return}
+  if(e.key==="Backspace"){e.preventDefault();pinBack();return}
+  if(e.key==="Escape"){closePinModal();return}
+ }
+ if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();requestClosePublic();return}
+ if(e.key==="Escape"){closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closeDrawers()}
+});
 boot();
 </script>
 </body>

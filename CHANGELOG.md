@@ -256,3 +256,15 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - **Catálogo Público** en cuadrícula móvil de 2 columnas con chips de categoría deslizables.
     - **Producción (Kanban)** con swipe magnético columna por columna (`scroll-snap`).
     - Pestañas de íconos deslizables en Configuración, Catálogo, Gastos y Producción, y cuadrícula `2×2` de máquinas en Cotizador Paso 1.
+
+## v3.8 — Pack Profesional (PWA Instalable, PIN de Seguridad y Tickets Pro con Logo, CLABE y QR)
+- **Archivo de respaldo:** `versiones/v3.8-pack-pro-pwa-pin-tickets.html`
+- **Cambios:**
+  - **PWA Instalable (App real sin barra del navegador + modo offline)**:
+    - Agregados `manifest.json`, `sw.js` (estrategia Network-First con caché offline), `icon.svg`, `icon-192.png` e `icon-512.png`, más color dinámico de barra de estado (`theme-color`) sincronizado con tu tema visual y botón **Instalar app** cuando el navegador lo ofrece.
+  - **Seguridad con PIN y Catálogo Público protegido (`?catalogo=1`)**:
+    - Al abrir el enlace público `?catalogo=1`, el botón **Admin** se oculta automáticamente a tus clientes (editable en *Configuración → Negocio*).
+    - **PIN de 4 dígitos** opcional con teclado táctil estilo iOS para bloquear el panel administrativo (con gesto secreto de **3 toques en tu foto de perfil** o `Ctrl + Shift + A` para entrar desde el catálogo cuando tú lo necesites).
+  - **Tickets JPEG y PDF de estudio profesional**:
+    - Ahora incluyen tu **foto de perfil / logotipo real**, tu **Instagram/TikTok**, un bloque opcional con tus **datos bancarios (Banco, Titular y CLABE)** para recibir anticipos, y un **código QR 100% offline** que lleva directo a tu Catálogo Público.
+    - Todos los importes respetan tu moneda activa y mantienen la aclaración de nota comercial sin valor fiscal (sin la palabra "factura").
