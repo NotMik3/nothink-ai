@@ -243,3 +243,16 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Al crear o editar cualquier producto ahora eliges con píldoras qué distintivos mostrará: **★ Más pedido**, **🔥 Promoción**, **% Descuento**, **⚡ Entrega rápida**, **✨ Nuevo** y **⏳ Limitado**, más un campo opcional de **Precio anterior / tachado** que calcula automáticamente el `% de ahorro` y lo muestra en las tarjetas, detalle y filtro rápido **🔥 Promociones** del Catálogo Público.
   - **Pulido responsivo para Laptop, Tablet y Celular**:
     - Ajustes dedicados para tablet (`≤1024px`) y celular (`≤660px`): barra superior adaptable sin recortes, tablas con desplazamiento táctil horizontal, drawers a ancho completo en celular y barra del comparador acomodada limpiamente.
+
+## v3.7 — Modo App Móvil Completo (Barra inferior táctil, Tablas en tarjetas y Tienda móvil)
+- **Archivo de respaldo:** `versiones/v3.7-modo-app-movil.html`
+- **Cambios:**
+  - **Barra inferior flotante estilo app nativa (`≤720px`)**: dock translúcido al alcance del pulgar con **Inicio · Cotizar · Taller (con badge) · Catálogo · Más**, con soporte de zona segura (`safe-area-inset-bottom`) y ocultado automático en Catálogo Público o al abrir drawers.
+  - **Encabezados compactos en 1 sola línea**: tanto en Admin como en Catálogo Público el header móvil se mantiene en una fila limpia de `54px` sin saltos de línea ni botones amontonados.
+  - **Corrección de cascada móvil y Dashboard 2×2**: corregida la regla de tablet que sobrescribía celular; KPIs en mosaico limpio `2×2`, tira Radar deslizable horizontalmente y Meta orbital centrada.
+  - **Cero scroll horizontal en tablas**: **Inventario**, **Clientes** e **Historial de cotizaciones** se transforman automáticamente en tarjetas apiladas con etiquetas y botones táctiles en celular.
+  - **Experiencia táctil en todos los módulos**:
+    - Sin zoom accidental en iPhone al tocar inputs (`16px`).
+    - **Catálogo Público** en cuadrícula móvil de 2 columnas con chips de categoría deslizables.
+    - **Producción (Kanban)** con swipe magnético columna por columna (`scroll-snap`).
+    - Pestañas de íconos deslizables en Configuración, Catálogo, Gastos y Producción, y cuadrícula `2×2` de máquinas en Cotizador Paso 1.
