@@ -781,6 +781,80 @@ body.sbo .mo{opacity:1;pointer-events:auto}
 .pay-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .pay-chip{font-size:10.5px;padding:3px 9px;border-radius:99px;background:rgba(var(--ar),.09);color:var(--a);font-weight:700}
 
+/* CLARIDAD Y FLUJO v4.0 — RAIL LATERAL INTELIGENTE, ACORDEONES Y MENÚ ··· */
+@media(min-width:721px){
+ body:not(.pub) .sb{
+  width:68px;padding:16px 11px;visibility:visible;transform:none;
+  background:color-mix(in srgb,var(--s) 84%,transparent);
+  border-right:1px solid var(--l);overflow:hidden;
+  transition:width .26s var(--e),box-shadow .26s var(--e),background .26s;
+ }
+ body:not(.pub) .sb:hover,body.sbo:not(.pub) .sb{
+  width:254px;padding:16px 13px;
+  background:color-mix(in srgb,var(--s) 96%,transparent);
+  box-shadow:0 24px 68px rgba(10,12,17,.16);
+ }
+ body:not(.pub) .mn{padding-left:68px;transition:padding-left .25s var(--e)}
+ body:not(.pub) .sb .bn,body:not(.pub) .sb .sb-rat,body:not(.pub) .sb .nt,body:not(.pub) .sb .nbl,body:not(.pub) .sb .ct,body:not(.pub) .sb .sf span:not(.ld),body:not(.pub) .sb .sb-act-row{
+  opacity:0;transition:opacity .16s ease;white-space:nowrap;pointer-events:none;
+ }
+ body:not(.pub) .sb:hover .bn,body.sbo:not(.pub) .sb .bn,
+ body:not(.pub) .sb:hover .sb-rat,body.sbo:not(.pub) .sb .sb-rat,
+ body:not(.pub) .sb:hover .nt,body.sbo:not(.pub) .sb .nt,
+ body:not(.pub) .sb:hover .nbl,body.sbo:not(.pub) .sb .nbl,
+ body:not(.pub) .sb:hover .ct,body.sbo:not(.pub) .sb .ct,
+ body:not(.pub) .sb:hover .sf span:not(.ld),body.sbo:not(.pub) .sb .sf span:not(.ld),
+ body:not(.pub) .sb:hover .sb-act-row,body.sbo:not(.pub) .sb .sb-act-row{
+  opacity:1;pointer-events:auto;
+ }
+ body:not(.pub) .sb .br{padding:4px 5px 16px}
+ body:not(.pub) .sb .nb{padding:0 14px;gap:13px}
+ body:not(.pub) .sb .sf{padding:14px 18px 2px}
+ body:not(.pub) .atb .mm{display:none}
+ body:not(.pub) #sbEdge{display:none}
+ body:not(.pub) .mo{display:none}
+}
+body.pub .sb{display:none}
+.ctx-menu{
+ position:fixed;z-index:120;min-width:196px;padding:6px;border-radius:14px;
+ background:color-mix(in srgb,var(--s) 96%,transparent);
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+ box-shadow:0 18px 46px rgba(10,12,17,.24),inset 0 0 0 1px var(--l);
+ opacity:0;pointer-events:none;transform:translateY(6px) scale(.97);
+ transition:opacity .15s ease,transform .18s var(--e);
+}
+.ctx-menu.on{opacity:1;pointer-events:auto;transform:none}
+.ctx-item{
+ width:100%;min-height:36px;padding:0 11px;border:0;border-radius:9px;background:transparent;
+ color:var(--t);font-size:12.5px;font-weight:600;text-align:left;
+ display:flex;align-items:center;gap:9px;transition:background .14s,color .14s;
+}
+.ctx-item:hover{background:rgba(var(--ar),.09);color:var(--a)}
+.ctx-item.bad{color:var(--b)}.ctx-item.bad:hover{background:rgba(189,62,77,.1);color:var(--b)}
+.ctx-sep{height:1px;background:var(--l);margin:5px 6px}
+.ctx-btn{min-width:30px;height:30px;padding:0 8px;border:0;border-radius:9px;background:var(--sr);color:var(--m);font-weight:800;font-size:14px;line-height:1;display:inline-grid;place-items:center;transition:background .15s,color .15s}
+.ctx-btn:hover{background:rgba(var(--ar),.12);color:var(--a)}
+details.acc{
+ margin-top:16px;border-radius:18px;
+ background:color-mix(in srgb,var(--s) 54%,transparent);
+ transition:background .2s;
+}
+details.acc[open]{background:color-mix(in srgb,var(--s) 70%,transparent)}
+details.acc>summary{
+ list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;user-select:none;
+}
+details.acc>summary::-webkit-details-marker{display:none}
+.acc-t{font-size:14px;font-weight:750;letter-spacing:-.015em;color:var(--t)}
+.acc-s{font-size:12px;color:var(--m);margin-top:2px}
+.acc-r{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
+.acc-chev{font-size:18px;color:var(--m);line-height:1;transition:transform .22s var(--e)}
+details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
+.acc-body{padding:4px 20px 22px}
+#v-quote .zblock{background:color-mix(in srgb,var(--s) 52%,transparent);border-radius:20px;padding:22px 24px}
+.flt-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.flt-bar .fd{flex:1;min-width:170px}
+.flt-bar select.fd{flex:0 0 auto;width:auto;min-width:155px}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -800,21 +874,21 @@ body.sbo .mo{opacity:1;pointer-events:auto}
   </div>
   <div class="nt">Administración</div>
   <nav class="nav">
-    <button class="nb on" data-r="dashboard" onclick="route('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6v7H4V4Zm10 0h6v4h-6V4ZM4 15h6v5H4v-5Zm10-3h6v8h-6v-8Z"/></svg>Dashboard</button>
-    <button class="nb" data-r="quote" onclick="route('quote')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg>Cotizador</button>
-    <button class="nb" data-r="production" onclick="route('production')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 15 5-5 4 4 7-7M4 20h16"/></svg>Producción<span class="ct" id="prodCount">0</span></button>
-    <button class="nb" data-r="inventory" onclick="route('inventory')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg>Inventario</button>
-    <button class="nb" data-r="expenses" onclick="route('expenses')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg>Gastos</button>
-    <button class="nb" data-r="clients" onclick="route('clients')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M17 14c2.5.7 4 2.8 4 6"/></svg>Clientes</button>
+    <button class="nb on" data-r="dashboard" title="Dashboard" onclick="route('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6v7H4V4Zm10 0h6v4h-6V4ZM4 15h6v5H4v-5Zm10-3h6v8h-6v-8Z"/></svg><span class="nbl">Dashboard</span></button>
+    <button class="nb" data-r="quote" title="Cotizador" onclick="route('quote')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg><span class="nbl">Cotizador</span></button>
+    <button class="nb" data-r="production" title="Producción" onclick="route('production')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 15 5-5 4 4 7-7M4 20h16"/></svg><span class="nbl">Producción</span><span class="ct" id="prodCount">0</span></button>
+    <button class="nb" data-r="inventory" title="Inventario" onclick="route('inventory')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg><span class="nbl">Inventario</span></button>
+    <button class="nb" data-r="expenses" title="Gastos" onclick="route('expenses')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg><span class="nbl">Gastos</span></button>
+    <button class="nb" data-r="clients" title="Clientes" onclick="route('clients')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M17 14c2.5.7 4 2.8 4 6"/></svg><span class="nbl">Clientes</span></button>
   </nav>
   <div class="nt">Comercial</div>
   <nav class="nav">
-    <button class="nb" data-r="catalog" onclick="route('catalog')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v7H4V5Zm9 0h7v7h-7V5ZM4 14h7v5H4v-5Zm9 0h7v5h-7v-5Z"/></svg>Catálogo<span class="ct" id="catCount">0</span></button>
-    <button class="nb" onclick="openPublic()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ver catálogo público</button>
+    <button class="nb" data-r="catalog" title="Catálogo" onclick="route('catalog')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v7H4V5Zm9 0h7v7h-7V5ZM4 14h7v5H4v-5Zm9 0h7v5h-7v-5Z"/></svg><span class="nbl">Catálogo</span><span class="ct" id="catCount">0</span></button>
+    <button class="nb" title="Ver catálogo público" onclick="openPublic()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="nbl">Ver catálogo público</span></button>
   </nav>
   <div class="nt">Sistema</div>
   <nav class="nav">
-    <button class="nb" data-r="settings" onclick="route('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l2-1.5-2-3.5-2.5 1A8 8 0 0 0 14 5l-.5-2h-3L10 5a8 8 0 0 0-2.5 1.5L5 5.5 3 9l2 1.5v3L3 15l2 3.5 2.5-1A8 8 0 0 0 10 19l.5 2h3l.5-2a8 8 0 0 0 2.5-1.5l2.5 1 2-3.5-2-1.5Z"/></svg>Configuración</button>
+    <button class="nb" data-r="settings" title="Configuración" onclick="route('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l2-1.5-2-3.5-2.5 1A8 8 0 0 0 14 5l-.5-2h-3L10 5a8 8 0 0 0-2.5 1.5L5 5.5 3 9l2 1.5v3L3 15l2 3.5 2.5-1A8 8 0 0 0 10 19l.5 2h3l.5-2a8 8 0 0 0 2.5-1.5l2.5 1 2-3.5-2-1.5Z"/></svg><span class="nbl">Configuración</span></button>
   </nav>
   <div class="sf"><span class="ld"></span><span id="sfText">v1.1 · Datos locales · Auto-guardado</span></div>
   <div class="sb-act-row">
@@ -830,7 +904,7 @@ body.sbo .mo{opacity:1;pointer-events:auto}
     <div class="bc"><span>Nothink AI</span><span>/admin</span><span>/</span><strong id="rLabel">Dashboard</strong></div>
     <div class="mob-title" id="mobTitle">Dashboard</div>
   </div>
-  <div class="ta"><select id="adminCurSel" class="cur-sel" title="Moneda del panel administrativo" onchange="setAdminCurrency(this.value)"></select><button class="ic" id="darkBtn" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button><button class="p2 sm" onclick="openPublic()">Tienda</button><button class="p1 mob-hide" onclick="route('quote')">Crear cotización</button></div>
+  <div class="ta"><select id="adminCurSel" class="cur-sel" title="Moneda del panel administrativo" onchange="setAdminCurrency(this.value)"></select><button class="ic" id="darkBtn" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button><button class="p2 sm" onclick="openPublic()">Ver tienda</button></div>
 </header>
 <header class="tb ptb">
   <div class="pbr-wrap">
@@ -1330,25 +1404,37 @@ body.sbo .mo{opacity:1;pointer-events:auto}
 </section>
 
 <section class="v" id="v-inventory">
-  <div class="ph"><div><div class="ey">Existencias</div><h1>Inventario</h1><p>Estado automático: sano, bajo o crítico.</p></div><button class="p1 sm" onclick="openInv()">+ Nuevo artículo</button></div>
-  <div class="flt">
-    <input id="invSearch" class="fd" placeholder="Buscar artículo o unidad..." oninput="renderInv()">
-    <select id="invFilter" class="fd" onchange="renderInv()">
-      <option value="all">Todos los estados</option>
-      <option value="ok">Sano</option>
-      <option value="wn">Bajo</option>
-      <option value="bd">Crítico</option>
-    </select>
-    <select id="invTechFilter" class="fd" onchange="renderInv()">
-      <option value="all">Todas las máquinas</option>
-      <option value="laser">Grabado láser</option>
-      <option value="vinyl">Stickers y Vinil</option>
-      <option value="3d">Impresión 3D</option>
-      <option value="service">Servicios</option>
-      <option value="general">General</option>
-    </select>
+  <div class="zen-stage zen-wide">
+    <div class="zhead center">
+      <div class="zstep-num">Existencias</div>
+      <h1 class="ztitle">Inventario</h1>
+      <p class="zdesc">Insumos, filamentos y viniles con retazos reciclables conectados directo al cotizador.</p>
+    </div>
+    <div class="kp" style="padding:12px 0 20px;grid-template-columns:repeat(3,1fr)">
+      <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Artículos activos</div><div class="kv mono" id="invKpiTot">0</div><div class="kn">Insumos registrados</div></div>
+      <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Bajo / crítico</div><div class="kv mono" id="invKpiLow" style="color:var(--w)">0</div><div class="kn">Requieren resurtir</div></div>
+      <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Capital en stock</div><div class="kv mono" id="invKpiCap">$0</div><div class="kn">Valor actual en inventario</div></div>
+    </div>
+    <div class="flt-bar">
+      <input id="invSearch" class="fd" placeholder="Buscar artículo, color o material..." oninput="renderInv()">
+      <select id="invFilter" class="fd" onchange="renderInv()">
+        <option value="all">Todos los estados</option>
+        <option value="ok">Sano</option>
+        <option value="wn">Bajo</option>
+        <option value="bd">Crítico</option>
+      </select>
+      <select id="invTechFilter" class="fd" onchange="renderInv()">
+        <option value="all">Todas las máquinas</option>
+        <option value="laser">Grabado láser</option>
+        <option value="vinyl">Stickers y Vinil</option>
+        <option value="3d">Impresión 3D</option>
+        <option value="service">Servicios</option>
+        <option value="general">General</option>
+      </select>
+      <button class="p1 sm" type="button" onclick="openInv()">+ Nuevo artículo</button>
+    </div>
+    <div id="invRows" class="plist"></div>
   </div>
-  <div class="tw"><table><thead><tr><th>Artículo</th><th>Máquina</th><th>Existencia</th><th>Mínimo</th><th>Costo</th><th>Capital</th><th>Estado</th><th></th></tr></thead><tbody id="invRows"></tbody></table></div>
 </section>
 
 <section class="v" id="v-expenses">
@@ -1480,12 +1566,26 @@ body.sbo .mo{opacity:1;pointer-events:auto}
 </section>
 
 <section class="v" id="v-clients">
-  <div class="ph"><div><div class="ey">Relaciones</div><h1>Clientes</h1><p>Directorio, segmentos con beneficios y volumen acumulado.</p></div><div class="ta"><button class="gh sm" onclick="goPodiumSettings()">Beneficios Top 3</button><button class="p2 sm" onclick="openSegments()">Segmentos y beneficios</button><button class="p1 sm" onclick="openClient()">+ Nuevo cliente</button></div></div>
-  <div class="flt">
-    <input id="cliSearch" class="fd" placeholder="Buscar por nombre, teléfono o nota..." oninput="renderClients()">
-    <select id="cliFilter" class="fd" onchange="renderClients()"></select>
+  <div class="zen-stage zen-wide">
+    <div class="zhead center">
+      <div class="zstep-num">Relaciones</div>
+      <h1 class="ztitle">Clientes</h1>
+      <p class="zdesc">Directorio, segmentos con beneficios, compras acumuladas y Pódium Top 3.</p>
+    </div>
+    <div class="kp" style="padding:12px 0 20px;grid-template-columns:repeat(3,1fr)">
+      <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Clientes</div><div class="kv mono" id="cliKpiTot">0</div><div class="kn">Registrados en directorio</div></div>
+      <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Volumen acumulado</div><div class="kv mono" id="cliKpiSpent">$0</div><div class="kn">Compras históricas</div></div>
+      <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Líder actual</div><div class="kv" id="cliKpiTop" style="font-size:19px">—</div><div class="kn">Top 1 en el Pódium</div></div>
+    </div>
+    <div class="flt-bar">
+      <input id="cliSearch" class="fd" placeholder="Buscar por nombre, teléfono o nota..." oninput="renderClients()">
+      <select id="cliFilter" class="fd" onchange="renderClients()"></select>
+      <button class="gh sm" type="button" onclick="openSegments()">Segmentos</button>
+      <button class="gh sm" type="button" onclick="goPodiumSettings()">Beneficios Top</button>
+      <button class="p1 sm" type="button" onclick="openClient()">+ Nuevo cliente</button>
+    </div>
+    <div id="cliRows" class="plist"></div>
   </div>
-  <div class="tw"><table><thead><tr><th>Cliente</th><th>WhatsApp</th><th>Segmento y beneficio</th><th>Total comprado</th><th>Pedidos</th><th></th></tr></thead><tbody id="cliRows"></tbody></table></div>
 </section>
 
 <section class="v" id="v-catalog">
@@ -1684,28 +1784,32 @@ body.sbo .mo{opacity:1;pointer-events:auto}
         </div>
       </div>
 
-      <div style="margin-top:42px">
-        <div class="st" style="margin-bottom:4px">Moneda estándar y divisas</div>
-        <div class="ss" style="margin-bottom:18px">Tu panel administrativo y tu catálogo público manejan su moneda de forma independiente (base interna MXN).</div>
-        <div class="fg" style="gap:20px">
-          <div>
-            <label class="lb">Moneda estándar en tu página (Admin)</label>
-            <div class="pill-grp" id="adminCurPills"></div>
-          </div>
-          <div>
-            <label class="lb">Moneda predeterminada del Catálogo Público (independiente)</label>
-            <div class="pill-grp" id="pubDefCurPills"></div>
-          </div>
-          <div>
-            <label class="lb">Divisas disponibles en el selector (toca para activar / desactivar)</label>
-            <div class="perk-pills" id="enabledCurPills"></div>
-          </div>
-          <div>
-            <label class="lb" style="margin-bottom:8px">Tipos de cambio (¿cuántos MXN equivale 1 unidad?)</label>
-            <div class="fg two" id="fxRatesGrid" style="gap:14px 28px"></div>
+      <details class="acc" style="margin-top:34px">
+        <summary>
+          <div><div class="acc-t">Moneda estándar y divisas</div><div class="acc-s">Panel administrativo y catálogo público independientes (base MXN).</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="fg" style="gap:20px">
+            <div>
+              <label class="lb">Moneda estándar en tu página (Admin)</label>
+              <div class="pill-grp" id="adminCurPills"></div>
+            </div>
+            <div>
+              <label class="lb">Moneda predeterminada del Catálogo Público (independiente)</label>
+              <div class="pill-grp" id="pubDefCurPills"></div>
+            </div>
+            <div>
+              <label class="lb">Divisas disponibles en el selector (toca para activar / desactivar)</label>
+              <div class="perk-pills" id="enabledCurPills"></div>
+            </div>
+            <div>
+              <label class="lb" style="margin-bottom:8px">Tipos de cambio (¿cuántos MXN equivale 1 unidad?)</label>
+              <div class="fg two" id="fxRatesGrid" style="gap:14px 28px"></div>
+            </div>
           </div>
         </div>
-      </div>
+      </details>
     </div>
 
     <!-- NEGOCIO Y PERFIL -->
@@ -1733,42 +1837,54 @@ body.sbo .mo{opacity:1;pointer-events:auto}
         <div><label class="lb">Enlace de tu Catálogo Público (para el QR)</label><input id="sCatalogUrl" class="fd" placeholder="Automático desde tu URL actual" oninput="saveSet()"></div>
       </div>
 
-      <div style="margin-top:34px">
-        <div class="st" style="margin-bottom:4px">Tickets JPEG y PDF profesionales</div>
-        <div class="ss" style="margin-bottom:16px">Incluye tu logotipo, datos de transferencia para anticipo y código QR directo a tu catálogo.</div>
-        <div class="set-row"><span>Mostrar datos de transferencia / CLABE en tickets</span><button class="sw" id="swTicketBank" type="button" onclick="toggleTicketBank()"></button></div>
-        <div class="set-row"><span>Mostrar código QR del catálogo público en tickets</span><button class="sw" id="swTicketQr" type="button" onclick="toggleTicketQr()"></button></div>
-        <div class="fg two" style="gap:18px 28px;margin-top:14px">
-          <div><label class="lb">Banco / Institución</label><input id="sBank" class="fd" placeholder="Ej. BBVA / Nu / Mercado Pago" oninput="saveSet()"></div>
-          <div><label class="lb">Titular de la cuenta</label><input id="sHolder" class="fd" placeholder="Nombre del titular" oninput="saveSet()"></div>
-          <div style="grid-column:1/-1"><label class="lb">CLABE o número de tarjeta para anticipos</label><input id="sClabe" class="fd mono" placeholder="Ej. 0123 4567 8901 2345 67" oninput="saveSet()"></div>
-        </div>
-      </div>
-
-      <div style="margin-top:34px">
-        <div class="st" style="margin-bottom:4px">Seguridad y acceso al panel Admin</div>
-        <div class="ss" style="margin-bottom:16px">Evita que clientes entren a tu panel desde tu catálogo público (?catalogo=1).</div>
-        <div class="set-row"><div><span>Ocultar botón "Admin" al abrir el enlace público (?catalogo=1)</span><div class="ss">Tip: si necesitas entrar tú desde el catálogo, toca 3 veces tu foto de perfil.</div></div><button class="sw" id="swHidePubAdmin" type="button" onclick="toggleHidePubAdmin()"></button></div>
-        <div class="fg two" style="gap:18px 28px;margin-top:16px;align-items:end">
-          <div><label class="lb">PIN de administrador (4 dígitos · vacío = sin PIN)</label><input id="sAdminPin" class="fd mono" type="password" inputmode="numeric" maxlength="4" placeholder="Ej. 1234" oninput="saveAdminPin(this.value)"></div>
-          <div style="display:flex;gap:8px;align-items:center">
-            <button class="p2 sm" id="btnLockNow" type="button" style="display:none" onclick="lockAdminNow()">🔒 Probar bloqueo ahora</button>
+      <details class="acc" style="margin-top:28px">
+        <summary>
+          <div><div class="acc-t">Tickets JPEG y PDF profesionales</div><div class="acc-s">Datos de transferencia (CLABE) para anticipo y código QR del catálogo.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="set-row"><span>Mostrar datos de transferencia / CLABE en tickets</span><button class="sw" id="swTicketBank" type="button" onclick="toggleTicketBank()"></button></div>
+          <div class="set-row"><span>Mostrar código QR del catálogo público en tickets</span><button class="sw" id="swTicketQr" type="button" onclick="toggleTicketQr()"></button></div>
+          <div class="fg two" style="gap:18px 28px;margin-top:14px">
+            <div><label class="lb">Banco / Institución</label><input id="sBank" class="fd" placeholder="Ej. BBVA / Nu / Mercado Pago" oninput="saveSet()"></div>
+            <div><label class="lb">Titular de la cuenta</label><input id="sHolder" class="fd" placeholder="Nombre del titular" oninput="saveSet()"></div>
+            <div style="grid-column:1/-1"><label class="lb">CLABE o número de tarjeta para anticipos</label><input id="sClabe" class="fd mono" placeholder="Ej. 0123 4567 8901 2345 67" oninput="saveSet()"></div>
           </div>
         </div>
-      </div>
+      </details>
 
-      <div id="pwaCfgBox" style="margin-top:34px">
-        <div class="st" style="margin-bottom:4px">Instalar como App (Celular, Tablet y Laptop)</div>
-        <div class="ss" style="margin-bottom:14px">Ábrela en pantalla completa sin barra de navegador y funciona incluso sin internet.</div>
-        <div class="ta" style="margin-bottom:10px">
-          <button class="p1 sm" id="pwaInstallBtn2" type="button" style="display:none" onclick="triggerPwaInstall()">Instalar Nothink AI en este dispositivo</button>
+      <details class="acc">
+        <summary>
+          <div><div class="acc-t">Seguridad y acceso al panel Admin</div><div class="acc-s">PIN de 4 dígitos y ocultar botón Admin en el catálogo público (?catalogo=1).</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="set-row"><div><span>Ocultar botón "Admin" al abrir el enlace público (?catalogo=1)</span><div class="ss">Tip: si necesitas entrar tú desde el catálogo, toca 3 veces tu foto de perfil.</div></div><button class="sw" id="swHidePubAdmin" type="button" onclick="toggleHidePubAdmin()"></button></div>
+          <div class="fg two" style="gap:18px 28px;margin-top:16px;align-items:end">
+            <div><label class="lb">PIN de administrador (4 dígitos · vacío = sin PIN)</label><input id="sAdminPin" class="fd mono" type="password" inputmode="numeric" maxlength="4" placeholder="Ej. 1234" oninput="saveAdminPin(this.value)"></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="p2 sm" id="btnLockNow" type="button" style="display:none" onclick="lockAdminNow()">🔒 Probar bloqueo ahora</button>
+            </div>
+          </div>
         </div>
-        <div class="ss" style="line-height:1.6">
-          • <b>iPhone / iPad (Safari):</b> toca el botón <b>Compartir (↑)</b> → <b>Agregar a pantalla de inicio</b>.<br>
-          • <b>Android (Chrome):</b> toca el menú <b>⋮</b> → <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.<br>
-          • <b>Laptop (Chrome / Edge):</b> haz clic en el ícono de <b>Instalar</b> en la barra de dirección.
+      </details>
+
+      <details class="acc" id="pwaCfgBox">
+        <summary>
+          <div><div class="acc-t">Instalar como App (Celular, Tablet y Laptop)</div><div class="acc-s">Pantalla completa sin barra del navegador y funcionamiento offline.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="ta" style="margin-bottom:10px">
+            <button class="p1 sm" id="pwaInstallBtn2" type="button" style="display:none" onclick="triggerPwaInstall()">Instalar Nothink AI en este dispositivo</button>
+          </div>
+          <div class="ss" style="line-height:1.6">
+            • <b>iPhone / iPad (Safari):</b> toca el botón <b>Compartir (↑)</b> → <b>Agregar a pantalla de inicio</b>.<br>
+            • <b>Android (Chrome):</b> toca el menú <b>⋮</b> → <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.<br>
+            • <b>Laptop (Chrome / Edge):</b> haz clic en el ícono de <b>Instalar</b> en la barra de dirección.
+          </div>
         </div>
-      </div>
+      </details>
     </div>
 
     <!-- APARIENCIA COMPLETA (Temas, Fondos, Partículas, Festividades y Catálogo público) -->
@@ -1791,98 +1907,116 @@ body.sbo .mo{opacity:1;pointer-events:auto}
         <div class="og" id="bgOpts"></div>
       </div>
 
-      <div class="ap-sec">
-        <div class="set-row" style="padding:0 0 8px">
-          <div><div class="st">Partículas animadas</div><div class="ss">Personaliza estilo, movimiento, cantidad, tamaño, velocidad, opacidad, desenfoque y color.</div></div>
-          <button class="sw" id="swPar" onclick="togglePar()"></button>
+      <details class="acc">
+        <summary>
+          <div><div class="acc-t">Partículas animadas</div><div class="acc-s">Estilo, movimiento, cantidad, tamaño, velocidad, opacidad, blur y color.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="set-row" style="padding:0 0 10px">
+            <span>Activar partículas animadas en pantalla</span>
+            <button class="sw" id="swPar" onclick="togglePar()"></button>
+          </div>
+          <div class="par-studio" id="parStudio">
+            <div class="fg two" style="gap:18px 28px">
+              <div>
+                <label class="lb">Estilo de partícula</label>
+                <select id="parStyle" class="fd" onchange="saveParCfg()">
+                  <option value="auto">Automático (festividad o destellos)</option>
+                  <option value="dots">Puntos luminosos / Bokeh</option>
+                  <option value="stars">Estrellas y destellos (✦ ★ ✧)</option>
+                  <option value="bubbles">Burbujas suaves (○)</option>
+                  <option value="snow">Copos de nieve (❄ ❅)</option>
+                  <option value="hearts">Corazones (♥ ❥)</option>
+                  <option value="petals">Pétalos y flores (✿ ❀)</option>
+                  <option value="custom">Símbolos personalizados</option>
+                </select>
+              </div>
+              <div>
+                <label class="lb">Movimiento / dirección</label>
+                <select id="parDir" class="fd" onchange="saveParCfg()">
+                  <option value="down">Caída suave (arriba → abajo)</option>
+                  <option value="up">Flotar hacia arriba (abajo → arriba)</option>
+                  <option value="float">Deriva zen (flotando en pantalla)</option>
+                </select>
+              </div>
+              <div id="parCustomWrap" style="display:none;grid-column:1/-1">
+                <label class="lb">Tus símbolos o emojis (separados por coma)</label>
+                <input id="parChars" class="fd" placeholder="Ej. ✦, ★, •, ✨" oninput="saveParCfg()">
+              </div>
+              <div>
+                <label class="lb">Color de las partículas</label>
+                <select id="parColorMode" class="fd" onchange="saveParCfg()">
+                  <option value="accent">Color principal del tema</option>
+                  <option value="dual">Mezcla (principal + secundario)</option>
+                  <option value="rainbow">Multicolor suave</option>
+                  <option value="custom">Color personalizado</option>
+                </select>
+              </div>
+              <div id="parColorWrap" style="display:none">
+                <label class="lb">Elegir color</label>
+                <div class="clr-row"><input id="parColor" type="color" value="#77c8ba" oninput="saveParCfg()"><span class="mono" id="parColorLbl" style="font-size:12px;color:var(--m)">#77c8ba</span></div>
+              </div>
+            </div>
+            <div class="fg two" style="gap:16px 28px">
+              <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Cantidad</label><span id="parCountVal">20</span></div><input id="parCount" class="rng" type="range" min="4" max="60" value="20" oninput="saveParCfg()"></div>
+              <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Tamaño</label><span id="parSizeVal">16 px</span></div><input id="parSize" class="rng" type="range" min="6" max="36" value="16" oninput="saveParCfg()"></div>
+              <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Velocidad</label><span id="parSpeedVal">Media</span></div><input id="parSpeed" class="rng" type="range" min="1" max="10" value="5" oninput="saveParCfg()"></div>
+              <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Opacidad</label><span id="parOpVal">22%</span></div><input id="parOp" class="rng" type="range" min="5" max="75" value="22" oninput="saveParCfg()"></div>
+              <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Desenfoque (Blur bokeh)</label><span id="parBlurVal">0 px</span></div><input id="parBlur" class="rng" type="range" min="0" max="8" step="0.5" value="0" oninput="saveParCfg()"></div>
+              <div style="display:flex;align-items:flex-end"><button class="gh sm" type="button" onclick="resetParCfg()">Restaurar partículas</button></div>
+            </div>
+          </div>
         </div>
-        <div class="par-studio" id="parStudio">
-          <div class="fg two" style="gap:18px 28px">
+      </details>
+
+      <details class="acc">
+        <summary>
+          <div><div class="acc-t">Festividades de México</div><div class="acc-s">Adapta automáticamente tu app a la fecha actual o elige una festividad manual.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="set-row">
+            <div><b style="font-size:13.5px">Adaptar a festividades actuales de México</b><div class="ss" id="mxFestInfo">Detectando fecha actual...</div></div>
+            <button class="sw" id="swAutoMx" onclick="toggleAutoMx()"></button>
+          </div>
+          <div style="margin-top:14px;max-width:360px"><label class="lb">Festividad manual</label><select id="festSel" class="fd" onchange="setFest(this.value)"></select></div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <div><div class="acc-t">Escaparate y frases del Catálogo Público</div><div class="acc-s">Banner promocional, frases animadas, anticipos y visibilidad del Pódium.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="set-row"><span>Mostrar anticipos en catálogo público</span><button class="sw" id="swDep" onclick="toggleDep()"></button></div>
+          <div class="set-row"><div><span>Descuentos por mayoreo / menudeo</span><div class="ss" id="bulkSummaryLbl">Menudeo y Mayoreo activos</div></div><button class="gh sm" style="color:var(--a)" type="button" onclick="setTab('rates')">Configurar en Tarifas →</button></div>
+          <div class="set-row"><span>Mostrar Pódium Top 3 en catálogo público</span><button class="sw" id="swPod" onclick="togglePod()"></button></div>
+          <div style="margin-top:16px"><label class="lb">Banner promocional en catálogo público (déjalo vacío para ocultar)</label><input id="pubPromoInput" class="fd" placeholder="Ej. ✨ 10% en pedidos de 10+ piezas · Envío local disponible" oninput="savePubPromo()"></div>
+          <div class="fg two" style="gap:20px 28px;margin-top:20px">
             <div>
-              <label class="lb">Estilo de partícula</label>
-              <select id="parStyle" class="fd" onchange="saveParCfg()">
-                <option value="auto">Automático (festividad o destellos)</option>
-                <option value="dots">Puntos luminosos / Bokeh</option>
-                <option value="stars">Estrellas y destellos (✦ ★ ✧)</option>
-                <option value="bubbles">Burbujas suaves (○)</option>
-                <option value="snow">Copos de nieve (❄ ❅)</option>
-                <option value="hearts">Corazones (♥ ❥)</option>
-                <option value="petals">Pétalos y flores (✿ ❀)</option>
-                <option value="custom">Símbolos personalizados</option>
+              <label class="lb">Frases animadas del título principal</label>
+              <select id="pubPhraseMode" class="fd" onchange="savePubPhrasesCfg()">
+                <option value="auto">Automáticas según festividad / temporada</option>
+                <option value="mix">Mezclar festividad + mis frases personales</option>
+                <option value="custom">Solo mis frases personales</option>
               </select>
             </div>
             <div>
-              <label class="lb">Movimiento / dirección</label>
-              <select id="parDir" class="fd" onchange="saveParCfg()">
-                <option value="down">Caída suave (arriba → abajo)</option>
-                <option value="up">Flotar hacia arriba (abajo → arriba)</option>
-                <option value="float">Deriva zen (flotando en pantalla)</option>
-              </select>
+              <label class="lb">Tus frases personales (una por línea)</label>
+              <textarea id="pubPhrasesInput" class="fd" style="min-height:74px" placeholder="Piezas hechas a tu medida&#10;Tu idea, fabricada con precisión&#10;Detalles únicos para cada momento" oninput="savePubPhrasesCfg()"></textarea>
             </div>
-            <div id="parCustomWrap" style="display:none;grid-column:1/-1">
-              <label class="lb">Tus símbolos o emojis (separados por coma)</label>
-              <input id="parChars" class="fd" placeholder="Ej. ✦, ★, •, ✨" oninput="saveParCfg()">
-            </div>
-            <div>
-              <label class="lb">Color de las partículas</label>
-              <select id="parColorMode" class="fd" onchange="saveParCfg()">
-                <option value="accent">Color principal del tema</option>
-                <option value="dual">Mezcla (principal + secundario)</option>
-                <option value="rainbow">Multicolor suave</option>
-                <option value="custom">Color personalizado</option>
-              </select>
-            </div>
-            <div id="parColorWrap" style="display:none">
-              <label class="lb">Elegir color</label>
-              <div class="clr-row"><input id="parColor" type="color" value="#77c8ba" oninput="saveParCfg()"><span class="mono" id="parColorLbl" style="font-size:12px;color:var(--m)">#77c8ba</span></div>
-            </div>
-          </div>
-
-          <div class="fg two" style="gap:16px 28px">
-            <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Cantidad</label><span id="parCountVal">20</span></div><input id="parCount" class="rng" type="range" min="4" max="60" value="20" oninput="saveParCfg()"></div>
-            <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Tamaño</label><span id="parSizeVal">16 px</span></div><input id="parSize" class="rng" type="range" min="6" max="36" value="16" oninput="saveParCfg()"></div>
-            <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Velocidad</label><span id="parSpeedVal">Media</span></div><input id="parSpeed" class="rng" type="range" min="1" max="10" value="5" oninput="saveParCfg()"></div>
-            <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Opacidad</label><span id="parOpVal">22%</span></div><input id="parOp" class="rng" type="range" min="5" max="75" value="22" oninput="saveParCfg()"></div>
-            <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Desenfoque (Blur bokeh)</label><span id="parBlurVal">0 px</span></div><input id="parBlur" class="rng" type="range" min="0" max="8" step="0.5" value="0" oninput="saveParCfg()"></div>
-            <div style="display:flex;align-items:flex-end"><button class="gh sm" type="button" onclick="resetParCfg()">Restaurar partículas</button></div>
           </div>
         </div>
-      </div>
+      </details>
 
-      <div class="ap-sec">
-        <div class="st" style="margin-bottom:4px">Festividades de México</div>
-        <div class="ss" style="margin-bottom:14px">Adapta automáticamente tu app a la fecha actual o elige una festividad manual.</div>
-        <div class="set-row">
-          <div><b style="font-size:13.5px">Adaptar a festividades actuales de México</b><div class="ss" id="mxFestInfo">Detectando fecha actual...</div></div>
-          <button class="sw" id="swAutoMx" onclick="toggleAutoMx()"></button>
-        </div>
-        <div style="margin-top:14px;max-width:360px"><label class="lb">Festividad manual</label><select id="festSel" class="fd" onchange="setFest(this.value)"></select></div>
-      </div>
-
-      <div class="ap-sec">
-        <div class="st" style="margin-bottom:4px">Escaparate del Catálogo público</div>
-        <div class="ss" style="margin-bottom:14px">Controla qué elementos ven tus clientes cuando abren tu enlace público.</div>
-        <div class="set-row"><span>Mostrar anticipos en catálogo público</span><button class="sw" id="swDep" onclick="toggleDep()"></button></div>
-        <div class="set-row"><div><span>Descuentos por mayoreo / menudeo</span><div class="ss" id="bulkSummaryLbl">Menudeo y Mayoreo activos</div></div><button class="gh sm" style="color:var(--a)" type="button" onclick="setTab('rates')">Configurar en Tarifas →</button></div>
-        <div class="set-row"><span>Mostrar Pódium Top 3 en catálogo público</span><button class="sw" id="swPod" onclick="togglePod()"></button></div>
-        <div style="margin-top:16px"><label class="lb">Banner promocional en catálogo público (déjalo vacío para ocultar)</label><input id="pubPromoInput" class="fd" placeholder="Ej. ✨ 10% en pedidos de 10+ piezas · Envío local disponible" oninput="savePubPromo()"></div>
-        <div class="fg two" style="gap:20px 28px;margin-top:20px">
-          <div>
-            <label class="lb">Frases animadas del título principal</label>
-            <select id="pubPhraseMode" class="fd" onchange="savePubPhrasesCfg()">
-              <option value="auto">Automáticas según festividad / temporada</option>
-              <option value="mix">Mezclar festividad + mis frases personales</option>
-              <option value="custom">Solo mis frases personales</option>
-            </select>
-          </div>
-          <div>
-            <label class="lb">Tus frases personales (una por línea)</label>
-            <textarea id="pubPhrasesInput" class="fd" style="min-height:74px" placeholder="Piezas hechas a tu medida&#10;Tu idea, fabricada con precisión&#10;Detalles únicos para cada momento" oninput="savePubPhrasesCfg()"></textarea>
-          </div>
-        </div>
-        <div id="podConfigSec" style="margin-top:26px;padding-top:22px">
-          <div class="st" style="margin-bottom:4px">Pódium Top Clientes y beneficios</div>
-          <div class="ss" style="margin-bottom:14px">Elige qué beneficios disfrutan tus clientes en el Top 3 y el monto mínimo para que un pedido cuente.</div>
+      <details class="acc" id="accPodium">
+        <summary>
+          <div><div class="acc-t">Pódium Top Clientes y beneficios</div><div class="acc-s">Elige qué beneficios disfrutan en el Top 3 y el pedido mínimo para entrar.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body" id="podConfigSec">
           <div class="fg two" style="gap:20px 28px">
             <div><label class="lb">Temporada del Pódium</label><input id="podSeason" class="fd" placeholder="Ej. Temporada Invierno" oninput="savePodiumCfg()"></div>
             <div><label class="lb">Pedido mínimo para contar en el Top ($ MXN)</label><input id="podMinOrder" class="fd" type="number" min="0" step="10" value="200" oninput="savePodiumCfg()"></div>
@@ -1896,7 +2030,7 @@ body.sbo .mo{opacity:1;pointer-events:auto}
             <textarea id="podBenefit" class="fd" style="min-height:62px" placeholder="Ej. Válido en todos tus pedidos de esta temporada al mencionarlo por WhatsApp." oninput="savePodiumCfg()"></textarea>
           </div>
         </div>
-      </div>
+      </details>
     </div>
 
     <!-- RESPALDO LOCAL -->
@@ -2652,11 +2786,12 @@ body.sbo .mo{opacity:1;pointer-events:auto}
   </div>
 </div>
 
+<div class="ctx-menu" id="ctxMenu" role="menu"></div>
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v3.9";
+var KEY="nothink_ai_v4",APP_VERSION="v4.0";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -3073,6 +3208,75 @@ function updateFxRate(code,val){
  save();refreshActiveCurrencyViews();
 }
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* MENÚ CONTEXTUAL FLOTANTE "···" v4.0 */
+var ctxActions=[];
+function openCtxMenu(ev,items){
+ if(ev){ev.preventDefault();ev.stopPropagation()}
+ var m=$("ctxMenu");if(!m)return;
+ ctxActions=items||[];
+ m.innerHTML=ctxActions.map(function(it,idx){
+  if(it.sep)return '<div class="ctx-sep"></div>';
+  return '<button class="ctx-item'+(it.bad?' bad':'')+'" type="button" onclick="runCtxItem('+idx+')">'+esc(it.lbl)+'</button>';
+ }).join("");
+ m.classList.add("on");
+ var rect=ev&&ev.currentTarget?ev.currentTarget.getBoundingClientRect():{right:window.innerWidth-16,bottom:120,top:120};
+ var mw=m.offsetWidth||200,mh=m.offsetHeight||180;
+ var left=Math.max(10,Math.min(window.innerWidth-mw-10,rect.right-mw));
+ var top=(rect.bottom+mh+14<window.innerHeight)?(rect.bottom+6):Math.max(10,rect.top-mh-6);
+ m.style.left=left+"px";m.style.top=top+"px";
+}
+function runCtxItem(idx){
+ var it=ctxActions[idx];closeCtxMenu();
+ if(it&&typeof it.fn==="function")it.fn();
+}
+function closeCtxMenu(){var m=$("ctxMenu");if(m)m.classList.remove("on");ctxActions=[]}
+document.addEventListener("click",function(e){
+ var m=$("ctxMenu");
+ if(m&&m.classList.contains("on")&&!m.contains(e.target))closeCtxMenu();
+});
+function openQuoteMenu(ev,id){
+ var q=(db.quotes||[]).filter(function(x){return x.id===id})[0];if(!q)return;
+ var items=[
+  {lbl:"Cargar en Cotizador",fn:function(){loadQuote(id)}},
+  {lbl:"Descargar Ticket JPEG",fn:function(){downloadSavedJpeg(id)}},
+  {lbl:"Descargar Nota PDF",fn:function(){printSavedQuote(id)}},
+  {lbl:"Enviar por WhatsApp",fn:function(){waSavedQuote(id)}},
+  {sep:true},
+  {lbl:"Eliminar del historial",bad:true,fn:function(){delQuote(id)}}
+ ];
+ openCtxMenu(ev,items);
+}
+function openJobMenu(ev,id){
+ var j=(db.jobs||[]).filter(function(x){return x.id===id})[0];if(!j)return;
+ var stIdx=stages.map(function(s){return s.k}).indexOf(j.stage);
+ var items=[
+  {lbl:"Editar pedido y checklist",fn:function(){openJob(id)}},
+  {lbl:"Avisar por WhatsApp",fn:function(){waJob(id)}}
+ ];
+ if((+j.balance||0)>0)items.push({lbl:"Registrar abono ("+mx(j.balance)+")",fn:function(){openPayModal(id)}});
+ items.push({sep:true});
+ items.push({lbl:"Imprimir Orden PDF",fn:function(){printJobOrder(id)}});
+ items.push({lbl:"Etiqueta QR de paquete",fn:function(){openLabelModal(id)}});
+ if(stIdx>0)items.push({lbl:"← Regresar etapa anterior",fn:function(){moveJob(id,-1)}});
+ items.push({sep:true});
+ items.push({lbl:"Eliminar pedido",bad:true,fn:function(){delJob(id)}});
+ openCtxMenu(ev,items);
+}
+function openInvMenu(ev,id){
+ openCtxMenu(ev,[
+  {lbl:"Editar artículo",fn:function(){openInv(id)}},
+  {sep:true},
+  {lbl:"Eliminar del inventario",bad:true,fn:function(){delInv(id)}}
+ ]);
+}
+function openCliMenu(ev,id){
+ openCtxMenu(ev,[
+  {lbl:"Editar cliente",fn:function(){openClient(id)}},
+  {lbl:"Enviar WhatsApp",fn:function(){waClient(id)}},
+  {sep:true},
+  {lbl:"Eliminar cliente",bad:true,fn:function(){delClient(id)}}
+ ]);
+}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1900)}
 function sidebar(o){
  cancelSidebarClose();
@@ -4501,12 +4705,8 @@ function renderQuotes(){
   '<td data-lbl="Total" class="mono"><b>'+mx(q.total)+'</b>'+(q.profit!=null?'<div style="color:var(--g);font-size:10px">Utilidad '+mx(q.profit)+'</div>':'')+'</td>'+
   '<td data-lbl="Estado"><span class="bg '+(isOk?"ok":"wn")+'">'+esc(q.status||"Confirmada")+'</span></td>'+
   '<td style="text-align:right;white-space:nowrap">'+
-  '<button class="p2 sm" onclick="loadQuote(\''+q.id+'\')">Cargar</button> '+
-  (!isOk?'<button class="p1 sm" onclick="confirmSavedQuote(\''+q.id+'\')">Confirmar</button> ':'')+
-  '<button class="gh sm" onclick="downloadSavedJpeg(\''+q.id+'\')">JPEG</button>'+
-  '<button class="gh sm" onclick="printSavedQuote(\''+q.id+'\')">PDF</button>'+
-  '<button class="gh sm" onclick="waSavedQuote(\''+q.id+'\')">WhatsApp</button>'+
-  '<button class="gh sm" style="color:var(--b)" onclick="delQuote(\''+q.id+'\')">×</button></td></tr>';
+  (!isOk?'<button class="p1 sm" onclick="confirmSavedQuote(\''+q.id+'\')">Confirmar</button> ':'<button class="p2 sm" onclick="loadQuote(\''+q.id+'\')">Cargar</button> ')+
+  '<button class="ctx-btn" type="button" title="Más acciones" onclick="openQuoteMenu(event,\''+q.id+'\')">···</button></td></tr>';
  }).join(""):'<tr><td colspan="7"><div class="emp">Aún no hay cotizaciones guardadas.</div></td></tr>';
 }
 function loadQuote(id){
@@ -5507,12 +5707,8 @@ function renderBoard(){
    '<div class="jtags"><span class="tag">'+esc(techName(j.tech))+'</span>'+
    (j.prio==="urgent"?'<span class="tag urg">Urgente</span>':'')+dueBadge(j.due,j.stage)+jobPayBadge(j)+'</div>'+
    '<div class="jf"><span style="color:var(--m)">'+(+j.hours||0)+' h</span><span style="display:flex;align-items:center;gap:2px">'+
-   '<button class="gh sm" style="padding:0 5px;color:#1fa855" title="Avisar por WhatsApp" onclick="waJob(\''+j.id+'\')">WA</button>'+
-   '<button class="gh sm" style="padding:0 5px" title="Imprimir orden de trabajo" onclick="printJobOrder(\''+j.id+'\')">PDF</button>'+
-   '<button class="gh sm" style="padding:0 5px" title="Etiqueta de entrega / agradecimiento con QR" onclick="openLabelModal(\''+j.id+'\')">Etiqueta</button>'+
-   (i>0?'<button class="gh sm" style="padding:0 5px" onclick="moveJob(\''+j.id+'\',-1)">◀</button>':'')+
-   (i<3?'<button class="gh sm" style="padding:0 5px" onclick="moveJob(\''+j.id+'\',1)">▶</button>':'<button class="p2 sm" style="min-height:24px;padding:0 8px;font-size:10px;color:var(--g)" onclick="deliverJob(\''+j.id+'\')">Entregar ✓</button>')+
-   '<button class="gh sm" style="padding:0 5px;color:var(--b)" onclick="delJob(\''+j.id+'\')">×</button></span></div></div>';
+   (i<3?'<button class="p2 sm" style="min-height:26px;padding:0 9px;font-size:10.5px" onclick="moveJob(\''+j.id+'\',1)">Avanzar →</button>':'<button class="p1 sm" style="min-height:26px;padding:0 10px;font-size:10.5px" onclick="deliverJob(\''+j.id+'\')">Entregar ✓</button>')+
+   '<button class="ctx-btn" style="height:26px;min-width:26px" type="button" title="Más opciones" onclick="openJobMenu(event,\''+j.id+'\')">···</button></span></div></div>';
   }).join(""):'<div style="color:var(--f);font-size:11px;padding:10px 4px">Sin pedidos</div>')+'</div>';
  }).join("");
 
@@ -6027,7 +6223,13 @@ function renderInv(){
  var q=($("invSearch")?$("invSearch").value:"").toLowerCase().trim();
  var fl=$("invFilter")?$("invFilter").value:"all";
  var tf=$("invTechFilter")?$("invTechFilter").value:"all";
- var list=db.inv.filter(function(i){
+ var all=db.inv||[];
+ var lowN=all.filter(function(i){return i.stock<i.min}).length;
+ var capSum=all.reduce(function(a,i){return a+(+i.stock||0)*(+i.cost||0)},0);
+ if($("invKpiTot"))$("invKpiTot").textContent=all.length;
+ if($("invKpiLow"))$("invKpiLow").textContent=lowN;
+ if($("invKpiCap"))$("invKpiCap").textContent=mx(capSum);
+ var list=all.filter(function(i){
   var s=invState(i);
   if(fl!=="all"&&s.c!==fl)return false;
   if(tf!=="all"&&(i.tech||"general")!==tf)return false;
@@ -6037,27 +6239,20 @@ function renderInv(){
  $("invRows").innerHTML=list.length?list.map(function(i){
   var s=invState(i);
   var step=i.matType==="filament"?50:(i.matType==="vinyl"?10:1);
-  var costStr=i.matType==="filament"?("$"+Number(i.cost).toFixed(3)+"/g ("+mx(i.pricePerKg||Math.round(i.cost*1000))+"/kg)"):(i.matType==="vinyl"?("$"+Number(i.cost).toFixed(2)+"/cm ("+mx(i.pricePerM||Math.round(i.cost*100))+"/m)"):(i.cost<10?"$"+Number(i.cost).toFixed(2):mx(i.cost)));
-  var stockDisp=i.matType==="filament"?(i.stock+' g <span style="color:var(--m);font-size:10.5px">('+(i.stock/1000).toFixed(2)+' kg)</span>'):(i.matType==="vinyl"?(i.stock+' cm <span style="color:var(--m);font-size:10.5px">('+(i.stock/100).toFixed(2)+' m)</span>'):(i.stock+' '+esc(i.unit)));
-  var subParts=[];
-  if(i.colorHex)subParts.push('<span class="swatch-dot" style="background:'+esc(i.colorHex)+'"></span>');
-  if(i.matType==="filament"){
-   if(i.filMat)subParts.push(esc(i.filMat));
-   if(i.color)subParts.push(esc(i.color));
-   if(i.spoolType)subParts.push(i.spoolType==="1000"?"1 kg":(i.spoolType==="500"?"½ kg":(i.spoolType==="250"?"¼ kg":"Parcial")));
-  }else if(i.matType==="vinyl"){
-   if(i.color)subParts.push(esc(i.color));
-   if(i.vinWidth)subParts.push(i.vinWidth+" cm ancho");
-   if(Array.isArray(i.scraps)&&i.scraps.length)subParts.push('<span style="color:var(--a);font-weight:700">♻️ '+i.scraps.length+' retazo'+(i.scraps.length>1?'s':'')+'</span>');
-  }
-  return '<tr><td><div class="sn"><div class="sth"'+(i.colorHex?' style="background:'+esc(i.colorHex)+';color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)"':'')+'>'+esc(i.name.slice(0,1))+'</div><div><b>'+esc(i.name)+'</b>'+(subParts.length?'<div class="inv-sub">'+subParts.join(" · ")+'</div>':'')+'</div></div></td>'+
-  '<td data-lbl="Máquina"><span class="tag">'+techName(i.tech||"general")+'</span></td>'+
-  '<td data-lbl="Existencia"><span><button class="gh sm" onclick="adj(\''+i.id+'\',-'+step+')">−</button> <b class="mono">'+stockDisp+'</b> <button class="gh sm" onclick="adj(\''+i.id+'\','+step+')">+</button></span></td>'+
-  '<td data-lbl="Mínimo">'+i.min+' '+esc(i.unit)+'</td><td data-lbl="Costo" class="mono" style="font-size:11.5px">'+costStr+'</td><td data-lbl="Capital" class="mono">'+mx(i.stock*i.cost)+'</td>'+
-  '<td data-lbl="Estado"><span class="bg '+s.c+'">'+s.t+'</span></td>'+
-  '<td style="text-align:right;white-space:nowrap"><button class="p2 sm" onclick="openInv(\''+i.id+'\')">Editar</button> '+
-  '<button class="gh sm" style="color:var(--b)" onclick="delInv(\''+i.id+'\')">Eliminar</button></td></tr>';
- }).join(""):'<tr><td colspan="8"><div class="emp">'+(db.inv.length?"No hay artículos que coincidan con la búsqueda.":"Sin artículos todavía.")+'</div></td></tr>';
+  var costStr=i.matType==="filament"?("$"+Number(i.cost).toFixed(3)+"/g · "+mx(i.pricePerKg||Math.round(i.cost*1000))+"/kg"):(i.matType==="vinyl"?("$"+Number(i.cost).toFixed(2)+"/cm · "+mx(i.pricePerM||Math.round(i.cost*100))+"/m"):(i.cost<10?"$"+Number(i.cost).toFixed(2):mx(i.cost))+"/"+i.unit);
+  var stockDisp=i.matType==="filament"?(i.stock+' g ('+(i.stock/1000).toFixed(2)+' kg)'):(i.matType==="vinyl"?(i.stock+' cm ('+(i.stock/100).toFixed(2)+' m)'):(i.stock+' '+esc(i.unit)));
+  var subParts=[techName(i.tech||"general"),costStr,"Capital "+mx(i.stock*i.cost)];
+  if(i.matType==="filament"&&i.filMat)subParts.unshift(esc(i.filMat)+(i.color?" "+esc(i.color):""));
+  if(i.matType==="vinyl"&&Array.isArray(i.scraps)&&i.scraps.length)subParts.push('<span style="color:var(--a);font-weight:700">♻️ '+i.scraps.length+' retazo'+(i.scraps.length>1?'s':'')+'</span>');
+  var dotStyle=i.colorHex?('background:'+esc(i.colorHex)+';box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 15%,transparent)'):(s.c==="bd"?'background:var(--b)':(s.c==="wn"?'background:var(--w)':'background:var(--a)'));
+  return '<div class="prow" style="cursor:pointer" onclick="openInv(\''+i.id+'\')">'+
+  '<div class="prow-l"><span class="prow-mark"><i class="prow-dot" style="'+dotStyle+'"></i></span>'+
+  '<div class="prow-info"><div class="prow-name">'+esc(i.name)+' <span class="bg '+s.c+'" style="margin-left:6px">'+s.t+'</span></div>'+
+  '<div class="prow-sub">'+subParts.join(" · ")+'</div></div></div>'+
+  '<div class="prow-r" onclick="event.stopPropagation()">'+
+  '<span style="display:inline-flex;align-items:center;gap:6px"><button class="gh sm" type="button" onclick="adj(\''+i.id+'\',-'+step+')">−</button><b class="mono" style="font-size:12.5px">'+stockDisp+'</b><button class="gh sm" type="button" onclick="adj(\''+i.id+'\','+step+')">+</button></span>'+
+  '<button class="ctx-btn" type="button" title="Más acciones" onclick="openInvMenu(event,\''+i.id+'\')">···</button></div></div>';
+ }).join(""):'<div class="emp" style="background:none">'+(all.length?"No hay artículos que coincidan con la búsqueda.":"Sin artículos todavía.")+'</div>';
 }
 function openInv(id){
  editInv=id||null;
@@ -6216,23 +6411,31 @@ function delSegment(idx){
 }
 function renderClients(){
  fillSegmentsUI();
+ var all=db.clients||[];
+ var totSp=all.reduce(function(a,c){return a+(+c.spent||0)},0);
+ var top1=podiumQualifiedClients()[0];
+ if($("cliKpiTot"))$("cliKpiTot").textContent=all.length;
+ if($("cliKpiSpent"))$("cliKpiSpent").textContent=mx(totSp);
+ if($("cliKpiTop"))$("cliKpiTop").textContent=top1?top1.name:"—";
  var q=($("cliSearch")?$("cliSearch").value:"").toLowerCase().trim();
  var fl=$("cliFilter")?$("cliFilter").value:"all";
- var list=db.clients.filter(function(c){
+ var list=all.filter(function(c){
   if(fl!=="all"&&c.tier!==fl)return false;
   if(q&&(c.name+" "+(c.phone||"")+" "+(c.notes||"")+" "+(c.tier||"")).toLowerCase().indexOf(q)<0)return false;
   return true;
  });
  $("cliRows").innerHTML=list.length?list.map(function(c){
   var ben=segmentBenefit(c.tier);
-  return '<tr><td><div class="sn"><div class="av">'+esc(c.name.slice(0,1))+'</div><div><b>'+esc(c.name)+'</b>'+(c.notes?'<div style="color:var(--m);font-size:10px;margin-top:2px">'+esc(c.notes)+'</div>':'')+'</div></div></td>'+
-  '<td data-lbl="WhatsApp" class="mono">'+esc(c.phone||"—")+'</td>'+
-  '<td data-lbl="Segmento"><div><span class="bg ac">'+esc(c.tier)+'</span>'+(ben?'<div style="color:var(--m);font-size:10px;margin-top:4px">'+esc(ben)+'</div>':'')+'</div></td>'+
-  '<td data-lbl="Total comprado" class="mono">'+mx(c.spent)+'</td><td data-lbl="Pedidos">'+c.orders+'</td>'+
-  '<td style="text-align:right;white-space:nowrap"><button class="p2 sm" onclick="openClient(\''+c.id+'\')">Editar</button> '+
-  '<button class="gh sm" onclick="waClient(\''+c.id+'\')">WhatsApp</button>'+
-  '<button class="gh sm" style="color:var(--b)" onclick="delClient(\''+c.id+'\')">Eliminar</button></td></tr>';
- }).join(""):'<tr><td colspan="6"><div class="emp">'+(db.clients.length?"No hay clientes que coincidan con el filtro.":"Sin clientes todavía.")+'</div></td></tr>';
+  var sub=[c.phone?c.phone:"Sin teléfono",ben?ben:"",c.notes?c.notes:""].filter(Boolean).join(" · ");
+  return '<div class="prow" style="cursor:pointer" onclick="openClient(\''+c.id+'\')">'+
+  '<div class="prow-l"><div class="av" style="flex-shrink:0">'+esc(c.name.slice(0,1))+'</div>'+
+  '<div class="prow-info"><div class="prow-name">'+esc(c.name)+' <span class="bg ac" style="margin-left:6px">'+esc(c.tier)+'</span></div>'+
+  '<div class="prow-sub">'+esc(sub||"Sin notas adicionales")+'</div></div></div>'+
+  '<div class="prow-r" onclick="event.stopPropagation()">'+
+  '<span class="prow-meta">'+c.orders+' ped.</span><span class="prow-price">'+mx(c.spent)+'</span>'+
+  '<div class="prow-act"><button class="gh sm" type="button" style="color:#1fa855" onclick="waClient(\''+c.id+'\')">WA</button>'+
+  '<button class="ctx-btn" type="button" title="Más acciones" onclick="openCliMenu(event,\''+c.id+'\')">···</button></div></div></div>';
+ }).join(""):'<div class="emp" style="background:none">'+(all.length?"No hay clientes que coincidan con el filtro.":"Sin clientes todavía.")+'</div>';
 }
 var clientFromQuote=false;
 function openClient(id,fromQuote){
@@ -6812,6 +7015,7 @@ var PODIUM_PERK_OPTIONS=["10% de descuento","15% de descuento","Envío local gra
 function goPodiumSettings(){
  route("settings");
  setTab("theme");
+ if($("accPodium"))$("accPodium").open=true;
  setTimeout(function(){var el=$("podConfigSec");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},120);
 }
 function renderPodiumPerksPicker(){
@@ -7842,7 +8046,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closePinModal();return}
  }
  if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();requestClosePublic();return}
- if(e.key==="Escape"){closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
 </script>

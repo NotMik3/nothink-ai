@@ -280,3 +280,14 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Nueva pestaña **Combos** en *Catálogo* para armar paquetes con varios productos, cálculo automático de **precio regular vs. precio combo** y ahorro visible (`Ahorras $... (−XX%)`), publicados en su propia sección del Catálogo Público con botones **+ Pedido** y **Pedir**.
   - **Etiquetas imprimibles de entrega / agradecimiento con QR**:
     - Botón **Etiqueta** en cada pedido de Producción (Tablero, Entregados y Drawer) con 2 formatos listos para imprimir o guardar PDF: **Tarjeta de agradecimiento (10×15 cm)** y **Etiqueta adhesiva compacta (10×7 cm)** con tu logo, nombre del cliente, folio, mensaje editable, estado de pago y **código QR** a tu catálogo.
+
+## v4.0 — Rediseño de Claridad y Flujo Total (Sin perder ninguna función)
+- **Archivo de respaldo:** `versiones/v4.0-claridad-y-flujo-total.html`
+- **Cambios:**
+  - **Barra lateral inteligente (Rail fijo en laptop)**: siempre visible como columna delgada de íconos (`68px`) para nunca desorientarte, y se expande suavemente con nombres y contadores al pasar el cursor (en celular sigue usando el dock inferior limpio).
+  - **Menú contextual flotante `···` (adiós botones amontonados)**:
+    - Las tarjetas de **Producción (Kanban)** pasaron de 7 botones apretados a solo **Cronómetro + 1 acción principal (`Avanzar →` / `Entregar ✓`) + `···`** (donde viven *Editar, WhatsApp, Registrar abono, Orden PDF, Etiqueta QR, Regresar etapa y Eliminar*).
+    - **Historial de cotizaciones**, **Inventario** y **Clientes** también usan 1 acción principal + menú `···`.
+  - **Unificación total al estilo Editorial Limpio**: **Inventario** y **Clientes** ahora comparten exactamente el mismo lenguaje visual que el resto de la app (cabecera centrada, 3 KPIs abiertos, filtros limpios y filas editoriales clicables sin tablas pesadas) y se limpió la barra superior global para dejar 1 solo botón principal por pantalla.
+  - **Configuración serena en acordeones colapsables**: solo permanece abierto lo esencial (*Temas y Fondos*, *Tarifas y Mayoreo*, *Perfil básico*) y las opciones secundarias (*Partículas, Festividades MX, Escaparate y frases, Pódium, Monedas, CLABE/QR, PIN y PWA*) quedan plegadas en secciones suaves desplegables.
+  - **Agrupación visual sutil**: los bloques del Cotizador y los acordeones usan superficies translúcidas suaves sin bordes para distinguir al instante dónde empieza y termina cada sección.
