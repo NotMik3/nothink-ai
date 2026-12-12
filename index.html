@@ -18,6 +18,8 @@
 /* MODO OSCURO UNIVERSAL COMPATIBLE CON TODOS LOS TEMAS v4.1 */
 body[data-mode=dark]{--bg:#0d1015;--s:#161a22;--soft:#222733;--sr:rgba(255,255,255,.065);--t:#f4f5f8;--i:#f4f5f8;--m:#9ea4b2;--f:#6f7685;--l:rgba(255,255,255,.075);--g:#27c48d;--w:#f0a93b;--b:#f06575;--sh:0 12px 36px rgba(0,0,0,.36)}
 /* 8 PALETAS CURADAS (MODO CLARO + MODO OSCURO) */
+body[data-theme=midnight]{--a:#2563eb;--ar:37,99,235;--a2:#60a5fa;--bg:#f2f4f8;--s:#ffffff;--soft:#e6eaf2;--l:rgba(15,23,42,.075);--g:#10b981;--w:#d97706;--b:#e11d48}
+body[data-mode=dark][data-theme=midnight]{--a:#3b82f6;--ar:59,130,246;--a2:#60a5fa;--bg:#0b0d10;--s:#15181e;--soft:#1f242e;--sr:rgba(255,255,255,.055);--t:#f3f6fb;--i:#f3f6fb;--m:#98a2b3;--f:#667085;--l:rgba(255,255,255,.065);--g:#34d399;--w:#f59e0b;--b:#fb7185}
 body[data-theme=aurora]{--a:#0f6f66;--ar:15,111,102;--a2:#77c8ba}
 body[data-mode=dark][data-theme=aurora]{--a:#19b89c;--ar:25,184,156;--a2:#6ef0d2;--bg:#090e0d;--s:#111817}
 body[data-theme=graphite]{--a:#24262b;--ar:36,38,43;--a2:#8a909c}
@@ -1746,10 +1748,166 @@ body:not(.pub) .q-sticky-bar{bottom:calc(74px + env(safe-area-inset-bottom,0px))
 .pub-foot-adm button{border:0;background:none;padding:4px 8px;font-size:10.5px;font-weight:600;color:var(--f);opacity:.48;cursor:pointer;letter-spacing:.02em;transition:opacity .18s,color .18s}
 .pub-foot-adm button:hover{opacity:.95;color:var(--t)}
 
+/* =========================================================================
+   v5.5 ONE UI MIDNIGHT STUDIO + ISLAS AGRUPADAS (GALAXY) + DOCK 5 ICONOS
+   ========================================================================= */
+/* Botones circulares superiores (Catálogo + Perfil/Config + ⋮) */
+.sh-pub-btn{
+ position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);
+ background:var(--gbg);color:var(--t);display:grid;place-items:center;cursor:pointer;
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ transition:transform .16s var(--e),background .16s,border-color .16s;
+}
+[data-surface="solid"] .sh-pub-btn{background:var(--s);backdrop-filter:none}
+.sh-pub-btn:hover{border-color:var(--gbh);background:var(--sr)}
+.sh-pub-btn:active{transform:scale(.93)}
+.sh-pub-btn svg{width:18px;height:18px}
+.sh-pub-btn .sh-pbtn-cnt{top:-3px;right:-3px;min-width:17px;height:17px;font-size:9px;box-shadow:0 0 0 2px var(--bg)}
+.sh-av-btn.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--a-ink)}
+
+/* Dock inferior One UI limpio de 5 iconos con etiqueta visible */
+.oneui-bottom-dock{max-width:540px}
+.oneui-bottom-dock .sh-pill-bar{
+ grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:5px 6px;
+}
+.oneui-bottom-dock .sh-pbtn{
+ flex-direction:column;gap:2px;height:50px;padding:4px 2px;border-radius:999px;
+}
+.oneui-bottom-dock .sh-pbtn svg{width:19px;height:19px}
+.oneui-bottom-dock .sh-pbtn span{
+ display:block!important;font-size:10px;font-weight:700;letter-spacing:-.01em;line-height:1.1;
+}
+.oneui-bottom-dock .sh-pbtn .sh-pbtn-dot{top:6px;right:calc(50% - 14px)}
+
+/* KPIs unificados en 1 sola Isla One UI de 3 columnas (Inventario, Gastos, Clientes) */
+body:not(.pub) .kp.kp-row3{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;
+ padding:0!important;margin:0 0 14px!important;overflow:hidden;
+ border-radius:26px!important;border:1px solid var(--gb)!important;
+ background:var(--gbg)!important;backdrop-filter:blur(22px) saturate(155%)!important;-webkit-backdrop-filter:blur(22px) saturate(155%)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.12),inset 0 1px 0 var(--ghi)!important;
+}
+[data-surface="solid"]:not(.pub) .kp.kp-row3{background:var(--s)!important;backdrop-filter:none!important}
+body:not(.pub) .kp.kp-row3 .k{
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ padding:16px 14px!important;min-height:0!important;position:relative;
+}
+body:not(.pub) .kp.kp-row3 .k+.k::before{
+ content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:var(--l);
+}
+@media(max-width:720px){
+ body:not(.pub) .kp.kp-row3{border-radius:24px!important}
+ body:not(.pub) .kp.kp-row3 .k{padding:13px 8px!important;text-align:center}
+ body:not(.pub) .kp.kp-row3 .kl{font-size:9px!important;letter-spacing:.02em}
+ body:not(.pub) .kp.kp-row3 .kv{font-size:15px!important;margin-top:4px!important}
+}
+
+/* Islas Agrupadas One UI (Grouped Lists tipo Ajustes de Galaxy) */
+body:not(.pub) .oui-grp{
+ border-radius:26px;overflow:hidden;margin-bottom:14px;
+ border:1px solid var(--gb);background:var(--gbg);
+ backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);
+ box-shadow:0 10px 28px rgba(0,0,0,.11),inset 0 1px 0 var(--ghi);
+}
+[data-surface="solid"]:not(.pub) .oui-grp{background:var(--s);backdrop-filter:none}
+body:not(.pub) .oui-grp .prow{
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ padding:14px 16px!important;position:relative;transform:none!important;
+ transition:background .15s ease!important;
+}
+body:not(.pub) .oui-grp .prow:hover{background:rgba(var(--a-ink-rgb),.06)!important}
+body:not(.pub) .oui-grp .prow:active{background:rgba(var(--a-ink-rgb),.1)!important}
+body:not(.pub) .oui-grp .prow+.prow::before{
+ content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--l);
+}
+body:not(.pub) .plist{gap:0!important}
+body:not(.pub) .mac-grp-h{margin:14px 0 8px!important;padding:0 8px!important}
+body:not(.pub) .mac-grp-h:first-child{margin-top:2px!important}
+body:not(.pub) .mac-grp-t{font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+
+/* Medidor de stock tipo batería One UI en Inventario */
+.oui-stk-bar{height:4px;width:100%;max-width:150px;border-radius:99px;background:var(--sr);overflow:hidden;margin-top:6px}
+.oui-stk-bar i{display:block;height:100%;border-radius:99px;transition:width .4s var(--e)}
+.oui-stk-bar i.ok{background:var(--g)}
+.oui-stk-bar i.wn{background:var(--w)}
+.oui-stk-bar i.bd{background:var(--b)}
+
+/* Tarjeta Hero de Presupuesto en Gastos */
+body:not(.pub) .bud-wrap{
+ padding:16px 18px!important;border-radius:26px!important;margin-bottom:14px!important;
+ border:1px solid var(--gb)!important;
+ background:linear-gradient(135deg,rgba(var(--ar),.14),var(--gbg))!important;
+ backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);
+ box-shadow:0 10px 26px rgba(0,0,0,.1),inset 0 1px 0 var(--ghi);
+}
+[data-surface="solid"]:not(.pub) .bud-wrap{background:var(--s)!important;backdrop-filter:none}
+body:not(.pub) .bud-bar{height:8px!important;border-radius:999px!important;margin-top:10px!important}
+body:not(.pub) .bud-bar i{border-radius:999px!important}
+
+/* Filtros en Gastos también dentro de Isla One UI */
+body:not(.pub) #e-list .flt{
+ padding:11px 12px!important;border-radius:22px!important;margin-bottom:14px!important;
+ border:1px solid var(--gb)!important;background:var(--gbg)!important;
+ backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+}
+[data-surface="solid"]:not(.pub) #e-list .flt{background:var(--s)!important;backdrop-filter:none}
+body:not(.pub) #e-list .flt .fd{border:1px solid var(--gb)!important;border-radius:14px!important;background:var(--sr)!important;padding:8px 12px!important;min-height:38px}
+
+/* Top 3 Clientes compacto horizontal (3 columnas incluso en celular) */
+body:not(.pub) .cli-top-card{padding:16px 16px 14px!important}
+body:not(.pub) .cli-top-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+body:not(.pub) .cli-top-it{flex-direction:column;align-items:center;text-align:center;padding:12px 8px!important;gap:7px!important;border-radius:20px!important}
+body:not(.pub) .cli-top-rk{width:32px;height:32px;font-size:12px}
+
+/* Cotizador: Estaciones Bento 2x2 limpias One UI */
+body:not(.pub) .st-grid{gap:11px!important}
+@media(max-width:720px){
+ body:not(.pub) .st-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ body:not(.pub) .st-card{padding:15px 13px!important;min-height:132px!important}
+ body:not(.pub) .st-name{font-size:14px!important}
+}
+
+/* Configuración estilo Ajustes de Galaxy: iconos circulares suaves en cada acordeón */
+body:not(.pub) #v-settings .q-acc-stack{
+ gap:0!important;border-radius:26px;overflow:hidden;
+ border:1px solid var(--gb);background:var(--gbg);
+ backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);
+ box-shadow:0 10px 28px rgba(0,0,0,.11),inset 0 1px 0 var(--ghi);
+}
+[data-surface="solid"]:not(.pub) #v-settings .q-acc-stack{background:var(--s);backdrop-filter:none}
+body:not(.pub) #v-settings .q-acc-stack .acc{
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin:0!important;position:relative;
+}
+body:not(.pub) #v-settings .q-acc-stack .acc+.acc::before{
+ content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:var(--l);
+}
+body:not(.pub) #v-settings .q-acc-stack .acc summary{padding:16px 18px!important}
+body:not(.pub) #v-settings .q-acc-stack .acc summary::before{
+ content:"";width:32px;height:32px;border-radius:50%;flex-shrink:0;margin-right:12px;
+ background:radial-gradient(circle at 30% 30%,rgba(var(--a-ink-rgb),.36),rgba(var(--a-ink-rgb),.12));
+ border:1px solid rgba(var(--a-ink-rgb),.26);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+}
+body:not(.pub) #v-settings .q-acc-stack .acc:nth-child(2n) summary::before{
+ background:radial-gradient(circle at 30% 30%,rgba(52,211,153,.38),rgba(52,211,153,.12));
+ border-color:rgba(52,211,153,.28);
+}
+body:not(.pub) #v-settings .q-acc-stack .acc:nth-child(3n) summary::before{
+ background:radial-gradient(circle at 30% 30%,rgba(245,158,11,.38),rgba(245,158,11,.12));
+ border-color:rgba(245,158,11,.28);
+}
+body:not(.pub) #v-settings .q-acc-stack .acc:nth-child(4n) summary::before{
+ background:radial-gradient(circle at 30% 30%,rgba(168,85,247,.38),rgba(168,85,247,.12));
+ border-color:rgba(168,85,247,.28);
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body data-theme="aurora" data-bg="mesh">
+<body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <div id="bgFx" aria-hidden="true"><span></span><span></span><span></span></div>
 <div id="par"></div>
 <div class="shell">
@@ -1763,7 +1921,11 @@ body:not(.pub) .q-sticky-bar{bottom:calc(74px + env(safe-area-inset-bottom,0px))
         <div class="sh-brand-sub"><strong id="rLabel" style="color:var(--m);font-weight:600">Inicio</strong></div>
       </div>
       <div class="sh-top-r">
-        <button class="sh-av-btn" id="shAvatar" type="button" title="Perfil y configuración" onclick="route('settings')">N</button>
+        <button class="sh-pub-btn" id="shPubBtn" type="button" title="Abrir Catálogo Público" onclick="openPublic(false)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="sh-pbtn-cnt" id="catCount">0</span>
+        </button>
+        <button class="sh-av-btn" id="shAvatar" type="button" title="Configuración y perfil" onclick="route('settings')">N</button>
         <button class="sh-more-btn" id="shMenuBtn" type="button" title="Acciones rápidas y opciones" onclick="openMobQuickMenu()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
           <span class="sh-alert-dot" id="shAlertDot"></span>
@@ -2992,6 +3154,7 @@ body:not(.pub) .q-sticky-bar{bottom:calc(74px + env(safe-area-inset-bottom,0px))
           <div style="margin-top:18px">
             <label class="lb" style="margin:0">Elegante oscuro</label>
             <div class="cust-presets">
+              <button class="fest-pr" type="button" onclick="applyMidnightStudio()"><i style="background:linear-gradient(135deg,#0b0d10,#3b82f6)"></i>Midnight Studio</button>
               <button class="fest-pr" type="button" onclick="applyDarkStudioPreset('#111318','#e2e8f0','Obsidiana')"><i style="background:linear-gradient(135deg,#111318,#e2e8f0)"></i>Obsidiana</button>
               <button class="fest-pr" type="button" onclick="applyDarkStudioPreset('#1c1917','#d6b888','Champaña')"><i style="background:linear-gradient(135deg,#1c1917,#d6b888)"></i>Champaña</button>
               <button class="fest-pr" type="button" onclick="applyDarkStudioPreset('#0f766e','#5eead4','Esmeralda Noche')"><i style="background:linear-gradient(135deg,#0f766e,#5eead4)"></i>Esmeralda</button>
@@ -4026,7 +4189,7 @@ body:not(.pub) .q-sticky-bar{bottom:calc(74px + env(safe-area-inset-bottom,0px))
   </div>
 </div>
 
-<!-- BARRA INFERIOR FLOTANTE ONE UI (ÚNICA NAVEGACIÓN DE LA APP) -->
+<!-- BARRA INFERIOR FLOTANTE ONE UI (5 ICONOS PRINCIPALES) -->
 <nav class="oneui-bottom-dock" id="oneuiBottomDock" aria-label="Navegación principal">
   <div class="sh-pill-bar" id="shPillBar">
     <button class="sh-pbtn on" data-sh="dashboard" type="button" title="Inicio" onclick="route('dashboard')">
@@ -4040,7 +4203,7 @@ body:not(.pub) .q-sticky-bar{bottom:calc(74px + env(safe-area-inset-bottom,0px))
     </button>
     <button class="sh-pbtn" data-sh="inventory" type="button" title="Inventario" onclick="route('inventory')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg>
-      <span>Inventario</span>
+      <span>Stock</span>
     </button>
     <button class="sh-pbtn" data-sh="expenses" type="button" title="Gastos" onclick="route('expenses')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg>
@@ -4049,15 +4212,6 @@ body:not(.pub) .q-sticky-bar{bottom:calc(74px + env(safe-area-inset-bottom,0px))
     <button class="sh-pbtn" data-sh="clients" type="button" title="Clientes" onclick="route('clients')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M17 14c2.5.7 4 2.8 4 6"/></svg>
       <span>Clientes</span>
-    </button>
-    <button class="sh-pbtn" data-sh="public" type="button" title="Catálogo Público" onclick="openPublic(false)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-      <span>Catálogo</span>
-      <span class="sh-pbtn-cnt" id="catCount">0</span>
-    </button>
-    <button class="sh-pbtn" data-sh="settings" type="button" title="Configuración" onclick="route('settings')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l2-1.5-2-3.5-2.5 1A8 8 0 0 0 14 5l-.5-2h-3L10 5a8 8 0 0 0-2.5 1.5L5 5.5 3 9l2 1.5v3L3 15l2 3.5 2.5-1A8 8 0 0 0 10 19l.5 2h3l.5-2a8 8 0 0 0 2.5-1.5l2.5 1 2-3.5-2-1.5Z"/></svg>
-      <span>Config</span>
     </button>
   </div>
 </nav>
@@ -4251,7 +4405,7 @@ body:not(.pub) .q-sticky-bar{bottom:calc(74px + env(safe-area-inset-bottom,0px))
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.4";
+var KEY="nothink_ai_v4",APP_VERSION="v5.5";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -4323,7 +4477,7 @@ function defaultQuoteDefaults(){
 }
 var seed={
 settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:4000,salesGoal:15000,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"5213310000000",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:"",quoteDefaults:defaultQuoteDefaults()},
-look:{theme:"aurora",mode:"light",surface:"glass",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#77c8ba"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubPromo:"✨ Descuentos por mayoreo desde 5 piezas · Envíos y entrega local",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",autoFestMx:false,custom:{a:"#0f6f66",a2:"#77c8ba",base:"light"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
+look:{theme:"midnight",mode:"dark",surface:"glass",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#60a5fa"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubPromo:"✨ Descuentos por mayoreo desde 5 piezas · Envíos y entrega local",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
 clients:[{id:"cl1",name:"Carlos A.",phone:"8441000001",tier:"VIP / Revendedor",spent:6840,orders:8},
 {id:"cl2",name:"Mariana R.",phone:"8441000002",tier:"Frecuente",spent:4120,orders:5},
 {id:"cl3",name:"Lupita P.",phone:"8441000003",tier:"Empresa",spent:3760,orders:4}],
@@ -4432,6 +4586,11 @@ function migrateDb(d){
  d.settings=Object.assign({},base.settings,d.settings||{});
  d.settings.quoteDefaults=Object.assign(defaultQuoteDefaults(),d.settings.quoteDefaults||{});
  d.look=Object.assign({},base.look,d.look||{});
+ if(!d.look._v55Midnight){
+  d.look._v55Midnight=true;
+  d.look.theme="midnight";
+  d.look.mode="dark";
+ }
  d.services=Object.assign({},base.services,d.services||{});
  if(!Array.isArray(d.services.dtfSheets)||!d.services.dtfSheets.length){
   d.services.dtfSheets=JSON.parse(JSON.stringify(base.services.dtfSheets));
@@ -4837,6 +4996,7 @@ function route(n){
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
  var el=$("v-"+n);if(el){void el.offsetWidth;el.classList.add("on");}
  var sb=document.querySelectorAll("#shPillBar .sh-pbtn");for(var k=0;k<sb.length;k++)sb[k].classList.toggle("on",sb[k].getAttribute("data-sh")===n);
+ if($("shAvatar"))$("shAvatar").classList.toggle("on",n==="settings");
  var labels={dashboard:"Inicio",quote:"Cotizador",inventory:"Inventario",expenses:"Gastos",clients:"Clientes",settings:"Configuración"};
  $("rLabel").textContent=labels[n]||"Inicio";
  closeMobQuickMenu();window.scrollTo(0,0);
@@ -7476,13 +7636,13 @@ function renderExpenses(){
    if(!items.length)return;
    usedKeys[g.k]=true;
    var sub=items.reduce(function(s,e){return s+(+e.amount||0)},0);
-   out.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><b class="mono" style="color:var(--b);font-size:12px">−'+mx(sub)+'</b></div>'+items.map(renderExpRowHtml).join(""));
+   out.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><b class="mono" style="color:var(--b);font-size:12px">−'+mx(sub)+'</b></div><div class="oui-grp">'+items.map(renderExpRowHtml).join("")+'</div>');
   });
   var rest=list.filter(function(e){return !usedKeys[e.tech||"general"]});
-  if(rest.length)out.push(rest.map(renderExpRowHtml).join(""));
+  if(rest.length)out.push('<div class="oui-grp">'+rest.map(renderExpRowHtml).join("")+'</div>');
   $("expRows").innerHTML=out.join("");
  }else{
-  $("expRows").innerHTML=list.map(renderExpRowHtml).join("");
+  $("expRows").innerHTML='<div class="oui-grp">'+list.map(renderExpRowHtml).join("")+'</div>';
  }
 
  renderRecurringExpenses();
@@ -8529,10 +8689,13 @@ function renderInvRowHtml(i){
  if(i.matType==="filament"&&i.filMat)subParts.unshift(esc(i.filMat)+(i.color?" "+esc(i.color):""));
  if(i.matType==="vinyl"&&Array.isArray(i.scraps)&&i.scraps.length)subParts.push('<span style="color:var(--a-ink);font-weight:700">♻️ '+i.scraps.length+' retazo'+(i.scraps.length>1?'s':'')+'</span>');
  var dotStyle=i.colorHex?('background:'+esc(i.colorHex)+';box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 15%,transparent)'):(s.c==="bd"?'background:var(--b)':(s.c==="wn"?'background:var(--w)':'background:var(--a-ink)'));
+ var minRef=Math.max(1,(+i.min||1)*2);
+ var barPct=Math.max(6,Math.min(100,Math.round(((+i.stock||0)/minRef)*100)));
  return '<div class="prow" style="cursor:pointer" onclick="openInv(\''+i.id+'\')">'+
  '<div class="prow-l"><span class="prow-mark"><i class="prow-dot" style="'+dotStyle+'"></i></span>'+
  '<div class="prow-info"><div class="prow-name">'+esc(i.name)+' <span class="bg '+s.c+'" style="margin-left:6px">'+s.t+'</span></div>'+
- '<div class="prow-sub">'+subParts.join(" · ")+'</div></div></div>'+
+ '<div class="prow-sub">'+subParts.join(" · ")+'</div>'+
+ '<div class="oui-stk-bar"><i class="'+s.c+'" style="width:'+barPct+'%"></i></div></div></div>'+
  '<div class="prow-r" onclick="event.stopPropagation()">'+
  '<span style="display:inline-flex;align-items:center;gap:6px"><button class="gh sm" type="button" onclick="adj(\''+i.id+'\',-'+step+')">−</button><b class="mono" style="font-size:12.5px">'+stockDisp+'</b><button class="gh sm" type="button" onclick="adj(\''+i.id+'\','+step+')">+</button></span>'+
  '<button class="ctx-btn" type="button" title="Más acciones" onclick="openInvMenu(event,\''+i.id+'\')">···</button></div></div>';
@@ -8566,13 +8729,13 @@ function renderInv(){
    var items=list.filter(function(i){return (i.tech||"general")===g.k});
    if(!items.length)return;
    usedKeys[g.k]=true;
-   out.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv(null,\''+esc(g.k)+'\')">+ Agregar</button></div>'+items.map(renderInvRowHtml).join(""));
+   out.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv(null,\''+esc(g.k)+'\')">+ Agregar</button></div><div class="oui-grp">'+items.map(renderInvRowHtml).join("")+'</div>');
   });
   var rest=list.filter(function(i){return !usedKeys[i.tech||"general"]});
-  if(rest.length)out.push(rest.map(renderInvRowHtml).join(""));
+  if(rest.length)out.push('<div class="oui-grp">'+rest.map(renderInvRowHtml).join("")+'</div>');
   $("invRows").innerHTML=out.join("");
  }else{
-  $("invRows").innerHTML=list.map(renderInvRowHtml).join("");
+  $("invRows").innerHTML='<div class="oui-grp">'+list.map(renderInvRowHtml).join("")+'</div>';
  }
 }
 function openInv(id,preTech){
@@ -8761,7 +8924,7 @@ function renderClients(){
   if(q&&(c.name+" "+(c.phone||"")+" "+(c.notes||"")+" "+(c.tier||"")).toLowerCase().indexOf(q)<0)return false;
   return true;
  });
- $("cliRows").innerHTML=list.length?list.map(function(c){
+ $("cliRows").innerHTML=list.length?('<div class="oui-grp">'+list.map(function(c){
   var ben=segmentBenefit(c.tier);
   var sub=[c.phone?c.phone:"Sin teléfono",ben?ben:"",c.notes?c.notes:""].filter(Boolean).join(" · ");
   return '<div class="prow" style="cursor:pointer" onclick="openClient(\''+c.id+'\')">'+
@@ -8772,7 +8935,7 @@ function renderClients(){
   '<span class="prow-meta">'+c.orders+' ped.</span><span class="prow-price">'+mx(c.spent)+'</span>'+
   '<div class="prow-act"><button class="gh sm" type="button" style="color:#1fa855" onclick="waClient(\''+c.id+'\')">WA</button>'+
   '<button class="ctx-btn" type="button" title="Más acciones" onclick="openCliMenu(event,\''+c.id+'\')">···</button></div></div></div>';
- }).join(""):'<div class="emp" style="background:none">'+(all.length?"No hay clientes que coincidan con el filtro.":"Sin clientes todavía.")+'</div>';
+ }).join("")+'</div>'):'<div class="emp" style="background:none">'+(all.length?"No hay clientes que coincidan con el filtro.":"Sin clientes todavía.")+'</div>';
 }
 var clientFromQuote=false;
 function openClient(id,fromQuote){
@@ -9200,6 +9363,7 @@ function pricesToday(){
  db.look.date=new Date().toISOString().slice(0,10);save();renderPrices();toast("Precios marcados como actualizados hoy");
 }
 var themes=[
+ {k:"midnight",n:"Midnight Studio",c:["#2563eb","#60a5fa"],cd:["#3b82f6","#60a5fa"]},
  {k:"aurora",n:"Esmeralda",c:["#0f6f66","#77c8ba"],cd:["#19b89c","#6ef0d2"]},
  {k:"graphite",n:"Grafito",c:["#24262b","#8a909c"],cd:["#d8dde8","#8a93a6"]},
  {k:"indigo",n:"Índigo",c:["#4b55d9","#9ba4ff"],cd:["#8d96ff","#5cd6c8"]},
@@ -9273,6 +9437,11 @@ function clearCustomCssVars(){
   document.documentElement.style.removeProperty(props[i]);
   document.body.style.removeProperty(props[i]);
  }
+}
+function applyMidnightStudio(){
+ db.look.theme="midnight";db.look.mode="dark";db.look.surface="glass";db.look.bg="meshglow";
+ db.look.custom={a:"#3b82f6",a2:"#60a5fa",base:"dark"};
+ save();applyThemeVisuals();renderAppearance();toast("Tema Midnight Studio aplicado");
 }
 function applyThemeVisuals(){
  clearCustomCssVars();

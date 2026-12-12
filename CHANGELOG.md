@@ -453,3 +453,22 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Barra cápsula One UI movida al borde inferior:** fija y flotante abajo en todos los módulos Admin, dejando todo el encabezado libre y respirable.
   - **Dashboard temporalmente vacío:** lienzo despejado en `Inicio` mientras se define el diseño One UI definitivo para todas las pestañas.
   - **Catálogo Público 100% limpio para clientes:** sin botón `Admin` arriba ni barra de Modo Admin visible al entrar; el acceso queda hasta el mero final del pie en letras pequeñas y discretas (`Admin`), protegido con el modal de **PIN** de 4 dígitos.
+
+## v5.5 — One UI Midnight Studio + Islas Agrupadas (Galaxy) + Dock de 5 Iconos
+- **Archivo de respaldo:** `versiones/v5.5-one-ui-midnight-studio-islas-agrupadas-5-iconos.html`
+- **Cambios:**
+  - **Nuevo tema predeterminado `Midnight Studio` (One UI 7 / Samsung Health):**
+    - Modo oscuro en grafito profundo (`#0b0d10`), tarjetas carbón/glass (`#15181e`), acento azul eléctrico/cobalto (`#3b82f6` → `#60a5fa`) y semánticos limpios (menta, ámbar, coral).
+    - Modo claro en porcelana gris perla (`#f2f4f8`) + tarjetas blancas puras + cobalto (`#2563eb`).
+    - Botón rápido `Midnight Studio` disponible dentro de **Configuración → Apariencia → Elegante oscuro** (respetando todos los temas y colores personalizados).
+  - **Barra inferior limpia de 5 iconos + 3 accesos circulares arriba:**
+    - Dock inferior flotante con los 5 módulos principales con icono y etiqueta visible sin encimarse: **Inicio, Cotizar, Stock, Gastos y Clientes**.
+    - Arriba a la derecha: botón circular de **Catálogo Público** (con contador de productos), foto de perfil circular para **Configuración** (con anillo activo) y botón `⋮` para **Acciones rápidas**.
+  - **Islas Agrupadas One UI (estilo Ajustes de Galaxy) en todos los módulos:**
+    - **KPIs unificados** en 1 sola tarjeta cápsula dividida en 3 columnas con separadores finos en **Inventario, Gastos y Clientes**.
+    - **Inventario:** insumos agrupados por máquina en islas `.oui-grp` con divisores sutiles y **barra medidora de stock tipo batería One UI**.
+    - **Gastos:** tarjeta de presupuesto elevada a **Hero Card One UI**, filtros en isla y movimientos agrupados por máquina en islas `.oui-grp`.
+    - **Clientes:** Top 3 compacto en 3 columnas horizontales (incluso en celular) + directorio completo en isla agrupada `.oui-grp`.
+    - **Cotizar:** estaciones en Bento 2×2 limpias adaptadas a celular y escritorio.
+    - **Configuración:** acordeones agrupados en islas continuas con iconos circulares de color suave estilo **Ajustes de Galaxy**.
+  - **Inicio (Dashboard)** se mantiene limpio/vacío por el momento, y **Catálogo Público** conserva el acceso `Admin` discreto al final con PIN.
