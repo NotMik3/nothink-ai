@@ -341,3 +341,13 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **✨ Asistente Guiado de Costos del Taller (5 pasos)**:
     - Recalibra todo tu taller con preguntas claras en 5 pasos: *(1) Meta mensual → Mano de obra `$/h` y margen/anticipo, (2) Recibo CFE y gasolina → `$/kWh` y `$/km`, (3) Costo y vida útil de tus máquinas → Desgaste `$/h` y `$/min`, (4) Materiales base EPSON/Vinil/3D, (5) Servicios Espejo/DTF + Resumen final listo para aplicar*.
   - **Nuevos Mini-Asistentes integrados**: **Asistente de Mano de obra** (meta mensual + presets *Emprendedor / Profesional / Especializado*) y **Asistente de Recibo CFE** (recibo ÷ kWh + tarifas promedio CFE México), más conexión directa de los asistentes de **Desgaste**, **Consumibles**, **Vinil**, **Luz LED** y **Mano de obra frase** desde cada estación.
+
+## v4.6 — Bordes Sutiles con Blur Global, Flujo Estaciones → Productos → Compositor con Color en Stock y Foco Atenuado
+- **Archivo de respaldo:** `versiones/v4.6-blur-estaciones-productos-color-foco.html`
+- **Cambios:**
+  - **Estética Glass Minimalista en toda la app**: todas las tarjetas, acordeones, estaciones, tickets, paneles, cajones y modales ahora lucen **bordes ultrafinos translúcidos (`1px`), desenfoque suave (`backdrop-filter: blur`) y brillo superior sutil**, calibrados tanto para Modo Claro como para Modo Oscuro.
+  - **Cotizador — Paso 1 (Estaciones ultra limpias)**: se retiraron la descripción y los chips de productos de la portada; cada estación muestra únicamente **ícono, especialidad (ej. *Grabado láser*), nombre de la máquina, contador de productos disponibles, resumen técnico y `Abrir estación →`**.
+  - **Cotizador — Paso 2 (Productos con el mismo estilo visual de Estaciones)**: al entrar a una estación se despliegan sus productos disponibles en tarjetas idénticas al estilo de Estaciones (foto real o ícono, categoría, nombre, stock/días, precio y `Cotizar →`, más `+ Trabajo libre` y sub-modos EPSON/Vinil/DTF en Cricut).
+  - **Cotizador — Paso 3 (Compositor con Color del Inventario, Acordeón Plegable y Foco Atenuado)**:
+    - El bloque principal (*Producto predeterminado, Cantidad `− / +`, Color disponible según tu inventario con círculo de color y stock real, y Margen %*) ahora es **expandible / minimizable** igual que los demás acordeones y sincroniza el inventario al tocar un color.
+    - **Efecto de Foco Activo**: al trabajar dentro de cualquier acordeón del Cotizador, los demás se atenúan suavemente (`opacity` reducida) para destacar exactamente la sección en la que estás trabajando, manteniendo siempre el Ticket en vivo nítido a la derecha.

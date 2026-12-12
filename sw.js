@@ -1,4 +1,4 @@
-const CACHE = "nothink-ai-v4.5";
+const CACHE = "nothink-ai-v4.6";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {

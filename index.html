@@ -1002,6 +1002,45 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
 .wzw-card h4{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--t);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .wzw-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--l)}
 
+/* BORDES SUTILES + BLUR MINIMALISTA GLOBAL + FOCO DIMMING v4.6 */
+:root{--gb:color-mix(in srgb,var(--t) 9%,transparent);--gbh:color-mix(in srgb,var(--a) 36%,transparent);--gsh:0 6px 24px rgba(10,12,17,.045),inset 0 1px 0 rgba(255,255,255,.22)}
+body[data-mode=dark]{--gb:color-mix(in srgb,var(--t) 11%,transparent);--gsh:0 8px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)}
+.pn,details.acc,.st-card,.st-head,.q-ess,.q-ticket-card,.tc,.chk-card,.ws-banner,.combo-card,.pc,.md-card,.md-tile,.rev-card,.wzw-card,.rad-pill,.emp,.prow,.mac-ed,.info-pill{
+ border:1px solid var(--gb)!important;
+ backdrop-filter:blur(18px) saturate(135%);
+ -webkit-backdrop-filter:blur(18px) saturate(135%);
+ box-shadow:var(--gsh);
+}
+.dr,.cfm,.pin-card,.ctx-menu{
+ border:1px solid var(--gb);
+ backdrop-filter:blur(26px) saturate(150%);
+ -webkit-backdrop-filter:blur(26px) saturate(150%);
+}
+.st-card:hover,.tc:hover,.combo-card:hover,.pc:hover,.prow:hover{border-color:var(--gbh)!important}
+.tc.on,.prow.on{border-color:color-mix(in srgb,var(--a) 44%,transparent)!important}
+.st-card.st-prod-img .st-ico{padding:0;overflow:hidden}
+.st-card.st-prod-img .st-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.st-card.st-free{background:color-mix(in srgb,rgba(var(--ar),.1) 70%,var(--s))}
+.st-card.st-free .st-ico{background:var(--a);color:#fff}
+body[data-mode=dark][data-theme=graphite] .st-card.st-free .st-ico{color:#111318}
+
+/* Foco activo con atenuación suave en las demás pestañas/acordeones */
+.q-acc-stack{display:flex;flex-direction:column;gap:12px}
+.q-acc-stack>details.acc{margin-top:0;transition:opacity .24s var(--e),filter .24s var(--e),border-color .22s,box-shadow .24s,background .2s,transform .22s var(--e)}
+.q-acc-stack.has-focus>details.acc:not(.is-active){opacity:.44;filter:saturate(.76)}
+.q-acc-stack.has-focus>details.acc:not(.is-active):hover{opacity:.82;filter:none}
+.q-acc-stack>details.acc.is-active{opacity:1;border-color:color-mix(in srgb,var(--a) 44%,transparent)!important;box-shadow:0 12px 34px rgba(var(--ar),.13),inset 0 1px 0 rgba(255,255,255,.14)}
+
+/* Selector de color disponible desde inventario */
+.q-clr-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--l)}
+.q-clr-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.q-clr-pill{min-height:34px;padding:0 12px;border:1px solid var(--gb);border-radius:999px;background:color-mix(in srgb,var(--s) 65%,transparent);color:var(--t);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:all .16s var(--e)}
+.q-clr-pill:hover{border-color:var(--gbh);transform:translateY(-1px)}
+.q-clr-pill.on{background:var(--a);border-color:var(--a);color:#fff;box-shadow:0 5px 16px rgba(var(--ar),.28)}
+body[data-mode=dark][data-theme=graphite] .q-clr-pill.on{color:#111318}
+.q-clr-dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(128,128,128,.35);flex-shrink:0}
+.q-clr-st{font-size:10.5px;opacity:.75;font-weight:600}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1174,35 +1213,38 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
   <div class="cs on" id="q-calc">
     <div class="zen-stage" id="zenStage" style="max-width:1060px">
 
-      <!-- 1. PORTADA DE ESTACIONES DE TALLER (SENDCUTSEND / XOMETRY) -->
+      <!-- 1. PORTADA DE ESTACIONES DE TALLER (ULTRA LIMPIA) -->
       <div id="qPickerWrap" style="max-width:900px;margin:0 auto">
         <div class="zhead center" style="margin-bottom:22px">
           <div class="zstep-num">Estaciones de taller</div>
           <h1 class="ztitle">¿En qué máquina vas a trabajar?</h1>
-          <p class="zdesc">Cada estación abre su propia calculadora a la medida. Tus costos fijos ya vienen listos desde Configuración.</p>
+          <p class="zdesc">Elige una estación para ver sus productos disponibles y cotizar con tus costos fijos precargados.</p>
         </div>
 
         <div class="st-grid" id="macStrip"></div>
 
         <div style="display:flex;justify-content:center;gap:16px;margin-top:20px;flex-wrap:wrap">
           <button class="gh sm" type="button" onclick="openMachineDrawer()">+ Agregar máquina</button>
-          <button class="gh sm" type="button" style="color:var(--a)" onclick="route('settings');setTab('costs')">Costos fijos ⚙</button>
+          <button class="gh sm" type="button" style="color:var(--a)" onclick="route('settings');setTab('workshop')">Costos fijos ⚙</button>
         </div>
       </div>
 
-      <!-- 2. ESTACIÓN ABIERTA: CALCULADORA A LA MEDIDA + TICKET EN VIVO -->
-      <div id="qCompose" style="display:none">
-        <div class="st-head" id="qPickedBar">
+      <!-- 2. PRODUCTOS DISPONIBLES DE LA ESTACIÓN (MISMO ESTILO DE ESTACIONES) -->
+      <div id="qProdStage" style="display:none;max-width:900px;margin:0 auto">
+        <div class="st-head">
           <div class="st-head-top">
             <div class="st-head-l">
               <button class="p2 sm" type="button" onclick="goStep(1)">← Estaciones</button>
-              <span class="st-ico sm" id="stHeadIco"></span>
+              <span class="st-ico sm" id="stProdIco"></span>
               <div style="min-width:0">
-                <strong id="ws1Sub">Selecciona una máquina</strong>
-                <span id="qTechLbl">Grabado láser</span>
+                <strong id="stProdTitle">Atomstack A10 Pro</strong>
+                <span id="stProdSub">Elige un producto para cotizar</span>
               </div>
             </div>
-            <button class="gh sm" type="button" style="color:var(--a);white-space:nowrap" onclick="route('settings');setTab('costs')">Costos fijos ⚙</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="gh sm" type="button" onclick="openProduct(null,activeStationTech==='service'?'service':(activeStationTech||tech))">+ Nuevo producto</button>
+              <button class="gh sm" type="button" style="color:var(--a)" onclick="route('settings');setTab('workshop')">Costos fijos ⚙</button>
+            </div>
           </div>
 
           <div id="vinylPicker" style="display:none">
@@ -1213,47 +1255,81 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
             </div>
             <div class="ss" id="vmodeHint" style="margin-top:6px">Por hoja completa o por sticker (el sobrante queda para tu stock personal)</div>
           </div>
+        </div>
 
-          <div class="st-prods" id="stProdPills"></div>
+        <div class="st-grid" id="stProdGrid"></div>
+      </div>
+
+      <!-- 3. COMPOSITOR SPLIT-SCREEN CON ACORDEONES DE FOCO Y TICKET EN VIVO -->
+      <div id="qCompose" style="display:none">
+        <div class="st-head" id="qPickedBar">
+          <div class="st-head-top">
+            <div class="st-head-l">
+              <button class="p2 sm" type="button" onclick="goStep(2)">← Productos</button>
+              <span class="st-ico sm" id="stHeadIco"></span>
+              <div style="min-width:0">
+                <strong id="ws1Sub">Selecciona una máquina</strong>
+                <span id="qTechLbl">Grabado láser</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <button class="gh sm" type="button" onclick="goStep(1)">Estaciones</button>
+              <button class="gh sm" type="button" style="color:var(--a);white-space:nowrap" onclick="route('settings');setTab('workshop')">Costos fijos ⚙</button>
+            </div>
+          </div>
         </div>
 
         <div class="st-split">
-          <div class="st-main">
+          <div class="st-main q-acc-stack has-focus" id="qAccStack">
+            <!-- ACORDEÓN 0: LO ESENCIAL (PRODUCTO, CANTIDAD, COLOR DEL INVENTARIO Y MARGEN) -->
+            <details class="acc is-active" id="accQEss" open>
+              <summary>
+                <div><div class="acc-t">Producto, cantidad, color y margen</div><div class="acc-s" id="accQEssSub">Ajusta piezas, color en stock y tu margen de ganancia</div></div>
+                <span class="acc-r"><span class="q-acc-val mono" id="accQEssVal">10 pz · 42%</span><span class="acc-chev">›</span></span>
+              </summary>
+              <div class="acc-body">
+                <div class="fg two" style="gap:16px 24px;align-items:end">
+                  <div>
+                    <label class="lb">Trabajo / producto</label>
+                    <input id="qProd" class="fd" value="Termo acero 20 oz" oninput="calc()">
+                  </div>
+                  <div>
+                    <label class="lb" id="qQtyLbl">Cantidad (pzs)</label>
+                    <div class="q-step-qty">
+                      <button type="button" onclick="stepQty(-1)">−</button>
+                      <input id="qQty" class="fd mono" type="number" min="1" value="10" oninput="calc()">
+                      <button type="button" onclick="stepQty(1)">+</button>
+                    </div>
+                  </div>
+                </div>
 
-        <!-- LO ESENCIAL (3 DATOS) -->
-        <div class="q-ess">
-          <div class="fg two" style="gap:16px 24px;align-items:end">
-            <div>
-              <label class="lb">Trabajo / producto</label>
-              <input id="qProd" class="fd" value="Termo acero 20 oz" oninput="calc()">
-            </div>
-            <div>
-              <label class="lb" id="qQtyLbl">Cantidad (pzs)</label>
-              <div class="q-step-qty">
-                <button type="button" onclick="stepQty(-1)">−</button>
-                <input id="qQty" class="fd mono" type="number" min="1" value="10" oninput="calc()">
-                <button type="button" onclick="stepQty(1)">+</button>
+                <!-- COLOR DISPONIBLE EN BASE AL INVENTARIO -->
+                <div class="q-clr-wrap" id="qColorWrap" style="display:none">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                    <label class="lb" style="margin:0">Color disponible (según tu inventario)</label>
+                    <span class="ss" id="qColorHint" style="margin:0"></span>
+                  </div>
+                  <div class="q-clr-pills" id="qColorPills"></div>
+                </div>
+
+                <div class="q-mar-wrap">
+                  <div class="q-mar-top">
+                    <label class="lb" style="margin:0">Tu margen de ganancia (%)</label>
+                    <div style="display:flex;align-items:center;gap:4px">
+                      <input id="qMar" class="fd mono q-mar-num" type="number" min="1" max="89" value="42" oninput="syncMarSlider('num')">
+                      <span style="font-weight:800;color:var(--m)">%</span>
+                    </div>
+                  </div>
+                  <input id="qMarRng" class="rng" type="range" min="10" max="80" step="1" value="42" oninput="syncMarSlider('rng')">
+                </div>
+
+                <div class="q-ess-strip">
+                  <div class="q-ess-i"><span>Precio unitario</span><b class="mono" id="qEssUnit">$0</b></div>
+                  <div class="q-ess-i"><span>Tu costo real</span><b class="mono" id="qEssCost">$0</b></div>
+                  <div class="q-ess-i"><span>Tu ganancia</span><b class="mono" id="qEssProf" style="color:var(--g)">$0</b></div>
+                </div>
               </div>
-            </div>
-          </div>
-
-          <div class="q-mar-wrap">
-            <div class="q-mar-top">
-              <label class="lb" style="margin:0">Tu margen de ganancia (%)</label>
-              <div style="display:flex;align-items:center;gap:4px">
-                <input id="qMar" class="fd mono q-mar-num" type="number" min="1" max="89" value="42" oninput="syncMarSlider('num')">
-                <span style="font-weight:800;color:var(--m)">%</span>
-              </div>
-            </div>
-            <input id="qMarRng" class="rng" type="range" min="10" max="80" step="1" value="42" oninput="syncMarSlider('rng')">
-          </div>
-
-          <div class="q-ess-strip">
-            <div class="q-ess-i"><span>Precio unitario</span><b class="mono" id="qEssUnit">$0</b></div>
-            <div class="q-ess-i"><span>Tu costo real</span><b class="mono" id="qEssCost">$0</b></div>
-            <div class="q-ess-i"><span>Tu ganancia</span><b class="mono" id="qEssProf" style="color:var(--g)">$0</b></div>
-          </div>
-        </div>
+            </details>
 
         <!-- ACORDEÓN 1: MATERIAL E INSUMO -->
         <details class="acc" id="accQMat">
@@ -1265,7 +1341,7 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
             <div id="qInvWrap" style="margin-bottom:16px">
               <label class="lb">Cargar desde tu inventario (opcional)</label>
               <select id="qInv" class="fd" onchange="pickInvItem()"></select>
-              <div class="qhint" id="qStockHint"><span id="qStockHintTxt"></span><button class="p2 sm" type="button" onclick="setSupply('provider');goStep(3)">Ir a proveedor</button></div>
+              <div class="qhint" id="qStockHint"><span id="qStockHintTxt"></span><button class="p2 sm" type="button" onclick="setSupply('provider');focusQuoteAcc('accQCli',true)">Ir a proveedor</button></div>
               <label id="qDeductWrap" style="display:none;margin-top:10px;font-size:12px;color:var(--m);align-items:center;gap:8px"><input id="qDeduct" type="checkbox" checked> <span id="qDeductLbl">Descontar cantidad del inventario al confirmar venta</span></label>
             </div>
 
@@ -3251,7 +3327,7 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v4.5";
+var KEY="nothink_ai_v4",APP_VERSION="v4.6";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -3392,7 +3468,7 @@ function machineCalcType(t){
 function calcTypeLabel(ct){
  return ct==="vinyl"?"Stickers / Vinil / DTF":(ct==="3d"?"Impresión 3D (g)":"Por pieza / artículo");
 }
-var db=load(),tech=(db.machines&&db.machines[0]?db.machines[0].tech:"laser"),activeStationTech="",step1Open=true,selectedProdId="",editMachineId=null,mIconPick="laser",wizStep=1,vinylMode="epson",epsonCharge="full",serviceType="mirror",dtfCharge="full",wearTargetTech=null,consTargetId="qCon",lastQuoteMsg="",rvStars=5,months=6,editProduct=null,editCat=null,delCat=null,editInv=null,editCli=null,editJob=null,editExp=null,dragJobId=null,pubCat="all",cart=[],lineData=[],hoverIdx=-1,donutAutoIdx=-1,mixTimer=null,sbTimer=null,donutT=0,lineIntro=0,dashRaf=null,dashClock=0,dashStart=0,confirmCb=null,booted=false;
+var db=load(),tech=(db.machines&&db.machines[0]?db.machines[0].tech:"laser"),activeStationTech="",selectedColor="",step1Open=true,selectedProdId="",editMachineId=null,mIconPick="laser",wizStep=1,vinylMode="epson",epsonCharge="full",serviceType="mirror",dtfCharge="full",wearTargetTech=null,consTargetId="qCon",lastQuoteMsg="",rvStars=5,months=6,editProduct=null,editCat=null,delCat=null,editInv=null,editCli=null,editJob=null,editExp=null,dragJobId=null,pubCat="all",cart=[],lineData=[],hoverIdx=-1,donutAutoIdx=-1,mixTimer=null,sbTimer=null,donutT=0,lineIntro=0,dashRaf=null,dashClock=0,dashStart=0,confirmCb=null,booted=false;
 
 function guessInvTech(name){
  var s=String(name||"").toLowerCase();
@@ -4302,29 +4378,153 @@ function syncMarSlider(src){
 }
 function goStep(n){
  wizStep=Math.max(1,Math.min(4,n));
- var pick=$("qPickerWrap"),comp=$("qCompose");
+ var pick=$("qPickerWrap"),pStg=$("qProdStage"),comp=$("qCompose");
  if(wizStep===1){
   if(pick)pick.style.display="block";
+  if(pStg)pStg.style.display="none";
   if(comp)comp.style.display="none";
   renderStep1Machines();
   window.scrollTo({top:0,behavior:"smooth"});
+ }else if(wizStep===2){
+  if(pick)pick.style.display="none";
+  if(pStg)pStg.style.display="block";
+  if(comp)comp.style.display="none";
+  renderStep1Products();
+  window.scrollTo({top:0,behavior:"smooth"});
  }else{
   if(pick)pick.style.display="none";
+  if(pStg)pStg.style.display="none";
   if(comp)comp.style.display="block";
-  renderStep1Products();
+  var stT=activeStationTech||tech,mObj=getMachine(stT);
+  if($("stHeadIco"))$("stHeadIco").innerHTML=machineIconSvg(mObj?mObj.icon:"spark");
+  renderQuoteColors();
   var ct=machineCalcType(tech);
   var needMatOpen=(ct==="3d"||ct==="vinyl"||isMirrorMode()||selectedProdId==="custom");
-  if(wizStep===2){
+  if(wizStep===3){
+   if($("accQEss"))$("accQEss").open=true;
    if($("accQMat"))$("accQMat").open=needMatOpen;
    if($("accQMac"))$("accQMac").open=false;
    if($("accQCli"))$("accQCli").open=isDtfMode();
+   focusQuoteAcc("accQEss",false);
    window.scrollTo({top:0,behavior:"smooth"});
-  }else if(wizStep===3){
-   if($("accQCli")){$("accQCli").open=true;$("accQCli").scrollIntoView({behavior:"smooth",block:"center"})}
   }else if(wizStep===4){
    if($("qTicketCard"))$("qTicketCard").scrollIntoView({behavior:"smooth",block:"start"});
   }
  }
+ calc();
+}
+function focusQuoteAcc(id,openIt){
+ var stack=$("qAccStack");if(!stack)return;
+ var accs=stack.querySelectorAll(":scope > details.acc");
+ var found=false;
+ for(var i=0;i<accs.length;i++){
+  var on=accs[i].id===id;
+  accs[i].classList.toggle("is-active",on);
+  if(on){
+   found=true;
+   if(openIt){accs[i].open=true;accs[i].scrollIntoView({behavior:"smooth",block:"center"})}
+  }
+ }
+ stack.classList.toggle("has-focus",found);
+}
+function initQuoteAccFocus(){
+ var stack=$("qAccStack");if(!stack||stack.dataset.focusBound)return;
+ stack.dataset.focusBound="1";
+ var accs=stack.querySelectorAll(":scope > details.acc");
+ for(var i=0;i<accs.length;i++){
+  (function(el){
+   el.addEventListener("focusin",function(){focusQuoteAcc(el.id,false)});
+   var sum=el.querySelector(":scope > summary");
+   if(sum){
+    sum.addEventListener("click",function(){
+     setTimeout(function(){
+      if(el.open){focusQuoteAcc(el.id,false)}
+      else{
+       var anyOpen=Array.prototype.filter.call(accs,function(x){return x.open})[0];
+       if(anyOpen)focusQuoteAcc(anyOpen.id,false);
+       else{for(var k=0;k<accs.length;k++)accs[k].classList.remove("is-active");stack.classList.remove("has-focus")}
+      }
+     },0);
+    });
+   }
+  })(accs[i]);
+ }
+}
+var COLOR_HEX_MAP={
+ negro:"#18181b",black:"#18181b",blanco:"#f8fafc",white:"#f8fafc",acero:"#94a3b8",plata:"#cbd5e1",gris:"#6b7280",
+ azul:"#2563eb",marino:"#1e3a8a",celeste:"#38bdf8",rojo:"#dc2626",vino:"#7f1d1d",rosa:"#ec4899",fiusha:"#db2777",
+ verde:"#16a34a",menta:"#34d399",esmeralda:"#059669",amarillo:"#eab308",dorado:"#d4af37",oro:"#d4af37",
+ naranja:"#ea580c",morado:"#7c3aed",lila:"#c084fc",cafe:"#78350f",madera:"#a16207",cobre:"#b87333",transparente:"transparent",holografico:"#a78bfa"
+};
+function guessColorHex(name){
+ var s=String(name||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ for(var k in COLOR_HEX_MAP){if(s.indexOf(k)>=0)return COLOR_HEX_MAP[k]}
+ return "#77c8ba";
+}
+function extractColorFromInv(item){
+ if(item.color)return {label:item.color,hex:item.colorHex||guessColorHex(item.color)};
+ var raw=String(item.name||"");
+ var low=raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ for(var k in COLOR_HEX_MAP){
+  if(low.indexOf(k)>=0){
+   var cap=k.charAt(0).toUpperCase()+k.slice(1);
+   return {label:cap,hex:COLOR_HEX_MAP[k]};
+  }
+ }
+ return {label:raw,hex:"#77c8ba"};
+}
+function renderQuoteColors(){
+ var wrap=$("qColorWrap"),pills=$("qColorPills"),hint=$("qColorHint");
+ if(!wrap||!pills)return;
+ if(isMirrorMode()||isDtfMode()){wrap.style.display="none";return}
+ var ct=machineCalcType(tech);
+ var curInvId=$("qInv")?$("qInv").value:"";
+ var p=selectedProdId&&selectedProdId!=="custom"?(db.products||[]).filter(function(x){return x.id===selectedProdId})[0]:null;
+ var invPool=(db.inv||[]).filter(function(i){
+  if((+i.stock||0)<=0)return false;
+  if(ct==="3d")return i.matType==="filament"||i.tech===tech;
+  if(ct==="vinyl"&&vinylMode==="roll")return i.matType==="vinyl"||i.tech===tech;
+  return (i.tech||"general")===tech;
+ });
+ var opts=[],seen={};
+ for(var i=0;i<invPool.length;i++){
+  var it=invPool[i];
+  var cInfo=extractColorFromInv(it);
+  var key=cInfo.label.toLowerCase()+"|"+it.id;
+  if(seen[key])continue;seen[key]=true;
+  opts.push({label:cInfo.label,hex:cInfo.hex,stock:it.stock+" "+it.unit,invId:it.id,inStock:true});
+ }
+ if(p&&p.var){
+  var vList=String(p.var).split(",").map(function(x){return x.trim()}).filter(Boolean);
+  for(var v=0;v<vList.length;v++){
+   var vn=vList[v],vl=vn.toLowerCase();
+   var already=opts.some(function(o){return o.label.toLowerCase().indexOf(vl)>=0||vl.indexOf(o.label.toLowerCase())>=0});
+   if(!already)opts.push({label:vn,hex:guessColorHex(vn),stock:"Catálogo",invId:"",inStock:false});
+  }
+ }
+ if(!opts.length){wrap.style.display="none";return}
+ wrap.style.display="block";
+ if(hint)hint.textContent=invPool.length?(invPool.length+" con stock en inventario"):"Variantes del producto";
+ pills.innerHTML=opts.map(function(o){
+  var active=(selectedColor&&selectedColor.toLowerCase()===o.label.toLowerCase())||(curInvId&&o.invId&&curInvId===o.invId&&!selectedColor);
+  if(active&&!selectedColor)selectedColor=o.label;
+  var dotStyle=o.hex==="transparent"?"background:linear-gradient(135deg,#fff 45%,#cbd5e1 55%)":"background:"+o.hex;
+  return '<button class="q-clr-pill'+(active?' on':'')+'" type="button" onclick="pickQuoteColor(\''+esc(o.label)+'\',\''+esc(o.invId)+'\')">'+
+   '<span class="q-clr-dot" style="'+dotStyle+'"></span>'+
+   '<span>'+esc(o.label)+'</span>'+
+   '<span class="q-clr-st">'+esc(o.stock)+'</span></button>';
+ }).join("");
+}
+function pickQuoteColor(label,invId){
+ if(selectedColor===label){selectedColor="";renderQuoteColors();calc();return}
+ selectedColor=label;
+ if(invId&&$("qInv")){
+  var prevProd=$("qProd").value;
+  $("qInv").value=invId;
+  pickInvItem();
+  if(selectedProdId&&selectedProdId!=="custom"&&prevProd)$("qProd").value=prevProd;
+ }
+ renderQuoteColors();
  calc();
 }
 function isDtfMode(){return (machineCalcType(tech)==="vinyl"&&vinylMode==="dtf")||(tech==="service"&&serviceType==="dtf")}
@@ -4341,42 +4541,24 @@ function stationTagLabel(m){
  if(m.tech==="laser"||m.icon==="laser")return "Grabado láser";
  return calcTypeLabel(ct);
 }
-function stationDescText(m){
- var ct=m.calcType||"piece";
- if(ct==="vinyl")return "Stickers por hoja o unidad, vinil en rollo con retazos y DTF con proveedor.";
- if(ct==="3d"){
-  var fil=db.inv.filter(function(i){return i.tech===m.tech||i.matType==="filament"});
-  var totG=fil.reduce(function(s,i){return s+(+i.stock||0)},0);
-  return totG>0?("Filamento disponible: "+Math.round(totG)+" g en stock · cálculo exacto por gramos y merma."):"Cálculo exacto por gramos de filamento, purga y tiempo de impresión.";
- }
- return "Cotización exacta por pieza, tiempo de máquina, desgaste y materia prima.";
-}
 function renderStep1Machines(){
  var strip=$("macStrip");if(!strip)return;
  var macs=db.machines||[];
  var html=macs.map(function(m){
   var prods=(db.products||[]).filter(function(p){return (p.tech||"laser")===m.tech});
-  var chips=prods.slice(0,3).map(function(p){return '<span class="st-mini">'+esc(p.name)+'</span>'}).join("");
-  if(prods.length>3)chips+='<span class="st-mini">+'+(prods.length-3)+' más</span>';
-  if(!prods.length)chips='<span class="st-mini">Trabajo personalizado</span>';
   var rate=(m.rateMin!=null?m.rateMin:1.5),wear=(m.wearHr!=null?m.wearHr:10);
   return '<button class="st-card" data-t="'+esc(m.tech)+'" type="button" onclick="openStation(\''+esc(m.tech)+'\')">'+
    '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg(m.icon)+'</span>'+
    '<div style="min-width:0"><div class="st-tag">'+esc(stationTagLabel(m))+'</div><div class="st-name">'+esc(m.name)+'</div></div></div>'+
    '<span class="st-cnt">'+prods.length+' prod.</span></div>'+
-   '<p class="st-desc">'+esc(stationDescText(m))+'</p>'+
-   '<div class="st-tags">'+chips+'</div>'+
    '<div class="st-foot"><span class="st-spec mono">$'+rate+'/min · '+(m.kw||0)+' kW · $'+wear+'/h</span><span class="st-go">Abrir estación →</span></div></button>';
  }).join("");
  var svcProds=(db.products||[]).filter(function(p){return (p.tech||"laser")==="service"});
- var svcChips='<span class="st-mini">Renta de Espejo 1.85×85</span>'+svcProds.slice(0,2).map(function(p){return '<span class="st-mini">'+esc(p.name)+'</span>'}).join("");
  var svcCnt=1+svcProds.length;
  html+='<button class="st-card" data-t="service" type="button" onclick="openStation(\'service\')">'+
   '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg("spark")+'</span>'+
   '<div style="min-width:0"><div class="st-tag">Servicios y eventos</div><div class="st-name">Servicios</div></div></div>'+
   '<span class="st-cnt">'+svcCnt+' serv.</span></div>'+
-  '<p class="st-desc">Renta de espejo 1.85 m × 85 cm personalizado con frase en vinil, accesorio de luz LED y servicios especiales.</p>'+
-  '<div class="st-tags">'+svcChips+'</div>'+
   '<div class="st-foot"><span class="st-spec mono">Desde '+mx((db.services&&db.services.mirrorBase)||450)+' · Por evento</span><span class="st-go">Abrir estación →</span></div></button>';
  strip.innerHTML=html;
 }
@@ -4384,17 +4566,14 @@ function openStation(t){
  activeStationTech=t;
  tech=t;
  step1Open=true;
- applyQuoteCostDefaults(true);
+ selectedProdId="";
+ selectedColor="";
  if(t==="service"){
-  selectedProdId="mirror";
   setTech("service");
   setServiceType("mirror");
  }else{
   setTech(t);
   if(machineCalcType(t)==="vinyl")setVinylMode(vinylMode);
-  var prods=(db.products||[]).filter(function(p){return (p.tech||"laser")===t});
-  if(prods.length)pickStep1Product(prods[0].id,true);
-  else pickStep1Product("custom",true);
  }
  renderStep1Products();
  goStep(2);
@@ -4444,9 +4623,15 @@ function retriggerAnim(el){
 }
 function renderStep1Products(){
  var stTech=activeStationTech||tech;
- var pills=$("stProdPills"),vinWrap=$("vinylPicker"),icoBox=$("stHeadIco");
+ var grid=$("stProdGrid"),vinWrap=$("vinylPicker");
  var mObj=getMachine(stTech);
- if(icoBox)icoBox.innerHTML=machineIconSvg(mObj?mObj.icon:"spark");
+ var icoSvg=machineIconSvg(mObj?mObj.icon:"spark");
+ if($("stProdIco"))$("stProdIco").innerHTML=icoSvg;
+ if($("stHeadIco"))$("stHeadIco").innerHTML=icoSvg;
+ if($("stProdTitle"))$("stProdTitle").textContent=machineDisplayName(stTech);
+ if($("stProdSub")){
+  $("stProdSub").textContent=stTech==="service"?"Servicios · Espejo 1.85 m × 85 cm":(mObj?("$"+(mObj.rateMin!=null?mObj.rateMin:1.5)+"/min · "+(mObj.kw||0)+" kW · $"+(mObj.wearHr!=null?mObj.wearHr:10)+"/h"):"Elige un producto para cotizar");
+ }
  var isVin=(stTech!=="service"&&machineCalcType(stTech)==="vinyl");
  if(vinWrap){
   vinWrap.style.display=isVin?"block":"none";
@@ -4454,26 +4639,45 @@ function renderStep1Products(){
    $("vmodeHint").textContent=vinylMode==="epson"?"Por hoja completa o por sticker (el sobrante queda para tu stock personal)":(vinylMode==="dtf"?"Compra con proveedor · calcula traslado, gasolina y hoja o solo sticker":"Compra online / rollo · calcula costo exacto por centímetro usado");
   }
  }
- if(!pills)return;
- var items=[];
+ if(!grid)return;
+ var cards=[];
  if(stTech==="service"){
-  items.push('<button class="st-pill'+(selectedProdId==="mirror"?" on":"")+'" type="button" onclick="pickStep1Service(\'mirror\',true)">Renta de Espejo <span class="st-pprice mono">Desde '+mx((db.services&&db.services.mirrorBase)||450)+'</span></button>');
+  cards.push('<button class="st-card" type="button" onclick="pickStep1Service(\'mirror\')">'+
+   '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg("spark")+'</span>'+
+   '<div style="min-width:0"><div class="st-tag">Por evento</div><div class="st-name">Renta de Espejo (1.85 m × 85 cm)</div></div></div>'+
+   '<span class="st-cnt">Disponible</span></div>'+
+   '<div class="st-foot"><span class="st-spec mono">Desde '+mx((db.services&&db.services.mirrorBase)||450)+'</span><span class="st-go">Cotizar →</span></div></button>');
   var svcProds=(db.products||[]).filter(function(p){return (p.tech||"laser")==="service"});
-  for(var s=0;s<svcProds.length;s++){
-   var sp=svcProds[s];
-   items.push('<button class="st-pill'+(selectedProdId===sp.id?" on":"")+'" type="button" onclick="pickStep1Product(\''+sp.id+'\',true)">'+esc(sp.name)+' <span class="st-pprice mono">'+priceLabel(sp)+'</span></button>');
-  }
-  items.push('<button class="st-pill'+(selectedProdId==="custom"?" on":"")+'" type="button" onclick="pickStep1Product(\'custom\',true)">+ Servicio libre</button>');
+  for(var s=0;s<svcProds.length;s++)cards.push(renderStationProdCard(svcProds[s],mObj));
+  cards.push('<button class="st-card st-free" type="button" onclick="pickStep1Product(\'custom\')">'+
+   '<div class="st-top"><div class="st-top-l"><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></span>'+
+   '<div style="min-width:0"><div class="st-tag">Personalizado</div><div class="st-name">Servicio libre</div></div></div>'+
+   '<span class="st-cnt">Libre</span></div>'+
+   '<div class="st-foot"><span class="st-spec">Fuera del catálogo</span><span class="st-go">Cotizar →</span></div></button>');
  }else{
   var list=(db.products||[]).filter(function(p){return (p.tech||"laser")===stTech});
-  for(var i=0;i<list.length;i++){
-   var p=list[i];
-   items.push('<button class="st-pill'+(selectedProdId===p.id?" on":"")+'" type="button" onclick="pickStep1Product(\''+p.id+'\',true)">'+esc(p.name)+' <span class="st-pprice mono">'+priceLabel(p)+'</span></button>');
-  }
-  items.push('<button class="st-pill'+(selectedProdId==="custom"?" on":"")+'" type="button" onclick="pickStep1Product(\'custom\',true)">+ Trabajo libre</button>');
-  items.push('<button class="st-pill add" type="button" onclick="openProduct(null,\''+esc(stTech)+'\')">+ Nuevo en catálogo</button>');
+  for(var i=0;i<list.length;i++)cards.push(renderStationProdCard(list[i],mObj));
+  var modeLbl=isVin?(vinylMode==="epson"?"Impresión EPSON":(vinylMode==="dtf"?"Impresión DTF":"Vinil de corte")):machineDisplayName(stTech);
+  cards.push('<button class="st-card st-free" type="button" onclick="pickStep1Product(\'custom\')">'+
+   '<div class="st-top"><div class="st-top-l"><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></span>'+
+   '<div style="min-width:0"><div class="st-tag">Personalizado</div><div class="st-name">'+esc(modeLbl)+' libre</div></div></div>'+
+   '<span class="st-cnt">Libre</span></div>'+
+   '<div class="st-foot"><span class="st-spec">Trabajo fuera del catálogo</span><span class="st-go">Cotizar →</span></div></button>');
  }
- pills.innerHTML=items.join("");
+ grid.innerHTML=cards.join("");
+}
+function renderStationProdCard(p,mObj){
+ var inv=matchInvForProduct(p);
+ var hasImg=!!p.img;
+ var ico=hasImg?'<img src="'+p.img+'" alt="">':machineIconSvg(mObj?mObj.icon:"spark");
+ var badge=inv?(inv.stock+" "+inv.unit):(p.days?p.days+" días":"Disponible");
+ var badgeStyle=inv?(inv.stock<inv.min?'style="color:var(--w)"':'style="color:var(--g)"'):'';
+ var tag=catName(p.cat)||"Producto";
+ return '<button class="st-card'+(hasImg?' st-prod-img':'')+'" type="button" onclick="pickStep1Product(\''+p.id+'\')">'+
+  '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+ico+'</span>'+
+  '<div style="min-width:0"><div class="st-tag">'+esc(tag)+'</div><div class="st-name">'+esc(p.name)+'</div></div></div>'+
+  '<span class="st-cnt" '+badgeStyle+'>'+esc(badge)+'</span></div>'+
+  '<div class="st-foot"><span class="st-spec mono">'+priceLabel(p)+'</span><span class="st-go">Cotizar →</span></div></button>';
 }
 function pickStep1Tech(t){
  openStation(t);
@@ -4486,13 +4690,14 @@ function pickStep1Vinyl(m){
 function pickStep1Service(s,stayHere){
  step1Open=true;
  selectedProdId="mirror";
+ selectedColor="";
  tech="service";
  setServiceType(s);
- renderStep1Products();
- if(!stayHere)goStep(2);
+ if(!stayHere)goStep(3);
 }
 function pickStep1Product(id,stayHere){
  selectedProdId=id;
+ selectedColor="";
  step1Open=true;
  applyQuoteCostDefaults(true);
  if(id==="custom"){
@@ -4509,9 +4714,8 @@ function pickStep1Product(id,stayHere){
    else if(ct==="3d")$("qProd").value="Pieza 3D personalizada";
    else if(ct==="vinyl")$("qProd").value=vinylMode==="epson"?"Stickers impresos EPSON":(vinylMode==="dtf"?"Impresión DTF personalizada":"Vinil de corte personalizado");
   }
-  renderStep1Products();
   calc();
-  if(!stayHere)goStep(2);
+  if(!stayHere)goStep(3);
   return;
  }
  var p=db.products.filter(function(x){return x.id===id})[0];
@@ -4531,6 +4735,7 @@ function pickStep1Product(id,stayHere){
   if(inv&&$("qInv")){
    $("qInv").value=inv.id;
    pickInvItem();
+   selectedColor=extractColorFromInv(inv).label;
   }else if($("qInv")){
    $("qInv").value="";
    $("qDeductWrap").style.display="none";
@@ -4546,9 +4751,8 @@ function pickStep1Product(id,stayHere){
   var dDue=new Date();dDue.setDate(dDue.getDate()+(+p.days||3));
   $("qDue").value=dDue.toISOString().slice(0,10);
  }
- renderStep1Products();
  calc();
- if(!stayHere)goStep(2);
+ if(!stayHere)goStep(3);
 }
 function setEpsonCharge(m){
  epsonCharge=m==="unit"?"unit":"full";
@@ -5008,7 +5212,9 @@ function calc(){
  $("oDep").textContent=mx(dep);$("oDepLbl").textContent=depPct+"%";
  $("oBal").textContent=mx(bal);
  $("oHrs").textContent=(hours>0?hours.toFixed(1):"0.0")+" h"+(tripMin>0?" +"+tripMin+"m":"");
- if($("oExtraNote"))$("oExtraNote").innerHTML=summaryNote?'<div class="note">'+esc(summaryNote)+'</div>':"";
+ if($("oExtraNote"))$("oExtraNote").innerHTML=(summaryNote||selectedColor)?'<div class="note">'+esc((selectedColor?"Color: "+selectedColor+(summaryNote?" · ":""):"")+summaryNote)+'</div>':"";
+ if($("accQEssVal"))$("accQEssVal").textContent=qty+" "+(isMirror?"ev.":"pz")+" · "+mar+"%"+(selectedColor?" · "+selectedColor:"");
+ if($("accQEssSub"))$("accQEssSub").textContent=($("qProd").value||"Producto")+(selectedColor?" · Color "+selectedColor:"");
  if($("qEssUnit"))$("qEssUnit").textContent=mx(unit);
  if($("qEssCost"))$("qEssCost").textContent=mx(cost);
  if($("qEssProf"))$("qEssProf").textContent=mx(profit);
@@ -5035,7 +5241,7 @@ function calc(){
  var due=$("qDue").value;
  if($("accQCliVal"))$("accQCliVal").textContent=cli+(supplyMode==="provider"?(" · Prov. +"+mx(trip+gas)):" · En stock");
  if($("oCliSub"))$("oCliSub").textContent=cli+(due?" · Entrega "+parseLocalDate(due).toLocaleDateString("es-MX",{day:"2-digit",month:"short"}):" · Mensaje listo automático");
- var prodLine=$("qProd").value+(isMirror&&summaryNote?"\nDetalle: "+summaryNote:"");
+ var prodLine=$("qProd").value+(selectedColor?" (Color: "+selectedColor+")":"")+(isMirror&&summaryNote?"\nDetalle: "+summaryNote:"");
  lastQuoteMsg="Hola "+cli+", gracias por tu interés.\n\nCotización: "+prodLine+
  "\nCantidad: "+qty+(isMirror?" evento(s)":" pz")+"\nPrecio unitario: "+mx(unit)+"\nTotal: "+mx(total)+
  (depPct>0?"\nAnticipo para iniciar ("+depPct+"%): "+mx(dep)+"\nSaldo contra entrega: "+mx(bal):"")+
@@ -5043,7 +5249,7 @@ function calc(){
  "\n\nVigencia: "+db.settings.days+" días.\n"+db.settings.name;
 }
 function resetQuote(){
- step1Open=true;selectedProdId="";activeVinylScrapId="";
+ step1Open=true;selectedProdId="";selectedColor="";activeVinylScrapId="";
  $("qInv").value="";$("qDeductWrap").style.display="none";$("qStockHint").classList.remove("on");
  if($("qVrInvMeta"))$("qVrInvMeta").style.display="none";
  if($("qVrScrapsWrap"))$("qVrScrapsWrap").style.display="none";
@@ -5566,7 +5772,7 @@ function loadQuote(id){
  $("qMar").value=q.mar!=null?q.mar:42;$("qDepPct").value=q.depPct!=null?q.depPct:50;
  $("qDue").value=q.due||"";
  if(q.client)$("qCli").value=q.client;
- calc();quoteTab("calc",$("qTabCalc"));goStep(2);toast("Cotización cargada en el calculador");
+ calc();quoteTab("calc",$("qTabCalc"));goStep(3);toast("Cotización cargada en el calculador");
 }
 function confirmSavedQuote(id){
  var q=db.quotes.filter(function(x){return x.id===id})[0];if(!q||q.status==="Confirmada")return;
@@ -8935,7 +9141,7 @@ function boot(){
  syncMachineSelects();renderStep1Machines();renderStep1Products();
  fillClients();fillSegmentsUI();fillInvSelect();fillDtfSelect();refreshCounts();renderProducts();renderCats();renderInv();renderExpenses();renderServices();
  renderClients();renderBoard();renderRequests();renderReviewsAdmin();renderPrices();renderAppearance();renderProfileAndRating();
- fillSettings();syncCurrencyUI();applyQuoteCostDefaults(true);syncQuoteDefaults();syncWizardUI();goStep(1);calc();renderQuotes();
+ fillSettings();syncCurrencyUI();applyQuoteCostDefaults(true);syncQuoteDefaults();syncWizardUI();initQuoteAccFocus();goStep(1);calc();renderQuotes();
  if($("sfText"))$("sfText").textContent=APP_VERSION+" · Datos locales · Auto-guardado";
  if(!booted){
   booted=true;
