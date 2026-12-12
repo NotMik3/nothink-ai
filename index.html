@@ -958,17 +958,9 @@ body[data-mode=dark][data-theme=graphite] .st-pill.on{color:#111318}
 .st-pill.add{background:transparent;color:var(--a);padding:0 10px}
 .st-pill .st-pprice{font-size:11px;opacity:.82}
 
-.st-split{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(320px,.92fr);gap:22px;align-items:start}
+.st-split{display:block;max-width:780px;margin:0 auto}
 .st-main{min-width:0}
-.st-aside{position:sticky;top:20px;min-width:0}
-.st-aside .q-ticket-card{margin-top:0}
-@media(min-width:981px){
- .q-sticky{display:none!important}
-}
-@media(max-width:980px){
- .st-split{grid-template-columns:1fr;gap:14px}
- .st-aside{position:static}
-}
+#qCompose{max-width:780px;margin:0 auto}
 
 .q-sub-acc{margin-top:12px;border-radius:12px;background:var(--sr);padding:2px 12px}
 .q-sub-acc>summary{list-style:none;cursor:pointer;padding:10px 0;font-size:11.5px;font-weight:700;color:var(--m);display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -1028,20 +1020,13 @@ body[data-mode=dark] details.acc[open]{background:color-mix(in srgb,var(--s) 54%
 .st-card.st-free .st-ico{background:var(--a);color:#fff}
 body[data-mode=dark][data-theme=graphite] .st-card.st-free .st-ico{color:#111318}
 
-/* Tinte de color distintivo por máquina en Paso 2 y Paso 3 */
-.st-head.st-tint-laser{background:color-mix(in srgb,rgba(217,119,6,.22) 60%,var(--gbg))!important;border-color:rgba(245,158,11,.42)!important}
-.st-head.st-tint-laser .st-ico{background:rgba(245,158,11,.2);color:#d97706}
-body[data-mode=dark] .st-head.st-tint-laser .st-ico{color:#fbbf24}
-.st-head.st-tint-vinyl{background:color-mix(in srgb,rgba(124,58,237,.22) 60%,var(--gbg))!important;border-color:rgba(167,139,250,.44)!important}
-.st-head.st-tint-vinyl .st-ico{background:rgba(139,92,246,.2);color:#7c3aed}
-body[data-mode=dark] .st-head.st-tint-vinyl .st-ico{color:#c4b5fd}
-.st-head.st-tint-3d{background:color-mix(in srgb,rgba(14,165,233,.22) 60%,var(--gbg))!important;border-color:rgba(56,189,248,.44)!important}
-.st-head.st-tint-3d .st-ico{background:rgba(14,165,233,.2);color:#0284c7}
-body[data-mode=dark] .st-head.st-tint-3d .st-ico{color:#38bdf8}
-.st-head.st-tint-service{background:color-mix(in srgb,rgba(225,29,72,.2) 60%,var(--gbg))!important;border-color:rgba(251,113,133,.42)!important}
-.st-head.st-tint-service .st-ico{background:rgba(225,29,72,.18);color:#e11d48}
-body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
-.st-head.st-tint-custom{background:color-mix(in srgb,rgba(var(--ar),.22) 60%,var(--gbg))!important;border-color:rgba(var(--ar),.45)!important}
+/* Tinte armónico con la paleta activa del usuario en Paso 2 y Paso 3 */
+.st-head.st-tinted{
+ background:linear-gradient(135deg,rgba(var(--ar),.22),color-mix(in srgb,var(--a2) 18%,var(--gbg)))!important;
+ border-color:color-mix(in srgb,var(--a) 46%,transparent)!important;
+ box-shadow:0 10px 30px rgba(var(--ar),.14),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.st-head.st-tinted .st-ico{background:rgba(var(--ar),.2);color:var(--a)}
 
 /* Botón icono Reiniciar siempre visible en Cotizador */
 .q-reset-bar{display:flex;justify-content:flex-end;margin-bottom:8px;position:sticky;top:12px;z-index:24;pointer-events:none}
@@ -1056,7 +1041,6 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
 .q-acc-stack.has-focus>details.acc:not(.is-active){opacity:.44;filter:saturate(.76)}
 .q-acc-stack.has-focus>details.acc:not(.is-active):hover{opacity:.82;filter:none}
 .q-acc-stack>details.acc.is-active{opacity:1;border-color:color-mix(in srgb,var(--a) 46%,transparent)!important;box-shadow:0 12px 34px rgba(var(--ar),.14),inset 0 1px 0 rgba(255,255,255,.16)}
-#accQEss>summary{padding:11px 18px;justify-content:flex-end}
 
 /* Selector de color en círculos puros */
 .q-clr-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--l)}
@@ -1064,9 +1048,37 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
 .q-clr-dot-btn{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--t) 18%,transparent);cursor:pointer;transition:transform .18s var(--e),box-shadow .18s,border-color .18s;position:relative}
 .q-clr-dot-btn:hover{transform:scale(1.12)}
 .q-clr-dot-btn.on{transform:scale(1.14);border-color:var(--a);box-shadow:0 0 0 3px var(--s),0 0 0 5px var(--a)}
-.cust-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.cust-pr{width:28px;height:28px;border-radius:50%;border:2px solid var(--gb);cursor:pointer;transition:transform .16s var(--e)}
-.cust-pr:hover{transform:scale(1.14)}
+.cust-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cust-pr{width:30px;height:30px;border-radius:50%;border:2px solid var(--gb);cursor:pointer;transition:transform .16s var(--e),border-color .16s}
+.cust-pr:hover{transform:scale(1.14);border-color:var(--a)}
+.fest-pr{min-height:32px;padding:0 11px 0 6px;border-radius:999px;border:1px solid var(--gb);background:var(--gbg);color:var(--t);font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:transform .16s var(--e),border-color .16s}
+.fest-pr:hover{transform:translateY(-1px);border-color:var(--gbh)}
+.fest-pr i{width:18px;height:18px;border-radius:50%;display:block;flex-shrink:0}
+
+/* TRANSICIONES SUTILES ENTRE PANTALLAS, PESTAÑAS Y PASOS v4.9 */
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) scale(.992);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px) scale(.996)}to{opacity:1;transform:none}}
+@keyframes stepFwd{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes stepBack{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes accReveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.v.on{animation:pageIn .36s var(--e) both}
+.set-panel.on,.exp-panel.on,.cat-panel.on,.cs.on{animation:panelIn .28s var(--e) both}
+.step-fwd{animation:stepFwd .3s var(--e) both}
+.step-back{animation:stepBack .3s var(--e) both}
+details.acc[open]>.acc-body{animation:accReveal .24s var(--e) both}
+
+/* VENTANA MODAL DE RESUMEN COMPLETO DE COTIZACIÓN */
+.qsum-ov{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:18px;background:rgba(10,12,18,.48);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .24s var(--e)}
+.qsum-ov.on{opacity:1;pointer-events:auto}
+.qsum-win{width:min(560px,100%);max-height:90vh;overflow-y:auto;border-radius:24px;padding:24px;background:color-mix(in srgb,var(--s) 76%,transparent);border:1px solid var(--gb);backdrop-filter:blur(32px) saturate(170%);-webkit-backdrop-filter:blur(32px) saturate(170%);box-shadow:0 28px 80px rgba(10,12,18,.32),inset 0 1px 0 rgba(255,255,255,.22);transform:translateY(18px) scale(.96);transition:transform .3s var(--e)}
+.qsum-ov.on .qsum-win{transform:none}
+.qsum-win .q-ticket-card{margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.qsum-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--l)}
+.qsum-top strong{font-size:15px;font-weight:800;letter-spacing:-.02em}
+@media(max-width:720px){
+ .qsum-ov{padding:10px;align-items:end}
+ .qsum-win{padding:20px 18px;border-radius:24px 24px 16px 16px;max-height:88vh}
+}
 
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -1237,7 +1249,7 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
       <!-- 1. PORTADA DE ESTACIONES DE TALLER (ULTRA LIMPIA) -->
       <div id="qPickerWrap" style="max-width:900px;margin:0 auto">
         <div class="zhead center" style="margin-bottom:22px">
-          <div class="zstep-num">Estaciones de taller</div>
+          <div class="zstep-num">Estaciones de trabajo</div>
           <h1 class="ztitle">¿En qué máquina vas a trabajar?</h1>
           <p class="zdesc">Elige una estación para ver sus productos disponibles y cotizar con tus costos fijos precargados.</p>
         </div>
@@ -1304,9 +1316,10 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
 
         <div class="st-split">
           <div class="st-main q-acc-stack has-focus" id="qAccStack">
-            <!-- ACORDEÓN 0: LO ESENCIAL (SIN TÍTULO NI RESUMEN) -->
+            <!-- ACORDEÓN 0: INVENTARIO / MARGEN -->
             <details class="acc is-active" id="accQEss" open>
               <summary>
+                <div><div class="acc-t">Inventario / Margen</div></div>
                 <span class="acc-r"><span class="q-acc-val mono" id="accQEssVal">10 pz · 42%</span><span class="acc-chev">›</span></span>
               </summary>
               <div class="acc-body">
@@ -1568,61 +1581,24 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
                 </div>
               </div>
             </div>
+
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--l);display:flex;justify-content:flex-end">
+              <button class="p1" type="button" onclick="openQuoteSummaryModal()">Ir a resumen →</button>
+            </div>
           </div>
         </details>
 
           </div><!-- /.st-main -->
-
-          <!-- 3. TICKET STICKY EN VIVO -->
-          <div class="st-aside">
-            <div class="q-ticket-card" id="qTicketCard">
-          <div class="pnh" style="margin-bottom:10px">
-            <div><div class="st">Total al cliente</div><div class="ss" id="oCliSub">Listo para enviar o confirmar</div></div>
-            <span class="bg ok" id="oHrs">1.3 h</span>
-          </div>
-          <div class="stt" style="margin-top:0"><span>Total sugerido</span><strong class="mono" id="oTot">$0</strong></div>
-          <div class="sr"><span>Precio unitario</span><b class="mono" id="oUni">$0</b></div>
-          <div class="sr"><span>Anticipo <span id="oDepLbl">50%</span></span><b class="mono" id="oDep">$0</b></div>
-          <div class="sr"><span>Saldo contra entrega</span><b class="mono" id="oBal">$0</b></div>
-          <div id="oExtraNote" style="margin-top:10px"></div>
-
-          <div class="fg two" style="margin-top:18px;gap:10px">
-            <button class="p1" type="button" onclick="saveQuote(true)">Confirmar venta</button>
-            <button class="p2" type="button" style="color:#169447;background:rgba(31,168,85,.12)" onclick="waQuote()">Enviar por WhatsApp</button>
-            <button class="p2" type="button" onclick="downloadCurrentJpeg()">Ticket Digital</button>
-            <button class="p2" type="button" onclick="printCurrentQuote()">Cotización Formal</button>
-          </div>
-
-          <details class="acc" style="margin-top:16px">
-            <summary>
-              <div><div class="acc-t" style="font-size:12.5px">Ver desglose interno de costos</div><div class="acc-s">Solo visible para ti (no sale en el ticket)</div></div>
-              <span class="acc-r"><span class="acc-chev">›</span></span>
-            </summary>
-            <div class="acc-body">
-              <div class="sr"><span>Materia prima / servicio base</span><b class="mono" id="oMat">$0</b></div>
-              <div class="sr"><span>Uso de máquina</span><b class="mono" id="oMac">$0</b></div>
-              <div class="sr"><span>Desgaste de máquina</span><b class="mono" id="oWear">$0</b></div>
-              <div class="sr"><span>Luz (<span id="oKwhInfo">0.08 kW</span>)</span><b class="mono" id="oElec">$0</b></div>
-              <div class="sr"><span>Mano de obra</span><b class="mono" id="oLab">$0</b></div>
-              <div class="sr"><span>Traslado / logística</span><b class="mono" id="oTrip">$0</b></div>
-              <div class="sr"><span>Gasolina</span><b class="mono" id="oGas">$0</b></div>
-              <div class="sr" style="margin-top:8px;padding-top:8px"><span><b>Costo total real</b></span><b class="mono" id="oCost">$0</b></div>
-              <div class="sr"><span>Utilidad neta estimada</span><b class="mono" style="color:var(--g)" id="oProf">$0</b></div>
-            </div>
-          </details>
-            </div>
-          </div><!-- /.st-aside -->
         </div><!-- /.st-split -->
 
-        <!-- BARRA FLOTANTE DE PRECIO EN VIVO (SOLO MÓVIL / TABLET) -->
+        <!-- BARRA FLOTANTE DE PRECIO EN VIVO -->
         <div class="q-sticky" id="qStickyBar">
           <div class="q-sticky-l">
             <span>Total en vivo</span>
             <div><strong class="mono" id="qBarTot">$0</strong><small class="mono" id="qBarProf">+$0</small></div>
           </div>
-          <div style="display:flex;gap:6px">
-            <button class="p2 sm" type="button" onclick="goStep(4)">Ticket ↓</button>
-            <button class="p1 sm" type="button" onclick="waQuote()">WhatsApp</button>
+          <div style="display:flex;gap:8px">
+            <button class="p1 sm" type="button" onclick="openQuoteSummaryModal()">Ver resumen →</button>
           </div>
         </div>
       </div>
@@ -1796,7 +1772,7 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
   <div class="zen-stage zen-wide">
     <div class="zhead center">
       <div class="zstep-num">Finanzas</div>
-      <h1 class="ztitle">Gastos del taller</h1>
+      <h1 class="ztitle">Gastos del emprendimiento</h1>
       <p class="zdesc">Controla presupuesto, gastos fijos, compras de inventario y su impacto en tu utilidad real.</p>
     </div>
 
@@ -2035,13 +2011,13 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
     <div class="zhead center">
       <div class="zstep-num">Sistema</div>
       <h1 class="ztitle">Configuración</h1>
-      <p class="zdesc">Elige un apartado para ajustar tu taller. Todo se guarda automáticamente.</p>
+      <p class="zdesc">Elige un apartado para ajustar tu emprendimiento. Todo se guarda automáticamente.</p>
     </div>
 
     <div class="mac-strip has-pick" id="setStrip">
       <button class="mac-btn on" data-set="workshop" type="button" onclick="setTab('workshop',this)">
         <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v6m0 4v2m-7 6h14M7 16l5-4 5 4M9 5l3 3 3-3"/></svg></span>
-        <strong>Taller y Costos</strong>
+        <strong>Emprendimiento</strong>
       </button>
       <button class="mac-btn" data-set="brand" type="button" onclick="setTab('brand',this)">
         <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg></span>
@@ -2057,20 +2033,21 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
       </button>
     </div>
 
-    <!-- TALLER Y COSTOS UNIFICADOS POR ESTACIONES -->
+    <!-- EMPRENDIMIENTO Y COSTOS UNIFICADOS POR ESTACIONES -->
     <div class="set-panel on" id="set-workshop">
       <div class="ws-banner">
         <div>
-          <div class="ws-banner-t">✨ Asistente guiado de costos del taller</div>
+          <div class="ws-banner-t">✨ Asistente guiado de costos</div>
           <div class="ws-banner-s">Responde 5 preguntas simples (sueldo, recibo de luz CFE, costo de tus máquinas y materiales) y calculamos todas tus tarifas automáticamente.</div>
         </div>
         <button class="p1 sm" type="button" onclick="openWorkshopWizard()">Iniciar asistente →</button>
       </div>
 
-      <!-- 1. TALLER GENERAL -->
+      <div class="q-acc-stack">
+      <!-- 1. COSTOS GENERALES -->
       <details class="acc" id="accWsGeneral" open>
         <summary>
-          <div><div class="acc-t">Costos generales del taller</div><div class="acc-s" id="wsGenSummary">Mano de obra, luz CFE, gasolina, margen y anticipo habitual</div></div>
+          <div><div class="acc-t">Costos generales del emprendimiento</div><div class="acc-s" id="wsGenSummary">Mano de obra, luz CFE, gasolina, margen y anticipo habitual</div></div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
@@ -2095,40 +2072,42 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
         </div>
       </details>
 
-      <!-- 2. ESTACIONES DE MÁQUINA Y SERVICIOS (TODO UNIFICADO SIN REPETIR) -->
-      <div class="ws-sec">
-        <div class="phead" style="padding:0;margin-bottom:12px">
-          <div>
-            <div class="st">Estaciones de máquina y sus costos base</div>
-            <div class="ss">Cada estación concentra su tarifa, desgaste y materiales fijos en un solo lugar (sin repetir).</div>
+      <!-- 2. ESTACIONES DE MÁQUINA -->
+      <details class="acc" id="accWsMachines">
+        <summary>
+          <div><div class="acc-t">Estaciones de máquina y costos base</div><div class="acc-s">Tarifa, desgaste y materiales fijos de cada máquina en un solo lugar.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+            <button class="padd-lnk" type="button" onclick="openMachineDrawer()">+ Agregar máquina</button>
           </div>
-          <button class="padd-lnk" type="button" onclick="openMachineDrawer()">+ Agregar máquina</button>
+          <div id="machineSettings" class="plist"></div>
         </div>
-        <div id="machineSettings" class="plist"></div>
+      </details>
 
-        <!-- ESTACIÓN SERVICIOS (ESPEJO) -->
-        <details class="acc" id="accWsService" style="margin-top:8px">
-          <summary>
-            <div><div class="acc-t">Estación · Servicios (Renta de Espejo 1.85 × 85)</div><div class="acc-s" id="wsSvcSummary">Base $450 · Vinil frase $140 · Luz LED $160</div></div>
-            <span class="acc-r"><span class="acc-chev">›</span></span>
-          </summary>
-          <div class="acc-body fg two" style="gap:16px 24px">
-            <div><label class="lb">Renta base espejo ($)</label><input id="scMirBase" class="fd" type="number" step="10" min="0" value="450" oninput="saveQuoteDefaults()"></div>
-            <div>
-              <label class="lb">Vinil frase espejo ($)</label>
-              <div class="qrow"><input id="scMirVinyl" class="fd" type="number" step="5" min="0" value="140" oninput="saveQuoteDefaults()"><button class="alnk" type="button" onclick="openMirVinylAssist()">Asistente</button></div>
-            </div>
-            <div>
-              <label class="lb">Accesorio luz LED espejo ($)</label>
-              <div class="qrow"><input id="scMirLed" class="fd" type="number" step="5" min="0" value="160" oninput="saveQuoteDefaults()"><button class="alnk" type="button" onclick="openLedAssist()">Asistente</button></div>
-            </div>
-            <div style="display:flex;align-items:flex-end"><button class="p2 sm" type="button" onclick="openMirLaborAssist()">Asistente mano de obra (frase)</button></div>
+      <!-- 3. ESTACIÓN SERVICIOS (ESPEJO) -->
+      <details class="acc" id="accWsService">
+        <summary>
+          <div><div class="acc-t">Estación · Servicios (Renta de Espejo 1.85 × 85)</div><div class="acc-s" id="wsSvcSummary">Base $450 · Vinil frase $140 · Luz LED $160</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body fg two" style="gap:16px 24px">
+          <div><label class="lb">Renta base espejo ($)</label><input id="scMirBase" class="fd" type="number" step="10" min="0" value="450" oninput="saveQuoteDefaults()"></div>
+          <div>
+            <label class="lb">Vinil frase espejo ($)</label>
+            <div class="qrow"><input id="scMirVinyl" class="fd" type="number" step="5" min="0" value="140" oninput="saveQuoteDefaults()"><button class="alnk" type="button" onclick="openMirVinylAssist()">Asistente</button></div>
           </div>
-        </details>
-      </div>
+          <div>
+            <label class="lb">Accesorio luz LED espejo ($)</label>
+            <div class="qrow"><input id="scMirLed" class="fd" type="number" step="5" min="0" value="160" oninput="saveQuoteDefaults()"><button class="alnk" type="button" onclick="openLedAssist()">Asistente</button></div>
+          </div>
+          <div style="display:flex;align-items:flex-end"><button class="p2 sm" type="button" onclick="openMirLaborAssist()">Asistente mano de obra (frase)</button></div>
+        </div>
+      </details>
 
-      <!-- 3. REGLAS MENUDEO / MAYOREO -->
-      <details class="acc" style="margin-top:20px">
+      <!-- 4. REGLAS MENUDEO / MAYOREO -->
+      <details class="acc">
         <summary>
           <div><div class="acc-t">Reglas menudeo / mayoreo</div><div class="acc-s">Modalidad de venta y descuentos automáticos por volumen en el catálogo.</div></div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
@@ -2163,7 +2142,7 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
         </div>
       </details>
 
-      <!-- 4. MONEDA Y DIVISAS -->
+      <!-- 5. MONEDA Y DIVISAS -->
       <details class="acc">
         <summary>
           <div><div class="acc-t">Moneda estándar y divisas</div><div class="acc-s">Panel administrativo y catálogo público independientes (base MXN).</div></div>
@@ -2190,41 +2169,45 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
           </div>
         </div>
       </details>
+      </div>
     </div>
 
     <!-- NEGOCIO Y PERFIL -->
     <div class="set-panel" id="set-brand">
-      <div class="phead" style="padding:0;margin-bottom:24px">
-        <div>
-          <div class="st">Perfil del negocio y contacto</div>
-          <div class="ss">Tu imagen, nombre visible en el catálogo y WhatsApp para pedidos.</div>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:18px;margin-bottom:28px">
-        <div class="bm" id="setAvatarPrev" style="width:66px;height:66px;border-radius:18px;font-size:24px;cursor:default">N</div>
-        <div>
-          <div style="font-weight:700;font-size:14px;margin-bottom:8px">Foto de perfil o logotipo</div>
-          <div class="ta">
-            <label class="p2 sm" style="display:inline-grid;place-items:center;cursor:pointer">Cambiar foto<input type="file" accept="image/*" hidden onchange="uploadProfileImg(event)"></label>
-            <button class="gh sm" style="color:var(--b)" onclick="removeProfileImg()">Quitar</button>
-          </div>
-        </div>
-      </div>
-      <div class="fg two" style="gap:22px 28px">
-        <div><label class="lb">Nombre público</label><input id="sName" class="fd" oninput="saveSet()"></div>
-        <div><label class="lb">WhatsApp con lada</label><input id="sWa" class="fd" oninput="saveSet()"></div>
-        <div><label class="lb">Instagram / TikTok (para tickets)</label><input id="sSocial" class="fd" placeholder="Ej. @nothink.studio" oninput="saveSet()"></div>
-        <div><label class="lb">Enlace de tu Catálogo Público (para el QR)</label><input id="sCatalogUrl" class="fd" placeholder="Automático desde tu URL actual" oninput="saveSet()"></div>
-      </div>
-
-      <details class="acc" style="margin-top:28px">
+      <div class="q-acc-stack">
+      <details class="acc" open>
         <summary>
-          <div><div class="acc-t">Tickets JPEG y PDF profesionales</div><div class="acc-s">Datos de transferencia (CLABE) para anticipo y código QR del catálogo.</div></div>
+          <div><div class="acc-t">Perfil del emprendimiento y contacto</div><div class="acc-s">Tu logotipo, nombre visible, WhatsApp y redes.</div></div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
-          <div class="set-row"><span>Mostrar datos de transferencia / CLABE en tickets</span><button class="sw" id="swTicketBank" type="button" onclick="toggleTicketBank()"></button></div>
-          <div class="set-row"><span>Mostrar código QR del catálogo público en tickets</span><button class="sw" id="swTicketQr" type="button" onclick="toggleTicketQr()"></button></div>
+          <div style="display:flex;align-items:center;gap:18px;margin-bottom:24px">
+            <div class="bm" id="setAvatarPrev" style="width:66px;height:66px;border-radius:18px;font-size:24px;cursor:default">N</div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:8px">Foto de perfil o logotipo</div>
+              <div class="ta">
+                <label class="p2 sm" style="display:inline-grid;place-items:center;cursor:pointer">Cambiar foto<input type="file" accept="image/*" hidden onchange="uploadProfileImg(event)"></label>
+                <button class="gh sm" style="color:var(--b)" onclick="removeProfileImg()">Quitar</button>
+              </div>
+            </div>
+          </div>
+          <div class="fg two" style="gap:20px 26px">
+            <div><label class="lb">Nombre público</label><input id="sName" class="fd" oninput="saveSet()"></div>
+            <div><label class="lb">WhatsApp con lada</label><input id="sWa" class="fd" oninput="saveSet()"></div>
+            <div><label class="lb">Instagram / TikTok</label><input id="sSocial" class="fd" placeholder="Ej. @nothink.studio" oninput="saveSet()"></div>
+            <div><label class="lb">Enlace de tu Catálogo Público (para el QR)</label><input id="sCatalogUrl" class="fd" placeholder="Automático desde tu URL actual" oninput="saveSet()"></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <div><div class="acc-t">Envío cotización</div><div class="acc-s">Datos de transferencia (CLABE) para anticipo y código QR del catálogo.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="set-row"><span>Mostrar datos de transferencia / CLABE en cotización</span><button class="sw" id="swTicketBank" type="button" onclick="toggleTicketBank()"></button></div>
+          <div class="set-row"><span>Mostrar código QR del catálogo público en cotización</span><button class="sw" id="swTicketQr" type="button" onclick="toggleTicketQr()"></button></div>
           <div class="fg two" style="gap:18px 28px;margin-top:14px">
             <div><label class="lb">Banco / Institución</label><input id="sBank" class="fd" placeholder="Ej. BBVA / Nu / Mercado Pago" oninput="saveSet()"></div>
             <div><label class="lb">Titular de la cuenta</label><input id="sHolder" class="fd" placeholder="Nombre del titular" oninput="saveSet()"></div>
@@ -2235,7 +2218,7 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
 
       <details class="acc">
         <summary>
-          <div><div class="acc-t">Seguridad y acceso al panel Admin</div><div class="acc-s">PIN de 4 dígitos y ocultar botón Admin en el catálogo público (?catalogo=1).</div></div>
+          <div><div class="acc-t">Seguridad / Acceso</div><div class="acc-s">PIN de 4 dígitos y visibilidad del acceso Admin en el catálogo público.</div></div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
@@ -2248,64 +2231,71 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
           </div>
         </div>
       </details>
+      </div>
+    </div>
 
-      <details class="acc" id="pwaCfgBox">
+    <!-- APARIENCIA COMPLETA EN ACORDEONES DESPLEGABLES -->
+    <div class="set-panel" id="set-theme">
+      <div class="q-acc-stack">
+      <details class="acc">
         <summary>
-          <div><div class="acc-t">Instalar como App (Celular, Tablet y Laptop)</div><div class="acc-s">Pantalla completa sin barra del navegador y funcionamiento offline.</div></div>
+          <div><div class="acc-t">Modo visual</div><div class="acc-s">Elige entre Modo Claro y Modo Oscuro (compatible con todos tus colores).</div></div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
-          <div class="ta" style="margin-bottom:10px">
-            <button class="p1 sm" id="pwaInstallBtn2" type="button" style="display:none" onclick="triggerPwaInstall()">Instalar Nothink AI en este dispositivo</button>
-          </div>
-          <div class="ss" style="line-height:1.6">
-            • <b>iPhone / iPad (Safari):</b> toca el botón <b>Compartir (↑)</b> → <b>Agregar a pantalla de inicio</b>.<br>
-            • <b>Android (Chrome):</b> toca el menú <b>⋮</b> → <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.<br>
-            • <b>Laptop (Chrome / Edge):</b> haz clic en el ícono de <b>Instalar</b> en la barra de dirección.
+          <div class="pill-grp" id="modePills">
+            <button class="pill-opt on" type="button" data-mode="light" onclick="setColorMode('light')">☀ Modo Claro</button>
+            <button class="pill-opt" type="button" data-mode="dark" onclick="setColorMode('dark')">☾ Modo Oscuro</button>
           </div>
         </div>
       </details>
-    </div>
 
-    <!-- APARIENCIA COMPLETA (Modo Claro/Oscuro independiente + Paleta + Fondo) -->
-    <div class="set-panel" id="set-theme">
-      <div class="ap-sec">
-        <div class="st" style="margin-bottom:4px">1. Modo visual</div>
-        <div class="ss" style="margin-bottom:14px">Todos los temas funcionan tanto en modo claro como en modo oscuro.</div>
-        <div class="pill-grp" id="modePills">
-          <button class="pill-opt on" type="button" data-mode="light" onclick="setColorMode('light')">☀ Modo Claro</button>
-          <button class="pill-opt" type="button" data-mode="dark" onclick="setColorMode('dark')">☾ Modo Oscuro</button>
-        </div>
-      </div>
-
-      <div class="ap-sec">
-        <div class="st" style="margin-bottom:4px">2. Paleta de color</div>
-        <div class="ss" style="margin-bottom:16px">Elige tu color de marca; se adapta automáticamente al modo claro u oscuro.</div>
-        <div class="og" id="themeOpts"></div>
-        <div id="customColorBox" style="display:none;margin-top:20px;padding:18px 20px;border-radius:16px;background:var(--gbg);border:1px solid var(--gb);backdrop-filter:blur(22px)">
+      <details class="acc" open>
+        <summary>
+          <div><div class="acc-t">Colores de tu marca</div><div class="acc-s">Color principal, secundario, combinaciones rápidas y festividades.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
           <div class="fg two" style="gap:18px 28px">
             <div><label class="lb">Color principal</label><div class="clr-row"><input id="cPickA" type="color" value="#0f6f66" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickALbl" style="font-size:12px;color:var(--m)">#0f6f66</span></div></div>
             <div><label class="lb">Color secundario</label><div class="clr-row"><input id="cPickA2" type="color" value="#77c8ba" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickA2Lbl" style="font-size:12px;color:var(--m)">#77c8ba</span></div></div>
           </div>
-          <div style="margin-top:14px">
+          <div style="margin-top:18px">
             <label class="lb" style="margin:0">Combinaciones rápidas</label>
             <div class="cust-presets">
+              <button class="cust-pr" type="button" title="Esmeralda Studio" style="background:linear-gradient(135deg,#0f6f66,#77c8ba)" onclick="applyCustomPreset('#0f6f66','#77c8ba')"></button>
               <button class="cust-pr" type="button" title="Turquesa Neón" style="background:linear-gradient(135deg,#00a896,#64dfdf)" onclick="applyCustomPreset('#00a896','#64dfdf')"></button>
+              <button class="cust-pr" type="button" title="Índigo Pro" style="background:linear-gradient(135deg,#4f46e5,#818cf8)" onclick="applyCustomPreset('#4f46e5','#818cf8')"></button>
+              <button class="cust-pr" type="button" title="Lavanda Rosa" style="background:linear-gradient(135deg,#7c3aed,#ec4899)" onclick="applyCustomPreset('#7c3aed','#ec4899')"></button>
               <button class="cust-pr" type="button" title="Coral Sunset" style="background:linear-gradient(135deg,#e63946,#ffb703)" onclick="applyCustomPreset('#e63946','#ffb703')"></button>
-              <button class="cust-pr" type="button" title="Lavanda Pro" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="applyCustomPreset('#6366f1','#ec4899')"></button>
               <button class="cust-pr" type="button" title="Cobre Studio" style="background:linear-gradient(135deg,#b45309,#f59e0b)" onclick="applyCustomPreset('#b45309','#f59e0b')"></button>
               <button class="cust-pr" type="button" title="Cian Eléctrico" style="background:linear-gradient(135deg,#0284c7,#22d3ee)" onclick="applyCustomPreset('#0284c7','#22d3ee')"></button>
               <button class="cust-pr" type="button" title="Oliva Zen" style="background:linear-gradient(135deg,#3f6212,#a3e635)" onclick="applyCustomPreset('#3f6212','#a3e635')"></button>
             </div>
           </div>
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--l)">
+            <label class="lb" style="margin:0">Combinación festividades</label>
+            <div class="cust-presets">
+              <button class="fest-pr" type="button" onclick="applyFestPreset('#b91c1c','#15803d','christmas','Navidad')"><i style="background:linear-gradient(135deg,#b91c1c,#15803d)"></i>Navidad</button>
+              <button class="fest-pr" type="button" onclick="applyFestPreset('#9333ea','#f59e0b','muertos','Día de Muertos')"><i style="background:linear-gradient(135deg,#9333ea,#f59e0b)"></i>Día de Muertos</button>
+              <button class="fest-pr" type="button" onclick="applyFestPreset('#ea580c','#6d28d9','halloween','Halloween')"><i style="background:linear-gradient(135deg,#ea580c,#6d28d9)"></i>Halloween</button>
+              <button class="fest-pr" type="button" onclick="applyFestPreset('#db2777','#fb7185','valentine','San Valentín')"><i style="background:linear-gradient(135deg,#db2777,#fb7185)"></i>San Valentín</button>
+              <button class="fest-pr" type="button" onclick="applyFestPreset('#15803d','#dc2626','patrias','Fiestas Patrias')"><i style="background:linear-gradient(135deg,#15803d,#dc2626)"></i>Fiestas Patrias</button>
+              <button class="fest-pr" type="button" onclick="applyFestPreset('#059669','#f472b6','spring','Primavera')"><i style="background:linear-gradient(135deg,#059669,#f472b6)"></i>Primavera</button>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
 
-      <div class="ap-sec">
-        <div class="st" style="margin-bottom:4px">3. Estilo de fondo</div>
-        <div class="ss" style="margin-bottom:16px">Atmósfera suave detrás de la app.</div>
-        <div class="og" id="bgOpts"></div>
-      </div>
+      <details class="acc">
+        <summary>
+          <div><div class="acc-t">Estilo de fondo</div><div class="acc-s">Atmósfera suave y blur detrás de los cuadros de la app.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="og" id="bgOpts"></div>
+        </div>
+      </details>
 
       <details class="acc">
         <summary>
@@ -2386,13 +2376,13 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
 
       <details class="acc">
         <summary>
-          <div><div class="acc-t">Escaparate y frases del Catálogo Público</div><div class="acc-s">Banner promocional, frases animadas, anticipos y visibilidad del Pódium.</div></div>
+          <div><div class="acc-t">Catálogo público</div><div class="acc-s">Banner promocional, frases animadas, anticipos y visibilidad del Top cliente.</div></div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
           <div class="set-row"><span>Mostrar anticipos en catálogo público</span><button class="sw" id="swDep" onclick="toggleDep()"></button></div>
-          <div class="set-row"><div><span>Descuentos por mayoreo / menudeo</span><div class="ss" id="bulkSummaryLbl">Menudeo y Mayoreo activos</div></div><button class="gh sm" style="color:var(--a)" type="button" onclick="setTab('rates')">Configurar en Tarifas →</button></div>
-          <div class="set-row"><span>Mostrar Pódium Top 3 en catálogo público</span><button class="sw" id="swPod" onclick="togglePod()"></button></div>
+          <div class="set-row"><div><span>Descuentos por mayoreo / menudeo</span><div class="ss" id="bulkSummaryLbl">Menudeo y Mayoreo activos</div></div><button class="gh sm" style="color:var(--a)" type="button" onclick="setTab('workshop')">Configurar en Emprendimiento →</button></div>
+          <div class="set-row"><span>Mostrar Top 3 clientes en catálogo público</span><button class="sw" id="swPod" onclick="togglePod()"></button></div>
           <div style="margin-top:16px"><label class="lb">Banner promocional en catálogo público (déjalo vacío para ocultar)</label><input id="pubPromoInput" class="fd" placeholder="Ej. ✨ 10% en pedidos de 10+ piezas · Envío local disponible" oninput="savePubPromo()"></div>
           <div class="fg two" style="gap:20px 28px;margin-top:20px">
             <div>
@@ -2413,12 +2403,12 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
 
       <details class="acc" id="accPodium">
         <summary>
-          <div><div class="acc-t">Pódium Top Clientes y beneficios</div><div class="acc-s">Elige qué beneficios disfrutan en el Top 3 y el pedido mínimo para entrar.</div></div>
+          <div><div class="acc-t">Top cliente</div><div class="acc-s">Elige qué beneficios disfrutan en el Top 3 y el pedido mínimo para entrar.</div></div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body" id="podConfigSec">
           <div class="fg two" style="gap:20px 28px">
-            <div><label class="lb">Temporada del Pódium</label><input id="podSeason" class="fd" placeholder="Ej. Temporada Invierno" oninput="savePodiumCfg()"></div>
+            <div><label class="lb">Temporada del Top cliente</label><input id="podSeason" class="fd" placeholder="Ej. Temporada Invierno" oninput="savePodiumCfg()"></div>
             <div><label class="lb">Pedido mínimo para contar en el Top ($ MXN)</label><input id="podMinOrder" class="fd" type="number" min="0" step="10" value="200" oninput="savePodiumCfg()"></div>
           </div>
           <div style="margin-top:18px">
@@ -2431,21 +2421,26 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
           </div>
         </div>
       </details>
+      </div>
     </div>
 
     <!-- RESPALDO LOCAL -->
     <div class="set-panel" id="set-backup">
-      <div class="phead" style="padding:0;margin-bottom:16px">
-        <div>
-          <div class="st">Respaldo y datos locales</div>
-          <div class="ss">Tus datos viven en este navegador. Exporta un JSON antes de limpiar el dispositivo.</div>
+      <div class="q-acc-stack">
+      <details class="acc" open>
+        <summary>
+          <div><div class="acc-t">Respaldo y datos locales</div><div class="acc-s">Tus datos viven en este navegador. Exporta un JSON antes de limpiar el dispositivo.</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="meter" id="storageMeter" style="border:0;margin-top:6px;padding-top:0"></div>
+          <div class="set-actions">
+            <button class="p1" onclick="exportData()">Exportar respaldo JSON</button>
+            <label class="p2" style="display:inline-grid;place-items:center;cursor:pointer">Importar JSON<input type="file" accept=".json" hidden onchange="importData(event)"></label>
+            <button class="gh" style="color:var(--b);margin-left:auto" onclick="resetAll()">Restaurar datos de ejemplo</button>
+          </div>
         </div>
-      </div>
-      <div class="meter" id="storageMeter" style="border:0;margin-top:6px;padding-top:0"></div>
-      <div class="set-actions">
-        <button class="p1" onclick="exportData()">Exportar respaldo JSON</button>
-        <label class="p2" style="display:inline-grid;place-items:center;cursor:pointer">Importar JSON<input type="file" accept=".json" hidden onchange="importData(event)"></label>
-        <button class="gh" style="color:var(--b);margin-left:auto" onclick="resetAll()">Restaurar datos de ejemplo</button>
+      </details>
       </div>
     </div>
   </div>
@@ -2505,7 +2500,7 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
         </div>
         <div class="step3-i">
           <div class="step3-n">03 · FABRICACIÓN Y ENTREGA</div>
-          <h4>Hecho a medida en nuestro taller</h4>
+          <h4>Hecho a medida en nuestro emprendimiento</h4>
           <p>Producimos tu pedido con cuidado en cada detalle y te avisamos por WhatsApp en cuanto esté listo.</p>
         </div>
       </div>
@@ -2872,7 +2867,7 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
       <div class="sr"><span>Costo por minuto</span><b class="mono" id="laMinRate">$2.00 / min</b></div>
       <div class="stt" style="margin:6px 0"><span>Tu mano de obra sugerida</span><strong class="mono" id="laHrRes">$115 / h</strong></div>
     </div>
-    <button class="p1" style="width:100%" onclick="applyLaborAssist()">Aplicar al taller</button>
+    <button class="p1" style="width:100%" onclick="applyLaborAssist()">Aplicar al emprendimiento</button>
   </div>
 </aside>
 
@@ -2897,14 +2892,14 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
     <div class="pn">
       <div class="stt" style="margin:6px 0"><span>Tu precio real de luz</span><strong class="mono" id="kwRes">$1.35 / kWh</strong></div>
     </div>
-    <button class="p1" style="width:100%" onclick="applyKwhAssist()">Aplicar al taller</button>
+    <button class="p1" style="width:100%" onclick="applyKwhAssist()">Aplicar al emprendimiento</button>
   </div>
 </aside>
 
 <!-- ✨ ASISTENTE GUIADO DE COSTOS DEL TALLER (5 PASOS) -->
 <aside class="dr wide" id="wsWizDrawer">
   <button class="ic dcl" onclick="closeDrawers()">×</button>
-  <h2>✨ Asistente de costos del taller</h2>
+  <h2>✨ Asistente de costos</h2>
   <p class="dd" id="wzwSub">Paso 1 de 5 · Tu tiempo y margen de ganancia</p>
   <div class="wzw-prog">
     <div class="wzw-dots" id="wzwDots">
@@ -3314,7 +3309,7 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
       </div>
       <div>
         <label class="lb">Mensaje de agradecimiento</label>
-        <textarea id="lblMsgInput" class="fd" style="min-height:62px" placeholder="¡Gracias por apoyar un taller local! Etiquétanos cuando lo estrenes."></textarea>
+        <textarea id="lblMsgInput" class="fd" style="min-height:62px" placeholder="¡Gracias por apoyar nuestro emprendimiento! Etiquétanos cuando lo estrenes."></textarea>
       </div>
       <label style="font-size:12.5px;color:var(--m);display:flex;align-items:center;gap:8px"><input id="lblShowBal" type="checkbox" checked> Mostrar estado de pago / saldo en la etiqueta</label>
     </div>
@@ -3352,11 +3347,64 @@ body[data-mode=dark] .st-head.st-tint-service .st-ico{color:#fda4af}
 </div>
 
 <div class="ctx-menu" id="ctxMenu" role="menu"></div>
+<div class="qsum-ov" id="qSummaryModal" onclick="if(event.target===this)closeQuoteSummaryModal()">
+  <div class="qsum-win">
+    <div class="qsum-top">
+      <div>
+        <strong>Resumen de cotización</strong>
+        <div class="ss" id="qSumProdLbl" style="margin-top:2px">Listo para enviar o confirmar</div>
+      </div>
+      <button class="ic" type="button" onclick="closeQuoteSummaryModal()">×</button>
+    </div>
+
+    <div class="q-ticket-card" id="qTicketCard">
+      <div class="pnh" style="margin-bottom:10px">
+        <div><div class="st">Total al cliente</div><div class="ss" id="oCliSub">Listo para enviar o confirmar</div></div>
+        <span class="bg ok" id="oHrs">1.3 h</span>
+      </div>
+      <div class="stt" style="margin-top:0"><span>Total sugerido</span><strong class="mono" id="oTot">$0</strong></div>
+      <div class="sr"><span>Precio unitario</span><b class="mono" id="oUni">$0</b></div>
+      <div class="sr"><span>Anticipo <span id="oDepLbl">50%</span></span><b class="mono" id="oDep">$0</b></div>
+      <div class="sr"><span>Saldo contra entrega</span><b class="mono" id="oBal">$0</b></div>
+      <div id="oExtraNote" style="margin-top:10px"></div>
+
+      <div class="fg two" style="margin-top:18px;gap:10px">
+        <button class="p1" type="button" onclick="saveQuote(true)">Confirmar venta</button>
+        <button class="p2" type="button" style="color:#169447;background:rgba(31,168,85,.12)" onclick="waQuote()">Enviar por WhatsApp</button>
+        <button class="p2" type="button" onclick="downloadCurrentJpeg()">Ticket Digital</button>
+        <button class="p2" type="button" onclick="printCurrentQuote()">Cotización Formal</button>
+      </div>
+
+      <details class="acc" style="margin-top:16px">
+        <summary>
+          <div><div class="acc-t" style="font-size:12.5px">Ver desglose interno de costos</div><div class="acc-s">Solo visible para ti (no sale en el ticket)</div></div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="sr"><span>Materia prima / servicio base</span><b class="mono" id="oMat">$0</b></div>
+          <div class="sr"><span>Uso de máquina</span><b class="mono" id="oMac">$0</b></div>
+          <div class="sr"><span>Desgaste de máquina</span><b class="mono" id="oWear">$0</b></div>
+          <div class="sr"><span>Luz (<span id="oKwhInfo">0.08 kW</span>)</span><b class="mono" id="oElec">$0</b></div>
+          <div class="sr"><span>Mano de obra</span><b class="mono" id="oLab">$0</b></div>
+          <div class="sr"><span>Traslado / logística</span><b class="mono" id="oTrip">$0</b></div>
+          <div class="sr"><span>Gasolina</span><b class="mono" id="oGas">$0</b></div>
+          <div class="sr" style="margin-top:8px;padding-top:8px"><span><b>Costo total real</b></span><b class="mono" id="oCost">$0</b></div>
+          <div class="sr"><span>Utilidad neta estimada</span><b class="mono" style="color:var(--g)" id="oProf">$0</b></div>
+        </div>
+      </details>
+    </div>
+
+    <div style="margin-top:14px;display:flex;justify-content:center">
+      <button class="gh sm" type="button" onclick="closeQuoteSummaryModal()">← Seguir editando</button>
+    </div>
+  </div>
+</div>
+
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v4.7";
+var KEY="nothink_ai_v4",APP_VERSION="v4.9";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -3427,7 +3475,7 @@ function defaultQuoteDefaults(){
  };
 }
 var seed={
-settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:4000,salesGoal:15000,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"5213310000000",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro taller. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:"",quoteDefaults:defaultQuoteDefaults()},
+settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:4000,salesGoal:15000,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"5213310000000",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:"",quoteDefaults:defaultQuoteDefaults()},
 look:{theme:"aurora",mode:"light",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#77c8ba"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubPromo:"✨ Descuentos por mayoreo desde 5 piezas · Envíos y entrega local",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",autoFestMx:false,custom:{a:"#0f6f66",a2:"#77c8ba",base:"light"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
 clients:[{id:"cl1",name:"Carlos A.",phone:"8441000001",tier:"VIP / Revendedor",spent:6840,orders:8},
 {id:"cl2",name:"Mariana R.",phone:"8441000002",tier:"Frecuente",spent:4120,orders:5},
@@ -3601,7 +3649,7 @@ function migrateDb(d){
  if(d.settings.ticketQr==null)d.settings.ticketQr=true;
  if(d.settings.adminPin==null)d.settings.adminPin="";
  if(d.settings.hideAdminInPublic==null)d.settings.hideAdminInPublic=true;
- if(d.settings.labelMsg==null)d.settings.labelMsg="Hecho especialmente para ti en nuestro taller. ¡Gracias por tu preferencia!";
+ if(d.settings.labelMsg==null)d.settings.labelMsg="Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!";
  if(!Array.isArray(d.combos))d.combos=JSON.parse(JSON.stringify(seed.combos));
  d.jobs=(d.jobs||[]).map(function(j){
   if(!Array.isArray(j.payments))j.payments=[];
@@ -3919,7 +3967,7 @@ function route(n){
  if(n==="production"){n="quote";openCobrosAfter=true}
  document.body.classList.remove("pub");
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
- var el=$("v-"+n);if(el)el.classList.add("on");
+ var el=$("v-"+n);if(el){void el.offsetWidth;el.classList.add("on");}
  var b=document.querySelectorAll(".nb");for(var j=0;j<b.length;j++)b[j].classList.toggle("on",b[j].getAttribute("data-r")===n);
  requestAnimationFrame(moveNavPill);
  var labels={dashboard:"Inicio",quote:"Cotizador",inventory:"Inventario",expenses:"Gastos",clients:"Clientes",catalog:"Catálogo",settings:"Configuración"};
@@ -4402,38 +4450,50 @@ function syncMarSlider(src){
  else{var v=Math.min(89,Math.max(1,+num.value||42));rng.value=Math.min(80,Math.max(10,v))}
  calc();
 }
-function stationTintClass(t){
- if(t==="service")return "st-tint-service";
- var m=getMachine(t),ct=machineCalcType(t);
- if(ct==="vinyl")return "st-tint-vinyl";
- if(ct==="3d")return "st-tint-3d";
- if(t==="laser"||(m&&m.icon==="laser"))return "st-tint-laser";
- return "st-tint-custom";
-}
-function applyStationTint(el,t){
+function applyStationTint(el){
  if(!el)return;
- el.classList.remove("st-tint-laser","st-tint-vinyl","st-tint-3d","st-tint-service","st-tint-custom");
- el.classList.add(stationTintClass(t));
+ el.classList.add("st-tinted");
+}
+function playStepAnim(el,isBack){
+ if(!el)return;
+ el.classList.remove("step-fwd","step-back");
+ void el.offsetWidth;
+ el.classList.add(isBack?"step-back":"step-fwd");
+}
+function openQuoteSummaryModal(){
+ calc();
+ var qty=Math.max(1,+$("qQty").value||1);
+ var prod=($("qProd")?$("qProd").value.trim():"")||"Pedido personalizado";
+ var lbl=prod+" · "+qty+(isMirrorMode()?" evento(s)":" pz")+(selectedColor?" · "+selectedColor:"");
+ if($("qSumProdLbl"))$("qSumProdLbl").textContent=lbl;
+ if($("qSummaryModal"))$("qSummaryModal").classList.add("on");
+}
+function closeQuoteSummaryModal(){
+ if($("qSummaryModal"))$("qSummaryModal").classList.remove("on");
 }
 function goStep(n){
+ var prev=wizStep;
  wizStep=Math.max(1,Math.min(4,n));
+ var isBack=wizStep<prev;
  var pick=$("qPickerWrap"),pStg=$("qProdStage"),comp=$("qCompose");
  if(wizStep===1){
-  if(pick)pick.style.display="block";
+  closeQuoteSummaryModal();
+  if(pick){pick.style.display="block";playStepAnim(pick,isBack)}
   if(pStg)pStg.style.display="none";
   if(comp)comp.style.display="none";
   renderStep1Machines();
   window.scrollTo({top:0,behavior:"smooth"});
  }else if(wizStep===2){
+  closeQuoteSummaryModal();
   if(pick)pick.style.display="none";
-  if(pStg)pStg.style.display="block";
+  if(pStg){pStg.style.display="block";playStepAnim(pStg,isBack)}
   if(comp)comp.style.display="none";
   renderStep1Products();
   window.scrollTo({top:0,behavior:"smooth"});
  }else{
   if(pick)pick.style.display="none";
   if(pStg)pStg.style.display="none";
-  if(comp)comp.style.display="block";
+  if(comp){comp.style.display="block";if(prev!==3)playStepAnim(comp,isBack)}
   var stT=activeStationTech||tech,mObj=getMachine(stT);
   if($("stHeadIco"))$("stHeadIco").innerHTML=machineIconSvg(mObj?mObj.icon:"spark");
   applyStationTint($("qPickedBar"),stT);
@@ -4441,6 +4501,7 @@ function goStep(n){
   var ct=machineCalcType(tech);
   var needMatOpen=(ct==="3d"||ct==="vinyl"||isMirrorMode()||selectedProdId==="custom");
   if(wizStep===3){
+   closeQuoteSummaryModal();
    if($("accQEss"))$("accQEss").open=true;
    if($("accQMat"))$("accQMat").open=needMatOpen;
    if($("accQMac"))$("accQMac").open=false;
@@ -4448,7 +4509,7 @@ function goStep(n){
    focusQuoteAcc("accQEss",false);
    window.scrollTo({top:0,behavior:"smooth"});
   }else if(wizStep===4){
-   if($("qTicketCard"))$("qTicketCard").scrollIntoView({behavior:"smooth",block:"start"});
+   openQuoteSummaryModal();
   }
  }
  calc();
@@ -4467,28 +4528,40 @@ function focusQuoteAcc(id,openIt){
  }
  stack.classList.toggle("has-focus",found);
 }
-function initQuoteAccFocus(){
- var stack=$("qAccStack");if(!stack||stack.dataset.focusBound)return;
+function bindAccStackFocus(stack){
+ if(!stack||stack.dataset.focusBound)return;
  stack.dataset.focusBound="1";
  var accs=stack.querySelectorAll(":scope > details.acc");
+ function setAct(targetEl){
+  var found=false;
+  for(var j=0;j<accs.length;j++){
+   var on=targetEl&&accs[j]===targetEl;
+   accs[j].classList.toggle("is-active",!!on);
+   if(on)found=true;
+  }
+  stack.classList.toggle("has-focus",found);
+ }
  for(var i=0;i<accs.length;i++){
   (function(el){
-   el.addEventListener("focusin",function(){focusQuoteAcc(el.id,false)});
+   el.addEventListener("focusin",function(){setAct(el)});
    var sum=el.querySelector(":scope > summary");
    if(sum){
     sum.addEventListener("click",function(){
      setTimeout(function(){
-      if(el.open){focusQuoteAcc(el.id,false)}
+      if(el.open){setAct(el)}
       else{
        var anyOpen=Array.prototype.filter.call(accs,function(x){return x.open})[0];
-       if(anyOpen)focusQuoteAcc(anyOpen.id,false);
-       else{for(var k=0;k<accs.length;k++)accs[k].classList.remove("is-active");stack.classList.remove("has-focus")}
+       setAct(anyOpen||null);
       }
      },0);
     });
    }
   })(accs[i]);
  }
+}
+function initQuoteAccFocus(){
+ var stacks=document.querySelectorAll(".q-acc-stack");
+ for(var i=0;i<stacks.length;i++)bindAccStackFocus(stacks[i]);
 }
 var COLOR_HEX_MAP={
  negro:"#18181b",black:"#18181b",blanco:"#f8fafc",white:"#f8fafc",acero:"#94a3b8",plata:"#cbd5e1",gris:"#6b7280",
@@ -4625,11 +4698,11 @@ function syncMachineSelects(){
  };
  fillSel("pTech","",'<option value="service">Servicios</option>');
  fillSel("iTech","",'<option value="service">Servicios</option><option value="general">General (todas)</option>');
- fillSel("eTech","",'<option value="service">Servicios</option><option value="general">General / Taller</option>');
- fillSel("rcTech","",'<option value="service">Servicios</option><option value="general">General / Taller</option>');
+ fillSel("eTech","",'<option value="service">Servicios</option><option value="general">General / Emprendimiento</option>');
+ fillSel("rcTech","",'<option value="service">Servicios</option><option value="general">General / Emprendimiento</option>');
  fillSel("jTech","",'<option value="service">Servicios</option>');
  fillSel("invTechFilter",'<option value="all">Todas las máquinas</option>','<option value="service">Servicios</option><option value="general">General</option>');
- fillSel("expTechFilter",'<option value="all">Todas las máquinas</option>','<option value="service">Servicios</option><option value="general">General / Taller</option>');
+ fillSel("expTechFilter",'<option value="all">Todas las máquinas</option>','<option value="service">Servicios</option><option value="general">General / Emprendimiento</option>');
  fillSel("jobTechFilter",'<option value="all">Todas las máquinas</option>','<option value="service">Servicios</option>');
 }
 function matchInvForProduct(p){
@@ -4823,7 +4896,7 @@ function syncWizardUI(){
  // Logistics labels adapt for Mirror vs DTF vs Machine
  if(isMirror){
   $("qLogTitle").textContent="Entrega y recolección del espejo";
-  $("supStockT").textContent="Recogen en taller";$("supStockS").textContent="Sin flete ni gasolina";
+  $("supStockT").textContent="Recogen en domicilio";$("supStockS").textContent="Sin flete ni gasolina";
   $("supProvT").textContent="Entrega y recolección a domicilio";$("supProvS").textContent="Suma tiempo de traslado y gasolina";
  }else if(isDtf){
   $("qLogTitle").textContent="Compra con proveedor DTF (siempre activo)";
@@ -5350,6 +5423,7 @@ function saveQuote(confirmSale){
  db.quotes.unshift(qObj);
  if(confirmSale)applyConfirmedQuote(qObj,deduct);
  save();refreshCounts();renderQuotes();renderProdCobros();renderInv();
+ closeQuoteSummaryModal();
  toast(confirmSale?"Venta confirmada · registrada en Historial y Cobros":"Cotización guardada en historial");
 }
 function applyConfirmedQuote(qObj,deduct){
@@ -5659,7 +5733,7 @@ function goWsWiz(n){
  }
  if($("wzwSub"))$("wzwSub").textContent=WZ_SUBS[wsWizStep-1];
  if($("wzwPrevBtn"))$("wzwPrevBtn").style.visibility=wsWizStep===1?"hidden":"visible";
- if($("wzwNextBtn"))$("wzwNextBtn").textContent=wsWizStep===5?"Guardar y aplicar al taller ✓":"Siguiente →";
+ if($("wzwNextBtn"))$("wzwNextBtn").textContent=wsWizStep===5?"Guardar y aplicar ✓":"Siguiente →";
  if(wsWizStep===5)calcWsWiz();
 }
 function wsWizNext(){
@@ -5705,7 +5779,7 @@ function applyWorkshopWizard(){
  if($("qWearHr"))delete $("qWearHr").dataset.edited;
  save();fillSettings();applyQuoteCostDefaults(true);syncQuoteDefaults();renderStep1Machines();renderStep1Products();calc();
  closeDrawers();
- toast("✓ Costos del taller actualizados");
+ toast("✓ Costos del emprendimiento actualizados");
 }
 
 /* ASISTENTE MANO DE OBRA FRASE / ADORNO */
@@ -6019,7 +6093,7 @@ function buildPrintHtml(q){
  }
  return '<div class="psh"><div class="psh-l">'+logoHtml+'<div><div class="psb">'+esc(db.settings.name)+'</div>'+
  '<span class="psbadge">'+docType+'</span>'+
- '<div class="psm">Taller creativo · Personalización y fabricación</div>'+
+ '<div class="psm">Emprendimiento creativo · Personalización y fabricación</div>'+
  '<div class="psm">WhatsApp: '+esc(db.settings.wa||"—")+socialHtml+'</div></div></div>'+
  '<div class="psbox"><div style="font-size:10px;text-transform:uppercase;color:#666;font-weight:800;letter-spacing:.08em">Folio de referencia</div>'+
  '<div style="font-size:20px;font-weight:800;margin-top:2px">'+esc(q.folio||"NT-0000")+'</div>'+
@@ -6030,13 +6104,11 @@ function buildPrintHtml(q){
  (c&&c.phone?'<div class="psm">Teléfono / WhatsApp: '+esc(c.phone)+'</div>':'')+
  (c&&c.tier?'<div class="psm">Segmento: '+esc(c.tier)+'</div>':'')+
  '</div><div><div class="psm" style="text-transform:uppercase;font-weight:800;letter-spacing:.06em">Detalles de entrega</div>'+
- '<div style="font-weight:700;margin-top:4px">Técnica: '+esc(pubTech)+'</div>'+
- '<div class="psm">Entrega tentativa: '+(q.due?parseLocalDate(q.due).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"}):"Por confirmar al recibir anticipo")+'</div>'+
+ '<div style="font-weight:700;margin-top:4px">'+(q.due?parseLocalDate(q.due).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"}):"Por confirmar al recibir anticipo")+'</div>'+
  '<div class="psm">Estado: '+esc(q.status||"Cotización")+'</div></div></div>'+
- '<table class="pst"><thead><tr><th style="width:70px;text-align:center">Cant.</th><th>Descripción del concepto</th><th>Técnica</th><th style="text-align:right">Precio Unit.</th><th style="text-align:right">Importe</th></tr></thead>'+
+ '<table class="pst"><thead><tr><th style="width:70px;text-align:center">Cant.</th><th>Descripción del concepto</th><th style="text-align:right">Precio Unit.</th><th style="text-align:right">Importe</th></tr></thead>'+
  '<tbody><tr><td style="text-align:center;font-weight:700">'+qty+'</td>'+
  '<td><b>'+esc(q.product||"Servicio personalizado")+'</b>'+(pubNote?'<div style="color:#555;font-size:11px;margin-top:3px">'+esc(pubNote)+'</div>':'')+'</td>'+
- '<td>'+esc(pubTech)+'</td>'+
  '<td style="text-align:right">'+mx(unit)+'</td>'+
  '<td style="text-align:right"><b>'+mx(tot)+'</b></td></tr></tbody></table>'+
  '<div class="pss">'+
@@ -6144,10 +6216,9 @@ function renderQuoteJpegCanvas(q,logoImg){
  ctx.font="700 18px Inter, Arial, sans-serif";
  var dueStr=q.due?parseLocalDate(q.due).toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}):"Por confirmar";
  ctx.fillText(dueStr,W/2+20,y+66);
- var pubTech=publicTechniqueName(q);
  var pubNote=publicSummaryNote(q);
  ctx.fillStyle="#5f6470";ctx.font="500 15px Inter, Arial, sans-serif";
- ctx.fillText(c&&c.phone?"Tel: "+c.phone:"Técnica: "+pubTech,102,y+100);
+ ctx.fillText(c&&c.phone?"Tel: "+c.phone:"Pedido personalizado",102,y+100);
  ctx.fillText("Vigencia: "+validUntil.toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}),W/2+20,y+100);
 
  // Table header
@@ -6165,8 +6236,10 @@ function renderQuoteJpegCanvas(q,logoImg){
  var line1=prodTxt.slice(0,32),line2=prodTxt.length>32?prodTxt.slice(32,64):"";
  ctx.fillText(line1,76,y);
  if(line2)ctx.fillText(line2,76,y+26);
- ctx.fillStyle="#6c717d";ctx.font="500 15px Inter, Arial, sans-serif";
- ctx.fillText((pubNote?pubNote.slice(0,48):"Técnica: "+pubTech),76,y+(line2?54:30));
+ if(pubNote){
+  ctx.fillStyle="#6c717d";ctx.font="500 15px Inter, Arial, sans-serif";
+  ctx.fillText(pubNote.slice(0,48),76,y+(line2?54:30));
+ }
  ctx.fillStyle="#18191d";ctx.font="700 20px Inter, Arial, sans-serif";
  ctx.textAlign="center";ctx.fillText(String(qty),540,y);
  ctx.textAlign="right";ctx.fillText(mx(unit),690,y);
@@ -6912,7 +6985,7 @@ function waJob(id){
  var balTxt=((+j.balance||0)>0&&j.paidStatus!=="Liquidado")?(" Saldo pendiente contra entrega: "+mx(j.balance)+"."):"";
  var msgs={
   queue:"Hola "+j.client+", te confirmamos que tu pedido "+j.folio+" ("+j.product+") ya está programado en nuestra cola de producción.",
-  production:"Hola "+j.client+", te avisamos que tu pedido "+j.folio+" ("+j.product+") ya está en producción en nuestro taller.",
+  production:"Hola "+j.client+", te avisamos que tu pedido "+j.folio+" ("+j.product+") ya está en producción en nuestro emprendimiento.",
   review:"Hola "+j.client+", tu pedido "+j.folio+" ("+j.product+") ya está en revisión final de calidad. ¡Muy pronto queda listo!",
   ready:"Hola "+j.client+", ¡tu pedido "+j.folio+" ("+j.product+") ya está listo para entrega!"+balTxt+" ¿Cuándo te queda bien coordinar la entrega?",
   delivered:"Hola "+j.client+", muchas gracias por tu pedido "+j.folio+" ("+j.product+"). ¡Esperamos que te haya encantado!"
@@ -7112,7 +7185,7 @@ function openLabelModal(jobId){
  var j=db.jobs.filter(function(x){return x.id===jobId})[0];if(!j)return;
  labelTargetJobId=jobId;
  $("labelModalSub").textContent=j.folio+" · Para "+j.client+" ("+j.product+")";
- $("lblMsgInput").value=db.settings.labelMsg||"Hecho especialmente para ti en nuestro taller. ¡Gracias por tu preferencia!";
+ $("lblMsgInput").value=db.settings.labelMsg||"Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!";
  $("labelModal").classList.add("on");
 }
 function closeLabelModal(){labelTargetJobId=null;if($("labelModal"))$("labelModal").classList.remove("on")}
@@ -7139,7 +7212,7 @@ function printPackageLabelNow(){
   '</div></div>';
  }else{
   html='<div class="lbl-sheet"><div class="lbl-thanks">'+
-  '<div class="lbl-head"><div style="display:flex;align-items:center;gap:12px">'+logoHtml+'<div><div style="font-weight:800;font-size:18px">'+esc(db.settings.name)+'</div><div style="font-size:10.5px;color:#666">Taller creativo · Personalizado a tu medida</div></div></div><div style="text-align:right"><div style="font-size:9.5px;color:#666;font-weight:700;text-transform:uppercase">Pedido</div><div style="font-weight:800;font-size:16px">'+esc(j.folio)+'</div></div></div>'+
+  '<div class="lbl-head"><div style="display:flex;align-items:center;gap:12px">'+logoHtml+'<div><div style="font-weight:800;font-size:18px">'+esc(db.settings.name)+'</div><div style="font-size:10.5px;color:#666">Emprendimiento creativo · Personalizado a tu medida</div></div></div><div style="text-align:right"><div style="font-size:9.5px;color:#666;font-weight:700;text-transform:uppercase">Pedido</div><div style="font-weight:800;font-size:16px">'+esc(j.folio)+'</div></div></div>'+
   '<div class="lbl-mid" style="text-align:center;padding:18px 8px"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#0f6f66;font-weight:800;margin-bottom:6px">¡Gracias por tu compra!</div><div style="font-size:22px;font-weight:800;margin-bottom:8px">'+esc(j.client)+'</div><div style="font-size:13px;color:#444;max-width:340px;margin:0 auto 10px;line-height:1.55">'+esc(msg)+'</div><div style="font-size:11px;color:#666">Artículo: <b>'+esc(j.product)+'</b>'+(balLine?' · '+balLine:'')+'</div></div>'+
   '<div class="lbl-foot"><div style="font-size:10.5px;color:#555;line-height:1.5"><b>¿Te gustó tu pedido?</b><br>Escanea el QR para ver nuestro catálogo o dejarnos tu calificación ★<br><span style="color:#18191d;font-weight:700">'+socialLine+'</span></div>'+(qrSrc?'<img class="lbl-qr" src="'+qrSrc+'" alt="QR Catálogo">':'')+'</div>'+
   '</div></div>';
@@ -8058,13 +8131,6 @@ function renderAppearance(){
  themes[themes.length-1].cd=[cu.a,cu.a2];
  var mps=document.querySelectorAll("#modePills [data-mode]");
  for(var i=0;i<mps.length;i++)mps[i].classList.toggle("on",mps[i].getAttribute("data-mode")===(dark?"dark":"light"));
- $("themeOpts").innerHTML=themes.map(function(t){
-  var sw=dark?t.cd:t.c;
-  return '<button class="op'+(db.look.theme===t.k?" on":"")+'" onclick="setTheme(\''+t.k+'\')">'+
-  '<div class="swt"><i style="background:'+sw[0]+'"></i><i style="background:'+sw[1]+'"></i></div>'+
-  '<b style="font-size:11.5px">'+t.n+'</b></button>';
- }).join("");
- if($("customColorBox"))$("customColorBox").style.display=db.look.theme==="custom"?"block":"none";
  $("bgOpts").innerHTML=bgs.map(function(b){
   return '<button class="op'+(db.look.bg===b.k?" on":"")+'" onclick="setBg(\''+b.k+'\')"><b style="font-size:11.5px">'+b.n+'</b></button>';
  }).join("");
@@ -8119,21 +8185,23 @@ function previewCustomTheme(){
  db.look.custom={a:a,a2:a2};
  db.look.theme="custom";
  applyThemeVisuals();save();
- themes[themes.length-1].c=[a,a2];
- themes[themes.length-1].cd=[a,a2];
- var custSw=document.querySelector('#themeOpts button:last-child .swt');
- if(custSw){
-  var is=custSw.querySelectorAll("i");
-  if(is[0])is[0].style.background=a;
-  if(is[1])is[1].style.background=a2;
- }
  if($("v-dashboard")&&$("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock);renderLegend()}
 }
 function applyCustomPreset(a,a2){
  if($("cPickA"))$("cPickA").value=a;
  if($("cPickA2"))$("cPickA2").value=a2;
  previewCustomTheme();
- toast("Tema personalizado aplicado");
+ toast("Colores aplicados");
+}
+function applyFestPreset(a,a2,festKey,label){
+ if($("cPickA"))$("cPickA").value=a;
+ if($("cPickA2"))$("cPickA2").value=a2;
+ db.look.custom={a:a,a2:a2};
+ db.look.theme="custom";
+ if(festKey)db.look.fest=festKey;
+ applyThemeVisuals();save();renderAppearance();
+ if($("v-dashboard")&&$("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock);renderLegend()}
+ toast("Combinación "+label+" aplicada");
 }
 function setColorMode(m){
  db.look.mode=(m==="dark")?"dark":"light";
@@ -8765,7 +8833,7 @@ function getPublicPhrases(){
   christmas:["Regalos navideños hechos a tu medida","Detalles únicos para esta Navidad","Sorprende con algo creado solo para ellos","Grabados y recuerdos que duran para siempre"],
   valentine:["Detalles únicos para tu persona favorita","Regalos personalizados llenos de cariño","Haz inolvidable este San Valentín","Piezas hechas a tu medida"],
   muertos:["Tradición y diseño hechos a tu medida","Piezas únicas para honrar y recordar","Personalizamos cada detalle con alma"],
-  patrias:["Orgullo mexicano hecho a tu medida","Personalizados con estilo para celebrar","Detalles únicos hechos en nuestro taller"],
+  patrias:["Orgullo mexicano hecho a tu medida","Personalizados con estilo para celebrar","Detalles únicos hechos en nuestro emprendimiento"],
   halloween:["Diseños únicos para tu Halloween","Personaliza tu temporada con estilo","Stickers, termos y piezas a tu medida"],
   spring:["Renueva tu estilo con piezas a tu medida","Detalles frescos personalizados para ti","Tu idea, fabricada con precisión"],
   none:["Piezas hechas a tu medida","Tu idea, fabricada con precisión","Detalles personalizados que enamoran","Grabado láser, vinil, 3D y más"]
@@ -9227,13 +9295,12 @@ function triggerPwaInstall(){
  deferredPwaPrompt.userChoice.then(function(){
   deferredPwaPrompt=null;
   if($("pwaInstallBtn"))$("pwaInstallBtn").style.display="none";
-  if($("pwaInstallBtn2"))$("pwaInstallBtn2").style.display="none";
+  if($("pwaInstallBtn"))$("pwaInstallBtn").style.display="none";
  });
 }
 window.addEventListener("beforeinstallprompt",function(e){
  e.preventDefault();deferredPwaPrompt=e;
  if($("pwaInstallBtn"))$("pwaInstallBtn").style.display="inline-flex";
- if($("pwaInstallBtn2"))$("pwaInstallBtn2").style.display="inline-flex";
 });
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
  window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});
@@ -9276,7 +9343,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closePinModal();return}
  }
  if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();requestClosePublic();return}
- if(e.key==="Escape"){closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
 </script>

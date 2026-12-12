@@ -367,3 +367,27 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Tanto el Ticket Digital como la Cotización Formal muestran solo la técnica genérica (*Grabado láser, Corte en vinil (plotter), Impresión y corte de stickers, Impresión DTF, Impresión 3D, Renta de espejo personalizado*), nunca nombres ni marcas de tus máquinas.
     - La **Cotización Formal (PDF)** ya no incluye líneas de firma; muestra únicamente la vigencia exacta hasta la fecha correspondiente.
   - **Temas Personalizados reparados**: ahora aplican `--a`, `--ar`, `--a2`, `--as` y fondo oscuro armónico en `<html>` y `<body>` sin ser sobreescritos por Aurora, funcionando en `oninput` y `onchange` (iOS/Android/Desktop) más 6 combinaciones rápidas en 1 clic.
+
+## v4.8 — "Emprendimiento", Configuración 100% en Acordeones con Combinación Festividades, Cotizador Armónico y Tickets Sin Técnica
+- **Archivo de respaldo:** `versiones/v4.8-emprendimiento-apariencia-acordeones-tickets-limpios.html`
+- **Cambios:**
+  - **Tickets y lenguaje limpio (sin "técnica" y con "emprendimiento")**:
+    - Se eliminó por completo la mención y columna de **"Técnica"** tanto del **Ticket Digital (JPEG)** como de la **Cotización Formal (PDF)**.
+    - Se reemplazó la palabra **"taller"** por **"emprendimiento"** en tickets, etiquetas QR, configuración, asistentes y textos visibles.
+  - **Configuración — 100% bloques desplegables con foco atenuado (igual que Cotizador)**:
+    - **Apariencia**: se eliminó la cuadrícula de paletas fijas; ahora solo muestra **Color principal**, **Color secundario**, **Combinaciones rápidas** y la nueva sección **`Combinación festividades`** (*Navidad, Día de Muertos, Halloween, San Valentín, Fiestas Patrias, Primavera* — aplica colores y partículas festivas en 1 clic). Renombrados: **`Catálogo público`** y **`Top cliente`**.
+    - **Negocio**: se retiró *Instalar como App*, y todos los bloques son acordeones desplegables: **Perfil del emprendimiento y contacto**, **`Envío cotización`** y **`Seguridad / Acceso`**.
+    - **Emprendimiento** y **Respaldo**: todas las secciones convertidas en acordeones desplegables con el mismo blur y foco atenuado.
+  - **Cotizador — Título `Inventario / Margen` y color de cabecera armónico**:
+    - El primer acordeón del Paso 3 ahora se titula **`Inventario / Margen`**.
+    - La cabecera superior de la máquina en Paso 2 y Paso 3 ahora se tiñe suavemente con tu propia paleta de colores activa (`--a` y `--a2`) en lugar de colores fijos desconectados.
+
+## v4.9 — Transiciones Sutiles de Pantalla y Ventana Modal de Resumen Completo en Cotizador
+- **Archivo de respaldo:** `versiones/v4.9-transiciones-sutiles-ventana-resumen.html`
+- **Cambios:**
+  - **Animaciones de transición sutiles en toda la app**:
+    - Cambio de pantalla principal (`Inicio, Cotizador, Inventario, Gastos, Clientes, Catálogo, Configuración`): deslizamiento vertical suave + ligero desenfoque que se aclara (`pageIn`, `0.36s`).
+    - Cambio entre pestañas internas (*Configuración, Gastos, Catálogo, Historial/Cobros*) y apertura de acordeones: transición suave (`panelIn` y `accReveal`).
+    - Pasos del Cotizador (*Estaciones ↔ Productos ↔ Cotizar*): **deslizamiento direccional** (avanza de derecha a izquierda y retrocede de izquierda a derecha).
+  - **Ventana emergente de Resumen completo (`#qSummaryModal`)**:
+    - Al final de **Cliente / Anticipo** se agregó el botón **`Ir a resumen →`** (y en la barra flotante de Total en vivo **`Ver resumen →`**) que abre una ventana flotante con efecto blur glass mostrando el **Resumen completo** (*Total sugerido, Precio unitario, Anticipo, Saldo, Confirmar venta, Enviar por WhatsApp, Ticket Digital, Cotización Formal y desglose interno de costos*) con botón **`← Seguir editando`**.
