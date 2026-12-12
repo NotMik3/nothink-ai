@@ -432,3 +432,16 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Eliminación del módulo `Catálogo` separado y concentración total en `Catálogo Público` con `Modo Admin`:**
     - Se retiró la pestaña separada `Catálogo` del menú lateral y móvil; ahora todo se gestiona directamente dentro del **Catálogo Público** activando el interruptor **Modo Admin** (invisible para clientes que entren por `?catalogo=1`, desbloqueable por el dueño desde Admin o tocando 3 veces el avatar + PIN).
     - Edición en vivo sobre cada tarjeta de producto y combo (`✎ Editar`, `Ocultar/Mostrar`, `×`), visibilidad de ocultos y drawer integrado para administrar **Categorías**, **Solicitudes** y **Reseñas** sin salir del catálogo.
+
+## v5.3 — Estilo One UI Global en todos los módulos + Solo Barra Superior (Sin barra lateral)
+- **Archivo de respaldo:** `versiones/v5.3-one-ui-global-solo-barra-superior.html`
+- **Cambios:**
+  - **Eliminación completa de la barra lateral (`#sidebar`) y dock inferior móvil:** toda la navegación se concentra ahora exclusivamente en la **Barra Superior One UI** fija/pegajosa arriba, aprovechando el 100% del ancho de pantalla en celular, tablet y laptop.
+  - **Barra Superior One UI persistente en todos los módulos:**
+    - Encabezado limpio con `Nothink AI`, indicador del módulo activo, selector de moneda, cambio de modo oscuro/claro, foto de perfil circular y menú `⋮` (acciones rápidas, Modo Admin del catálogo, Instalar app y Bloquear PIN).
+    - Cápsula traslúcida con acceso directo a los 7 módulos: **Inicio, Cotizar, Inventario, Gastos, Clientes, Catálogo Público y Configuración**.
+  - **Estilo One UI unificado en todos los módulos (Inicio, Cotizar, Inventario, Gastos, Clientes y Configuración):**
+    - Aura atmosférica superior global adaptable a la paleta del usuario.
+    - Encabezados compactos con píldora de categoría, tarjetas KPI/estaciones/listas `.prow`, barras de filtros, acordeones, drawers y modales con esquinas generosas (`22px–28px`), bordes sutiles `1px` y botones cápsula (`999px`).
+    - Sub-pestañas internas de **Gastos** y **Configuración** estilizadas como cápsulas One UI.
+    - Corrección del atajo `Ajustes escaparate` dentro de Catálogo Público Modo Admin para abrir directo la sección `Negocio`.
