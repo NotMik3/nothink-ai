@@ -14,19 +14,27 @@
 <title>Nothink AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{--a:#0f6f66;--ar:15,111,102;--a2:#77c8ba;--bg:#f6f6f4;--s:#fff;--soft:#ecece8;--t:#18191d;--m:#70737b;--f:#a2a5ad;--l:rgba(24,25,29,.07);--g:#14805b;--w:#a96310;--b:#bd3e4d;--e:cubic-bezier(.16,1,.3,1);--sh:0 8px 28px rgba(18,20,28,.045)}
-body[data-theme=graphite]{--a:#24262b;--ar:36,38,43;--a2:#969aa3}
+:root{--a:#0f6f66;--ar:15,111,102;--a2:#77c8ba;--bg:#f6f6f4;--s:#fff;--soft:#ecece8;--sr:rgba(24,25,29,.055);--as:rgba(var(--ar),.11);--t:#18191d;--i:#18191d;--m:#70737b;--f:#a2a5ad;--l:rgba(24,25,29,.07);--g:#14805b;--w:#a96310;--b:#bd3e4d;--e:cubic-bezier(.16,1,.3,1);--sh:0 8px 28px rgba(18,20,28,.045)}
+/* MODO OSCURO UNIVERSAL COMPATIBLE CON TODOS LOS TEMAS v4.1 */
+body[data-mode=dark]{--bg:#0d1015;--s:#161a22;--soft:#222733;--sr:rgba(255,255,255,.065);--t:#f4f5f8;--i:#f4f5f8;--m:#9ea4b2;--f:#6f7685;--l:rgba(255,255,255,.075);--g:#27c48d;--w:#f0a93b;--b:#f06575;--sh:0 12px 36px rgba(0,0,0,.36)}
+/* 8 PALETAS CURADAS (MODO CLARO + MODO OSCURO) */
+body[data-theme=aurora]{--a:#0f6f66;--ar:15,111,102;--a2:#77c8ba}
+body[data-mode=dark][data-theme=aurora]{--a:#19b89c;--ar:25,184,156;--a2:#6ef0d2;--bg:#090e0d;--s:#111817}
+body[data-theme=graphite]{--a:#24262b;--ar:36,38,43;--a2:#8a909c}
+body[data-mode=dark][data-theme=graphite]{--a:#d8dde8;--ar:216,221,232;--a2:#8a93a6;--bg:#0c0d10;--s:#15171c}
+body[data-mode=dark][data-theme=graphite] .p1,body[data-mode=dark][data-theme=graphite] .pill-opt.on{color:#111318}
 body[data-theme=indigo]{--a:#4b55d9;--ar:75,85,217;--a2:#9ba4ff}
-body[data-theme=sunset]{--a:#c1562e;--ar:193,86,46;--a2:#e3a074}
-body[data-theme=christmas]{--a:#b12635;--ar:177,38,53;--a2:#417b5a}
-body[data-theme=sage]{--a:#467355;--ar:70,115,85;--a2:#9ac4a5;--bg:#f5f6f1;--s:#fff;--soft:#e8ece4}
-body[data-theme=pearl]{--a:#6958e0;--ar:105,88,224;--a2:#b8afff;--bg:#f7f6fb;--s:#fff;--soft:#eceaf5}
-body[data-theme=midnight]{--a:#9b90ff;--ar:155,144,255;--a2:#4ec7bd;--bg:#0e1015;--s:#171a21;--soft:#232630;--t:#f4f5f7;--m:#a5a9b3;--f:#737782;--l:rgba(255,255,255,.075);--sh:0 12px 34px rgba(0,0,0,.3)}
-body[data-theme=obsidian]{--a:#19b89c;--ar:25,184,156;--a2:#6ef0d2;--bg:#090d0c;--s:#111716;--soft:#1b2422;--t:#f2f6f5;--m:#92a39e;--f:#5e706b;--l:rgba(255,255,255,.07);--sh:0 12px 36px rgba(0,0,0,.35)}
-body[data-theme=ocean]{--a:#22b8e6;--ar:34,184,230;--a2:#7ee8ff;--bg:#09101a;--s:#111b29;--soft:#1b283b;--t:#f2f6fc;--m:#95a8bf;--f:#637791;--l:rgba(255,255,255,.075);--sh:0 12px 36px rgba(0,0,0,.36)}
-body[data-theme=velvet]{--a:#e05b8e;--ar:224,91,142;--a2:#f0b37e;--bg:#110c14;--s:#1b1320;--soft:#291d30;--t:#f8f3f7;--m:#b29fb0;--f:#7a6879;--l:rgba(255,255,255,.075);--sh:0 12px 36px rgba(0,0,0,.36)}
-body[data-theme=amber]{--a:#e89c31;--ar:232,156,49;--a2:#f5cf86;--bg:#12100d;--s:#1c1814;--soft:#2b251e;--t:#f8f5ef;--m:#b3a999;--f:#7b7163;--l:rgba(255,255,255,.075);--sh:0 12px 36px rgba(0,0,0,.35)}
-body[data-theme=nord]{--a:#64a8e8;--ar:100,168,232;--a2:#8dd6cf;--bg:#0f141c;--s:#171e29;--soft:#222b3a;--t:#eef3f8;--m:#9aa7b8;--f:#677487;--l:rgba(255,255,255,.075);--sh:0 12px 36px rgba(0,0,0,.34)}
+body[data-mode=dark][data-theme=indigo]{--a:#8d96ff;--ar:141,150,255;--a2:#5cd6c8;--bg:#0c0e17;--s:#141726}
+body[data-theme=ocean]{--a:#0e7490;--ar:14,116,144;--a2:#5ecae8}
+body[data-mode=dark][data-theme=ocean]{--a:#22b8e6;--ar:34,184,230;--a2:#7ee8ff;--bg:#09101a;--s:#111b29}
+body[data-theme=sunset]{--a:#c1562e;--ar:193,86,46;--a2:#e8a173}
+body[data-mode=dark][data-theme=sunset]{--a:#f08a54;--ar:240,138,84;--a2:#f6c58b;--bg:#130e0c;--s:#1d1613}
+body[data-theme=velvet]{--a:#7c3aed;--ar:124,58,237;--a2:#c09cff}
+body[data-mode=dark][data-theme=velvet]{--a:#b388ff;--ar:179,136,255;--a2:#f0a6ca;--bg:#110d17;--s:#1a1424}
+body[data-theme=rose]{--a:#be185d;--ar:190,24,93;--a2:#f29cb9}
+body[data-mode=dark][data-theme=rose]{--a:#f06299;--ar:240,98,153;--a2:#f5b88a;--bg:#140c11;--s:#1f141b}
+body[data-theme=amber]{--a:#b45309;--ar:180,83,9;--a2:#eab354}
+body[data-mode=dark][data-theme=amber]{--a:#eba034;--ar:235,160,52;--a2:#f7d488;--bg:#12100c;--s:#1c1812}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--t);background:var(--bg);font:14px/1.45 Inter,sans-serif;letter-spacing:-.012em;transition:background .3s,color .3s}
 body[data-bg=mesh]{background-image:radial-gradient(circle at 7% 0,rgba(var(--ar),.16),transparent 30%),radial-gradient(circle at 94% 15%,rgba(var(--ar),.09),transparent 26%);background-attachment:fixed}
@@ -855,6 +863,38 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
 .flt-bar .fd{flex:1;min-width:170px}
 .flt-bar select.fd{flex:0 0 auto;width:auto;min-width:155px}
 
+/* DASHBOARD MÓVIL ULTRA-CLARO v4.1 */
+.mob-dash{display:none}
+@media(max-width:720px){
+ .desk-dash{display:none!important}
+ .mob-dash{display:flex;flex-direction:column;gap:14px}
+ .md-card{padding:20px 18px;border-radius:22px;background:color-mix(in srgb,var(--s) 82%,transparent);box-shadow:var(--sh)}
+ .md-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+ .md-lbl{font-size:11.5px;font-weight:700;color:var(--m)}
+ .md-big{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:2px 0 12px}
+ .md-bar{height:7px;border-radius:99px;background:var(--sr);overflow:hidden;margin-bottom:7px}
+ .md-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .7s var(--e)}
+ .md-goal-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--m);margin-bottom:16px}
+ .md-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:14px;border-top:1px solid var(--l)}
+ .md-sp-i span{display:block;font-size:10.5px;color:var(--m);font-weight:600}
+ .md-sp-i b{display:block;font-size:16px;font-weight:800;margin-top:2px}
+ .md-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .md-acts button{min-height:46px;border-radius:15px;font-size:13.5px}
+ .md-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .md-tile{border:0;text-align:left;padding:13px 11px;border-radius:16px;background:color-mix(in srgb,var(--s) 74%,transparent);display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+ .md-tile:active{transform:scale(.96)}
+ .md-tile span{font-size:10px;font-weight:700;color:var(--m)}
+ .md-tile b{font-size:15px;font-weight:800;color:var(--t)}
+ .md-tile small{font-size:9.5px;color:var(--f)}
+ .md-alerts{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 0 4px;scrollbar-width:none}
+ .md-alerts::-webkit-scrollbar{display:none}
+ .md-alerts .rad-pill{flex-shrink:0}
+ .md-top-list{display:flex;flex-direction:column;gap:10px}
+ .md-top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--l)}
+ .md-top-row:last-child{border:0;padding-bottom:0}
+ .md-rk{width:26px;height:26px;border-radius:99px;background:rgba(var(--ar),.14);color:var(--a);font-size:12px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -874,9 +914,8 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
   </div>
   <div class="nt">Administración</div>
   <nav class="nav">
-    <button class="nb on" data-r="dashboard" title="Dashboard" onclick="route('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6v7H4V4Zm10 0h6v4h-6V4ZM4 15h6v5H4v-5Zm10-3h6v8h-6v-8Z"/></svg><span class="nbl">Dashboard</span></button>
-    <button class="nb" data-r="quote" title="Cotizador" onclick="route('quote')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg><span class="nbl">Cotizador</span></button>
-    <button class="nb" data-r="production" title="Producción" onclick="route('production')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 15 5-5 4 4 7-7M4 20h16"/></svg><span class="nbl">Producción</span><span class="ct" id="prodCount">0</span></button>
+    <button class="nb on" data-r="dashboard" title="Inicio" onclick="route('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6v7H4V4Zm10 0h6v4h-6V4ZM4 15h6v5H4v-5Zm10-3h6v8h-6v-8Z"/></svg><span class="nbl">Inicio</span></button>
+    <button class="nb" data-r="quote" title="Cotizador y Cobros" onclick="route('quote')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg><span class="nbl">Cotizador</span><span class="ct" id="prodCount">0</span></button>
     <button class="nb" data-r="inventory" title="Inventario" onclick="route('inventory')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg><span class="nbl">Inventario</span></button>
     <button class="nb" data-r="expenses" title="Gastos" onclick="route('expenses')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg><span class="nbl">Gastos</span></button>
     <button class="nb" data-r="clients" title="Clientes" onclick="route('clients')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M17 14c2.5.7 4 2.8 4 6"/></svg><span class="nbl">Clientes</span></button>
@@ -924,32 +963,91 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
 
 <div class="cn">
 <section class="v on" id="v-dashboard">
-  <div class="hero">
-    <div><div class="pill" id="dashEd">Edición Aurora</div><h1>Nothink <span id="aiWord">AI</span></h1><p id="edSub">Resumen financiero, producción y catálogo en vivo.</p></div>
-    <div class="ha"><button class="p1" onclick="route('quote')">Crear cotización</button><button class="p2" onclick="route('production')">Ver producción</button></div>
-  </div>
-  <div class="kp">
-    <div class="k"><div class="kl">Ventas confirmadas</div><div class="kv mono" id="kSales">$0</div><div class="kn" id="kSalesNote"><b>0</b> ventas registradas</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rSales" data-p="82" cx="23" cy="23" r="18"/></svg></div>
-    <div class="k"><div class="kl">Utilidad neta</div><div class="kv mono" id="kProfit">$0</div><div class="kn" id="kProfitNote"><b>0%</b> margen neto</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rProfit" data-p="42" cx="23" cy="23" r="18"/></svg></div>
-    <div class="k"><div class="kl">En producción</div><div class="kv mono" id="kOrders">0</div><div class="kn" id="kHours">0 horas activas</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rOrders" data-p="64" cx="23" cy="23" r="18"/></svg></div>
-    <div class="k"><div class="kl">Capital detenido</div><div class="kv mono" id="kStock">$0</div><div class="kn" id="kStockNote">Inventario disponible</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rStock" data-p="58" cx="23" cy="23" r="18"/></svg></div>
-  </div>
-  <div class="radar" id="dashRadar"></div>
-  <div class="dg">
-    <div>
-      <div class="ch"><div><div class="st">Ventas y utilidad</div><div class="ss">Pasa el cursor sobre la gráfica</div></div>
-      <div class="pr"><button class="pb on" onclick="period(6,this)">6M</button><button class="pb" onclick="period(12,this)">12M</button></div></div>
-      <div class="cw" id="lWrap"><canvas id="lChart"></canvas><div class="tt" id="lTip"></div></div>
+  <!-- DASHBOARD ULTRA-CLARO PARA CELULAR (ESTILO APP MODERNA) -->
+  <div class="mob-dash" id="mobDash">
+    <div class="md-card">
+      <div class="md-top">
+        <span class="md-lbl" id="mdMonthLbl">Ventas de este mes</span>
+        <button class="gh sm" style="padding:0 8px;min-height:26px;font-size:11px;color:var(--a)" type="button" onclick="editGoalPrompt()">Editar meta</button>
+      </div>
+      <div class="md-big mono" id="mdSales">$0</div>
+      <div class="md-bar"><i id="mdGoalBar" style="width:0%"></i></div>
+      <div class="md-goal-row"><span id="mdGoalPct">0% de tu meta</span><b class="mono" id="mdGoalVal">$15,000</b></div>
+      <div class="md-split">
+        <div class="md-sp-i"><span>Ganancia neta del mes</span><b class="mono" id="mdNet" style="color:var(--g)">$0</b></div>
+        <div class="md-sp-i"><span>Gastos del mes</span><b class="mono" id="mdExp" style="color:var(--w)">$0</b></div>
+      </div>
     </div>
-    <div>
-      <div class="ch"><div><div class="st">Meta del mes</div><div class="ss" id="goalSub">Avance de ventas y presupuesto</div></div><button class="gh sm" type="button" onclick="editGoalPrompt()">Editar meta</button></div>
-      <div class="dw"><canvas id="dChart"></canvas><div class="dc"><div><strong id="dPct">0%</strong><span id="dLbl">de la meta</span></div></div></div>
-      <div class="lg" id="dLeg"></div>
+
+    <div class="md-acts">
+      <button class="p1" type="button" onclick="route('quote');quoteTab('calc',$('qTabCalc'))">+ Nueva cotización</button>
+      <button class="p2" type="button" onclick="route('expenses');openExpense()">+ Registrar gasto</button>
     </div>
+
+    <div class="md-alerts" id="mdAlerts" style="display:none"></div>
+
+    <div class="md-grid3">
+      <button class="md-tile" type="button" onclick="route('quote');quoteTab('cobros',$('qTabCobros'))">
+        <span>Por cobrar</span>
+        <b class="mono" id="mdCob" style="color:var(--w)">$0</b>
+        <small id="mdCobSub">0 saldos</small>
+      </button>
+      <button class="md-tile" type="button" onclick="route('inventory')">
+        <span>En stock</span>
+        <b class="mono" id="mdStock">$0</b>
+        <small id="mdStockSub">Inventario sano</small>
+      </button>
+      <button class="md-tile" type="button" onclick="route('quote');quoteTab('hist',$('qTabHist'))">
+        <span>Ventas totales</span>
+        <b class="mono" id="mdTotSales">$0</b>
+        <small id="mdTotSub">0 ventas</small>
+      </button>
+    </div>
+
+    <details class="acc" style="margin-top:2px">
+      <summary>
+        <div><div class="acc-t">Top 3 Clientes</div><div class="acc-s" id="mdPodSub">Tus mejores compradores</div></div>
+        <span class="acc-r"><span class="acc-chev">›</span></span>
+      </summary>
+      <div class="acc-body">
+        <div class="md-top-list" id="mdTopList"></div>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button class="p2 sm" style="flex:1" type="button" onclick="route('clients')">Ver clientes</button>
+          <button class="gh sm" style="flex:1;color:var(--a)" type="button" onclick="goPodiumSettings()">Beneficios Top</button>
+        </div>
+      </div>
+    </details>
   </div>
-  <div class="db">
-    <div><div class="ch"><div><div class="st">Salud operativa</div><div class="ss">Horas acumuladas y mantenimiento</div></div><button class="gh sm" onclick="route('settings')">Configurar</button></div><div id="machines"></div></div>
-    <div><div class="ch"><div><div class="st">Mejores clientes</div><div class="ss" id="dashPodSub">Pódium por volumen · mínimo $200/pedido</div></div><div class="ta"><button class="gh sm" onclick="goPodiumSettings()">Beneficios Top</button><button class="gh sm" onclick="route('clients')">Directorio</button></div></div><div class="pod" id="podium"></div></div>
+
+  <!-- DASHBOARD COMPLETO PARA LAPTOP Y TABLET -->
+  <div class="desk-dash">
+    <div class="hero">
+      <div><div class="pill" id="dashEd">Edición Esmeralda</div><h1>Nothink <span id="aiWord">AI</span></h1><p id="edSub">Resumen financiero, cobros y catálogo en vivo.</p></div>
+      <div class="ha"><button class="p1" onclick="route('quote');quoteTab('calc',$('qTabCalc'))">Crear cotización</button><button class="p2" onclick="route('quote');quoteTab('cobros',$('qTabCobros'))">Ver cobros</button></div>
+    </div>
+    <div class="kp">
+      <div class="k"><div class="kl">Ventas confirmadas</div><div class="kv mono" id="kSales">$0</div><div class="kn" id="kSalesNote"><b>0</b> ventas registradas</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rSales" data-p="82" cx="23" cy="23" r="18"/></svg></div>
+      <div class="k"><div class="kl">Utilidad neta</div><div class="kv mono" id="kProfit">$0</div><div class="kn" id="kProfitNote"><b>0%</b> margen neto</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rProfit" data-p="42" cx="23" cy="23" r="18"/></svg></div>
+      <div class="k" style="cursor:pointer" onclick="route('quote');quoteTab('cobros',$('qTabCobros'))"><div class="kl">Por cobrar</div><div class="kv mono" id="kOrders">$0</div><div class="kn" id="kHours">0 saldos pendientes</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rOrders" data-p="64" cx="23" cy="23" r="18"/></svg></div>
+      <div class="k"><div class="kl">Capital detenido</div><div class="kv mono" id="kStock">$0</div><div class="kn" id="kStockNote">Inventario disponible</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rStock" data-p="58" cx="23" cy="23" r="18"/></svg></div>
+    </div>
+    <div class="radar" id="dashRadar"></div>
+    <div class="dg">
+      <div>
+        <div class="ch"><div><div class="st">Ventas y utilidad</div><div class="ss">Pasa el cursor sobre la gráfica</div></div>
+        <div class="pr"><button class="pb on" onclick="period(6,this)">6M</button><button class="pb" onclick="period(12,this)">12M</button></div></div>
+        <div class="cw" id="lWrap"><canvas id="lChart"></canvas><div class="tt" id="lTip"></div></div>
+      </div>
+      <div>
+        <div class="ch"><div><div class="st">Meta del mes</div><div class="ss" id="goalSub">Avance de ventas y presupuesto</div></div><button class="gh sm" type="button" onclick="editGoalPrompt()">Editar meta</button></div>
+        <div class="dw"><canvas id="dChart"></canvas><div class="dc"><div><strong id="dPct">0%</strong><span id="dLbl">de la meta</span></div></div></div>
+        <div class="lg" id="dLeg"></div>
+      </div>
+    </div>
+    <div class="db">
+      <div><div class="ch"><div><div class="st">Salud operativa</div><div class="ss">Horas acumuladas y mantenimiento</div></div><button class="gh sm" onclick="route('settings')">Configurar</button></div><div id="machines"></div></div>
+      <div><div class="ch"><div><div class="st">Mejores clientes</div><div class="ss" id="dashPodSub">Pódium por volumen · mínimo $200/pedido</div></div><div class="ta"><button class="gh sm" onclick="goPodiumSettings()">Beneficios Top</button><button class="gh sm" onclick="route('clients')">Directorio</button></div></div><div class="pod" id="podium"></div></div>
+    </div>
   </div>
 </section>
 
@@ -958,6 +1056,7 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
     <div class="ztop-tabs">
       <button class="on" id="qTabCalc" onclick="quoteTab('calc',this)">Nueva cotización</button>
       <button id="qTabHist" onclick="quoteTab('hist',this)">Historial <span class="ct" style="display:inline-grid" id="histCount">0</span></button>
+      <button id="qTabCobros" onclick="quoteTab('cobros',this)">Cobros <span class="ct" style="display:none" id="cobrosCount">0</span></button>
     </div>
     <div style="display:flex;gap:6px;align-items:center">
       <button class="gh sm" type="button" onclick="openMachineDrawer()">+ Máquina</button>
@@ -1286,8 +1385,25 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
   </div>
 
   <div class="cs" id="q-hist">
-    <div class="pnh"><div><div class="st">Historial de cotizaciones y ventas</div><div class="ss">Recarga, confirma o descarga ticket JPEG / PDF de cualquier operación</div></div></div>
+    <div class="pnh"><div><div class="st">Historial de cotizaciones y ventas</div><div class="ss">Recarga, confirma, descarga ticket JPEG/PDF o imprime etiqueta QR de cualquier operación</div></div></div>
     <div class="tw"><table><thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Total / Utilidad</th><th>Estado</th><th></th></tr></thead><tbody id="quoteRows"></tbody></table></div>
+  </div>
+
+  <div class="cs" id="q-cobros">
+    <div class="kp" style="padding:4px 0 20px;grid-template-columns:repeat(3,1fr)">
+      <div class="k" style="padding-right:10px;min-height:72px"><div class="kl">Total por cobrar</div><div class="kv mono" id="cbKpiPend" style="color:var(--w)">$0</div><div class="kn">Saldos pendientes contra entrega</div></div>
+      <div class="k" style="padding-right:10px;min-height:72px"><div class="kl">Ventas con saldo</div><div class="kv mono" id="cbKpiCount">0</div><div class="kn">Pendientes de liquidar</div></div>
+      <div class="k" style="padding-right:10px;min-height:72px"><div class="kl">Abonos registrados</div><div class="kv mono" id="cbKpiPaid" style="color:var(--g)">$0</div><div class="kn">Anticipos y pagos parciales</div></div>
+    </div>
+    <div class="phead" style="padding:0;margin-bottom:14px">
+      <div><div class="st">Cuentas por cobrar</div><div class="ss">Registra abonos parciales, manda recordatorios con tu CLABE o imprime la etiqueta QR del paquete.</div></div>
+      <div class="pill-grp" id="cobrosFilterPills">
+        <button class="pill-opt sm on" type="button" data-cbf="pending" onclick="setCobrosFilter('pending')">Con saldo</button>
+        <button class="pill-opt sm" type="button" data-cbf="paid" onclick="setCobrosFilter('paid')">Liquidados</button>
+        <button class="pill-opt sm" type="button" data-cbf="all" onclick="setCobrosFilter('all')">Todos</button>
+      </div>
+    </div>
+    <div id="cobrosList" class="plist"></div>
   </div>
 </section>
 
@@ -1326,11 +1442,6 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
       <button class="mac-btn" data-prod="load" type="button" onclick="prodTab('load',this)">
         <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h16M7 16v-5m5 5V6m5 10v-8"/></svg></span>
         <strong>Carga</strong>
-      </button>
-      <button class="mac-btn" data-prod="cobros" type="button" onclick="prodTab('cobros',this)">
-        <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
-        <strong>Cobros</strong>
-        <span class="mac-badge" id="cobrosCount" style="display:none">0</span>
       </button>
       <button class="mac-btn" data-prod="delivered" type="button" onclick="prodTab('delivered',this)">
         <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 13 4 4L19 7"/></svg></span>
@@ -1373,24 +1484,6 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
           <div id="loadByStage"></div>
         </div>
       </div>
-    </div>
-
-    <!-- CUENTAS POR COBRAR Y ABONOS -->
-    <div class="prod-panel" id="p-cobros" style="max-width:940px;margin-left:auto;margin-right:auto">
-      <div class="kp" style="padding:4px 0 20px;grid-template-columns:repeat(3,1fr)">
-        <div class="k" style="padding-right:10px;min-height:72px"><div class="kl">Total por cobrar</div><div class="kv mono" id="cbKpiPend" style="color:var(--w)">$0</div><div class="kn">Saldos pendientes contra entrega</div></div>
-        <div class="k" style="padding-right:10px;min-height:72px"><div class="kl">Pedidos con saldo</div><div class="kv mono" id="cbKpiCount">0</div><div class="kn">Pendientes de liquidar</div></div>
-        <div class="k" style="padding-right:10px;min-height:72px"><div class="kl">Abonos registrados</div><div class="kv mono" id="cbKpiPaid" style="color:var(--g)">$0</div><div class="kn">Anticipos y pagos parciales</div></div>
-      </div>
-      <div class="phead" style="padding:0;margin-bottom:14px">
-        <div><div class="st">Cuentas por cobrar</div><div class="ss">Registra abonos parciales y manda recordatorios amables por WhatsApp con tu CLABE.</div></div>
-        <div class="pill-grp" id="cobrosFilterPills">
-          <button class="pill-opt sm on" type="button" data-cbf="pending" onclick="setCobrosFilter('pending')">Con saldo</button>
-          <button class="pill-opt sm" type="button" data-cbf="paid" onclick="setCobrosFilter('paid')">Liquidados</button>
-          <button class="pill-opt sm" type="button" data-cbf="all" onclick="setCobrosFilter('all')">Todos</button>
-        </div>
-      </div>
-      <div id="cobrosList" class="plist"></div>
     </div>
 
     <!-- ENTREGADOS -->
@@ -1887,23 +1980,32 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
       </details>
     </div>
 
-    <!-- APARIENCIA COMPLETA (Temas, Fondos, Partículas, Festividades y Catálogo público) -->
+    <!-- APARIENCIA COMPLETA (Modo Claro/Oscuro independiente + Paleta + Fondo) -->
     <div class="set-panel" id="set-theme">
       <div class="ap-sec">
-        <div class="st" style="margin-bottom:4px">Temas visuales</div>
-        <div class="ss" style="margin-bottom:16px">Elige un tema claro u oscuro, o crea tu propia combinación abajo.</div>
-        <div class="og" id="themeOpts"></div>
-        <div class="fg two" style="gap:20px 28px;margin-top:24px">
-          <div><label class="lb">Color principal (Personalizado)</label><div class="clr-row"><input id="cPickA" type="color" value="#0f6f66" oninput="previewCustomTheme()"><span class="mono" id="cPickALbl" style="font-size:12px;color:var(--m)">#0f6f66</span></div></div>
-          <div><label class="lb">Color secundario</label><div class="clr-row"><input id="cPickA2" type="color" value="#77c8ba" oninput="previewCustomTheme()"><span class="mono" id="cPickA2Lbl" style="font-size:12px;color:var(--m)">#77c8ba</span></div></div>
-          <div><label class="lb">Modo base</label><select id="cPickBase" class="fd" onchange="previewCustomTheme()"><option value="light">Claro</option><option value="dark">Oscuro</option></select></div>
-          <div style="display:flex;align-items:flex-end"><button class="p1" style="width:100%" onclick="applyCustomTheme()">Aplicar tema personalizado</button></div>
+        <div class="st" style="margin-bottom:4px">1. Modo visual</div>
+        <div class="ss" style="margin-bottom:14px">Todos los temas funcionan tanto en modo claro como en modo oscuro.</div>
+        <div class="pill-grp" id="modePills">
+          <button class="pill-opt on" type="button" data-mode="light" onclick="setColorMode('light')">☀ Modo Claro</button>
+          <button class="pill-opt" type="button" data-mode="dark" onclick="setColorMode('dark')">☾ Modo Oscuro</button>
         </div>
       </div>
 
       <div class="ap-sec">
-        <div class="st" style="margin-bottom:4px">Estilos de fondo</div>
-        <div class="ss" style="margin-bottom:16px">Desde Mesh Glow y Blur Orbs flotantes hasta Aurora, Nebula o Minimal.</div>
+        <div class="st" style="margin-bottom:4px">2. Paleta de color</div>
+        <div class="ss" style="margin-bottom:16px">Elige tu color de marca; se adapta automáticamente al modo claro u oscuro.</div>
+        <div class="og" id="themeOpts"></div>
+        <div id="customColorBox" style="display:none;margin-top:20px;padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--s) 62%,transparent)">
+          <div class="fg two" style="gap:18px 28px">
+            <div><label class="lb">Color principal</label><div class="clr-row"><input id="cPickA" type="color" value="#0f6f66" oninput="previewCustomTheme()"><span class="mono" id="cPickALbl" style="font-size:12px;color:var(--m)">#0f6f66</span></div></div>
+            <div><label class="lb">Color secundario</label><div class="clr-row"><input id="cPickA2" type="color" value="#77c8ba" oninput="previewCustomTheme()"><span class="mono" id="cPickA2Lbl" style="font-size:12px;color:var(--m)">#77c8ba</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ap-sec">
+        <div class="st" style="margin-bottom:4px">3. Estilo de fondo</div>
+        <div class="ss" style="margin-bottom:16px">Atmósfera suave detrás de la app.</div>
         <div class="og" id="bgOpts"></div>
       </div>
 
@@ -2701,11 +2803,11 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
   <button class="mnb" data-mr="quote" type="button" onclick="route('quote')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg>
     <span>Cotizar</span>
-  </button>
-  <button class="mnb" data-mr="production" type="button" onclick="route('production')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m4 15 5-5 4 4 7-7M4 20h16"/></svg>
-    <span>Taller</span>
     <span class="mnb-bdg" id="mobProdCount" style="display:none">0</span>
+  </button>
+  <button class="mnb" data-mr="expenses" type="button" onclick="route('expenses')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg>
+    <span>Gastos</span>
   </button>
   <button class="mnb" data-mr="catalog" type="button" onclick="route('catalog')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h7v7H4V5Zm9 0h7v7h-7V5ZM4 14h7v5H4v-5Zm9 0h7v5h-7v-5Z"/></svg>
@@ -2791,7 +2893,7 @@ details.acc[open] .acc-chev{transform:rotate(90deg);color:var(--a)}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v4.0";
+var KEY="nothink_ai_v4",APP_VERSION="v4.1";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -2855,7 +2957,7 @@ function defaultReviews(){
 }
 var seed={
 settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:4000,salesGoal:15000,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"5213310000000",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro taller. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:""},
-look:{theme:"aurora",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#77c8ba"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubPromo:"✨ Descuentos por mayoreo desde 5 piezas · Envíos y entrega local",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",autoFestMx:false,custom:{a:"#0f6f66",a2:"#77c8ba",base:"light"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
+look:{theme:"aurora",mode:"light",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#77c8ba"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubPromo:"✨ Descuentos por mayoreo desde 5 piezas · Envíos y entrega local",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",autoFestMx:false,custom:{a:"#0f6f66",a2:"#77c8ba",base:"light"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
 clients:[{id:"cl1",name:"Carlos A.",phone:"8441000001",tier:"VIP / Revendedor",spent:6840,orders:8},
 {id:"cl2",name:"Mariana R.",phone:"8441000002",tier:"Frecuente",spent:4120,orders:5},
 {id:"cl3",name:"Lupita P.",phone:"8441000003",tier:"Empresa",spent:3760,orders:4}],
@@ -3001,7 +3103,14 @@ function migrateDb(d){
   d._v22=true;
  }
  if(!Array.isArray(d.reviews))d.reviews=[];
- if(!d.look.custom)d.look.custom={a:"#0f6f66",a2:"#77c8ba",base:"light"};
+ if(!d.look.custom)d.look.custom={a:"#0f6f66",a2:"#77c8ba"};
+ if(!d.look.mode){
+  var legDark=["obsidian","midnight","ocean","velvet","amber","nord"];
+  var curT=d.look.theme||"aurora";
+  d.look.mode=(legDark.indexOf(curT)>=0||(curT==="custom"&&d.look.custom&&d.look.custom.base==="dark"))?"dark":"light";
+  var remap={obsidian:"aurora",midnight:"velvet",nord:"ocean",sage:"aurora",pearl:"indigo",christmas:"rose"};
+  if(remap[curT])d.look.theme=remap[curT];
+ }
  d.look.parCfg=Object.assign({style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#77c8ba"},d.look.parCfg||{});
  if(!d.look.saleMode)d.look.saleMode=(d.look.bulkEnabled===false?"retail":"both");
  if(!d.look.whMinQty)d.look.whMinQty=6;
@@ -3168,8 +3277,8 @@ function refreshActiveCurrencyViews(){
   renderPublicAll();
   if($("cartDrawer")&&$("cartDrawer").classList.contains("on"))renderCart();
  }else{
-  if($("v-dashboard")&&$("v-dashboard").classList.contains("on"))renderDash();
-  renderInv();renderExpenses();renderClients();renderProducts();renderQuotes();calc();renderStep1Products();
+  if($("v-dashboard")&&$("v-dashboard").classList.contains("on"))startDash();
+  renderInv();renderExpenses();renderClients();renderProducts();renderQuotes();renderProdCobros();calc();renderStep1Products();
  }
 }
 function setAdminCurrency(code){
@@ -3236,14 +3345,20 @@ document.addEventListener("click",function(e){
 });
 function openQuoteMenu(ev,id){
  var q=(db.quotes||[]).filter(function(x){return x.id===id})[0];if(!q)return;
+ var lnkJob=(db.jobs||[]).filter(function(j){return j.folio&&j.folio===q.folio})[0];
  var items=[
   {lbl:"Cargar en Cotizador",fn:function(){loadQuote(id)}},
   {lbl:"Descargar Ticket JPEG",fn:function(){downloadSavedJpeg(id)}},
   {lbl:"Descargar Nota PDF",fn:function(){printSavedQuote(id)}},
-  {lbl:"Enviar por WhatsApp",fn:function(){waSavedQuote(id)}},
-  {sep:true},
-  {lbl:"Eliminar del historial",bad:true,fn:function(){delQuote(id)}}
+  {lbl:"Enviar por WhatsApp",fn:function(){waSavedQuote(id)}}
  ];
+ if(lnkJob){
+  items.push({sep:true});
+  if((+lnkJob.balance||0)>0)items.push({lbl:"Registrar abono ("+mx(lnkJob.balance)+")",fn:function(){openPayModal(lnkJob.id)}});
+  items.push({lbl:"Etiqueta QR de paquete",fn:function(){openLabelModal(lnkJob.id)}});
+ }
+ items.push({sep:true});
+ items.push({lbl:"Eliminar del historial",bad:true,fn:function(){delQuote(id)}});
  openCtxMenu(ev,items);
 }
 function openJobMenu(ev,id){
@@ -3327,25 +3442,29 @@ function moveNavPill(){
  pill.style.opacity=1;
 }
 function route(n){
+ var openCobrosAfter=false;
  if(n==="services")n="quote";
+ if(n==="production"){n="quote";openCobrosAfter=true}
  document.body.classList.remove("pub");
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
  var el=$("v-"+n);if(el)el.classList.add("on");
  var b=document.querySelectorAll(".nb");for(var j=0;j<b.length;j++)b[j].classList.toggle("on",b[j].getAttribute("data-r")===n);
  requestAnimationFrame(moveNavPill);
- var labels={dashboard:"Dashboard",quote:"Cotizador",production:"Producción",inventory:"Inventario",expenses:"Gastos",clients:"Clientes",catalog:"Catálogo",settings:"Configuración"};
- $("rLabel").textContent=labels[n]||"Dashboard";
- if($("mobTitle"))$("mobTitle").textContent=labels[n]||"Dashboard";
+ var labels={dashboard:"Inicio",quote:"Cotizador",inventory:"Inventario",expenses:"Gastos",clients:"Clientes",catalog:"Catálogo",settings:"Configuración"};
+ $("rLabel").textContent=labels[n]||"Inicio";
+ if($("mobTitle"))$("mobTitle").textContent=labels[n]||"Inicio";
  var mb=document.querySelectorAll("#mobNav .mnb");
- var mainTabs=["dashboard","quote","production","catalog"];
+ var mainTabs=["dashboard","quote","expenses","catalog"];
  var mobActive=mainTabs.indexOf(n)>=0?n:"more";
  for(var m=0;m<mb.length;m++)mb[m].classList.toggle("on",mb[m].getAttribute("data-mr")===mobActive);
  sidebar(false);window.scrollTo(0,0);
  if(n==="dashboard")startDash();
  else stopDashAnim();
  stopPubPhraseCycle();
- if(n==="quote"){fillInvSelect();fillDtfSelect();syncQuoteDefaults();syncWizardUI();calc();renderQuotes();}
- if(n==="production")renderBoard();
+ if(n==="quote"){
+  fillInvSelect();fillDtfSelect();syncQuoteDefaults();syncWizardUI();calc();renderQuotes();renderProdCobros();
+  if(openCobrosAfter)quoteTab("cobros",$("qTabCobros"));
+ }
  if(n==="inventory")renderInv();
  if(n==="expenses")renderExpenses();
  if(n==="clients")renderClients();
@@ -3393,23 +3512,53 @@ function countUp(el,to,money){
  }
  requestAnimationFrame(step);
 }
+function renderMobileDash(){
+ var m=metrics(),g=monthlyGoalStats();
+ var cobJobs=(db.jobs||[]).filter(function(j){return (+j.balance||0)>0});
+ var cobSum=cobJobs.reduce(function(a,j){return a+(+j.balance||0)},0);
+ var mesNom=new Date().toLocaleDateString("es-MX",{month:"long"});
+ mesNom=mesNom.charAt(0).toUpperCase()+mesNom.slice(1);
+ if($("mdMonthLbl"))$("mdMonthLbl").textContent="Ventas de "+mesNom;
+ if($("mdSales"))$("mdSales").textContent=mx(g.sales);
+ if($("mdGoalBar"))$("mdGoalBar").style.width=Math.min(100,Math.max(0,g.pct))+"%";
+ if($("mdGoalPct"))$("mdGoalPct").textContent=g.pct+"% de tu meta";
+ if($("mdGoalVal"))$("mdGoalVal").textContent=mx(g.goal);
+ if($("mdNet")){$("mdNet").textContent=mx(g.net);$("mdNet").style.color=g.net>=0?"var(--g)":"var(--b)"}
+ if($("mdExp"))$("mdExp").textContent=mx(g.exp);
+ if($("mdCob"))$("mdCob").textContent=mx(cobSum);
+ if($("mdCobSub"))$("mdCobSub").textContent=cobJobs.length+(cobJobs.length===1?" saldo":" saldos");
+ if($("mdStock"))$("mdStock").textContent=mx(m.cap);
+ if($("mdStockSub"))$("mdStockSub").textContent=m.alerts?(m.alerts+" bajo stock"):"Todo sano";
+ if($("mdTotSales"))$("mdTotSales").textContent=mx(m.sales);
+ if($("mdTotSub"))$("mdTotSub").textContent=m.count+(m.count===1?" venta":" ventas");
+ var top=podiumQualifiedClients();
+ var minO=podiumMinOrderVal();
+ if($("mdPodSub"))$("mdPodSub").textContent="Pedidos desde "+mx(minO);
+ if($("mdTopList")){
+  $("mdTopList").innerHTML=top.length?top.map(function(c,idx){
+   return '<div class="md-top-row"><div style="display:flex;align-items:center;gap:10px"><span class="md-rk">'+(idx+1)+'</span><div><b style="font-size:13.5px">'+esc(c.name)+'</b><div style="font-size:11px;color:var(--m)">'+c.orders+' pedido'+(c.orders===1?'':'s')+'</div></div></div><b class="mono" style="font-size:13.5px">'+mx(c.spent)+'</b></div>';
+  }).join(""):'<div style="color:var(--m);font-size:12px">Aún no hay clientes con pedidos desde '+mx(minO)+'.</div>';
+ }
+}
 function startDash(){
  var m=metrics();
+ var cobJobs=(db.jobs||[]).filter(function(j){return (+j.balance||0)>0});
+ var cobSum=cobJobs.reduce(function(a,j){return a+(+j.balance||0)},0);
  $("kSalesNote").innerHTML=m.delta!=null?('<b>'+(m.delta>=0?'+':'')+m.delta+'%</b> vs. mes anterior · '+m.count+' ventas'):('<b>'+m.count+'</b> ventas confirmadas');
  $("kProfitNote").innerHTML='<b>'+m.margin+'%</b> margen neto'+(m.expTotal>0?' · −'+mx(m.expTotal)+' gastos':'');
- $("kHours").textContent=m.hours.toFixed(1)+" h activas · "+m.totalJobs+" pedidos totales";
+ $("kHours").textContent=cobJobs.length?(cobJobs.length+(cobJobs.length===1?" venta con saldo":" ventas con saldo")):"Sin saldos pendientes";
  $("kStockNote").innerHTML=m.alerts?('<b style="color:var(--w)">'+m.alerts+' alerta'+(m.alerts>1?'s':'')+'</b> de stock bajo/crítico'):'Todo el inventario sano';
  $("rSales").setAttribute("data-p",m.sales>0?Math.min(100,Math.max(15,Math.round(m.count*10))):0);
  $("rProfit").setAttribute("data-p",Math.min(100,Math.max(0,m.margin)));
- $("rOrders").setAttribute("data-p",m.totalJobs?Math.round((m.totalJobs-m.active)/m.totalJobs*100):0);
+ $("rOrders").setAttribute("data-p",m.sales>0?Math.max(0,Math.min(100,Math.round((1-(cobSum/m.sales))*100))):100);
  $("rStock").setAttribute("data-p",db.inv.length?Math.round((db.inv.length-m.alerts)/db.inv.length*100):0);
  var rings=document.querySelectorAll(".kr .pg");
  for(var i=0;i<rings.length;i++)rings[i].style.strokeDashoffset=113;
  var bars=document.querySelectorAll(".bar i");for(var b=0;b<bars.length;b++)bars[b].style.width="0";
- renderMachines();renderPodium();
+ renderMachines();renderPodium();renderMobileDash();
  requestAnimationFrame(function(){requestAnimationFrame(function(){
   countUp($("kSales"),m.sales,true);countUp($("kProfit"),m.profit,true);
-  countUp($("kOrders"),m.active,false);countUp($("kStock"),m.cap,true);
+  countUp($("kOrders"),cobSum,true);countUp($("kStock"),m.cap,true);
   var r=document.querySelectorAll(".kr .pg");
   for(var i=0;i<r.length;i++){var p=+r[i].getAttribute("data-p");r[i].style.strokeDashoffset=113-(113*p/100)}
   animBars();animPodium();
@@ -3420,13 +3569,13 @@ function startDash(){
  cycleAI();
 }
 function renderDashRadar(){
- var el=$("dashRadar");if(!el)return;
- var today=new Date().toISOString().slice(0,10);
+ var el=$("dashRadar"),mobAl=$("mdAlerts");
  var pills=[];
- var lateJobs=(db.jobs||[]).filter(function(j){return j.stage!=="ready"&&j.stage!=="delivered"&&j.due&&j.due<=today}).length;
- var urgJobs=(db.jobs||[]).filter(function(j){return j.stage!=="ready"&&j.stage!=="delivered"&&j.prio==="urgent"}).length;
- if(lateJobs)pills.push('<button class="rad-pill urg" type="button" onclick="route(\'production\');prodTab(\'agenda\')"><i></i>'+lateJobs+' pedido'+(lateJobs===1?' vence':' vencen')+' hoy / atrasado</button>');
- if(urgJobs)pills.push('<button class="rad-pill urg" type="button" onclick="route(\'production\')"><i></i>'+urgJobs+' urgente'+(urgJobs===1?'':'s')+' en taller</button>');
+ var cobJobs=(db.jobs||[]).filter(function(j){return (+j.balance||0)>0});
+ if(cobJobs.length){
+  var cobSum=cobJobs.reduce(function(a,j){return a+(+j.balance||0)},0);
+  pills.push('<button class="rad-pill wn" type="button" onclick="route(\'quote\');quoteTab(\'cobros\',$(\'qTabCobros\'))"><i></i>'+cobJobs.length+' saldo'+(cobJobs.length===1?'':'s')+' por cobrar ('+mx(cobSum)+')</button>');
+ }
  var recPend=(db.recurringExpenses||[]).filter(function(r){return !isRecPaidThisMonth(r.id)}).length;
  if(recPend)pills.push('<button class="rad-pill wn" type="button" onclick="route(\'expenses\');expTab(\'fixed\')"><i></i>'+recPend+' gasto'+(recPend===1?' fijo pendiente':'s fijos pendientes')+'</button>');
  var lowInv=(db.inv||[]).filter(function(i){return i.stock<i.min}).length;
@@ -3435,12 +3584,11 @@ function renderDashRadar(){
  if(newReqs)pills.push('<button class="rad-pill" type="button" onclick="route(\'catalog\');tab(\'requests\')"><i></i>'+newReqs+' solicitud'+(newReqs===1?' nueva':'es nuevas')+'</button>');
  var pendRev=(db.reviews||[]).filter(function(r){return r.status==="Pendiente"}).length;
  if(pendRev)pills.push('<button class="rad-pill" type="button" onclick="route(\'catalog\');tab(\'reviews\')"><i></i>'+pendRev+' reseña'+(pendRev===1?' por aprobar':'s por aprobar')+'</button>');
- var cobJobs=(db.jobs||[]).filter(function(j){return (+j.balance||0)>0});
- if(cobJobs.length){
-  var cobSum=cobJobs.reduce(function(a,j){return a+(+j.balance||0)},0);
-  pills.push('<button class="rad-pill wn" type="button" onclick="route(\'production\');prodTab(\'cobros\')"><i></i>'+cobJobs.length+' saldo'+(cobJobs.length===1?'':'s')+' por cobrar ('+mx(cobSum)+')</button>');
+ if(el)el.innerHTML='<span class="rad-lbl">Pendientes hoy</span>'+(pills.length?pills.join(""):'<span class="rad-pill ok"><i></i>Todo al día hoy · sin pendientes</span>');
+ if(mobAl){
+  mobAl.style.display=pills.length?"flex":"none";
+  mobAl.innerHTML=pills.join("");
  }
- el.innerHTML='<span class="rad-lbl">Hoy en tu taller</span>'+(pills.length?pills.join(""):'<span class="rad-pill ok"><i></i>Todo al día hoy · sin pendientes críticos</span>');
 }
 function monthlyGoalStats(){
  var curYm=new Date().toISOString().slice(0,7);
@@ -3461,7 +3609,7 @@ function editGoalPrompt(){
 function closeGoalModal(){$("goalModal").classList.remove("on")}
 function saveGoalModal(){
  var v=Math.max(500,+$("goalInput").value||15000);
- db.settings.salesGoal=v;save();closeGoalModal();renderLegend();drawDonut(dashClock);toast("Meta mensual actualizada a "+mx(v));
+ db.settings.salesGoal=v;save();closeGoalModal();renderLegend();drawDonut(dashClock);renderMobileDash();toast("Meta mensual actualizada a "+mx(v));
 }
 var aiTimer=null;
 function cycleAI(){
@@ -3767,9 +3915,12 @@ var lastCalc={cost:0,total:0,profit:0,unit:0,dep:0,bal:0,hours:0,qty:1,depPct:50
 function quoteTab(t,btn){
  var bs=document.querySelectorAll("#v-quote .ztop-tabs button");for(var i=0;i<bs.length;i++)bs[i].classList.remove("on");
  if(btn)btn.classList.add("on");
+ else{var map={calc:"qTabCalc",hist:"qTabHist",cobros:"qTabCobros"};if($(map[t]))$(map[t]).classList.add("on")}
  $("q-calc").classList.toggle("on",t==="calc");
  $("q-hist").classList.toggle("on",t==="hist");
+ if($("q-cobros"))$("q-cobros").classList.toggle("on",t==="cobros");
  if(t==="hist")renderQuotes();
+ if(t==="cobros")renderProdCobros();
 }
 function goStep(n){
  var prev=wizStep;
@@ -4499,8 +4650,8 @@ function saveQuote(confirmSale){
  var deduct=!!(qObj.invId&&$("qDeduct").checked);
  db.quotes.unshift(qObj);
  if(confirmSale)applyConfirmedQuote(qObj,deduct);
- save();refreshCounts();renderQuotes();renderInv();
- toast(confirmSale?"Venta confirmada y enviada a producción":"Cotización guardada en historial");
+ save();refreshCounts();renderQuotes();renderProdCobros();renderInv();
+ toast(confirmSale?"Venta confirmada · registrada en Historial y Cobros":"Cotización guardada en historial");
 }
 function applyConfirmedQuote(qObj,deduct){
  var c=db.clients.filter(function(x){return x.name===qObj.client})[0];
@@ -4745,7 +4896,7 @@ function confirmSavedQuote(id){
  var q=db.quotes.filter(function(x){return x.id===id})[0];if(!q||q.status==="Confirmada")return;
  q.status="Confirmada";
  applyConfirmedQuote(q,false);
- save();refreshCounts();renderQuotes();toast("Venta confirmada y enviada a producción");
+ save();refreshCounts();renderQuotes();renderProdCobros();toast("Venta confirmada · registrada en Cobros");
 }
 function waSavedQuote(id){
  var q=db.quotes.filter(function(x){return x.id===id})[0];if(!q)return;
@@ -5948,7 +6099,7 @@ function renderProdCobros(){
   (bal>0?'<button class="p1 sm" type="button" onclick="openPayModal(\''+j.id+'\')">+ Abono</button>':'')+
   (bal>0?'<button class="gh sm" type="button" style="color:#1fa855" onclick="waCobro(\''+j.id+'\')">WA Cobro</button>':'')+
   (bal>0?'<button class="p2 sm" type="button" onclick="liquidateJob(\''+j.id+'\')">Liquidar ✓</button>':'')+
-  '<button class="gh sm" type="button" onclick="openJob(\''+j.id+'\')">Ver</button></div></div></div>';
+  '<button class="gh sm" type="button" onclick="openLabelModal(\''+j.id+'\')">Etiqueta QR</button></div></div></div>';
  }).join(""):'<div class="emp" style="background:none">'+(cobrosFilter==="pending"?"¡Excelente! No tienes saldos pendientes por cobrar.":"Sin registros en este filtro.")+'</div>';
 }
 function openPayModal(jobId){
@@ -6863,39 +7014,28 @@ function pricesToday(){
  db.look.date=new Date().toISOString().slice(0,10);save();renderPrices();toast("Precios marcados como actualizados hoy");
 }
 var themes=[
- {k:"aurora",n:"Aurora",c:["#0f6f66","#77c8ba"],dark:false},
- {k:"sage",n:"Sage",c:["#467355","#9ac4a5"],dark:false},
- {k:"pearl",n:"Pearl",c:["#6958e0","#b8afff"],dark:false},
- {k:"indigo",n:"Indigo",c:["#4b55d9","#9ba4ff"],dark:false},
- {k:"sunset",n:"Sunset",c:["#c1562e","#e3a074"],dark:false},
- {k:"graphite",n:"Graphite",c:["#24262b","#969aa3"],dark:false},
- {k:"christmas",n:"Christmas",c:["#b12635","#417b5a"],dark:false},
- {k:"obsidian",n:"Obsidian",c:["#19b89c","#6ef0d2"],dark:true},
- {k:"midnight",n:"Midnight",c:["#9b90ff","#4ec7bd"],dark:true},
- {k:"ocean",n:"Deep Ocean",c:["#22b8e6","#7ee8ff"],dark:true},
- {k:"velvet",n:"Velvet",c:["#e05b8e","#f0b37e"],dark:true},
- {k:"amber",n:"Amber",c:["#e89c31","#f5cf86"],dark:true},
- {k:"nord",n:"Nord Frost",c:["#64a8e8","#8dd6cf"],dark:true},
- {k:"custom",n:"Personalizado",c:["#0f6f66","#77c8ba"],dark:false}
+ {k:"aurora",n:"Esmeralda",c:["#0f6f66","#77c8ba"],cd:["#19b89c","#6ef0d2"]},
+ {k:"graphite",n:"Grafito",c:["#24262b","#8a909c"],cd:["#d8dde8","#8a93a6"]},
+ {k:"indigo",n:"Índigo",c:["#4b55d9","#9ba4ff"],cd:["#8d96ff","#5cd6c8"]},
+ {k:"ocean",n:"Océano",c:["#0e7490","#5ecae8"],cd:["#22b8e6","#7ee8ff"]},
+ {k:"sunset",n:"Atardecer",c:["#c1562e","#e8a173"],cd:["#f08a54","#f6c58b"]},
+ {k:"velvet",n:"Amatista",c:["#7c3aed","#c09cff"],cd:["#b388ff","#f0a6ca"]},
+ {k:"rose",n:"Frambuesa",c:["#be185d","#f29cb9"],cd:["#f06299","#f5b88a"]},
+ {k:"amber",n:"Ámbar",c:["#b45309","#eab354"],cd:["#eba034","#f7d488"]},
+ {k:"custom",n:"Personalizado",c:["#0f6f66","#77c8ba"],cd:["#0f6f66","#77c8ba"]}
 ];
 var bgs=[
- {k:"mesh",n:"Mesh"},
- {k:"glow",n:"Glow"},
  {k:"meshglow",n:"Mesh Glow"},
  {k:"blur",n:"Blur Orbs"},
  {k:"aurora",n:"Aurora"},
  {k:"nebula",n:"Nebula"},
  {k:"spotlight",n:"Spotlight"},
- {k:"paper",n:"Grid"},
- {k:"clean",n:"Minimal"}
+ {k:"clean",n:"Limpio"}
 ];
 var fests=[{k:"none",n:"Ninguna"},{k:"christmas",n:"Navidad"},{k:"muertos",n:"Día de Muertos"},
 {k:"halloween",n:"Halloween"},{k:"valentine",n:"San Valentín"},{k:"patrias",n:"Fiestas Patrias"},{k:"spring",n:"Primavera"}];
-function isDarkThemeKey(k){
- if(k==="custom")return !!(db.look.custom&&db.look.custom.base==="dark");
- var t=themes.filter(function(x){return x.k===k})[0];
- return !!(t&&t.dark);
-}
+function isDarkMode(){return (db&&db.look&&db.look.mode)==="dark"}
+function isDarkThemeKey(){return isDarkMode()}
 function hexToRgbStr(hex){
  var h=String(hex||"#0f6f66").replace("#","");
  if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
@@ -6911,7 +7051,7 @@ function detectMexicoHoliday(){
  if(m===9&&d<=20)return {fest:"patrias",label:"Fiestas Patrias",theme:null};
  if(m===10&&d>=24)return {fest:"halloween",label:"Halloween",theme:null};
  if(m===11&&d<=4)return {fest:"muertos",label:"Día de Muertos",theme:null};
- if(m===12)return {fest:"christmas",label:"Temporada Navideña",theme:"christmas"};
+ if(m===12)return {fest:"christmas",label:"Temporada Navideña",theme:"rose"};
  return {fest:"none",label:"Sin festividad activa hoy",theme:null};
 }
 function clearCustomCssVars(){
@@ -6921,9 +7061,11 @@ function clearCustomCssVars(){
 function applyThemeVisuals(){
  clearCustomCssVars();
  var k=db.look.theme||"aurora";
+ var mode=isDarkMode()?"dark":"light";
  var mxHol=db.look.autoFestMx?detectMexicoHoliday():null;
- var effTheme=(mxHol&&mxHol.theme&&!isDarkThemeKey(k)&&k!=="custom")?mxHol.theme:k;
- document.body.setAttribute("data-theme",effTheme==="custom"?(db.look.custom&&db.look.custom.base==="dark"?"midnight":"aurora"):effTheme);
+ var effTheme=(mxHol&&mxHol.theme&&k!=="custom")?mxHol.theme:k;
+ document.body.setAttribute("data-mode",mode);
+ document.body.setAttribute("data-theme",effTheme==="custom"?"aurora":effTheme);
  if(k==="custom"&&db.look.custom){
   document.body.style.setProperty("--a",db.look.custom.a||"#0f6f66");
   document.body.style.setProperty("--ar",hexToRgbStr(db.look.custom.a||"#0f6f66"));
@@ -6932,19 +7074,25 @@ function applyThemeVisuals(){
  var n=themes.filter(function(t){return t.k===effTheme})[0];
  var label=mxHol&&mxHol.fest!=="none"?mxHol.label:("Edición "+(n?n.n:effTheme));
  if($("dashEd"))$("dashEd").textContent=label;
- if($("edSub"))$("edSub").textContent=label+" · Resumen financiero, producción y catálogo en vivo.";
+ if($("edSub"))$("edSub").textContent=label+" · Resumen financiero, cobros y catálogo en vivo.";
  syncDarkBtn();particles();
  var mt=$("metaThemeColor");
  if(mt)mt.setAttribute("content",cssVar("--bg")||"#0f6f66");
 }
 function renderAppearance(){
- var cu=db.look.custom||{a:"#0f6f66",a2:"#77c8ba",base:"light"};
+ var cu=db.look.custom||{a:"#0f6f66",a2:"#77c8ba"};
+ var dark=isDarkMode();
  themes[themes.length-1].c=[cu.a,cu.a2];
+ themes[themes.length-1].cd=[cu.a,cu.a2];
+ var mps=document.querySelectorAll("#modePills [data-mode]");
+ for(var i=0;i<mps.length;i++)mps[i].classList.toggle("on",mps[i].getAttribute("data-mode")===(dark?"dark":"light"));
  $("themeOpts").innerHTML=themes.map(function(t){
+  var sw=dark?t.cd:t.c;
   return '<button class="op'+(db.look.theme===t.k?" on":"")+'" onclick="setTheme(\''+t.k+'\')">'+
-  '<div class="swt"><i style="background:'+t.c[0]+'"></i><i style="background:'+t.c[1]+'"></i></div>'+
+  '<div class="swt"><i style="background:'+sw[0]+'"></i><i style="background:'+sw[1]+'"></i></div>'+
   '<b style="font-size:11.5px">'+t.n+'</b></button>';
  }).join("");
+ if($("customColorBox"))$("customColorBox").style.display=db.look.theme==="custom"?"block":"none";
  $("bgOpts").innerHTML=bgs.map(function(b){
   return '<button class="op'+(db.look.bg===b.k?" on":"")+'" onclick="setBg(\''+b.k+'\')"><b style="font-size:11.5px">'+b.n+'</b></button>';
  }).join("");
@@ -6988,21 +7136,23 @@ function renderAppearance(){
  if($("cPickA2"))$("cPickA2").value=cu.a2||"#77c8ba";
  if($("cPickALbl"))$("cPickALbl").textContent=cu.a||"#0f6f66";
  if($("cPickA2Lbl"))$("cPickA2Lbl").textContent=cu.a2||"#77c8ba";
- if($("cPickBase"))$("cPickBase").value=cu.base||"light";
 }
 function toggleAutoMx(){
  db.look.autoFestMx=!db.look.autoFestMx;save();applyThemeVisuals();renderAppearance();
  toast(db.look.autoFestMx?"Festividades de México activadas":"Festividades automáticas desactivadas");
 }
 function previewCustomTheme(){
- var a=$("cPickA").value,a2=$("cPickA2").value,base=$("cPickBase").value;
+ var a=$("cPickA").value,a2=$("cPickA2").value;
  $("cPickALbl").textContent=a;$("cPickA2Lbl").textContent=a2;
- db.look.custom={a:a,a2:a2,base:base};
- if(db.look.theme==="custom"){applyThemeVisuals();save()}
+ db.look.custom={a:a,a2:a2};
+ db.look.theme="custom";
+ applyThemeVisuals();save();
 }
-function applyCustomTheme(){
- db.look.custom={a:$("cPickA").value,a2:$("cPickA2").value,base:$("cPickBase").value};
- setTheme("custom");
+function setColorMode(m){
+ db.look.mode=(m==="dark")?"dark":"light";
+ save();applyThemeVisuals();renderAppearance();
+ if($("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock);renderLegend()}
+ toast(db.look.mode==="dark"?"Modo oscuro activado":"Modo claro activado");
 }
 function togglePod(){db.look.showPodium=!(db.look.showPodium!==false);save();renderAppearance()}
 function savePubPromo(){db.look.pubPromo=$("pubPromoInput").value;save()}
@@ -7070,25 +7220,18 @@ function savePodiumCfg(){
  save();renderPodium();
 }
 function syncDarkBtn(){
- var isDark=isDarkThemeKey(db.look.theme||"aurora");
+ var isDark=isDarkMode();
  var icon=isDark?"☀":"☾";
  if($("darkBtn"))$("darkBtn").textContent=icon;
  if($("pubDarkBtn"))$("pubDarkBtn").textContent=icon;
 }
 function toggleDark(){
- if(isDarkThemeKey(db.look.theme||"aurora")){
-  setTheme(db.look.lastLight&&!isDarkThemeKey(db.look.lastLight)?db.look.lastLight:"aurora");
- }else{
-  db.look.lastLight=db.look.theme||"aurora";
-  setTheme(db.look.lastDark&&isDarkThemeKey(db.look.lastDark)?db.look.lastDark:"obsidian");
- }
+ setColorMode(isDarkMode()?"light":"dark");
 }
 function setTheme(k){
- if(isDarkThemeKey(k))db.look.lastDark=k;
- else db.look.lastLight=k;
  db.look.theme=k;save();applyThemeVisuals();renderAppearance();
  if($("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock);renderLegend()}
- toast("Tema aplicado");
+ toast("Paleta aplicada");
 }
 function setBg(k){db.look.bg=k;document.body.setAttribute("data-bg",k);save();renderAppearance()}
 function setFest(k){db.look.fest=k;save();particles();toast("Festividad actualizada")}
@@ -7900,9 +8043,10 @@ function closeDrawers(){
  document.body.classList.remove("dro");
 }
 function refreshCounts(){
- var active=db.jobs.filter(function(j){return j.stage!=="ready"&&j.stage!=="delivered"}).length;
- $("prodCount").textContent=active;
- if($("mobProdCount")){$("mobProdCount").textContent=active;$("mobProdCount").style.display=active>0?"grid":"none"}
+ var cobN=(db.jobs||[]).filter(function(j){return (+j.balance||0)>0}).length;
+ if($("prodCount")){$("prodCount").textContent=cobN;$("prodCount").style.display=cobN>0?"grid":"none"}
+ if($("mobProdCount")){$("mobProdCount").textContent=cobN;$("mobProdCount").style.display=cobN>0?"grid":"none"}
+ if($("cobrosCount")){$("cobrosCount").textContent=cobN;$("cobrosCount").style.display=cobN>0?"inline-grid":"none"}
  $("catCount").textContent=db.products.filter(function(p){return p.vis}).length;
 }
 

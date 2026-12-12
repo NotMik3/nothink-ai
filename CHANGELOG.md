@@ -291,3 +291,14 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Unificación total al estilo Editorial Limpio**: **Inventario** y **Clientes** ahora comparten exactamente el mismo lenguaje visual que el resto de la app (cabecera centrada, 3 KPIs abiertos, filtros limpios y filas editoriales clicables sin tablas pesadas) y se limpió la barra superior global para dejar 1 solo botón principal por pantalla.
   - **Configuración serena en acordeones colapsables**: solo permanece abierto lo esencial (*Temas y Fondos*, *Tarifas y Mayoreo*, *Perfil básico*) y las opciones secundarias (*Partículas, Festividades MX, Escaparate y frases, Pódium, Monedas, CLABE/QR, PIN y PWA*) quedan plegadas en secciones suaves desplegables.
   - **Agrupación visual sutil**: los bloques del Cotizador y los acordeones usan superficies translúcidas suaves sin bordes para distinguir al instante dónde empieza y termina cada sección.
+
+## v4.1 — Sin Producción (Cobros integrados en Cotizador), Temas Duales Claro/Oscuro y Dashboard Móvil Ultra-Claro
+- **Archivo de respaldo:** `versiones/v4.1-sin-produccion-temas-duales-dash-movil.html`
+- **Cambios:**
+  - **Módulo de Producción retirado del menú**: se simplificó la app eliminando el tablero diario de taller; en su lugar, **Cobros (abonos parciales + WA con CLABE)** y **Etiquetas QR de paquete** viven directamente dentro de **Cotizador → Cobros** y el menú `···` de **Cotizador → Historial**. La barra inferior móvil queda en **Inicio · Cotizar · Gastos · Catálogo · Más**, y el 3.er KPI del Dashboard muestra **Por cobrar**.
+  - **Sistema de Apariencia limpio en 3 pasos (Modo Claro/Oscuro para TODOS los temas)**:
+    - **1. Modo visual** independiente (`☀ Modo Claro` / `☾ Modo Oscuro`, sincronizado con el botón superior `☾ / ☀` sin cambiar tu paleta).
+    - **2. Paleta de color**: 8 paletas curadas (*Esmeralda, Grafito, Índigo, Océano, Atardecer, Amatista, Frambuesa, Ámbar*) + *Personalizado*, todas calibradas con alto contraste tanto en modo claro como en modo oscuro.
+    - **3. Fondo atmosférico**: simplificado a los 6 estilos más limpios (*Mesh Glow, Blur Orbs, Aurora, Nebula, Spotlight, Limpio*).
+  - **Dashboard Móvil rediseñado desde cero (`≤720px`)**: reemplaza las gráficas densas en pantalla chica por una vista instantánea estilo app financiera: tarjeta principal **Ventas de este mes + barra de meta editable + Ganancia neta y Gastos**, 2 botones grandes (**+ Nueva cotización** / **+ Registrar gasto**), tira deslizable de **Pendientes** (solo si existen), 3 mosaicos tocables (**Por cobrar · En stock · Ventas totales**) y acordeón de **Top 3 Clientes**.
+  - Corrección menor: al cambiar de moneda desde la barra superior estando en Dashboard, ahora refresca las cifras al instante (`startDash()`).
