@@ -391,3 +391,27 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Pasos del Cotizador (*Estaciones ↔ Productos ↔ Cotizar*): **deslizamiento direccional** (avanza de derecha a izquierda y retrocede de izquierda a derecha).
   - **Ventana emergente de Resumen completo (`#qSummaryModal`)**:
     - Al final de **Cliente / Anticipo** se agregó el botón **`Ir a resumen →`** (y en la barra flotante de Total en vivo **`Ver resumen →`**) que abre una ventana flotante con efecto blur glass mostrando el **Resumen completo** (*Total sugerido, Precio unitario, Anticipo, Saldo, Confirmar venta, Enviar por WhatsApp, Ticket Digital, Cotización Formal y desglose interno de costos*) con botón **`← Seguir editando`**.
+
+## v5.0 — Todo en Mayúsculas (Admin), Motor de Autocontraste, Glass Blur Opcional, Bordes Uniformes y Estilos Oscuros Elegantes
+- **Archivo de respaldo:** `versiones/v5.0-mayusculas-autocontraste-glass-opcional-oscuros-elegantes.html`
+- **Cambios:**
+  - **Tipografía unificada 100% en MAYÚSCULAS en la app Admin** (con espaciado editorial limpio y sin alterar lo que escribes en inputs/URLs ni la estructura del **Catálogo Público**, que solo hereda tus colores, modo y animaciones).
+  - **Motor de Autocontraste WCAG (`--a-ink`, `--a-fg`, `--a-btn-bd`)**: calcula la luminancia de tu color principal y secundario tanto en Modo Claro como en Modo Oscuro. Incluso si eliges **Negro principal + Blanco secundario** (o viceversa), todos los textos, íconos, botones, bordes y gráficas del Dashboard permanecen 100% legibles.
+  - **Efecto Glass Blur opcional**: en `Configuración → Apariencia → Modo visual y Glass` ahora puedes alternar entre **`✨ Glass Blur`** (vidrio translúcido borroso) y **`◻ Sólido Mate`** (limpio y opaco).
+  - **6 Estilos Oscuros Elegantes (`Elegante oscuro`)**: *Obsidiana, Champaña, Esmeralda Noche, Cobalto, Vino Oscuro y Pizarra* listos en 1 clic dentro de *Colores de tu marca*.
+  - **Bordes sutiles uniformes en toda la app Admin**: Dashboard (KPIs, gráficas, pódium, radar), tablas, pestañas, botones secundarios e inputs comparten el mismo borde ultrafino translúcido (`1px`) para una estética consistente en cada pantalla.
+
+## v5.1 — Insumos por Máquina en Configuración, Inventario/Gastos por Máquina, KPIs en 1 Fila Móvil y Top Clientes Arriba
+- **Archivo de respaldo:** `versiones/v5.1-insumos-por-maquina-kpis-1fila-top-clientes.html`
+- **Cambios:**
+  - **Cotizador más limpio**:
+    - Se quitó el acceso de *Cobros* del Cotizador y el botón **`REINICIAR`** ahora aparece abajo en formato de palabra.
+    - Los enlaces de navegación (`← ESTACIONES`, `← PRODUCTOS`, `← COTIZADOR`) ahora van **arriba y fuera del cuadro** en todos los pasos, dejando dentro del cuadro teñido únicamente el **nombre de la máquina + resumen `$/min · kW · $/h`**.
+  - **Inventario y Gastos organizados por máquina + 3 KPIs en 1 sola fila en celular**:
+    - Tira de píldoras por máquina en **Inventario** y **Gastos** (`TODAS` + cada máquina + `SERVICIOS` + `GENERAL`), con agrupación visual automática por máquina (con contador, subtotal en Gastos y botón `+ AGREGAR` directo por máquina en Inventario).
+    - Los 3 KPIs de **Inventario**, **Gastos** y **Clientes** ahora se mantienen siempre en **1 sola fila horizontal** incluso en pantalla de celular.
+  - **Alta de Insumos por máquina en Configuración + enlace inteligente en Inventario**:
+    - En `Configuración → Emprendimiento → Estaciones de máquina` cada máquina tiene ahora su propia sección **`INSUMOS DE ESTA MÁQUINA`** para agregar o quitar insumos específicos.
+    - Al dar de alta un artículo en **Inventario** y seleccionar una máquina, aparecen **únicamente los insumos configurados para esa máquina** como selector y píldoras rápidas (con detección automática de filamento 3D / vinil / piezas).
+  - **Clientes con Top Clientes hasta arriba**:
+    - Se colocó la tarjeta de **TOP CLIENTES** (Top 3 con medallas, monto y pedidos) hasta arriba de la pantalla de **Clientes**, seguida de los 3 KPIs en una sola fila y el directorio.
