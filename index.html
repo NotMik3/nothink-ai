@@ -1696,6 +1696,56 @@ body:not(.pub) .mbox{border-radius:28px!important;border:1px solid var(--gb)!imp
 body:not(.pub) .q-sticky-bar{border-radius:999px!important;bottom:14px!important;left:14px!important;right:14px!important;max-width:760px;margin:0 auto}
 .sh-sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--l);font-size:11px;color:var(--m)}
 
+/* v5.4 CABECERA LIMPIA SIN AMONTONAR + BARRA INFERIOR ONE UI + CATÁLOGO ADMIN DISCRETO AL FINAL */
+.oneui-top.atb{
+ position:sticky;top:0;z-index:42;display:block!important;height:auto!important;
+ padding:14px max(16px,3.2vw) 8px!important;margin:0!important;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 92%,transparent) 0%,color-mix(in srgb,var(--bg) 68%,transparent) 76%,transparent 100%)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ border-bottom:0!important;box-shadow:none!important;
+}
+.oneui-top-in{max-width:1040px;margin:0 auto;display:block}
+.oneui-top .sh-top{padding:0 2px;gap:12px}
+.oneui-top .sh-brand-l{display:flex;flex-direction:column;gap:1px;min-width:0;overflow:hidden}
+.oneui-top .sh-brand-t{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oneui-top .sh-brand-sub{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oneui-top .sh-top-r{gap:8px;flex-shrink:0}
+.oneui-top .sh-av-btn,.oneui-top .sh-more-btn{width:38px;height:38px}
+
+/* Barra cápsula One UI fija en la parte INFERIOR */
+.oneui-bottom-dock{
+ position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,12px));z-index:48;
+ max-width:720px;margin:0 auto;
+ transition:transform .25s var(--e),opacity .22s;
+}
+body.pub .oneui-bottom-dock,body.dro .oneui-bottom-dock{transform:translateY(140%);opacity:0;pointer-events:none}
+.oneui-bottom-dock .sh-pill-bar{
+ background:color-mix(in srgb,var(--s) 84%,transparent);
+ backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);
+ box-shadow:0 16px 40px rgba(0,0,0,.32),inset 0 1px 0 var(--ghi);
+ padding:5px;
+}
+[data-surface="solid"] .oneui-bottom-dock .sh-pill-bar{background:var(--s);backdrop-filter:none}
+body:not(.pub) .cn{padding:8px max(16px,3.2vw) calc(96px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:720px){
+ .oneui-top.atb{padding:12px 14px 6px!important}
+ .oneui-top .sh-brand-t{font-size:20px}
+ .oneui-bottom-dock{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom,10px))}
+ .oneui-bottom-dock .sh-pbtn{height:44px}
+ body:not(.pub) .cn{padding:6px 14px calc(92px + env(safe-area-inset-bottom,0px))!important}
+}
+body:not(.pub) .q-sticky-bar{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+
+/* Fila rápida de tema y moneda dentro de la hoja ⋮ */
+.sh-sheet-prefs{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:18px;background:var(--sr);border:1px solid var(--gb)}
+.sh-sheet-prefs .cur-sel{flex:1;min-height:36px;border-radius:12px;border:1px solid var(--gb);background:var(--s);color:var(--t);padding:0 10px;font-size:12px;font-weight:700}
+
+/* Acceso Admin discreto en letras pequeñas hasta el final del Catálogo Público */
+#pubAdminBtn{display:none!important}
+.pub-foot-adm{margin-top:16px;padding-top:10px}
+.pub-foot-adm button{border:0;background:none;padding:4px 8px;font-size:10.5px;font-weight:600;color:var(--f);opacity:.48;cursor:pointer;letter-spacing:.02em;transition:opacity .18s,color .18s}
+.pub-foot-adm button:hover{opacity:.95;color:var(--t)}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1704,56 +1754,21 @@ body:not(.pub) .q-sticky-bar{border-radius:999px!important;bottom:14px!important
 <div id="par"></div>
 <div class="shell">
 <main class="mn">
-<!-- BARRA SUPERIOR GLOBAL ONE UI (ÚNICA NAVEGACIÓN DE TODA LA APP) -->
+<!-- CABECERA SUPERIOR LIMPIA ONE UI (SIN AMONTONAR) -->
 <header class="tb atb oneui-top" id="oneuiHeader">
   <div class="oneui-top-in">
     <div class="sh-top">
       <div class="sh-brand-l" onclick="route('dashboard')" style="cursor:pointer">
         <div class="sh-brand-t">Nothink <span id="aiWord">AI</span></div>
-        <div class="sh-brand-sub"><strong id="rLabel" style="color:var(--t)">Inicio</strong><span>·</span><span id="dashEd">Edición Esmeralda</span><span>·</span><span id="shDateSub">Hoy</span></div>
+        <div class="sh-brand-sub"><strong id="rLabel" style="color:var(--m);font-weight:600">Inicio</strong></div>
       </div>
       <div class="sh-top-r">
-        <select id="adminCurSel" class="cur-sel sh-cur" title="Moneda del panel administrativo" onchange="setAdminCurrency(this.value)"></select>
-        <button class="ic sh-ic-btn" id="darkBtn" type="button" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button>
         <button class="sh-av-btn" id="shAvatar" type="button" title="Perfil y configuración" onclick="route('settings')">N</button>
         <button class="sh-more-btn" id="shMenuBtn" type="button" title="Acciones rápidas y opciones" onclick="openMobQuickMenu()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
           <span class="sh-alert-dot" id="shAlertDot"></span>
         </button>
       </div>
-    </div>
-
-    <div class="sh-pill-bar" id="shPillBar" role="navigation" aria-label="Navegación principal">
-      <button class="sh-pbtn on" data-sh="dashboard" type="button" title="Inicio" onclick="route('dashboard')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h6v7H4V4Zm10 0h6v4h-6V4ZM4 15h6v5H4v-5Zm10-3h6v8h-6v-8Z"/></svg>
-        <span>Inicio</span>
-      </button>
-      <button class="sh-pbtn" data-sh="quote" type="button" title="Cotizar" onclick="route('quote')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg>
-        <span>Cotizar</span>
-        <span class="sh-pbtn-dot" id="shCobDot"></span>
-      </button>
-      <button class="sh-pbtn" data-sh="inventory" type="button" title="Inventario" onclick="route('inventory')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg>
-        <span>Inventario</span>
-      </button>
-      <button class="sh-pbtn" data-sh="expenses" type="button" title="Gastos" onclick="route('expenses')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg>
-        <span>Gastos</span>
-      </button>
-      <button class="sh-pbtn" data-sh="clients" type="button" title="Clientes" onclick="route('clients')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M17 14c2.5.7 4 2.8 4 6"/></svg>
-        <span>Clientes</span>
-      </button>
-      <button class="sh-pbtn" data-sh="public" type="button" title="Catálogo Público" onclick="openPublic(false)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span>Catálogo</span>
-        <span class="sh-pbtn-cnt" id="catCount">0</span>
-      </button>
-      <button class="sh-pbtn" data-sh="settings" type="button" title="Configuración" onclick="route('settings')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l2-1.5-2-3.5-2.5 1A8 8 0 0 0 14 5l-.5-2h-3L10 5a8 8 0 0 0-2.5 1.5L5 5.5 3 9l2 1.5v3L3 15l2 3.5 2.5-1A8 8 0 0 0 10 19l.5 2h3l.5-2a8 8 0 0 0 2.5-1.5l2.5 1 2-3.5-2-1.5Z"/></svg>
-        <span>Config</span>
-      </button>
     </div>
   </div>
 </header>
@@ -1775,8 +1790,10 @@ body:not(.pub) .q-sticky-bar{border-radius:999px!important;bottom:14px!important
 
 <div class="cn">
 <section class="v on" id="v-dashboard">
-  <!-- DASHBOARD UNIFICADO ONE UI (ESTILO SAMSUNG HEALTH) -->
-  <div class="sh-dash" id="shDash">
+  <!-- DASHBOARD VACÍO POR EL MOMENTO (LISTO PARA EL DISEÑO ONE UI QUE ELIJAS) -->
+  <div id="dashBlankCanvas" style="min-height:48vh"></div>
+  <div class="sh-dash" id="shDash" style="display:none" aria-hidden="true">
+    <span id="dashEd"></span><span id="shDateSub"></span>
     <!-- Tarjeta Carrusel superior (Alertas / Catálogo Público / Meta mensual) -->
     <div class="sh-car" id="shCarousel">
       <div class="sh-car-body" id="shCarBody"></div>
@@ -4009,6 +4026,42 @@ body:not(.pub) .q-sticky-bar{border-radius:999px!important;bottom:14px!important
   </div>
 </div>
 
+<!-- BARRA INFERIOR FLOTANTE ONE UI (ÚNICA NAVEGACIÓN DE LA APP) -->
+<nav class="oneui-bottom-dock" id="oneuiBottomDock" aria-label="Navegación principal">
+  <div class="sh-pill-bar" id="shPillBar">
+    <button class="sh-pbtn on" data-sh="dashboard" type="button" title="Inicio" onclick="route('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h6v7H4V4Zm10 0h6v4h-6V4ZM4 15h6v5H4v-5Zm10-3h6v8h-6v-8Z"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="sh-pbtn" data-sh="quote" type="button" title="Cotizar" onclick="route('quote')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg>
+      <span>Cotizar</span>
+      <span class="sh-pbtn-dot" id="shCobDot"></span>
+    </button>
+    <button class="sh-pbtn" data-sh="inventory" type="button" title="Inventario" onclick="route('inventory')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg>
+      <span>Inventario</span>
+    </button>
+    <button class="sh-pbtn" data-sh="expenses" type="button" title="Gastos" onclick="route('expenses')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg>
+      <span>Gastos</span>
+    </button>
+    <button class="sh-pbtn" data-sh="clients" type="button" title="Clientes" onclick="route('clients')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M17 14c2.5.7 4 2.8 4 6"/></svg>
+      <span>Clientes</span>
+    </button>
+    <button class="sh-pbtn" data-sh="public" type="button" title="Catálogo Público" onclick="openPublic(false)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>Catálogo</span>
+      <span class="sh-pbtn-cnt" id="catCount">0</span>
+    </button>
+    <button class="sh-pbtn" data-sh="settings" type="button" title="Configuración" onclick="route('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l2-1.5-2-3.5-2.5 1A8 8 0 0 0 14 5l-.5-2h-3L10 5a8 8 0 0 0-2.5 1.5L5 5.5 3 9l2 1.5v3L3 15l2 3.5 2.5-1A8 8 0 0 0 10 19l.5 2h3l.5-2a8 8 0 0 0 2.5-1.5l2.5 1 2-3.5-2-1.5Z"/></svg>
+      <span>Config</span>
+    </button>
+  </div>
+</nav>
+
 <!-- HOJA RÁPIDA ONE UI (ACCIONES RÁPIDAS Y OPCIONES) -->
 <div class="sh-sheet-bg" id="mobQuickSheet" onclick="if(event.target===this)closeMobQuickMenu()">
   <div class="sh-sheet">
@@ -4016,9 +4069,14 @@ body:not(.pub) .q-sticky-bar{border-radius:999px!important;bottom:14px!important
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
       <div>
         <div style="font-size:15px;font-weight:800;color:var(--t)">Acciones rápidas</div>
-        <div style="font-size:11.5px;color:var(--m)">Atajos de tu emprendimiento</div>
+        <div style="font-size:11.5px;color:var(--m)">Atajos, moneda y tema</div>
       </div>
       <button class="ic" type="button" onclick="closeMobQuickMenu()">✕</button>
+    </div>
+    <div class="sh-sheet-prefs">
+      <span style="font-size:11.5px;font-weight:700;color:var(--m)">Moneda</span>
+      <select id="adminCurSel" class="cur-sel" title="Moneda del panel administrativo" onchange="setAdminCurrency(this.value)"></select>
+      <button class="ic" id="darkBtn" type="button" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button>
     </div>
     <div class="sh-sheet-grid">
       <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('quote');quoteTab('calc')">
@@ -4193,7 +4251,7 @@ body:not(.pub) .q-sticky-bar{border-radius:999px!important;bottom:14px!important
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.3";
+var KEY="nothink_ai_v4",APP_VERSION="v5.4";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -4761,7 +4819,7 @@ function copyPublicLink(){
 function moveNavPill(){}
 var pubAdminEditMode=false,pubAdminUnlockedSession=false,pubAdminDrawerTab="cats",shCarIdx=0,shAnalyticsInit=false;
 function canUsePubAdmin(){
- return (!isPublicUrlMode||pubAdminUnlockedSession)&&isAdminUnlocked();
+ return !!pubAdminUnlockedSession&&isAdminUnlocked();
 }
 function openMobQuickMenu(){
  var el=$("mobQuickSheet");if(el)el.classList.add("on");
@@ -4804,14 +4862,28 @@ function openPublic(startEdit){
  closeMobQuickMenu();
  document.body.classList.remove("on-dash");
  document.body.classList.add("pub");
- pubAdminEditMode=!!(startEdit&&canUsePubAdmin());
+ pubAdminUnlockedSession=!!(startEdit&&isAdminUnlocked());
+ pubAdminEditMode=pubAdminUnlockedSession;
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
  $("pubView").classList.add("on");sidebar(false);window.scrollTo(0,0);syncPublicAdminBtn();syncPubAdminBar();syncCurrencyUI();renderPublicAll();startPubPhraseCycle();
 }
-function closePublic(){pubAdminEditMode=false;stopPubPhraseCycle();route("dashboard");syncCurrencyUI();refreshActiveCurrencyViews()}
+function closePublic(){pubAdminEditMode=false;pubAdminUnlockedSession=false;stopPubPhraseCycle();route("dashboard");syncCurrencyUI();refreshActiveCurrencyViews()}
+function openPubAdminWithPin(){
+ var activate=function(){
+  pubAdminUnlockedSession=true;pubAdminEditMode=true;
+  syncPublicAdminBtn();syncPubAdminBar();renderPublicAll();
+  window.scrollTo({top:0,behavior:"smooth"});
+  toast(hasAdminPin()?"Modo Admin desbloqueado":"Modo Admin abierto · Configura un PIN en Configuración → Negocio");
+ };
+ if(hasAdminPin()){
+  openPinModal(activate);
+ }else{
+  activate();
+ }
+}
 function togglePubAdminEdit(){
- if(!canUsePubAdmin()){
-  openPinModal(function(){pubAdminUnlockedSession=true;pubAdminEditMode=true;syncPublicAdminBtn();syncPubAdminBar();renderPublicAll();toast("Modo Admin activado")});
+ if(!pubAdminUnlockedSession){
+  openPubAdminWithPin();
   return;
  }
  pubAdminEditMode=!pubAdminEditMode;
@@ -4821,7 +4893,7 @@ function togglePubAdminEdit(){
 }
 function syncPubAdminBar(){
  var bar=$("pubAdminBar");if(!bar)return;
- var allowed=canUsePubAdmin();
+ var allowed=!!pubAdminUnlockedSession&&isAdminUnlocked();
  bar.classList.toggle("show",allowed);
  bar.classList.toggle("editing",allowed&&pubAdminEditMode);
  if($("swPubAdminEdit"))$("swPubAdminEdit").classList.toggle("on",allowed&&pubAdminEditMode);
@@ -10096,7 +10168,7 @@ function renderPublicAll(){
  db.cats.map(function(c){
   return '<button class="chip'+(pubCat===c.id?" on":"")+'" onclick="setPubCat(\''+c.id+'\')">'+esc(c.name)+'</button>';
  }).join("");
- $("pubFooter").innerHTML='<b>'+esc(db.settings.name)+'</b><br>Pedidos y dudas por WhatsApp. Todos los trabajos requieren anticipo para iniciar producción.';
+ $("pubFooter").innerHTML='<b>'+esc(db.settings.name)+'</b><br>Pedidos y dudas por WhatsApp. Todos los trabajos requieren anticipo para iniciar producción.<div class="pub-foot-adm"><button type="button" onclick="openPubAdminWithPin()">Admin</button></div>';
  updateCartBadges();
  updateCompareBar();
  renderProfileAndRating();

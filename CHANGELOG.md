@@ -445,3 +445,11 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Encabezados compactos con píldora de categoría, tarjetas KPI/estaciones/listas `.prow`, barras de filtros, acordeones, drawers y modales con esquinas generosas (`22px–28px`), bordes sutiles `1px` y botones cápsula (`999px`).
     - Sub-pestañas internas de **Gastos** y **Configuración** estilizadas como cápsulas One UI.
     - Corrección del atajo `Ajustes escaparate` dentro de Catálogo Público Modo Admin para abrir directo la sección `Negocio`.
+
+## v5.4 — Cabecera limpia, Barra inferior One UI, Dashboard vacío y Admin discreto con PIN en Catálogo
+- **Archivo de respaldo:** `versiones/v5.4-barra-inferior-cabecera-limpia-dash-vacio-admin-pie.html`
+- **Cambios:**
+  - **Cabecera superior despejada sin texto amontonado:** solo `Nothink AI` + nombre de pestaña a la izquierda, y únicamente foto de perfil circular + botón `⋮` a la derecha (moneda y cambio de modo oscuro/claro movidos dentro de la hoja rápida `⋮`).
+  - **Barra cápsula One UI movida al borde inferior:** fija y flotante abajo en todos los módulos Admin, dejando todo el encabezado libre y respirable.
+  - **Dashboard temporalmente vacío:** lienzo despejado en `Inicio` mientras se define el diseño One UI definitivo para todas las pestañas.
+  - **Catálogo Público 100% limpio para clientes:** sin botón `Admin` arriba ni barra de Modo Admin visible al entrar; el acceso queda hasta el mero final del pie en letras pequeñas y discretas (`Admin`), protegido con el modal de **PIN** de 4 dígitos.
