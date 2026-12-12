@@ -268,3 +268,15 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Tickets JPEG y PDF de estudio profesional**:
     - Ahora incluyen tu **foto de perfil / logotipo real**, tu **Instagram/TikTok**, un bloque opcional con tus **datos bancarios (Banco, Titular y CLABE)** para recibir anticipos, y un **código QR 100% offline** que lleva directo a tu Catálogo Público.
     - Todos los importes respetan tu moneda activa y mantienen la aclaración de nota comercial sin valor fiscal (sin la palabra "factura").
+
+## v3.9 — Cuentas por Cobrar + Abonos, Galería Multi-foto + Combos y Etiquetas QR de Paquete
+- **Archivo de respaldo:** `versiones/v3.9-cobros-combos-galeria-etiquetas.html`
+- **Cambios:**
+  - **Cuentas por cobrar y abonos parciales (`Producción → Cobros`)**:
+    - Nueva pestaña **Cobros** con KPIs abiertos (*Total por cobrar · Pedidos con saldo · Abonos registrados*), filtros (`Con saldo` · `Liquidados` · `Todos`) y aviso directo en el Radar del Dashboard.
+    - Registra **abonos parciales** (monto, método y nota) con historial visual en chips, botón **Liquidar ✓** en 1 clic y botón **WA Cobro** que envía un recordatorio amable por WhatsApp con el saldo exacto y tus datos de transferencia (**Banco / Titular / CLABE**).
+  - **Galería de hasta 4 fotos por producto + Combos / Paquetes**:
+    - Al editar o crear un producto ahora puedes subir **hasta 4 fotos**, elegir cuál es la **★ Portada** y eliminar cualquiera; en el Catálogo Público los clientes deslizan la galería con el dedo (swipe táctil) o flechas/puntos.
+    - Nueva pestaña **Combos** en *Catálogo* para armar paquetes con varios productos, cálculo automático de **precio regular vs. precio combo** y ahorro visible (`Ahorras $... (−XX%)`), publicados en su propia sección del Catálogo Público con botones **+ Pedido** y **Pedir**.
+  - **Etiquetas imprimibles de entrega / agradecimiento con QR**:
+    - Botón **Etiqueta** en cada pedido de Producción (Tablero, Entregados y Drawer) con 2 formatos listos para imprimir o guardar PDF: **Tarjeta de agradecimiento (10×15 cm)** y **Etiqueta adhesiva compacta (10×7 cm)** con tu logo, nombre del cliente, folio, mensaje editable, estado de pago y **código QR** a tu catálogo.
