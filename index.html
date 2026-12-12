@@ -1016,11 +1016,7 @@ body[data-mode=dark][data-surface=solid]{
  --gsh:0 6px 24px rgba(0,0,0,.28);
 }
 
-/* TODO EN MAYÚSCULAS EN LA APP ADMIN (SIN TOCAR CATÁLOGO PÚBLICO) */
-body:not(.pub){text-transform:uppercase;letter-spacing:.024em}
-body:not(.pub) input,body:not(.pub) textarea{text-transform:none;letter-spacing:-.01em}
-body:not(.pub) input::placeholder,body:not(.pub) textarea::placeholder{text-transform:uppercase;letter-spacing:.03em}
-body:not(.pub) .mono{letter-spacing:.01em}
+/* ESCRITURA NORMAL LIMPIA (SIN FORZAR MAYÚSCULAS) */
 body:not(.pub) .hero h1{letter-spacing:-.045em}
 body:not(.pub) .ztitle{letter-spacing:-.025em}
 
@@ -1251,6 +1247,286 @@ details.acc[open]>.acc-body{animation:accReveal .24s var(--e) both}
 .sup-pick-chip{min-height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--gb);background:var(--sr);color:var(--t);font-size:11px;font-weight:700;cursor:pointer;transition:all .15s}
 .sup-pick-chip.on{background:var(--a);color:var(--a-fg);border-color:var(--a-btn-bd)}
 
+/* v5.2 ONE UI (ESTILO SAMSUNG HEALTH) + DOCK FLOTANTE + MODO ADMIN EN CATÁLOGO */
+body:not(.pub) .acc,body:not(.pub) .card,body:not(.pub) .panel{border-radius:24px}
+body:not(.pub) .st-card{border-radius:24px}
+.sh-dash{position:relative;max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-bottom:10px}
+.sh-dash::before{
+ content:"";position:fixed;left:50%;top:-120px;transform:translateX(-50%);width:min(760px,130vw);height:340px;
+ background:radial-gradient(ellipse at 50% 30%,rgba(var(--ar),.22) 0%,rgba(218,154,54,.14) 40%,transparent 72%);
+ pointer-events:none;z-index:0;opacity:.85;filter:blur(26px);
+}
+[data-mode="light"] .sh-dash::before{opacity:.42}
+.sh-dash>*{position:relative;z-index:1}
+
+/* Encabezado minimalista One UI */
+.sh-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 2px}
+.sh-brand-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sh-brand-t{font-size:23px;font-weight:800;letter-spacing:-.03em;color:var(--t);line-height:1.15;display:flex;align-items:center;gap:6px}
+.sh-brand-sub{font-size:11.5px;color:var(--m);font-weight:600;display:flex;align-items:center;gap:6px}
+.sh-top-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sh-av-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);background:linear-gradient(135deg,rgba(var(--a-ink-rgb),.26),rgba(var(--a-ink-rgb),.1));color:var(--a-ink);font-weight:800;font-size:14px;display:grid;place-items:center;overflow:hidden;cursor:pointer;padding:0;transition:transform .16s var(--e),border-color .16s}
+.sh-av-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.sh-av-btn:hover{transform:scale(1.05);border-color:var(--gbh)}
+.sh-more-btn{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);background:var(--gbg);color:var(--t);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .16s var(--e),background .16s}
+.sh-more-btn:hover{background:var(--sr)}
+.sh-more-btn:active{transform:scale(.94)}
+.sh-alert-dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:#ff6b3d;box-shadow:0 0 0 2px var(--s);display:none}
+.sh-alert-dot.on{display:block}
+
+/* Cápsula superior de iconos (Samsung Health) */
+.sh-pill-bar{
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;gap:2px;
+ padding:5px;border-radius:999px;border:1px solid var(--gb);
+ background:var(--gbg);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);
+ box-shadow:0 8px 24px rgba(0,0,0,.12),inset 0 1px 0 var(--ghi);
+}
+[data-surface="solid"] .sh-pill-bar{background:var(--s);backdrop-filter:none;-webkit-backdrop-filter:none}
+.sh-pbtn{
+ position:relative;border:0;background:transparent;color:var(--m);height:42px;border-radius:999px;
+ display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;
+ font-size:11.5px;font-weight:700;cursor:pointer;transition:background .18s var(--e),color .18s,transform .15s;
+}
+.sh-pbtn svg{width:19px;height:19px;stroke-width:1.85;flex-shrink:0}
+.sh-pbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-pbtn:hover{color:var(--t);background:rgba(var(--a-ink-rgb),.07)}
+.sh-pbtn:active{transform:scale(.94)}
+.sh-pbtn.on{background:rgba(var(--a-ink-rgb),.18);color:var(--t)}
+.sh-pbtn.on svg{color:var(--a-ink)}
+.sh-pbtn-dot{position:absolute;top:7px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--a-ink);display:none}
+.sh-pbtn-dot.on{display:block}
+@media(max-width:860px){
+ .sh-pbtn span{display:none}
+ .sh-pbtn{padding:0;height:40px}
+}
+
+/* Carrusel superior con puntos (Tu pacer / Pendientes / Catálogo / Meta) */
+.sh-car{
+ border-radius:26px;border:1px solid var(--gb);
+ background:var(--gbg);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ box-shadow:0 12px 32px rgba(0,0,0,.14),inset 0 1px 0 var(--ghi);
+ padding:18px 20px 14px;overflow:hidden;position:relative;
+}
+[data-surface="solid"] .sh-car{background:var(--s);backdrop-filter:none;-webkit-backdrop-filter:none}
+.sh-car-body{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:92px;animation:panelIn .24s var(--e)}
+.sh-car-txt{flex:1;min-width:0}
+.sh-car-kicker{font-size:10.5px;font-weight:700;color:var(--a-ink);margin-bottom:4px;display:inline-flex;align-items:center;gap:6px}
+.sh-car-title{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--t);margin:0 0 5px}
+.sh-car-desc{font-size:12.5px;color:var(--m);line-height:1.45;margin:0 0 10px}
+.sh-car-acts{display:flex;flex-wrap:wrap;gap:7px}
+.sh-car-orb{
+ width:68px;height:68px;border-radius:22px;flex-shrink:0;display:grid;place-items:center;
+ background:radial-gradient(circle at 30% 25%,rgba(var(--a-ink-rgb),.32),rgba(var(--a-ink-rgb),.08));
+ border:1px solid var(--gb);color:var(--a-ink);
+}
+.sh-car-orb svg{width:30px;height:30px}
+.sh-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
+.sh-dot{width:7px;height:7px;border-radius:99px;border:0;padding:0;background:color-mix(in srgb,var(--m) 40%,transparent);cursor:pointer;transition:width .24s var(--e),background .2s}
+.sh-dot.on{width:22px;background:var(--t)}
+
+/* Tarjeta Hero Luminosa (estilo Puntuación Energía) */
+.sh-energy{
+ position:relative;border-radius:26px;padding:20px 22px;overflow:hidden;cursor:pointer;
+ background:linear-gradient(135deg,var(--a) 0%,var(--a2) 100%);
+ color:var(--a-fg);border:1px solid var(--a-btn-bd);
+ box-shadow:0 16px 36px rgba(var(--ar),.26),inset 0 1px 0 rgba(255,255,255,.22);
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ transition:transform .18s var(--e),box-shadow .2s;
+}
+.sh-energy:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(var(--ar),.32)}
+.sh-energy:active{transform:scale(.99)}
+.sh-energy::after{
+ content:"";position:absolute;right:-30px;top:-40px;width:180px;height:180px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,255,255,.28) 0%,transparent 70%);pointer-events:none;
+}
+.sh-energy-l{position:relative;z-index:1;min-width:0;flex:1}
+.sh-energy-lbl{font-size:12.5px;font-weight:700;opacity:.88;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sh-energy-pill{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+.sh-energy-val{font-size:clamp(26px,5vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-bottom:8px}
+.sh-energy-sub{font-size:12.5px;opacity:.9;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px 14px}
+.sh-energy-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:12px;max-width:340px}
+.sh-energy-bar i{display:block;height:100%;border-radius:99px;background:currentColor;transition:width .7s var(--e)}
+.sh-energy-orb{
+ position:relative;z-index:1;width:78px;height:78px;border-radius:50%;flex-shrink:0;
+ display:grid;place-items:center;
+ background:radial-gradient(circle at 38% 32%,rgba(255,244,179,.92) 0%,rgba(255,176,58,.86) 42%,rgba(74,218,255,.42) 78%,transparent 100%);
+ box-shadow:0 0 32px rgba(255,204,102,.45);
+ animation:shFloat 4.2s ease-in-out infinite;
+}
+.sh-energy-orb svg{width:34px;height:34px;color:#1b1608}
+@keyframes shFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.03)}}
+
+/* Rejilla Bento 2x2 estilo Samsung Health */
+.sh-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:920px){.sh-bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.sh-card{
+ position:relative;border-radius:26px;padding:16px 16px 15px;min-height:178px;overflow:hidden;
+ display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+ border:1px solid var(--gb);cursor:pointer;text-align:left;
+ transition:transform .18s var(--e),border-color .18s,box-shadow .2s;
+ box-shadow:0 10px 28px rgba(0,0,0,.12),inset 0 1px 0 var(--ghi);
+}
+.sh-card:hover{transform:translateY(-2px);border-color:var(--gbh)}
+.sh-card:active{transform:scale(.98)}
+.sh-card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:2}
+.sh-card-t{font-size:13px;font-weight:700;letter-spacing:-.01em}
+.sh-card-tag{font-size:10px;font-weight:700;opacity:.75}
+.sh-card-big{font-size:21px;font-weight:900;letter-spacing:-.025em;line-height:1.1;position:relative;z-index:2}
+.sh-card-sub{font-size:11.5px;opacity:.82;line-height:1.35;position:relative;z-index:2}
+
+/* Card 1: Actividad / Anillos concéntricos */
+.sh-card.sh-rings{background:var(--gbg);color:var(--t);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+[data-surface="solid"] .sh-card.sh-rings{background:var(--s);backdrop-filter:none}
+.sh-rings-vis{display:flex;align-items:center;justify-content:center;margin:2px 0}
+.sh-rings-svg{width:92px;height:92px;transform:rotate(-90deg)}
+.sh-rings-svg circle{fill:none;stroke-linecap:round;transition:stroke-dashoffset .9s var(--e)}
+.sh-rings-leg{display:flex;justify-content:space-between;gap:4px;font-size:10px;color:var(--m);font-weight:700}
+.sh-rings-leg span{display:inline-flex;align-items:center;gap:4px}
+.sh-rings-leg i{width:6px;height:6px;border-radius:50%;display:inline-block}
+
+/* Card 2: Cotizar (Degradado violeta nocturno tipo Sueño) */
+.sh-card.sh-violet{
+ background:linear-gradient(155deg,#2e2a7e 0%,#4935a8 58%,#1e1b54 100%);
+ color:#fff;border-color:rgba(182,168,255,.28);
+}
+.sh-card.sh-violet::after{
+ content:"";position:absolute;right:-16px;top:14px;width:86px;height:86px;border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#d7b8ff 0%,#7d67ff 55%,transparent 75%);
+ opacity:.72;filter:blur(2px);pointer-events:none;
+}
+
+/* Card 3: Gastos (Degradado ámbar cálido tipo Comida) */
+.sh-card.sh-amber{
+ background:linear-gradient(155deg,#d96b27 0%,#b84d1a 62%,#6e2b0d 100%);
+ color:#fff;border-color:rgba(255,196,138,.28);
+}
+.sh-card.sh-amber::after{
+ content:"";position:absolute;right:-20px;top:-12px;width:94px;height:94px;border-radius:50%;
+ background:radial-gradient(circle at 40% 40%,#ffd584 0%,#ff9838 55%,transparent 76%);
+ opacity:.65;pointer-events:none;
+}
+
+/* Card 4: Orbes gemelos (Inventario + Clientes, estilo inferior derecho Samsung Health) */
+.sh-card.sh-dark-orbs{
+ background:var(--gbg);color:var(--t);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ cursor:default;
+}
+[data-surface="solid"] .sh-card.sh-dark-orbs{background:var(--s);backdrop-filter:none}
+.sh-orbs-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;position:relative;z-index:2}
+.sh-orb-btn{
+ border:1px solid var(--gb);border-radius:20px;padding:11px 8px;
+ background:var(--sr);color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+ cursor:pointer;transition:transform .16s var(--e),border-color .16s,background .16s;text-align:center;
+}
+.sh-orb-btn:hover{transform:translateY(-2px);border-color:var(--gbh)}
+.sh-orb-btn:active{transform:scale(.95)}
+.sh-orb-ico{
+ width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 30% 25%,rgba(var(--a-ink-rgb),.34),rgba(var(--a-ink-rgb),.1));
+ color:var(--a-ink);
+}
+.sh-orb-btn:nth-child(2) .sh-orb-ico{
+ background:radial-gradient(circle at 30% 25%,rgba(147,112,255,.38),rgba(105,82,220,.12));
+ color:#a78bfa;
+}
+.sh-orb-ico svg{width:20px;height:20px}
+.sh-orb-btn b{font-size:11.5px;font-weight:800;line-height:1.15}
+.sh-orb-btn small{font-size:9.5px;color:var(--m);font-weight:600;line-height:1.2}
+
+/* Dock inferior flotante tipo Isla Samsung Health + Botón circular [+] en móvil */
+.mob-dock-wrap{display:none}
+@media(max-width:720px){
+ .mob-dock-wrap{
+  display:flex;align-items:center;gap:10px;
+  position:fixed;left:14px;right:14px;bottom:max(12px,env(safe-area-inset-bottom,12px));z-index:48;
+  transition:transform .26s var(--e),opacity .22s;
+ }
+ body.pub .mob-dock-wrap,body.dro .mob-dock-wrap,body.sbo .mob-dock-wrap{transform:translateY(140%);opacity:0;pointer-events:none}
+ .mob-dock-wrap .mob-nav{
+  display:grid!important;grid-template-columns:repeat(4,1fr)!important;position:static!important;
+  flex:1;height:60px;padding:5px;border-radius:999px!important;
+  background:color-mix(in srgb,var(--s) 84%,transparent)!important;
+  backdrop-filter:blur(28px) saturate(165%)!important;-webkit-backdrop-filter:blur(28px) saturate(165%)!important;
+  border:1px solid var(--gb)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px 0 var(--ghi)!important;
+  transform:none!important;opacity:1!important;pointer-events:auto!important;
+ }
+ [data-surface="solid"] .mob-dock-wrap .mob-nav{background:var(--s)!important;backdrop-filter:none!important}
+ .mob-dock-wrap .mnb{height:50px;border-radius:999px!important;font-size:9.5px;gap:2px}
+ .mob-dock-wrap .mnb.on{background:rgba(var(--a-ink-rgb),.18)!important;color:var(--t)!important}
+ .mob-dock-wrap .mnb.on svg{color:var(--a-ink)}
+ .mob-quick-fab{
+  width:58px;height:58px;border-radius:50%;flex-shrink:0;
+  border:1px solid var(--gb);
+  background:color-mix(in srgb,var(--s) 86%,transparent);
+  backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);
+  color:var(--t);display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px 0 var(--ghi);
+  transition:transform .16s var(--e),background .16s,border-color .16s;
+ }
+ [data-surface="solid"] .mob-quick-fab{background:var(--s);backdrop-filter:none}
+ .mob-quick-fab:active{transform:scale(.92)}
+ .mob-quick-fab svg{width:23px;height:23px}
+ /* Ocultar topbar redundante en Dashboard móvil para mantener limpieza Samsung Health */
+ body.on-dash .atb{display:none!important}
+ .sh-card{min-height:166px;padding:14px 14px 13px}
+ .sh-energy{padding:17px 18px}
+ .sh-energy-orb{width:64px;height:64px}
+ .sh-energy-orb svg{width:28px;height:28px}
+ .sh-car{padding:15px 16px 12px}
+}
+
+/* Hoja rápida One UI (Botón [+] y menú ⋮) */
+.sh-sheet-bg{position:fixed;inset:0;z-index:76;background:rgba(0,0,0,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.sh-sheet-bg.on{display:flex;animation:fadeIn .18s ease}
+.sh-sheet{
+ width:min(460px,100%);border-radius:28px;padding:18px 18px 20px;
+ background:var(--s);border:1px solid var(--gb);
+ box-shadow:0 24px 60px rgba(0,0,0,.4);
+ animation:sheetUp .24s var(--e);
+}
+@keyframes sheetUp{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+.sh-sheet-bar{width:38px;height:4px;border-radius:99px;background:var(--gbh);margin:0 auto 14px}
+.sh-sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.sh-sheet-btn{
+ border:1px solid var(--gb);border-radius:18px;padding:12px 13px;background:var(--sr);color:var(--t);
+ display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;transition:transform .14s var(--e),border-color .15s;
+}
+.sh-sheet-btn:hover{border-color:var(--gbh);transform:translateY(-1px)}
+.sh-sheet-btn:active{transform:scale(.97)}
+.sh-sheet-ico{width:34px;height:34px;border-radius:12px;background:rgba(var(--a-ink-rgb),.14);color:var(--a-ink);display:grid;place-items:center;flex-shrink:0}
+.sh-sheet-ico svg{width:17px;height:17px}
+.sh-sheet-btn b{display:block;font-size:12.5px;font-weight:800;line-height:1.2}
+.sh-sheet-btn small{display:block;font-size:10.5px;color:var(--m);margin-top:2px}
+
+/* Catálogo Público: Barra Modo Admin integrada (solo visible para el dueño) */
+.pub-adm-bar{
+ display:none;flex-direction:column;gap:10px;
+ padding:13px 16px;border-radius:22px;margin-bottom:20px;
+ border:1px solid var(--gb);background:var(--gbg);
+ backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+ box-shadow:0 12px 30px rgba(0,0,0,.14),inset 0 1px 0 var(--ghi);
+}
+[data-surface="solid"] .pub-adm-bar{background:var(--s);backdrop-filter:none}
+.pub-adm-bar.show{display:flex}
+.pub-adm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pub-adm-tools{display:none;flex-wrap:wrap;gap:7px;padding-top:10px;border-top:1px solid var(--l)}
+.pub-adm-bar.editing .pub-adm-tools{display:flex;animation:panelIn .2s var(--e)}
+.pub-adm-pill{
+ min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--gb);background:var(--sr);
+ color:var(--t);font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+ transition:border-color .15s,background .15s,transform .14s;
+}
+.pub-adm-pill:hover{border-color:var(--gbh);transform:translateY(-1px)}
+.pub-adm-pill.pri{background:var(--a);color:var(--a-fg);border-color:var(--a-btn-bd)}
+.pub-adm-bdg{min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:var(--a);color:var(--a-fg);font-size:10px;font-weight:800;display:inline-grid;place-items:center}
+.pp.adm-hidden,.combo-card.adm-hidden{opacity:.62;outline:1.5px dashed var(--w)}
+.pp-adm-row{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--l)}
+.pp-adm-row button{flex:1;min-height:30px;padding:0 8px;border-radius:10px;border:1px solid var(--gb);background:var(--sr);color:var(--t);font-size:11px;font-weight:700;cursor:pointer}
+.pp-adm-row button:hover{border-color:var(--gbh)}
+.pp-adm-row button.del{flex:0 0 32px;color:var(--b)}
+.pp-hid-tag{position:absolute;bottom:10px;left:10px;z-index:4;padding:3px 9px;border-radius:999px;background:rgba(20,22,28,.82);color:#ffd27a;font-size:10px;font-weight:800;border:1px solid rgba(255,210,122,.35)}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1278,8 +1554,7 @@ details.acc[open]>.acc-body{animation:accReveal .24s var(--e) both}
   </nav>
   <div class="nt">Comercial</div>
   <nav class="nav">
-    <button class="nb" data-r="catalog" title="Catálogo" onclick="route('catalog')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v7H4V5Zm9 0h7v7h-7V5ZM4 14h7v5H4v-5Zm9 0h7v5h-7v-5Z"/></svg><span class="nbl">Catálogo</span><span class="ct" id="catCount">0</span></button>
-    <button class="nb" title="Ver catálogo público" onclick="openPublic()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="nbl">Ver catálogo público</span></button>
+    <button class="nb" data-r="public" title="Catálogo Público" onclick="openPublic(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="nbl">Catálogo Público</span><span class="ct" id="catCount">0</span></button>
   </nav>
   <div class="nt">Sistema</div>
   <nav class="nav">
@@ -1319,91 +1594,191 @@ details.acc[open]>.acc-body{animation:accReveal .24s var(--e) both}
 
 <div class="cn">
 <section class="v on" id="v-dashboard">
-  <!-- DASHBOARD ULTRA-CLARO PARA CELULAR (ESTILO APP MODERNA) -->
-  <div class="mob-dash" id="mobDash">
-    <div class="md-card">
-      <div class="md-top">
-        <span class="md-lbl" id="mdMonthLbl">Ventas de este mes</span>
-        <button class="gh sm" style="padding:0 8px;min-height:26px;font-size:11px;color:var(--a)" type="button" onclick="editGoalPrompt()">Editar meta</button>
+  <!-- DASHBOARD UNIFICADO ONE UI (ESTILO SAMSUNG HEALTH) -->
+  <div class="sh-dash" id="shDash">
+    <div class="sh-top">
+      <div class="sh-brand-l">
+        <div class="sh-brand-t">Nothink <span id="aiWord">AI</span></div>
+        <div class="sh-brand-sub"><span id="dashEd">Edición Esmeralda</span><span>·</span><span id="shDateSub">Hoy</span></div>
       </div>
-      <div class="md-big mono" id="mdSales">$0</div>
-      <div class="md-bar"><i id="mdGoalBar" style="width:0%"></i></div>
-      <div class="md-goal-row"><span id="mdGoalPct">0% de tu meta</span><b class="mono" id="mdGoalVal">$15,000</b></div>
-      <div class="md-split">
-        <div class="md-sp-i"><span>Ganancia neta del mes</span><b class="mono" id="mdNet" style="color:var(--g)">$0</b></div>
-        <div class="md-sp-i"><span>Gastos del mes</span><b class="mono" id="mdExp" style="color:var(--w)">$0</b></div>
+      <div class="sh-top-r">
+        <button class="sh-av-btn" id="shAvatar" type="button" title="Perfil y configuración" onclick="route('settings')">N</button>
+        <button class="sh-more-btn" id="shMenuBtn" type="button" title="Más módulos y acciones" onclick="openMobQuickMenu()">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+          <span class="sh-alert-dot" id="shAlertDot"></span>
+        </button>
       </div>
     </div>
 
-    <div class="md-acts">
-      <button class="p1" type="button" onclick="route('quote');quoteTab('calc')">+ Nueva cotización</button>
-      <button class="p2" type="button" onclick="route('expenses');openExpense()">+ Registrar gasto</button>
+    <!-- Cápsula superior de iconos rápidos (todos los módulos) -->
+    <div class="sh-pill-bar" id="shPillBar" role="navigation" aria-label="Accesos rápidos">
+      <button class="sh-pbtn on" data-sh="dashboard" type="button" title="Inicio" onclick="route('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h6v7H4V4Zm10 0h6v4h-6V4ZM4 15h6v5H4v-5Zm10-3h6v8h-6v-8Z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="sh-pbtn" data-sh="quote" type="button" title="Cotizar" onclick="route('quote')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg>
+        <span>Cotizar</span>
+        <span class="sh-pbtn-dot" id="shCobDot"></span>
+      </button>
+      <button class="sh-pbtn" data-sh="inventory" type="button" title="Inventario" onclick="route('inventory')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg>
+        <span>Inventario</span>
+      </button>
+      <button class="sh-pbtn" data-sh="expenses" type="button" title="Gastos" onclick="route('expenses')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg>
+        <span>Gastos</span>
+      </button>
+      <button class="sh-pbtn" data-sh="clients" type="button" title="Clientes" onclick="route('clients')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M17 14c2.5.7 4 2.8 4 6"/></svg>
+        <span>Clientes</span>
+      </button>
+      <button class="sh-pbtn" data-sh="public" type="button" title="Catálogo Público" onclick="openPublic(false)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Catálogo</span>
+      </button>
+      <button class="sh-pbtn" data-sh="settings" type="button" title="Configuración" onclick="route('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l2-1.5-2-3.5-2.5 1A8 8 0 0 0 14 5l-.5-2h-3L10 5a8 8 0 0 0-2.5 1.5L5 5.5 3 9l2 1.5v3L3 15l2 3.5 2.5-1A8 8 0 0 0 10 19l.5 2h3l.5-2a8 8 0 0 0 2.5-1.5l2.5 1 2-3.5-2-1.5Z"/></svg>
+        <span>Config</span>
+      </button>
     </div>
 
-    <div class="md-alerts" id="mdAlerts" style="display:none"></div>
-
-    <div class="md-grid3">
-      <button class="md-tile" type="button" onclick="route('quote');quoteTab('cobros')">
-        <span>Por cobrar</span>
-        <b class="mono" id="mdCob" style="color:var(--w)">$0</b>
-        <small id="mdCobSub">0 saldos</small>
-      </button>
-      <button class="md-tile" type="button" onclick="route('inventory')">
-        <span>En stock</span>
-        <b class="mono" id="mdStock">$0</b>
-        <small id="mdStockSub">Inventario sano</small>
-      </button>
-      <button class="md-tile" type="button" onclick="route('quote');quoteTab('hist')">
-        <span>Ventas totales</span>
-        <b class="mono" id="mdTotSales">$0</b>
-        <small id="mdTotSub">0 ventas</small>
-      </button>
+    <!-- Tarjeta Carrusel superior (Alertas / Catálogo Público / Meta mensual) -->
+    <div class="sh-car" id="shCarousel">
+      <div class="sh-car-body" id="shCarBody"></div>
+      <div class="sh-dots" id="shCarDots">
+        <button class="sh-dot on" type="button" aria-label="Slide 1" onclick="setShSlide(0)"></button>
+        <button class="sh-dot" type="button" aria-label="Slide 2" onclick="setShSlide(1)"></button>
+        <button class="sh-dot" type="button" aria-label="Slide 3" onclick="setShSlide(2)"></button>
+      </div>
     </div>
 
-    <details class="acc" style="margin-top:2px">
+    <!-- Tarjeta Hero Luminosa (estilo Puntuación Energía) -->
+    <div class="sh-energy" onclick="editGoalPrompt()">
+      <div class="sh-energy-l">
+        <div class="sh-energy-lbl">
+          <span id="shMonthLbl">Ventas de este mes</span>
+          <span class="sh-energy-pill" id="shGoalPill">0% de tu meta</span>
+        </div>
+        <div class="sh-energy-val mono" id="shSalesVal">$0</div>
+        <div class="sh-energy-sub">
+          <span>Utilidad neta: <b class="mono" id="shNetVal">$0</b></span>
+          <span>Por cobrar: <b class="mono" id="shCobVal">$0</b></span>
+        </div>
+        <div class="sh-energy-bar"><i id="shGoalBar" style="width:0%"></i></div>
+      </div>
+      <div class="sh-energy-orb" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c2.8 3.2 6 6.2 6 11a6 6 0 1 1-12 0c0-2.5 1.2-5 3-7 0 2.2 1.2 3.5 2.4 3.5C11.4 7 11.4 4.5 12 2Z"/></svg>
+      </div>
+    </div>
+
+    <!-- Rejilla Bento 2x2 estilo Samsung Health -->
+    <div class="sh-bento">
+      <!-- 1. Actividad diaria (3 anillos concéntricos) -->
+      <div class="sh-card sh-rings" role="button" tabindex="0" onclick="route('quote');quoteTab('cobros')">
+        <div class="sh-card-h">
+          <span class="sh-card-t">Pulso del negocio</span>
+          <span class="sh-card-tag mono" id="shActPct">0%</span>
+        </div>
+        <div class="sh-rings-vis">
+          <svg class="sh-rings-svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" stroke="rgba(163,230,53,.16)" stroke-width="7"/>
+            <circle cx="50" cy="50" r="40" stroke="#a3e635" stroke-width="7" stroke-dasharray="251.3" stroke-dashoffset="251.3" id="shRingGoal"/>
+            <circle cx="50" cy="50" r="30" stroke="rgba(56,189,248,.18)" stroke-width="7"/>
+            <circle cx="50" cy="50" r="30" stroke="#38bdf8" stroke-width="7" stroke-dasharray="188.5" stroke-dashoffset="188.5" id="shRingMargin"/>
+            <circle cx="50" cy="50" r="20" stroke="rgba(168,85,247,.2)" stroke-width="7"/>
+            <circle cx="50" cy="50" r="20" stroke="#a855f7" stroke-width="7" stroke-dasharray="125.7" stroke-dashoffset="125.7" id="shRingStock"/>
+          </svg>
+        </div>
+        <div class="sh-rings-leg">
+          <span><i style="background:#a3e635"></i>Meta</span>
+          <span><i style="background:#38bdf8"></i>Margen</span>
+          <span><i style="background:#a855f7"></i>Stock</span>
+        </div>
+      </div>
+
+      <!-- 2. Cotizar rápido (Degradado violeta) -->
+      <div class="sh-card sh-violet" role="button" tabindex="0" onclick="route('quote');quoteTab('calc')">
+        <div class="sh-card-h">
+          <span class="sh-card-t">Cotizar</span>
+          <span class="sh-card-tag">+ Nuevo</span>
+        </div>
+        <div>
+          <div class="sh-card-big mono" id="shQuoteTot">$0</div>
+          <div class="sh-card-sub" id="shQuoteSub">0 ventas confirmadas</div>
+        </div>
+      </div>
+
+      <!-- 3. Gastos del mes (Degradado ámbar) -->
+      <div class="sh-card sh-amber" role="button" tabindex="0" onclick="route('expenses')">
+        <div class="sh-card-h">
+          <span class="sh-card-t">Gastos</span>
+          <span class="sh-card-tag mono" id="shExpPct">0%</span>
+        </div>
+        <div>
+          <div class="sh-card-big mono" id="shExpVal">$0</div>
+          <div class="sh-card-sub" id="shExpSub">De tu presupuesto mensual</div>
+        </div>
+      </div>
+
+      <!-- 4. Inventario y Clientes (Orbes gemelos) -->
+      <div class="sh-card sh-dark-orbs">
+        <div class="sh-card-h">
+          <span class="sh-card-t">Operación</span>
+          <span class="sh-card-tag">Accesos</span>
+        </div>
+        <div class="sh-orbs-row">
+          <button class="sh-orb-btn" type="button" onclick="route('inventory')">
+            <span class="sh-orb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg></span>
+            <b>Inventario</b>
+            <small id="shInvSub">Todo sano</small>
+          </button>
+          <button class="sh-orb-btn" type="button" onclick="route('clients')">
+            <span class="sh-orb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M17 14c2.5.7 4 2.8 4 6"/></svg></span>
+            <b>Clientes</b>
+            <small id="shCliSub">0 registrados</small>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Radar de pendientes (sutil, visible si hay alertas o en escritorio) -->
+    <div class="radar" id="dashRadar"></div>
+
+    <!-- Analítica completa y gráficas interactivas (expandible One UI) -->
+    <details class="acc" id="shAnalyticsAcc">
       <summary>
-        <div><div class="acc-t">Top 3 Clientes</div><div class="acc-s" id="mdPodSub">Tus mejores compradores</div></div>
+        <div>
+          <div class="acc-t">Gráficas, meta y salud de máquinas</div>
+          <div class="acc-s" id="edSub">Resumen financiero, cobros y catálogo en vivo.</div>
+        </div>
         <span class="acc-r"><span class="acc-chev">›</span></span>
       </summary>
       <div class="acc-body">
-        <div class="md-top-list" id="mdTopList"></div>
-        <div style="display:flex;gap:8px;margin-top:14px">
-          <button class="p2 sm" style="flex:1" type="button" onclick="route('clients')">Ver clientes</button>
-          <button class="gh sm" style="flex:1;color:var(--a)" type="button" onclick="goPodiumSettings()">Beneficios Top</button>
+        <div class="kp" style="padding-top:4px">
+          <div class="k"><div class="kl">Ventas confirmadas</div><div class="kv mono" id="kSales">$0</div><div class="kn" id="kSalesNote"><b>0</b> ventas registradas</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rSales" data-p="82" cx="23" cy="23" r="18"/></svg></div>
+          <div class="k"><div class="kl">Utilidad neta</div><div class="kv mono" id="kProfit">$0</div><div class="kn" id="kProfitNote"><b>0%</b> margen neto</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rProfit" data-p="42" cx="23" cy="23" r="18"/></svg></div>
+          <div class="k" style="cursor:pointer" onclick="route('quote');quoteTab('cobros')"><div class="kl">Por cobrar</div><div class="kv mono" id="kOrders">$0</div><div class="kn" id="kHours">0 saldos pendientes</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rOrders" data-p="64" cx="23" cy="23" r="18"/></svg></div>
+          <div class="k"><div class="kl">Capital detenido</div><div class="kv mono" id="kStock">$0</div><div class="kn" id="kStockNote">Inventario disponible</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rStock" data-p="58" cx="23" cy="23" r="18"/></svg></div>
+        </div>
+        <div class="dg">
+          <div>
+            <div class="ch"><div><div class="st">Ventas y utilidad</div><div class="ss">Pasa el cursor sobre la gráfica</div></div>
+            <div class="pr"><button class="pb on" onclick="period(6,this)">6M</button><button class="pb" onclick="period(12,this)">12M</button></div></div>
+            <div class="cw" id="lWrap"><canvas id="lChart"></canvas><div class="tt" id="lTip"></div></div>
+          </div>
+          <div>
+            <div class="ch"><div><div class="st">Meta del mes</div><div class="ss" id="goalSub">Avance de ventas y presupuesto</div></div><button class="gh sm" type="button" onclick="editGoalPrompt()">Editar meta</button></div>
+            <div class="dw"><canvas id="dChart"></canvas><div class="dc"><div><strong id="dPct">0%</strong><span id="dLbl">de la meta</span></div></div></div>
+            <div class="lg" id="dLeg"></div>
+          </div>
+        </div>
+        <div class="db">
+          <div><div class="ch"><div><div class="st">Salud operativa</div><div class="ss">Horas acumuladas y mantenimiento</div></div><button class="gh sm" onclick="route('settings')">Configurar</button></div><div id="machines"></div></div>
+          <div><div class="ch"><div><div class="st">Mejores clientes</div><div class="ss" id="dashPodSub">Pódium por volumen · mínimo $200/pedido</div></div><div class="ta"><button class="gh sm" onclick="goPodiumSettings()">Beneficios Top</button><button class="gh sm" onclick="route('clients')">Directorio</button></div></div><div class="pod" id="podium"></div></div>
         </div>
       </div>
     </details>
-  </div>
-
-  <!-- DASHBOARD COMPLETO PARA LAPTOP Y TABLET -->
-  <div class="desk-dash">
-    <div class="hero">
-      <div><div class="pill" id="dashEd">Edición Esmeralda</div><h1>Nothink <span id="aiWord">AI</span></h1><p id="edSub">Resumen financiero, cobros y catálogo en vivo.</p></div>
-      <div class="ha"><button class="p1" onclick="route('quote');quoteTab('calc')">Crear cotización</button><button class="p2" onclick="route('quote');quoteTab('cobros')">Ver cobros</button></div>
-    </div>
-    <div class="kp">
-      <div class="k"><div class="kl">Ventas confirmadas</div><div class="kv mono" id="kSales">$0</div><div class="kn" id="kSalesNote"><b>0</b> ventas registradas</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rSales" data-p="82" cx="23" cy="23" r="18"/></svg></div>
-      <div class="k"><div class="kl">Utilidad neta</div><div class="kv mono" id="kProfit">$0</div><div class="kn" id="kProfitNote"><b>0%</b> margen neto</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rProfit" data-p="42" cx="23" cy="23" r="18"/></svg></div>
-      <div class="k" style="cursor:pointer" onclick="route('quote');quoteTab('cobros')"><div class="kl">Por cobrar</div><div class="kv mono" id="kOrders">$0</div><div class="kn" id="kHours">0 saldos pendientes</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rOrders" data-p="64" cx="23" cy="23" r="18"/></svg></div>
-      <div class="k"><div class="kl">Capital detenido</div><div class="kv mono" id="kStock">$0</div><div class="kn" id="kStockNote">Inventario disponible</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rStock" data-p="58" cx="23" cy="23" r="18"/></svg></div>
-    </div>
-    <div class="radar" id="dashRadar"></div>
-    <div class="dg">
-      <div>
-        <div class="ch"><div><div class="st">Ventas y utilidad</div><div class="ss">Pasa el cursor sobre la gráfica</div></div>
-        <div class="pr"><button class="pb on" onclick="period(6,this)">6M</button><button class="pb" onclick="period(12,this)">12M</button></div></div>
-        <div class="cw" id="lWrap"><canvas id="lChart"></canvas><div class="tt" id="lTip"></div></div>
-      </div>
-      <div>
-        <div class="ch"><div><div class="st">Meta del mes</div><div class="ss" id="goalSub">Avance de ventas y presupuesto</div></div><button class="gh sm" type="button" onclick="editGoalPrompt()">Editar meta</button></div>
-        <div class="dw"><canvas id="dChart"></canvas><div class="dc"><div><strong id="dPct">0%</strong><span id="dLbl">de la meta</span></div></div></div>
-        <div class="lg" id="dLeg"></div>
-      </div>
-    </div>
-    <div class="db">
-      <div><div class="ch"><div><div class="st">Salud operativa</div><div class="ss">Horas acumuladas y mantenimiento</div></div><button class="gh sm" onclick="route('settings')">Configurar</button></div><div id="machines"></div></div>
-      <div><div class="ch"><div><div class="st">Mejores clientes</div><div class="ss" id="dashPodSub">Pódium por volumen · mínimo $200/pedido</div></div><div class="ta"><button class="gh sm" onclick="goPodiumSettings()">Beneficios Top</button><button class="gh sm" onclick="route('clients')">Directorio</button></div></div><div class="pod" id="podium"></div></div>
-    </div>
   </div>
 </section>
 
@@ -2662,6 +3037,31 @@ details.acc[open]>.acc-body{animation:accReveal .24s var(--e) both}
 
 <section class="v" id="pubView">
   <div class="zen-stage" style="max-width:1080px;padding-top:6px">
+    <!-- BARRA MODO ADMIN INTEGRADA (SOLO DUEÑO, INVISIBLE PARA CLIENTES EN ?catalogo=1) -->
+    <div class="pub-adm-bar" id="pubAdminBar">
+      <div class="pub-adm-top">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button class="sw" id="swPubAdminEdit" type="button" aria-label="Activar Modo Admin" onclick="togglePubAdminEdit()"></button>
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--t)">Modo Admin del catálogo</div>
+            <div style="font-size:11px;color:var(--m)" id="pubAdminSub">Actívalo para agregar o editar productos, combos, categorías y reseñas aquí mismo.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+          <button class="pub-adm-pill" type="button" onclick="copyPublicLink()">Copiar enlace</button>
+          <button class="pub-adm-pill" type="button" onclick="requestClosePublic()">← Panel Admin</button>
+        </div>
+      </div>
+      <div class="pub-adm-tools">
+        <button class="pub-adm-pill pri" type="button" onclick="openProduct()">+ Producto</button>
+        <button class="pub-adm-pill" type="button" onclick="openCombo()">+ Combo</button>
+        <button class="pub-adm-pill" type="button" onclick="openPubAdminDrawer('cats')">Categorías</button>
+        <button class="pub-adm-pill" type="button" onclick="openPubAdminDrawer('reqs')">Solicitudes <span class="pub-adm-bdg" id="pubReqBdg" style="display:none">0</span></button>
+        <button class="pub-adm-pill" type="button" onclick="openPubAdminDrawer('revs')">Reseñas <span class="pub-adm-bdg" id="pubRevBdg" style="display:none">0</span></button>
+        <button class="pub-adm-pill" type="button" onclick="goPublicCatalogSettings()">Ajustes escaparate</button>
+      </div>
+    </div>
+
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px">
       <div style="color:var(--m);font-size:11px">Actualizado el <b class="mono" id="pubDate"></b></div>
       <span class="bg ok" id="pubStatus">Precios vigentes</span>
@@ -3475,29 +3875,80 @@ details.acc[open]>.acc-body{animation:accReveal .24s var(--e) both}
   </div>
 </div>
 
-<nav class="mob-nav" id="mobNav" aria-label="Navegación móvil">
-  <button class="mnb on" data-mr="dashboard" type="button" onclick="route('dashboard')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h6v7H4V4Zm10 0h6v4h-6V4ZM4 15h6v5H4v-5Zm10-3h6v8h-6v-8Z"/></svg>
-    <span>Inicio</span>
+<div class="mob-dock-wrap" id="mobDockWrap">
+  <nav class="mob-nav" id="mobNav" aria-label="Navegación móvil">
+    <button class="mnb on" data-mr="dashboard" type="button" onclick="route('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h6v7H4V4Zm10 0h6v4h-6V4ZM4 15h6v5H4v-5Zm10-3h6v8h-6v-8Z"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="mnb" data-mr="quote" type="button" onclick="route('quote')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg>
+      <span>Cotizar</span>
+      <span class="mnb-bdg" id="mobProdCount" style="display:none">0</span>
+    </button>
+    <button class="mnb" data-mr="inventory" type="button" onclick="route('inventory')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg>
+      <span>Stock</span>
+    </button>
+    <button class="mnb" data-mr="expenses" type="button" onclick="route('expenses')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg>
+      <span>Gastos</span>
+    </button>
+  </nav>
+  <button class="mob-quick-fab" id="mobQuickFab" type="button" aria-label="Más módulos y acciones rápidas" onclick="openMobQuickMenu()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
   </button>
-  <button class="mnb" data-mr="quote" type="button" onclick="route('quote')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg>
-    <span>Cotizar</span>
-    <span class="mnb-bdg" id="mobProdCount" style="display:none">0</span>
-  </button>
-  <button class="mnb" data-mr="expenses" type="button" onclick="route('expenses')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg>
-    <span>Gastos</span>
-  </button>
-  <button class="mnb" data-mr="catalog" type="button" onclick="route('catalog')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h7v7H4V5Zm9 0h7v7h-7V5ZM4 14h7v5H4v-5Zm9 0h7v5h-7v-5Z"/></svg>
-    <span>Catálogo</span>
-  </button>
-  <button class="mnb" data-mr="more" type="button" onclick="sidebar(!document.body.classList.contains('sbo'))">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg>
-    <span>Más</span>
-  </button>
-</nav>
+</div>
+
+<!-- HOJA RÁPIDA ONE UI (MÓDULOS + ACCIONES RÁPIDAS) -->
+<div class="sh-sheet-bg" id="mobQuickSheet" onclick="if(event.target===this)closeMobQuickMenu()">
+  <div class="sh-sheet">
+    <div class="sh-sheet-bar"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div>
+        <div style="font-size:15px;font-weight:800;color:var(--t)">Módulos y acciones</div>
+        <div style="font-size:11.5px;color:var(--m)">Acceso directo a todo tu emprendimiento</div>
+      </div>
+      <button class="ic" type="button" onclick="closeMobQuickMenu()">✕</button>
+    </div>
+    <div class="sh-sheet-grid">
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('clients')">
+        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M17 14c2.5.7 4 2.8 4 6"/></svg></span>
+        <span><b>Clientes</b><small>Top y directorio</small></span>
+      </button>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openPublic(false)">
+        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span><b>Catálogo Público</b><small>Vista cliente</small></span>
+      </button>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openPublic(true)">
+        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+        <span><b>Editar catálogo</b><small>Entrar en Modo Admin</small></span>
+      </button>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('settings')">
+        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l2-1.5-2-3.5-2.5 1A8 8 0 0 0 14 5l-.5-2h-3L10 5a8 8 0 0 0-2.5 1.5L5 5.5 3 9l2 1.5v3L3 15l2 3.5 2.5-1A8 8 0 0 0 10 19l.5 2h3l.5-2a8 8 0 0 0 2.5-1.5l2.5 1 2-3.5-2-1.5Z"/></svg></span>
+        <span><b>Configuración</b><small>Costos y apariencia</small></span>
+      </button>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('quote');quoteTab('calc')">
+        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span><b>Nueva cotización</b><small>Abrir estaciones</small></span>
+      </button>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('expenses');openExpense()">
+        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Z"/></svg></span>
+        <span><b>Registrar gasto</b><small>Compra o fijo</small></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER ADMIN INTEGRADO DENTRO DE CATÁLOGO PÚBLICO (CATEGORÍAS / SOLICITUDES / RESEÑAS) -->
+<aside class="dr" id="pubAdminDrawer">
+  <div class="dh">
+    <div><h3 id="pubAdmDrTitle">Administrar catálogo</h3><div class="ss" id="pubAdmDrSub">Cambios en tiempo real</div></div>
+    <button class="ic" type="button" onclick="closeDrawers()">✕</button>
+  </div>
+  <div class="db2" id="pubAdmDrBody"></div>
+  <div class="df" id="pubAdmDrFoot"><button class="p2" type="button" onclick="closeDrawers()">Cerrar</button></div>
+</aside>
 
 <div class="modal" id="payModal" onclick="if(event.target===this)closePayModal()">
   <div class="mbox">
@@ -3626,7 +4077,7 @@ details.acc[open]>.acc-body{animation:accReveal .24s var(--e) both}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.1";
+var KEY="nothink_ai_v4",APP_VERSION="v5.2";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -4199,25 +4650,43 @@ function moveNavPill(){
  pill.style.transform="translateY("+Math.round(top)+"px)";
  pill.style.opacity=1;
 }
+var pubAdminEditMode=false,pubAdminUnlockedSession=false,pubAdminDrawerTab="cats",shCarIdx=0,shAnalyticsInit=false;
+function canUsePubAdmin(){
+ return (!isPublicUrlMode||pubAdminUnlockedSession)&&isAdminUnlocked();
+}
+function openMobQuickMenu(){
+ var el=$("mobQuickSheet");if(el)el.classList.add("on");
+}
+function closeMobQuickMenu(){
+ var el=$("mobQuickSheet");if(el)el.classList.remove("on");
+}
 function route(n){
  var openCobrosAfter=false;
  if(n==="services")n="quote";
  if(n==="production"){n="quote";openCobrosAfter=true}
+ if(n==="catalog"){openPublic(true);return}
  document.body.classList.remove("pub");
+ document.body.classList.toggle("on-dash",n==="dashboard");
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
  var el=$("v-"+n);if(el){void el.offsetWidth;el.classList.add("on");}
  var b=document.querySelectorAll(".nb");for(var j=0;j<b.length;j++)b[j].classList.toggle("on",b[j].getAttribute("data-r")===n);
+ var sb=document.querySelectorAll("#shPillBar .sh-pbtn");for(var k=0;k<sb.length;k++)sb[k].classList.toggle("on",sb[k].getAttribute("data-sh")===n);
  requestAnimationFrame(moveNavPill);
- var labels={dashboard:"Inicio",quote:"Cotizador",inventory:"Inventario",expenses:"Gastos",clients:"Clientes",catalog:"Catálogo",settings:"Configuración"};
+ var labels={dashboard:"Inicio",quote:"Cotizador",inventory:"Inventario",expenses:"Gastos",clients:"Clientes",settings:"Configuración"};
  $("rLabel").textContent=labels[n]||"Inicio";
  if($("mobTitle"))$("mobTitle").textContent=labels[n]||"Inicio";
  var mb=document.querySelectorAll("#mobNav .mnb");
- var mainTabs=["dashboard","quote","expenses","catalog"];
- var mobActive=mainTabs.indexOf(n)>=0?n:"more";
+ var mainTabs=["dashboard","quote","inventory","expenses"];
+ var mobActive=mainTabs.indexOf(n)>=0?n:"";
  for(var m=0;m<mb.length;m++)mb[m].classList.toggle("on",mb[m].getAttribute("data-mr")===mobActive);
- sidebar(false);window.scrollTo(0,0);
- if(n==="dashboard")startDash();
- else stopDashAnim();
+ sidebar(false);closeMobQuickMenu();window.scrollTo(0,0);
+ if(n==="dashboard"){
+  if(!shAnalyticsInit&&$("shAnalyticsAcc")){
+   shAnalyticsInit=true;
+   if(window.innerWidth>=900)$("shAnalyticsAcc").open=true;
+  }
+  startDash();
+ }else stopDashAnim();
  stopPubPhraseCycle();
  if(n==="quote"){
   fillInvSelect();fillDtfSelect();syncQuoteDefaults();syncWizardUI();calc();renderQuotes();renderProdCobros();
@@ -4226,16 +4695,121 @@ function route(n){
  if(n==="inventory")renderInv();
  if(n==="expenses")renderExpenses();
  if(n==="clients")renderClients();
- if(n==="catalog")renderCatalog();
  if(n==="settings")fillSettings();
 }
-function openPublic(){
+function openPublic(startEdit){
  stopDashAnim();
+ closeMobQuickMenu();
+ document.body.classList.remove("on-dash");
  document.body.classList.add("pub");
+ pubAdminEditMode=!!(startEdit&&canUsePubAdmin());
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
- $("pubView").classList.add("on");sidebar(false);window.scrollTo(0,0);syncPublicAdminBtn();syncCurrencyUI();renderPublicAll();startPubPhraseCycle();
+ $("pubView").classList.add("on");sidebar(false);window.scrollTo(0,0);syncPublicAdminBtn();syncPubAdminBar();syncCurrencyUI();renderPublicAll();startPubPhraseCycle();
 }
-function closePublic(){stopPubPhraseCycle();route("catalog");syncCurrencyUI();refreshActiveCurrencyViews()}
+function closePublic(){pubAdminEditMode=false;stopPubPhraseCycle();route("dashboard");syncCurrencyUI();refreshActiveCurrencyViews()}
+function togglePubAdminEdit(){
+ if(!canUsePubAdmin()){
+  openPinModal(function(){pubAdminUnlockedSession=true;pubAdminEditMode=true;syncPublicAdminBtn();syncPubAdminBar();renderPublicAll();toast("Modo Admin activado")});
+  return;
+ }
+ pubAdminEditMode=!pubAdminEditMode;
+ syncPubAdminBar();
+ renderPublicAll();
+ toast(pubAdminEditMode?"Modo Admin activado: edita directamente tus productos":"Vista previa de cliente activada");
+}
+function syncPubAdminBar(){
+ var bar=$("pubAdminBar");if(!bar)return;
+ var allowed=canUsePubAdmin();
+ bar.classList.toggle("show",allowed);
+ bar.classList.toggle("editing",allowed&&pubAdminEditMode);
+ if($("swPubAdminEdit"))$("swPubAdminEdit").classList.toggle("on",allowed&&pubAdminEditMode);
+ if($("pubAdminSub"))$("pubAdminSub").textContent=pubAdminEditMode?"Editando en vivo: toca cualquier producto o combo para editar, ocultar o eliminar.":"Actívalo para agregar o editar productos, combos, categorías y reseñas aquí mismo.";
+ var newReqs=(db.requests||[]).filter(function(r){return r.status==="Nueva"}).length;
+ var pendRev=(db.reviews||[]).filter(function(r){return r.status==="Pendiente"}).length;
+ if($("pubReqBdg")){$("pubReqBdg").textContent=newReqs;$("pubReqBdg").style.display=newReqs>0?"inline-grid":"none"}
+ if($("pubRevBdg")){$("pubRevBdg").textContent=pendRev;$("pubRevBdg").style.display=pendRev>0?"inline-grid":"none"}
+}
+function togglePubProdVis(id){
+ for(var i=0;i<db.products.length;i++)if(db.products[i].id===id){db.products[i].vis=!db.products[i].vis;break}
+ save();renderProducts();syncPubAdminAfterMutation();toast("Visibilidad actualizada");
+}
+function togglePubComboVis(id){
+ var list=db.combos||[];
+ for(var i=0;i<list.length;i++)if(list[i].id===id){list[i].vis=!list[i].vis;break}
+ save();renderCombosAdmin();syncPubAdminAfterMutation();toast("Visibilidad del combo actualizada");
+}
+function goPublicCatalogSettings(){
+ closeDrawers();
+ closePublic();
+ route("settings");
+ if(typeof setTab==="function")setTab("biz");
+}
+function openPubAdminDrawer(tabName){
+ pubAdminDrawerTab=tabName||"cats";
+ renderPubAdminDrawer();
+ openDrawer("pubAdminDrawer");
+}
+function renderPubAdminDrawer(){
+ var body=$("pubAdmDrBody"),foot=$("pubAdmDrFoot"),ttl=$("pubAdmDrTitle"),sub=$("pubAdmDrSub");
+ if(!body||!foot)return;
+ if(pubAdminDrawerTab==="cats"){
+  if(ttl)ttl.textContent="Categorías del catálogo";
+  if(sub)sub.textContent="Ordena, edita o crea categorías visibles para tus clientes";
+  body.innerHTML=db.cats.length?db.cats.map(function(c,idx){
+   var count=db.products.filter(function(p){return p.cat===c.id}).length;
+   return '<div class="prow" style="margin-bottom:8px;cursor:pointer" onclick="openCategory(\''+c.id+'\')">'+
+   '<div class="prow-l"><span class="prow-mark"><i class="prow-dot"></i></span>'+
+   '<div class="prow-info"><div class="prow-name">'+esc(c.name)+'</div><div class="prow-sub">'+count+' producto'+(count===1?'':'s')+(c.desc?' · '+esc(c.desc):'')+'</div></div></div>'+
+   '<div class="prow-r"><div class="prow-act">'+
+   '<button class="gh sm" type="button" onclick="event.stopPropagation();moveCat('+idx+',-1)">↑</button>'+
+   '<button class="gh sm" type="button" onclick="event.stopPropagation();moveCat('+idx+',1)">↓</button>'+
+   '<button class="gh sm" type="button" onclick="event.stopPropagation();openCategory(\''+c.id+'\')">Editar</button>'+
+   '<button class="gh sm" type="button" style="color:var(--b)" onclick="event.stopPropagation();askDeleteCat(\''+c.id+'\')">×</button>'+
+   '</div></div></div>';
+  }).join(""):'<div class="emp">Sin categorías todavía.</div>';
+  foot.innerHTML='<button class="p1" type="button" onclick="openCategory()">+ Nueva categoría</button><button class="p2" type="button" onclick="closeDrawers()">Cerrar</button>';
+ }else if(pubAdminDrawerTab==="reqs"){
+  if(ttl)ttl.textContent="Solicitudes del catálogo";
+  if(sub)sub.textContent="Pedidos y consultas enviadas por tus clientes";
+  var rlist=db.requests||[];
+  body.innerHTML=rlist.length?rlist.map(function(r){
+   var cls=r.status==="Atendida"?"ok":(r.status==="Cancelada"?"bd":"wn");
+   var num=formatWa(r.phone);
+   return '<div class="pn" style="margin-bottom:10px;padding:13px 14px">'+
+   '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b>'+esc(r.client)+'</b><span class="bg '+cls+'">'+esc(r.status)+'</span></div>'+
+   '<div style="font-size:12.5px;color:var(--t);margin-bottom:4px">'+esc(r.product)+'</div>'+
+   (r.notes?'<div style="font-size:11px;color:var(--m);margin-bottom:4px">Nota: '+esc(r.notes)+'</div>':'')+
+   '<div style="font-size:10.5px;color:var(--f);margin-bottom:9px">'+esc(r.date||"")+' · '+esc(r.phone||"Por WhatsApp")+'</div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px">'+(num?'<button class="p1 sm" type="button" onclick="window.open(\'https://wa.me/'+num+'\',\'_blank\')">WhatsApp</button>':'')+
+   '<button class="p2 sm" type="button" onclick="setReq(\''+r.id+'\',\'Atendida\')">Atender</button>'+
+   '<button class="gh sm" type="button" style="color:var(--w)" onclick="setReq(\''+r.id+'\',\'Cancelada\')">Cancelar</button>'+
+   '<button class="gh sm" type="button" style="color:var(--b)" onclick="delReq(\''+r.id+'\')">×</button></div></div>';
+  }).join(""):'<div class="emp">Sin solicitudes todavía.</div>';
+  foot.innerHTML='<button class="p2" type="button" onclick="closeDrawers()">Cerrar</button>';
+ }else{
+  if(ttl)ttl.textContent="Reseñas de clientes";
+  if(sub)sub.textContent="Aprueba u oculta comentarios antes de mostrarlos al público";
+  var vlist=db.reviews||[];
+  body.innerHTML=vlist.length?vlist.map(function(r){
+   var cls=r.status==="Aprobada"?"ok":(r.status==="Oculta"?"bd":"wn");
+   var st="★".repeat(Math.max(1,Math.min(5,+r.stars||5)));
+   return '<div class="pn" style="margin-bottom:10px;padding:13px 14px">'+
+   '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px"><b>'+esc(r.name)+'</b><span class="bg '+cls+'">'+esc(r.status)+'</span></div>'+
+   '<div style="color:#e0a21c;font-weight:800;font-size:12px;margin-bottom:5px">'+st+' <span style="color:var(--f);font-weight:500">· '+esc(r.date||"")+'</span></div>'+
+   '<div style="font-size:12.5px;color:var(--m);line-height:1.45;margin-bottom:9px">'+esc(r.comment)+'</div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px">'+
+   (r.status!=="Aprobada"?'<button class="p1 sm" type="button" onclick="setRevStatus(\''+r.id+'\',\'Aprobada\')">Aprobar</button>':'')+
+   (r.status!=="Oculta"?'<button class="p2 sm" type="button" onclick="setRevStatus(\''+r.id+'\',\'Oculta\')">Ocultar</button>':'')+
+   '<button class="gh sm" type="button" style="color:var(--b)" onclick="delReview(\''+r.id+'\')">Eliminar</button></div></div>';
+  }).join(""):'<div class="emp">Aún no hay reseñas de clientes.</div>';
+  foot.innerHTML='<button class="p2" type="button" onclick="closeDrawers()">Cerrar</button>';
+ }
+}
+function syncPubAdminAfterMutation(){
+ syncPubAdminBar();
+ if(document.body.classList.contains("pub"))renderPublicAll();
+ if($("pubAdminDrawer")&&$("pubAdminDrawer").classList.contains("on"))renderPubAdminDrawer();
+}
 
 /* DASHBOARD ANIMADO */
 function confirmedQuotes(){
@@ -4270,33 +4844,78 @@ function countUp(el,to,money){
  }
  requestAnimationFrame(step);
 }
+function setShSlide(idx){
+ shCarIdx=(idx+3)%3;
+ renderShCarousel();
+}
+function renderShCarousel(){
+ var body=$("shCarBody");if(!body)return;
+ var g=monthlyGoalStats(),m=metrics();
+ var cobJobs=(db.jobs||[]).filter(function(j){return (+j.balance||0)>0});
+ var cobSum=cobJobs.reduce(function(a,j){return a+(+j.balance||0)},0);
+ var newReqs=(db.requests||[]).filter(function(r){return r.status==="Nueva"}).length;
+ var pendRev=(db.reviews||[]).filter(function(r){return r.status==="Pendiente"}).length;
+ var visProds=(db.products||[]).filter(function(p){return p.vis}).length;
+ var st=reviewStats();
+ var slides=[
+  {
+   kicker:cobJobs.length||m.alerts||newReqs||pendRev?"Radar del día":"Emprendimiento al día",
+   title:cobJobs.length?("Tienes "+mx(cobSum)+" por cobrar"):(m.alerts?(m.alerts+" insumos bajos en stock"):(newReqs?(newReqs+" solicitud"+(newReqs===1?" nueva":"es nuevas")):"Todo bajo control hoy")),
+   desc:cobJobs.length?(cobJobs.length+" pedido"+(cobJobs.length===1?"":"s")+" con anticipo pendiente de liquidar."):(m.alerts?"Revisa tu inventario para no quedarte sin material antes del próximo pedido.":"Sin saldos atrasados ni alertas críticas. Listo para cotizar y vender."),
+   acts:cobJobs.length?'<button class="p1 sm" type="button" onclick="route(\'quote\');quoteTab(\'cobros\')">Ver cobros</button><button class="p2 sm" type="button" onclick="route(\'quote\');quoteTab(\'calc\')">+ Cotizar</button>':'<button class="p1 sm" type="button" onclick="route(\'quote\');quoteTab(\'calc\')">+ Nueva cotización</button><button class="p2 sm" type="button" onclick="openPublic(true)">Editar catálogo</button>',
+   ico:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>'
+  },
+  {
+   kicker:"Catálogo Público · ★ "+st.avg,
+   title:visProds+" producto"+(visProds===1?"":"s")+" en tu escaparate",
+   desc:(newReqs||pendRev)?((newReqs?newReqs+" solicitudes ":"")+(pendRev?pendRev+" reseñas por aprobar":"")+" esperando revisión en Modo Admin."):"Administra productos, combos, categorías y reseñas directamente desde el Catálogo Público.",
+   acts:'<button class="p1 sm" type="button" onclick="openPublic(true)">Abrir Modo Admin</button><button class="p2 sm" type="button" onclick="copyPublicLink()">Copiar enlace</button>',
+   ico:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>'
+  },
+  {
+   kicker:"Meta mensual · "+g.pct+"%",
+   title:g.rem>0?("Faltan "+mx(g.rem)+" para tu meta"):"¡Meta del mes alcanzada!",
+   desc:"Meta configurada en "+mx(g.goal)+" · Llevas "+mx(g.sales)+" vendidos y "+mx(g.net)+" de utilidad neta.",
+   acts:'<button class="p1 sm" type="button" onclick="editGoalPrompt()">Ajustar meta</button><button class="p2 sm" type="button" onclick="route(\'clients\')">Top clientes</button>',
+   ico:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>'
+  }
+ ];
+ var s=slides[shCarIdx]||slides[0];
+ body.innerHTML='<div class="sh-car-txt"><div class="sh-car-kicker">'+s.kicker+'</div><h2 class="sh-car-title">'+s.title+'</h2><p class="sh-car-desc">'+s.desc+'</p><div class="sh-car-acts">'+s.acts+'</div></div><div class="sh-car-orb" aria-hidden="true">'+s.ico+'</div>';
+ var dots=document.querySelectorAll("#shCarDots .sh-dot");
+ for(var i=0;i<dots.length;i++)dots[i].classList.toggle("on",i===shCarIdx);
+}
 function renderMobileDash(){
  var m=metrics(),g=monthlyGoalStats();
  var cobJobs=(db.jobs||[]).filter(function(j){return (+j.balance||0)>0});
  var cobSum=cobJobs.reduce(function(a,j){return a+(+j.balance||0)},0);
  var mesNom=new Date().toLocaleDateString("es-MX",{month:"long"});
  mesNom=mesNom.charAt(0).toUpperCase()+mesNom.slice(1);
- if($("mdMonthLbl"))$("mdMonthLbl").textContent="Ventas de "+mesNom;
- if($("mdSales"))$("mdSales").textContent=mx(g.sales);
- if($("mdGoalBar"))$("mdGoalBar").style.width=Math.min(100,Math.max(0,g.pct))+"%";
- if($("mdGoalPct"))$("mdGoalPct").textContent=g.pct+"% de tu meta";
- if($("mdGoalVal"))$("mdGoalVal").textContent=mx(g.goal);
- if($("mdNet")){$("mdNet").textContent=mx(g.net);$("mdNet").style.color=g.net>=0?"var(--g)":"var(--b)"}
- if($("mdExp"))$("mdExp").textContent=mx(g.exp);
- if($("mdCob"))$("mdCob").textContent=mx(cobSum);
- if($("mdCobSub"))$("mdCobSub").textContent=cobJobs.length+(cobJobs.length===1?" saldo":" saldos");
- if($("mdStock"))$("mdStock").textContent=mx(m.cap);
- if($("mdStockSub"))$("mdStockSub").textContent=m.alerts?(m.alerts+" bajo stock"):"Todo sano";
- if($("mdTotSales"))$("mdTotSales").textContent=mx(m.sales);
- if($("mdTotSub"))$("mdTotSub").textContent=m.count+(m.count===1?" venta":" ventas");
- var top=podiumQualifiedClients();
- var minO=podiumMinOrderVal();
- if($("mdPodSub"))$("mdPodSub").textContent="Pedidos desde "+mx(minO);
- if($("mdTopList")){
-  $("mdTopList").innerHTML=top.length?top.map(function(c,idx){
-   return '<div class="md-top-row"><div style="display:flex;align-items:center;gap:10px"><span class="md-rk">'+(idx+1)+'</span><div><b style="font-size:13.5px">'+esc(c.name)+'</b><div style="font-size:11px;color:var(--m)">'+c.orders+' pedido'+(c.orders===1?'':'s')+'</div></div></div><b class="mono" style="font-size:13.5px">'+mx(c.spent)+'</b></div>';
-  }).join(""):'<div style="color:var(--m);font-size:12px">Aún no hay clientes con pedidos desde '+mx(minO)+'.</div>';
- }
+ var dayTxt=new Date().toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"});
+ if($("shDateSub"))$("shDateSub").textContent=dayTxt.charAt(0).toUpperCase()+dayTxt.slice(1);
+ if($("shMonthLbl"))$("shMonthLbl").textContent="Ventas de "+mesNom;
+ if($("shGoalPill"))$("shGoalPill").textContent=g.pct+"% de tu meta ("+mx(g.goal)+")";
+ if($("shSalesVal"))$("shSalesVal").textContent=mx(g.sales);
+ if($("shNetVal"))$("shNetVal").textContent=mx(g.net);
+ if($("shCobVal"))$("shCobVal").textContent=mx(cobSum);
+ if($("shGoalBar"))$("shGoalBar").style.width=Math.min(100,Math.max(0,g.pct))+"%";
+ var stockPct=db.inv.length?Math.round((db.inv.length-m.alerts)/db.inv.length*100):100;
+ var goalP=Math.min(100,Math.max(0,g.pct));
+ var margP=Math.min(100,Math.max(0,m.margin));
+ var avgAct=Math.round((goalP+margP+stockPct)/3);
+ if($("shActPct"))$("shActPct").textContent=avgAct+"%";
+ if($("shRingGoal"))$("shRingGoal").style.strokeDashoffset=251.3-(251.3*goalP/100);
+ if($("shRingMargin"))$("shRingMargin").style.strokeDashoffset=188.5-(188.5*margP/100);
+ if($("shRingStock"))$("shRingStock").style.strokeDashoffset=125.7-(125.7*stockPct/100);
+ if($("shQuoteTot"))$("shQuoteTot").textContent=mx(m.sales);
+ if($("shQuoteSub"))$("shQuoteSub").textContent=m.count+(m.count===1?" venta confirmada":" ventas confirmadas");
+ if($("shExpVal"))$("shExpVal").textContent=mx(g.exp);
+ if($("shExpPct"))$("shExpPct").textContent=g.budPct+"%";
+ if($("shExpSub"))$("shExpSub").textContent="Presupuesto "+mx(g.budget);
+ if($("shInvSub"))$("shInvSub").textContent=m.alerts?(m.alerts+" bajo stock"):mx(m.cap);
+ if($("shCliSub"))$("shCliSub").textContent=(db.clients||[]).length+" registrados";
+ if($("shCobDot"))$("shCobDot").classList.toggle("on",cobJobs.length>0);
+ renderShCarousel();
 }
 function startDash(){
  var m=metrics();
@@ -4327,7 +4946,7 @@ function startDash(){
  cycleAI();
 }
 function renderDashRadar(){
- var el=$("dashRadar"),mobAl=$("mdAlerts");
+ var el=$("dashRadar");
  var pills=[];
  var cobJobs=(db.jobs||[]).filter(function(j){return (+j.balance||0)>0});
  if(cobJobs.length){
@@ -4339,14 +4958,11 @@ function renderDashRadar(){
  var lowInv=(db.inv||[]).filter(function(i){return i.stock<i.min}).length;
  if(lowInv)pills.push('<button class="rad-pill wn" type="button" onclick="route(\'inventory\')"><i></i>'+lowInv+' insumo'+(lowInv===1?' bajo':'s bajos')+' en stock</button>');
  var newReqs=(db.requests||[]).filter(function(r){return r.status==="Nueva"}).length;
- if(newReqs)pills.push('<button class="rad-pill" type="button" onclick="route(\'catalog\');tab(\'requests\')"><i></i>'+newReqs+' solicitud'+(newReqs===1?' nueva':'es nuevas')+'</button>');
+ if(newReqs)pills.push('<button class="rad-pill" type="button" onclick="openPublic(true);openPubAdminDrawer(\'reqs\')"><i></i>'+newReqs+' solicitud'+(newReqs===1?' nueva':'es nuevas')+'</button>');
  var pendRev=(db.reviews||[]).filter(function(r){return r.status==="Pendiente"}).length;
- if(pendRev)pills.push('<button class="rad-pill" type="button" onclick="route(\'catalog\');tab(\'reviews\')"><i></i>'+pendRev+' reseña'+(pendRev===1?' por aprobar':'s por aprobar')+'</button>');
+ if(pendRev)pills.push('<button class="rad-pill" type="button" onclick="openPublic(true);openPubAdminDrawer(\'revs\')"><i></i>'+pendRev+' reseña'+(pendRev===1?' por aprobar':'s por aprobar')+'</button>');
  if(el)el.innerHTML='<span class="rad-lbl">Pendientes hoy</span>'+(pills.length?pills.join(""):'<span class="rad-pill ok"><i></i>Todo al día hoy · sin pendientes</span>');
- if(mobAl){
-  mobAl.style.display=pills.length?"flex":"none";
-  mobAl.innerHTML=pills.join("");
- }
+ if($("shAlertDot"))$("shAlertDot").classList.toggle("on",pills.length>0);
 }
 function monthlyGoalStats(){
  var curYm=new Date().toISOString().slice(0,7);
@@ -8200,7 +8816,7 @@ function saveProduct(){
  vis:$("pVis").checked,imgs:prodDraftImgs.slice(),img:prodDraftImgs[0]||""};
  if(editProduct){for(var i=0;i<db.products.length;i++)if(db.products[i].id===editProduct){obj.id=editProduct;db.products[i]=obj}}
  else{obj.id=uid();db.products.push(obj)}
- save();closeDrawers();renderProducts();toast("Producto guardado");
+ save();closeDrawers();renderProducts();syncPubAdminAfterMutation();toast("Producto guardado");
 }
 /* COMBOS / PAQUETES ADMIN v3.9 */
 var editComboId=null,comboDraftProds=[];
@@ -8292,18 +8908,18 @@ function saveCombo(){
  if(editComboId){
   for(var i=0;i<db.combos.length;i++)if(db.combos[i].id===editComboId){obj.id=editComboId;db.combos[i]=obj}
  }else{obj.id=uid();db.combos.push(obj)}
- editComboId=null;save();closeDrawers();renderCombosAdmin();toast("Combo guardado");
+ editComboId=null;save();closeDrawers();renderCombosAdmin();syncPubAdminAfterMutation();toast("Combo guardado");
 }
 function delCombo(id){
  var cb=(db.combos||[]).filter(function(x){return x.id===id})[0];
  confirmAction("Eliminar combo","¿Seguro que deseas eliminar "+(cb?'"'+cb.name+'"':"este combo")+"?","Eliminar",function(){
-  db.combos=(db.combos||[]).filter(function(x){return x.id!==id});save();renderCombosAdmin();toast("Combo eliminado");
+  db.combos=(db.combos||[]).filter(function(x){return x.id!==id});save();renderCombosAdmin();syncPubAdminAfterMutation();toast("Combo eliminado");
  });
 }
 function delProduct(id){
  var p=db.products.filter(function(x){return x.id===id})[0];
  confirmAction("Eliminar producto","¿Seguro que deseas eliminar "+(p?'"'+p.name+'"':"este producto")+" del catálogo?","Eliminar producto",function(){
-  db.products=db.products.filter(function(x){return x.id!==id});save();renderProducts();toast("Producto eliminado");
+  db.products=db.products.filter(function(x){return x.id!==id});save();renderProducts();syncPubAdminAfterMutation();toast("Producto eliminado");
  });
 }
 function renderCats(){
@@ -8322,7 +8938,7 @@ function renderCats(){
 function moveCat(i,d){
  var t=i+d;if(t<0||t>=db.cats.length)return;
  var tmp=db.cats[i];db.cats[i]=db.cats[t];db.cats[t]=tmp;
- save();renderCats();renderProducts();
+ save();renderCats();renderProducts();syncPubAdminAfterMutation();
 }
 function openCategory(id){
  editCat=id||null;
@@ -8335,14 +8951,14 @@ function saveCategory(){
  var n=$("cName").value.trim();if(!n)return toast("Escribe un nombre");
  if(editCat){for(var i=0;i<db.cats.length;i++)if(db.cats[i].id===editCat){db.cats[i].name=n;db.cats[i].desc=$("cDesc").value}}
  else db.cats.push({id:uid(),name:n,desc:$("cDesc").value});
- save();closeDrawers();renderCats();renderProducts();toast("Categoría guardada");
+ save();closeDrawers();renderCats();renderProducts();syncPubAdminAfterMutation();toast("Categoría guardada");
 }
 function askDeleteCat(id){
  var cat=db.cats.filter(function(c){return c.id===id})[0];
  var count=db.products.filter(function(p){return p.cat===id}).length;
  if(!count){
   confirmAction("Eliminar categoría","¿Seguro que deseas eliminar la categoría "+(cat?'"'+cat.name+'"':"seleccionada")+"?","Eliminar",function(){
-   db.cats=db.cats.filter(function(c){return c.id!==id});save();renderCats();toast("Categoría eliminada");
+   db.cats=db.cats.filter(function(c){return c.id!==id});save();renderCats();syncPubAdminAfterMutation();toast("Categoría eliminada");
   });
   return;
  }
@@ -8358,7 +8974,7 @@ function confirmDeleteCat(){
  var target=$("reaTarget").value;
  for(var i=0;i<db.products.length;i++)if(db.products[i].cat===delCat)db.products[i].cat=target;
  db.cats=db.cats.filter(function(c){return c.id!==delCat});
- delCat=null;save();closeDrawers();renderCats();renderProducts();toast("Productos reasignados");
+ delCat=null;save();closeDrawers();renderCats();renderProducts();syncPubAdminAfterMutation();toast("Productos reasignados");
 }
 function renderRequests(){
  $("reqRows").innerHTML=db.requests.length?db.requests.map(function(r){
@@ -8376,11 +8992,11 @@ function renderRequests(){
 }
 function setReq(id,st){
  for(var i=0;i<db.requests.length;i++)if(db.requests[i].id===id)db.requests[i].status=st;
- save();renderRequests();toast("Solicitud "+st.toLowerCase());
+ save();renderRequests();syncPubAdminAfterMutation();toast("Solicitud "+st.toLowerCase());
 }
 function delReq(id){
  confirmAction("Eliminar solicitud","¿Seguro que deseas eliminar esta solicitud del historial?","Eliminar",function(){
-  db.requests=db.requests.filter(function(r){return r.id!==id});save();renderRequests();toast("Solicitud eliminada");
+  db.requests=db.requests.filter(function(r){return r.id!==id});save();renderRequests();syncPubAdminAfterMutation();toast("Solicitud eliminada");
  });
 }
 function priceInfo(){
@@ -8814,6 +9430,7 @@ function renderProfileAndRating(){
  var init=esc((db.settings.name||"N").slice(0,1).toUpperCase());
  var html=av?'<img src="'+av+'" alt="Perfil">':init;
  if($("sbAvatar"))$("sbAvatar").innerHTML=html;
+ if($("shAvatar"))$("shAvatar").innerHTML=html;
  if($("pubAvatar"))$("pubAvatar").innerHTML=html;
  if($("setAvatarPrev"))$("setAvatarPrev").innerHTML=html;
  var st=reviewStats();
@@ -8861,11 +9478,11 @@ function renderReviewsAdmin(){
 }
 function setRevStatus(id,st){
  for(var i=0;i<db.reviews.length;i++)if(db.reviews[i].id===id)db.reviews[i].status=st;
- save();renderReviewsAdmin();toast("Reseña "+st.toLowerCase());
+ save();renderReviewsAdmin();syncPubAdminAfterMutation();toast("Reseña "+st.toLowerCase());
 }
 function delReview(id){
  confirmAction("Eliminar reseña","¿Seguro que deseas eliminar esta reseña?","Eliminar",function(){
-  db.reviews=db.reviews.filter(function(r){return r.id!==id});save();renderReviewsAdmin();toast("Reseña eliminada");
+  db.reviews=db.reviews.filter(function(r){return r.id!==id});save();renderReviewsAdmin();syncPubAdminAfterMutation();toast("Reseña eliminada");
  });
 }
 function pickStar(n){
@@ -9391,7 +10008,8 @@ function renderPublicAll(){
 function scrollToCombos(){var el=$("pubCombosWrap");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function renderPublicCombos(){
  var wrap=$("pubCombosWrap"),grid=$("pubCombosGrid");if(!wrap||!grid)return;
- var list=(db.combos||[]).filter(function(cb){return cb.vis});
+ var isEd=pubAdminEditMode&&canUsePubAdmin();
+ var list=(db.combos||[]).filter(function(cb){return isEd||cb.vis});
  wrap.style.display=list.length?"block":"none";
  if(!list.length)return;
  var cur=getPubCurrency(),codeTag=cur!=="MXN"?(" "+cur):"";
@@ -9399,8 +10017,10 @@ function renderPublicCombos(){
   var reg=comboRegularPrice(cb.prodIds),saveAmt=Math.max(0,reg-(+cb.price||0)),pct=reg>0?Math.round((saveAmt/reg)*100):0;
   var prods=(cb.prodIds||[]).map(function(pid){return db.products.filter(function(x){return x.id===pid})[0]}).filter(Boolean);
   var cover=cb.img||(prods[0]&&prods[0].img)||"";
-  return '<article class="combo-card">'+
+  var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openCombo(\''+cb.id+'\')">✎ Editar</button><button type="button" onclick="event.stopPropagation();togglePubComboVis(\''+cb.id+'\')">'+(cb.vis?'Ocultar':'Mostrar')+'</button><button class="del" type="button" onclick="event.stopPropagation();delCombo(\''+cb.id+'\')">×</button></div>'):"";
+  return '<article class="combo-card'+(isEd&&!cb.vis?' adm-hidden':'')+'">'+
   '<div class="combo-im">'+(saveAmt>0?'<span class="combo-save">Ahorras '+mx(saveAmt)+(pct?' (−'+pct+'%)':'')+'</span>':'')+
+  (isEd&&!cb.vis?'<span class="pp-hid-tag">Oculto</span>':'')+
   (cover?'<img src="'+cover+'" alt="'+esc(cb.name)+'">':'<span style="font-size:32px">🎁</span>')+'</div>'+
   '<div><h3 style="margin:0 0 5px;font-size:16px">'+esc(cb.name)+'</h3>'+
   (cb.desc?'<p style="margin:0 0 10px;color:var(--m);font-size:12.5px;line-height:1.5">'+esc(cb.desc)+'</p>':'')+
@@ -9408,7 +10028,7 @@ function renderPublicCombos(){
   '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px">'+
   '<div><div class="ppr">'+(reg>+cb.price?'<span class="old-pr">'+mx(reg)+'</span>':'')+mx(cb.price)+codeTag+'</div>'+
   '<div style="color:var(--m);font-size:10.5px">Entrega '+cb.days+' días'+(db.look.dep?' · Anticipo '+mx(cb.price*cb.dep/100):'')+'</div></div>'+
-  '<div style="display:flex;gap:6px"><button class="p2 sm" type="button" onclick="addComboToCart(\''+cb.id+'\')">+ Pedido</button><button class="p1 sm" type="button" onclick="waCombo(\''+cb.id+'\')">Pedir</button></div></div></article>';
+  '<div style="display:flex;gap:6px"><button class="p2 sm" type="button" onclick="addComboToCart(\''+cb.id+'\')">+ Pedido</button><button class="p1 sm" type="button" onclick="waCombo(\''+cb.id+'\')">Pedir</button></div></div>'+admRow+'</article>';
  }).join("");
 }
 function addComboToCart(id){
@@ -9434,8 +10054,9 @@ function setPubCat(id){pubCat=id;renderPublicAll()}
 function renderPublic(){
  var q=($("pubSearch")?$("pubSearch").value:"").toLowerCase();
  var sort=$("pubSort")?$("pubSort").value:"featured";
+ var isEd=pubAdminEditMode&&canUsePubAdmin();
  var list=db.products.filter(function(p){
-  if(!p.vis)return false;
+  if(!p.vis&&!isEd)return false;
   if(pubCat==="favs"){if(pubFavs.indexOf(p.id)<0)return false}
   else if(pubCat==="promos"){var pb=productBadges(p);if(pb.indexOf("promocion")<0&&pb.indexOf("descuento")<0)return false}
   else if(pubCat!=="all"&&p.cat!==pubCat)return false;
@@ -9454,8 +10075,10 @@ function renderPublic(){
   var isFav=pubFavs.indexOf(p.id)>=0,isCmp=pubCompare.indexOf(p.id)>=0;
   var badgesHtml=renderProdBadgeTags(p,2);
   var imgCount=Array.isArray(p.imgs)?p.imgs.length:(p.img?1:0);
-  return '<article class="pp" style="animation-delay:'+(i*40)+'ms" onclick="openDetail(\''+p.id+'\')">'+
+  var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openProduct(\''+p.id+'\')">✎ Editar</button><button type="button" onclick="event.stopPropagation();togglePubProdVis(\''+p.id+'\')">'+(p.vis?'Ocultar':'Mostrar')+'</button><button class="del" type="button" onclick="event.stopPropagation();delProduct(\''+p.id+'\')">×</button></div>'):"";
+  return '<article class="pp'+(isEd&&!p.vis?' adm-hidden':'')+'" style="animation-delay:'+(i*40)+'ms" onclick="'+(isEd?'openProduct(\''+p.id+'\')':'openDetail(\''+p.id+'\')')+'">'+
   '<div class="pim">'+(badgesHtml?'<div class="fb-stack">'+badgesHtml+'</div>':'')+
+  (isEd&&!p.vis?'<span class="pp-hid-tag">Oculto</span>':'')+
   (imgCount>1?'<span class="pim-cnt">1/'+imgCount+' fotos</span>':'')+
   '<div class="pacts">'+
   '<button class="pact'+(isFav?' fav-on':'')+'" type="button" title="Guardar en favoritos" onclick="event.stopPropagation();togglePubFav(\''+p.id+'\')">'+(isFav?'♥':'♡')+'</button>'+
@@ -9465,7 +10088,7 @@ function renderPublic(){
   '<div class="pbd"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
   '<div class="pm"><div><div class="ppr">'+priceHtml(p)+'</div>'+
   '<div style="color:var(--m);font-size:10px;margin-top:3px">'+esc(catName(p.cat))+'</div></div>'+
-  '<div class="ptr">Entrega '+p.days+' días'+(db.look.dep?'<br>'+dep:'')+'</div></div></div></article>';
+  '<div class="ptr">Entrega '+p.days+' días'+(db.look.dep?'<br>'+dep:'')+'</div></div>'+admRow+'</div></article>';
  }).join(""):'<div class="emp" style="grid-column:1/-1;background:none">No encontramos productos con ese criterio.</div>';
 }
 function galStep(dir){
@@ -9676,8 +10299,9 @@ function syncSecurityUI(){
 }
 function syncPublicAdminBtn(){
  var btn=$("pubAdminBtn");if(!btn)return;
- var hide=isPublicUrlMode&&db.settings.hideAdminInPublic!==false;
+ var hide=isPublicUrlMode&&!pubAdminUnlockedSession&&db.settings.hideAdminInPublic!==false;
  btn.style.display=hide?"none":"inline-flex";
+ syncPubAdminBar();
 }
 function toggleTicketBank(){db.settings.ticketBank=!(db.settings.ticketBank!==false);save();syncSecurityUI()}
 function toggleTicketQr(){db.settings.ticketQr=!(db.settings.ticketQr!==false);save();syncSecurityUI()}
@@ -9698,7 +10322,16 @@ function tapPubAvatar(){
  pubTapCount++;
  clearTimeout(pubTapTimer);
  pubTapTimer=setTimeout(function(){pubTapCount=0},1500);
- if(pubTapCount>=3){pubTapCount=0;requestClosePublic()}
+ if(pubTapCount>=3){
+  pubTapCount=0;
+  var unlockAndEdit=function(){
+   pubAdminUnlockedSession=true;pubAdminEditMode=true;
+   syncPublicAdminBtn();syncPubAdminBar();renderPublicAll();
+   toast("Modo Admin desbloqueado en el catálogo");
+  };
+  if(isAdminUnlocked())unlockAndEdit();
+  else openPinModal(unlockAndEdit);
+ }
 }
 function requestClosePublic(){
  if(isAdminUnlocked()){closePublic();return}
@@ -9739,7 +10372,8 @@ function pinBack(){if(!pinBuffer.length)return;pinBuffer=pinBuffer.slice(0,-1);u
 function lockAdminNow(){
  if(!hasAdminPin())return toast("Primero configura un PIN de 4 dígitos");
  try{sessionStorage.removeItem("nothink_pin_ok")}catch(e){}
- openPublic();
+ pubAdminUnlockedSession=false;pubAdminEditMode=false;
+ openPublic(false);
  toast("Panel bloqueado con PIN");
 }
 function triggerPwaInstall(){
@@ -9774,6 +10408,20 @@ function boot(){
   wrap.addEventListener("mousemove",lineHover);
   wrap.addEventListener("mouseleave",lineOut);
   wrap.addEventListener("touchmove",function(e){if(e.touches[0])lineHover(e.touches[0])},{passive:true});
+  var shAcc=$("shAnalyticsAcc");
+  if(shAcc)shAcc.addEventListener("toggle",function(){
+   if(shAcc.open){requestAnimationFrame(function(){drawLine(1,dashClock);drawDonut(dashClock);animBars();animPodium()})}
+  });
+  var shCar=$("shCarousel");
+  if(shCar){
+   var sx=0;
+   shCar.addEventListener("touchstart",function(e){if(e.touches[0])sx=e.touches[0].clientX},{passive:true});
+   shCar.addEventListener("touchend",function(e){
+    if(!e.changedTouches[0])return;
+    var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>42)setShSlide(shCarIdx+(dx<0?1:-1));
+   },{passive:true});
+  }
  }
  if(isPublicUrlMode){
   openPublic();
@@ -9796,7 +10444,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closePinModal();return}
  }
  if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();requestClosePublic();return}
- if(e.key==="Escape"){closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
 </script>

@@ -415,3 +415,20 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Al dar de alta un artículo en **Inventario** y seleccionar una máquina, aparecen **únicamente los insumos configurados para esa máquina** como selector y píldoras rápidas (con detección automática de filamento 3D / vinil / piezas).
   - **Clientes con Top Clientes hasta arriba**:
     - Se colocó la tarjeta de **TOP CLIENTES** (Top 3 con medallas, monto y pedidos) hasta arriba de la pantalla de **Clientes**, seguida de los 3 KPIs en una sola fila y el directorio.
+
+## v5.2 — Diseño One UI (Estilo Samsung Health) + Catálogo Público con Modo Admin Integrado
+- **Archivo de respaldo:** `versiones/v5.2-estilo-samsung-health-catalogo-modo-admin.html`
+- **Cambios:**
+  - **Escritura normal restaurada** en toda la app (sin mayúsculas forzadas).
+  - **Nuevo Dashboard One UI (estilo Samsung Health):**
+    - Encabezado limpio con nombre, avatar interactivo y menú `⋮` con punto indicador de pendientes.
+    - Cápsula superior traslúcida con iconos directos a los 7 módulos conservados: **Inicio, Cotizar, Inventario, Gastos, Clientes, Catálogo Público y Configuración**.
+    - Tarjeta carrusel deslizable (3 vistas: *Radar del día*, *Catálogo Público* y *Meta mensual*) con indicadores de puntos.
+    - Tarjeta Hero luminosa con gradiente adaptable y auto-contraste (ventas del mes, utilidad neta, cobros pendientes y avance de meta).
+    - Rejilla **Bento 2×2** con **Pulso del negocio** (3 anillos concéntricos animados: Meta, Margen y Stock), **Cotizar** (violeta), **Gastos** (ámbar) y **Operación** (orbes gemelos para Inventario y Clientes).
+    - Acordeón desplegable One UI con las gráficas interactivas completas (6M/12M, Meta del mes, Salud operativa y Pódium).
+  - **Dock inferior móvil tipo Isla Flotante + botón circular `[+]`:**
+    - Isla flotante redondeada para `Inicio`, `Cotizar`, `Stock` y `Gastos`, acompañada del botón circular `[+]` que despliega una hoja rápida One UI con `Clientes`, `Catálogo Público`, `Editar catálogo (Modo Admin)`, `Configuración` y acciones rápidas.
+  - **Eliminación del módulo `Catálogo` separado y concentración total en `Catálogo Público` con `Modo Admin`:**
+    - Se retiró la pestaña separada `Catálogo` del menú lateral y móvil; ahora todo se gestiona directamente dentro del **Catálogo Público** activando el interruptor **Modo Admin** (invisible para clientes que entren por `?catalogo=1`, desbloqueable por el dueño desde Admin o tocando 3 veces el avatar + PIN).
+    - Edición en vivo sobre cada tarjeta de producto y combo (`✎ Editar`, `Ocultar/Mostrar`, `×`), visibilidad de ocultos y drawer integrado para administrar **Categorías**, **Solicitudes** y **Reseñas** sin salir del catálogo.
