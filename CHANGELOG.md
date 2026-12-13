@@ -629,3 +629,19 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Eliminada la barra de pestañas (`Todo`, `Grabado Láser`, etc.) para subir **Grabado Láser** y alinearlo directamente con los iconos de **Buscador y Favoritos**.
     - **Trabajos realizados** movido justo debajo de la portada y frase animada como un **carrusel continuo sin espacios** entre imágenes.
     - Renombrado *Combos y kits especiales* a **Combo especial**.
+
+
+## v5.19 — Círculos de Color en Catálogo Público + Alta Coherente (Hojas, Vinil, Filamento) + Bambu Lab Multicolor AMS por Gramos
+- **Archivo de respaldo:** `versiones/v5.19-colores-circulo-catalogo-hojas-inventario-ams-multicolor.html`
+- **Cambios:**
+  - **Catálogo Público con círculos de color en lugar de "Variante":**
+    - Al entrar a cualquier producto del catálogo ya no aparece la palabra *Variante*; en su lugar se muestran **Colores disponibles** como círculos de color clicables (`.pub-clr-dot`) conectados automáticamente con los colores que tengas con existencia en tu inventario (además de los colores extra del producto).
+    - También se actualizó el **Comparador** para mostrar mini círculos de color en lugar de texto de *Variantes*.
+  - **Alta coherente por máquina en Inventario y Productos:**
+    - Al dar de alta un artículo en **Inventario** o **Productos**, el orden claro es **1. Máquina → 2. Nombre → 3. Categoría**.
+    - **Bambu Lab (`3D`)** fija automáticamente el formato **Filamento 3D** (color + círculo, carrete 1 kg / ½ kg / ¼ kg / parcial, gramos/kg y costo por kg/carrete).
+    - **Cricut** muestra únicamente **Vinil (rollo / pliego)** (medidas, color, costo, retazos) y el nuevo formato **Hojas (paquete)** donde eliges **tamaño de hoja** (`Carta`, `A4`, `Tabloide`, `A3`, `Personalizado`), **tipo/acabado**, **color**, **precio del paquete** y **cuántas hojas trae** para calcular el costo exacto por hoja y prellenarlo automáticamente en el Cotizador EPSON.
+    - **Atomstack / Servicios** incluye selector de **color + círculo** en artículos estándar para alimentar automáticamente los círculos de color del catálogo y cotizador.
+  - **Bambu Lab Multicolor AMS por gramos exactos de cada color:**
+    - Al activar **Multicolor AMS (2–4 colores)** en el Cotizador de Bambu Lab, puedes agregar de 2 a 4 filamentos reales de tu inventario e ingresar los **gramos exactos que te marca Bambu Studio por cada color**.
+    - Calcula el costo real con el `$/kg` de cada bobina, muestra cuánto quedará en cada carrete y al **Confirmar venta** descuenta los gramos usados de **cada color** automáticamente.

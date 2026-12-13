@@ -3211,6 +3211,42 @@ body.dro .pub-adm-dock{display:none!important}
 .adm-tool-btn:hover{border-color:var(--a-btn-bd);background:rgba(var(--a-ink-rgb),.12);transform:translateY(-1px)}
 .adm-tool-btn.pri{background:var(--a-ink);color:#fff;border-color:transparent}
 
+/* =========================================================
+   v5.19 — CÍRCULOS DE COLOR EN CATÁLOGO + AMS MULTICOLOR + HOJAS EN INVENTARIO
+   ========================================================= */
+.pub-clr-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pub-clr-sel{font-size:12px;font-weight:800;color:var(--t);padding:3px 10px;border-radius:999px;background:var(--sr);border:1px solid var(--gb)}
+.pub-clr-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pub-clr-dot{
+ width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.22);
+ cursor:pointer;padding:0;position:relative;flex-shrink:0;
+ box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.18);
+ transition:transform .16s var(--e),box-shadow .18s,border-color .18s;
+}
+body[data-mode="light"] .pub-clr-dot{border-color:rgba(15,23,42,.18)}
+.pub-clr-dot:hover{transform:scale(1.1)}
+.pub-clr-dot.on{
+ transform:scale(1.12);border-color:var(--a-ink);
+ box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--a-ink),inset 0 0 0 1px rgba(0,0,0,.15);
+}
+.pub-clr-mini{
+ display:inline-block;width:14px;height:14px;border-radius:50%;
+ border:1.5px solid rgba(128,128,128,.35);vertical-align:middle;margin-right:4px;
+}
+.ams-list{display:grid;gap:9px;margin-top:6px}
+.ams-row{
+ display:grid;grid-template-columns:22px minmax(0,1fr) 86px 28px;gap:8px;align-items:center;
+ padding:9px 10px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);
+}
+.ams-dot{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(128,128,128,.35);flex-shrink:0}
+.ams-row select.fd,.ams-row input.fd{min-height:36px;padding:6px 10px;font-size:12px;border-radius:12px}
+.ams-del{
+ width:28px;height:28px;border-radius:50%;border:0;background:rgba(239,68,68,.14);
+ color:#f87171;font-size:15px;font-weight:800;cursor:pointer;display:grid;place-items:center;
+}
+.ams-meta{grid-column:2/-1;font-size:10.5px;color:var(--m);margin-top:-4px;display:flex;justify-content:space-between;gap:8px}
+.ams-meta.bad{color:#f87171;font-weight:700}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -3678,9 +3714,17 @@ body.dro .pub-adm-dock{display:none!important}
                   <button class="pill-opt sm" type="button" id="tdAmsMulti" onclick="setTdAmsMode('multi')">Multicolor AMS (2–4 colores)</button>
                 </div>
               </div>
-              <div class="fg two">
+              <div id="q3dSingleWrap" class="fg two">
                 <div><label class="lb">Filamento del modelo (g c/u)</label><input id="q3dGrams" class="fd mono" type="number" step="0.5" min="0" value="38" oninput="calc()"></div>
                 <div><label class="lb" id="q3dWasteLbl">Soportes / purga total (g)</label><input id="q3dWaste" class="fd mono" type="number" step="0.5" min="0" value="6" oninput="calc()"></div>
+              </div>
+              <div id="q3dAmsWrap" style="display:none" class="fg">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                  <label class="lb" style="margin:0">Filamentos y gramos por color (Bambu Studio)</label>
+                  <button class="alnk" type="button" id="q3dAmsAddBtn" onclick="addAmsSlot()">+ Agregar color</button>
+                </div>
+                <div class="ams-list" id="q3dAmsList"></div>
+                <div class="ss">Ingresa los gramos totales que marca Bambu Studio para cada color (incluye purga/torre). Al confirmar venta se descuenta de cada bobina.</div>
               </div>
               <div>
                 <label class="lb">Margen de riesgo / fallo de impresión</label>
@@ -4938,7 +4982,7 @@ body.dro .pub-adm-dock{display:none!important}
         <div class="step3-i">
           <div class="step3-n">01 · ELIGE Y PERSONALIZA</div>
           <h4>Selecciona tu producto ideal</h4>
-          <p>Explora variantes, compara opciones o calcula mayoreo y envíanos tu idea o nombre por WhatsApp.</p>
+          <p>Explora colores, compara opciones y envíanos tu idea o nombre por WhatsApp.</p>
         </div>
         <div class="step3-i">
           <div class="step3-n">02 · DISEÑO PREVIO</div>
@@ -5065,10 +5109,10 @@ body.dro .pub-adm-dock{display:none!important}
   <label class="up" style="min-height:92px"><span id="prodImgPrev">+ Agregar fotos (hasta 4)</span><input type="file" accept="image/*" multiple hidden onchange="uploadImg(event)"></label>
   <div class="pimg-strip" id="prodImgsStrip"></div>
   <div class="ds fg">
-    <div><label class="lb">Nombre</label><input id="pName" class="fd"></div>
+    <div><label class="lb">Máquina donde se produce</label><select id="pTech" class="fd" onchange="fillProdInvOptions()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
     <div class="fg two">
-      <div><label class="lb">Categoría</label><select id="pCat" class="fd"></select></div>
-      <div><label class="lb">Máquina correspondiente</label><select id="pTech" class="fd" onchange="fillProdInvOptions()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
+      <div><label class="lb">Nombre del producto</label><input id="pName" class="fd" placeholder="Ej. Termo 20 oz grabado"></div>
+      <div><label class="lb">Categoría del producto</label><select id="pCat" class="fd"></select></div>
     </div>
     <div><label class="lb">Insumo de inventario vinculado (opcional)</label><select id="pInv" class="fd"></select></div>
     <div><label class="lb">Descripción</label><textarea id="pDesc" class="fd"></textarea></div>
@@ -5078,7 +5122,7 @@ body.dro .pub-adm-dock{display:none!important}
       <div><label class="lb">Entrega (días)</label><input id="pDays" class="fd" type="number"></div>
       <div><label class="lb">Anticipo %</label><input id="pDep" class="fd" type="number"></div>
     </div>
-    <div><label class="lb">Variantes (coma)</label><input id="pVar" class="fd"></div>
+    <div><label class="lb">Colores disponibles (opcional, separados por coma · también toma tus colores en stock)</label><input id="pVar" class="fd" placeholder="Ej. Negro, Blanco, Rosa, Azul"></div>
     <div style="padding-top:10px;border-top:1px solid var(--l)">
       <div class="st" style="font-size:12px;margin-bottom:4px">Parámetros para el Cotizador (opcional)</div>
       <div class="ss" style="margin-bottom:10px">Se prellenan automáticamente al elegir este producto en el Cotizador.</div>
@@ -5123,31 +5167,67 @@ body.dro .pub-adm-dock{display:none!important}
   <button class="ic dcl" onclick="closeDrawers()">×</button>
   <h2 id="invTitle">Nuevo artículo</h2><p class="dd">Asigna a qué máquina pertenece para filtrarlo y calcular su costo automático en el cotizador.</p>
   <div class="ds fg">
-    <div><label class="lb">Nombre</label><input id="iName" class="fd" placeholder="Ej. PLA Negro Bambu / Vinil Dorado Mate"></div>
-    <div><label class="lb">Máquina / área correspondiente</label><select id="iTech" class="fd" onchange="onInvTechChange()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios (Espejo / DTF)</option><option value="general">General (todas)</option></select></div>
+    <div><label class="lb">Máquina donde se usa</label><select id="iTech" class="fd" onchange="onInvTechChange()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios (Espejo / DTF)</option></select></div>
+    <div><label class="lb">Nombre del insumo / producto</label><input id="iName" class="fd" placeholder="Ej. Termo 20oz Negro / PLA Rojo / Hojas Carta Brillante"></div>
     <div id="iSupplyWrap">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <label class="lb" style="margin:0">Insumo de esta máquina</label>
+        <label class="lb" style="margin:0">Categoría de insumo</label>
         <button class="alnk" type="button" onclick="closeDrawers();route('settings');setTab('workshop');if($('accWsMachines'))$('accWsMachines').open=true">Configurar insumos ⚙</button>
       </div>
       <select id="iSupplyType" class="fd" onchange="onInvSupplyTypeChange()"></select>
       <div class="sup-chips" id="iSupplyChips"></div>
     </div>
-    <div>
+    <div id="invMatPillsWrap">
       <label class="lb">Formato de medición</label>
       <div class="pill-grp" id="invMatPills">
-        <button class="pill-opt sm on" type="button" data-mt="standard" onclick="setInvMatType('standard')">Estándar / Piezas</button>
+        <button class="pill-opt sm on" type="button" data-mt="standard" onclick="setInvMatType('standard')">Piezas / Artículos</button>
         <button class="pill-opt sm" type="button" data-mt="filament" onclick="setInvMatType('filament')">Filamento 3D</button>
-        <button class="pill-opt sm" type="button" data-mt="vinyl" onclick="setInvMatType('vinyl')">Vinil / Rollo</button>
+        <button class="pill-opt sm" type="button" data-mt="vinyl" onclick="setInvMatType('vinyl')">Vinil (rollo / pliego)</button>
+        <button class="pill-opt sm" type="button" data-mt="sheets" onclick="setInvMatType('sheets')">Hojas (paquete)</button>
       </div>
     </div>
 
     <!-- ESTÁNDAR -->
     <div id="invStdBox" class="fg two">
+      <div style="grid-column:1/-1"><label class="lb">Color (se muestra como círculo en catálogo y cotizador)</label><div class="qrow"><input id="iStdColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iStdColor" class="fd" placeholder="Ej. Negro, Blanco, Rosa, Acero..."></div></div>
       <div><label class="lb">Existencia</label><input id="iStock" class="fd" type="number" step="any" min="0"></div>
-      <div><label class="lb">Mínimo</label><input id="iMin" class="fd" type="number" step="any" min="0"></div>
+      <div><label class="lb">Mínimo alerta</label><input id="iMin" class="fd" type="number" step="any" min="0"></div>
       <div><label class="lb">Unidad</label><input id="iUnit" class="fd" value="pz"></div>
       <div><label class="lb">Costo unitario ($)</label><input id="iCost" class="fd" type="number" step="0.01" min="0"></div>
+    </div>
+
+    <!-- HOJAS IMPRIMIBLES / ADHESIVAS (CRICUT / EPSON) -->
+    <div id="invSheetsBox" style="display:none" class="fg">
+      <div class="fg two">
+        <div>
+          <label class="lb">Tamaño de hoja</label>
+          <select id="iShSize" class="fd" onchange="syncInvSheetsCalc()">
+            <option>Carta (21.5 × 28 cm)</option>
+            <option>A4 (21 × 29.7 cm)</option>
+            <option>Tabloide (28 × 43 cm)</option>
+            <option>A3 (29.7 × 42 cm)</option>
+            <option>Personalizado</option>
+          </select>
+        </div>
+        <div>
+          <label class="lb">Tipo / acabado</label>
+          <select id="iShType" class="fd" onchange="syncInvSheetsCalc()">
+            <option>Vinil imprimible brillante</option>
+            <option>Vinil imprimible mate</option>
+            <option>Papel fotográfico adhesivo</option>
+            <option>Vinil transparente</option>
+            <option>Holográfico adhesivo</option>
+            <option>Kraft adhesivo</option>
+            <option>Laminado protector</option>
+          </select>
+        </div>
+        <div style="grid-column:1/-1"><label class="lb">Color / acabado</label><div class="qrow"><input id="iShColorHex" type="color" value="#f8fafc" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iShColor" class="fd" placeholder="Ej. Blanco brillante, Transparente, Holográfico..."></div></div>
+        <div><label class="lb">¿Cuánto costó el paquete? ($)</label><input id="iShPackPrice" class="fd mono" type="number" step="1" min="0" value="180" oninput="syncInvSheetsCalc()"></div>
+        <div><label class="lb">¿Cuántas hojas trae el paquete?</label><input id="iShPackQty" class="fd mono" type="number" min="1" value="20" oninput="syncInvSheetsCalc(true)"></div>
+        <div><label class="lb">Hojas disponibles ahora</label><input id="iShStock" class="fd mono" type="number" min="0" value="20" oninput="syncInvSheetsCalc()"></div>
+        <div><label class="lb">Mínimo alerta (hojas)</label><input id="iShMin" class="fd mono" type="number" min="0" value="5" oninput="syncInvSheetsCalc()"></div>
+      </div>
+      <div class="info-pill" id="iShCalcInfo">Costo por hoja: $9.00 · Paquete de 20 hojas</div>
     </div>
 
     <!-- FILAMENTO 3D -->
@@ -5695,7 +5775,7 @@ body.dro .pub-adm-dock{display:none!important}
 <div class="modal" id="cmpModal" onclick="if(event.target===this)closeCompareModal()">
   <div class="mbox" style="width:min(860px,96vw);max-height:86vh;overflow:auto">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-      <div><h3>Comparador de productos</h3><p style="margin:4px 0 0">Compara precio, entrega, variantes y técnica lado a lado.</p></div>
+      <div><h3>Comparador de productos</h3><p style="margin:4px 0 0">Compara precio, entrega y colores disponibles lado a lado.</p></div>
       <button class="ic" type="button" onclick="closeCompareModal()">×</button>
     </div>
     <div class="cmp-grid" id="cmpGrid"></div>
@@ -6196,7 +6276,7 @@ body.dro .pub-adm-dock{display:none!important}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.18";
+var KEY="nothink_ai_v4",APP_VERSION="v5.19";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -8250,13 +8330,75 @@ function setTdTimeMode(m){
  if($("tdTimePiece"))$("tdTimePiece").classList.toggle("on",tdTimeMode==="piece");
  calc();
 }
+var amsSlots=[];
+function get3dFilaments(){
+ return (db.inv||[]).filter(function(i){return (i.tech==="3d"||i.matType==="filament")});
+}
+function initAmsSlots(){
+ var fils=get3dFilaments();
+ if(amsSlots.length<2){
+  amsSlots=[
+   {invId:fils[0]?fils[0].id:"",grams:28},
+   {invId:fils[1]?fils[1].id:(fils[0]?fils[0].id:""),grams:14}
+  ];
+ }
+ renderAmsSlots();
+}
+function renderAmsSlots(){
+ var box=$("q3dAmsList");if(!box)return;
+ var fils=get3dFilaments();
+ var defKg=Math.max(0,$("q3dKgCost")?+$("q3dKgCost").value:420);
+ box.innerHTML=amsSlots.map(function(sl,idx){
+  var item=sl.invId?fils.filter(function(f){return f.id===sl.invId})[0]:null;
+  var dotCol=(item&&item.colorHex)?item.colorHex:["#18181b","#f8fafc","#ef4444","#3b82f6"][idx%4];
+  var gUsed=Math.max(0,+sl.grams||0);
+  var kgP=item?(item.pricePerKg!=null?+item.pricePerKg:Math.round((+item.cost||0)*1000)):defKg;
+  var slotCost=(gUsed/1000)*kgP;
+  var rem=item?+(item.stock-gUsed).toFixed(1):null;
+  var hNow=item?invHealthInfo(item):null;
+  var remPct=(item&&hNow)?Math.max(0,Math.min(100,Math.round((Math.max(0,rem)/hNow.cap)*100))):null;
+  var opts='<option value="">Color '+(idx+1)+' (manual · $'+defKg+'/kg)</option>'+fils.map(function(f){
+   var fh=invHealthInfo(f);
+   return '<option value="'+f.id+'"'+(sl.invId===f.id?' selected':'')+'>'+esc(f.name)+(f.color?' · '+esc(f.color):'')+' ('+f.stock+' g ['+fh.pct+'%])</option>';
+  }).join("");
+  var metaTxt=item?(rem<0?('Faltan '+Math.abs(rem)+' g en bobina'):('Quedarán '+rem+' g ('+remPct+'%)')):'Sin bobina vinculada';
+  return '<div class="ams-row">'+
+   '<span class="ams-dot" style="background:'+esc(dotCol)+'"></span>'+
+   '<select class="fd" onchange="updateAmsSlot('+idx+',\'invId\',this.value)">'+opts+'</select>'+
+   '<input class="fd mono" type="number" step="0.5" min="0" value="'+gUsed+'" placeholder="g" oninput="updateAmsSlot('+idx+',\'grams\',this.value)">'+
+   (amsSlots.length>2?'<button class="ams-del" type="button" title="Quitar color" onclick="remAmsSlot('+idx+')">×</button>':'<span style="font-size:10.5px;color:var(--m);text-align:center;font-weight:700">g</span>')+
+   '<div class="ams-meta'+(rem!==null&&rem<0?' bad':'')+'"><span>'+esc(metaTxt)+'</span><span class="mono">$'+slotCost.toFixed(2)+'</span></div>'+
+  '</div>';
+ }).join("");
+ if($("q3dAmsAddBtn"))$("q3dAmsAddBtn").style.display=amsSlots.length<4?"inline-flex":"none";
+}
+function addAmsSlot(){
+ if(amsSlots.length>=4)return toast("Máximo 4 colores en AMS Lite");
+ var fils=get3dFilaments();
+ var nextFil=fils[amsSlots.length]||fils[0]||null;
+ amsSlots.push({invId:nextFil?nextFil.id:"",grams:10});
+ renderAmsSlots();calc();
+}
+function remAmsSlot(idx){
+ if(amsSlots.length<=2)return;
+ amsSlots.splice(idx,1);
+ renderAmsSlots();calc();
+}
+function updateAmsSlot(idx,field,val){
+ if(!amsSlots[idx])return;
+ if(field==="grams")amsSlots[idx].grams=Math.max(0,+val||0);
+ else amsSlots[idx].invId=val||"";
+ renderAmsSlots();calc();
+}
 function setTdAmsMode(m){
  tdAmsMode=m==="multi"?"multi":"single";
  if($("tdAms1"))$("tdAms1").classList.toggle("on",tdAmsMode==="single");
  if($("tdAmsMulti"))$("tdAmsMulti").classList.toggle("on",tdAmsMode==="multi");
+ if($("q3dSingleWrap"))$("q3dSingleWrap").style.display=tdAmsMode==="single"?"grid":"none";
+ if($("q3dAmsWrap"))$("q3dAmsWrap").style.display=tdAmsMode==="multi"?"grid":"none";
  if($("q3dWasteLbl"))$("q3dWasteLbl").textContent=tdAmsMode==="multi"?"Torre / purga AMS total (g)":"Soportes / purga total (g)";
- if(tdAmsMode==="multi"&&$("q3dWaste")&&+$("q3dWaste").value<20)$("q3dWaste").value=35;
- calc();
+ if(tdAmsMode==="multi")initAmsSlots();
+ syncWizardUI();calc();
 }
 function setTdRisk(pct){
  tdRiskPct=Math.max(0,Math.min(50,+pct||0));
@@ -8313,7 +8455,7 @@ function syncWizardUI(){
  $("blk-3d").style.display=is3d?"grid":"none";
  $("blk-mirror").style.display=isMirror?"grid":"none";
  $("blk-dtf").style.display=isDtf?"grid":"none";
- $("qInvWrap").style.display=(isMirror||isDtf)?"none":"block";
+ $("qInvWrap").style.display=(isMirror||isDtf||(is3d&&tdAmsMode==="multi"))?"none":"block";
  $("qQtyLbl").textContent=isMirror?"Eventos / cantidad":((isEpson||(isDtf&&dtfCharge==="sticker"))?"Stickers que venderás (pzs)":"Cantidad (pzs)");
  if($("q3dTimeWrap"))$("q3dTimeWrap").style.display=is3d?"block":"none";
  $("qMinWrap").style.display=(isMirror||isDtf||is3d)?"none":"block";
@@ -8476,7 +8618,13 @@ function pickInvItem(){
   }
  }else if(ct==="vinyl"&&vinylMode==="epson"){
   $("qProd").value=item.name;
-  $("qEpPackPrice").value=Math.round((+item.cost||0)*(+$("qEpPackQty").value||20));
+  if(item.sheetSize&&$("qEpSize"))$("qEpSize").value=item.sheetSize;
+  if(item.sheetType&&$("qEpType"))$("qEpType").value=item.sheetType;
+  if(item.packQty&&$("qEpPackQty"))$("qEpPackQty").value=item.packQty;
+  if(item.packPrice!=null&&$("qEpPackPrice"))$("qEpPackPrice").value=item.packPrice;
+  else $("qEpPackPrice").value=Math.round((+item.cost||0)*(+$("qEpPackQty").value||20));
+  calcEpsonFitFromSize();
+  return;
  }else if(ct==="vinyl"&&vinylMode==="roll"){
   var isCm=(item.unit==="cm"||item.matType==="vinyl");
   var totalCm=isCm?Math.max(10,+item.stock||100):Math.max(10,(+item.stock||1)*100);
@@ -8719,17 +8867,36 @@ function calc(){
    summaryNote="Vinil de corte ("+vu+" cm"+(layers>1?" · "+layers+" capas":"")+(selInv&&selInv.color?" · "+selInv.color:"")+")";
   }
  }else if(is3d){
-  var spG=Math.max(0,+$("q3dSpoolG").value||0),kgC=Math.max(0,+$("q3dKgCost").value||0);
-  var gPc=Math.max(0,+$("q3dGrams").value||0),wst=Math.max(0,+$("q3dWaste").value||0);
   var ex3d=Math.max(0,+$("q3dExtra").value||0);
-  gramsUsed=+((gPc*qty)+wst).toFixed(1);
-  remainingG=+(spG-gramsUsed).toFixed(1);
-  var filCost=(gramsUsed/1000)*kgC;
-  materials=filCost+(ex3d*qty);
+  var kgC=Math.max(0,+$("q3dKgCost").value||0);
   var box3d=$("q3dInfo");
-  box3d.classList.toggle("bad",remainingG<0);
-  box3d.innerHTML='<span>Usarás <b>'+gramsUsed+' g</b> ($'+filCost.toFixed(2)+')'+(tdAmsMode==="multi"?' · AMS multicolor':'')+(tdRiskPct>0?' · +'+tdRiskPct+'% riesgo':'')+'</span><span>'+(remainingG<0?'<b>Faltan '+Math.abs(remainingG)+' g en bobina</b>':'Quedarán <b>'+remainingG+' g</b> en bobina')+'</span>';
-  summaryNote="Impresión 3D"+(tdAmsMode==="multi"?" multicolor":"")+" · "+gramsUsed+" g";
+  if(tdAmsMode==="multi"){
+   var fils=get3dFilaments(),totG=0,filCostM=0,shortNames=[];
+   amsSlots.forEach(function(sl){
+    var g=Math.max(0,+sl.grams||0);
+    var it=sl.invId?fils.filter(function(f){return f.id===sl.invId})[0]:null;
+    var kp=it?(it.pricePerKg!=null?+it.pricePerKg:Math.round((+it.cost||0)*1000)):kgC;
+    totG+=g;
+    filCostM+=(g/1000)*kp;
+    if(it&&it.stock<g)shortNames.push(it.color||it.name);
+   });
+   gramsUsed=+totG.toFixed(1);
+   remainingG=shortNames.length?-1:1;
+   materials=filCostM+(ex3d*qty);
+   box3d.classList.toggle("bad",shortNames.length>0);
+   box3d.innerHTML='<span>AMS ('+amsSlots.length+' colores): <b>'+gramsUsed+' g totales</b> ($'+filCostM.toFixed(2)+')'+(tdRiskPct>0?' · +'+tdRiskPct+'% riesgo':'')+'</span><span>'+(shortNames.length?'<b>Falta stock en: '+esc(shortNames.join(", "))+'</b>':'Todas las bobinas con stock ✓')+'</span>';
+   summaryNote="Impresión 3D multicolor ("+amsSlots.length+" colores · "+gramsUsed+" g)";
+  }else{
+   var spG=Math.max(0,+$("q3dSpoolG").value||0);
+   var gPc=Math.max(0,+$("q3dGrams").value||0),wst=Math.max(0,+$("q3dWaste").value||0);
+   gramsUsed=+((gPc*qty)+wst).toFixed(1);
+   remainingG=+(spG-gramsUsed).toFixed(1);
+   var filCost=(gramsUsed/1000)*kgC;
+   materials=filCost+(ex3d*qty);
+   box3d.classList.toggle("bad",remainingG<0);
+   box3d.innerHTML='<span>Usarás <b>'+gramsUsed+' g</b> ($'+filCost.toFixed(2)+')'+(tdRiskPct>0?' · +'+tdRiskPct+'% riesgo':'')+'</span><span>'+(remainingG<0?'<b>Faltan '+Math.abs(remainingG)+' g en bobina</b>':'Quedarán <b>'+remainingG+' g</b> en bobina')+'</span>';
+   summaryNote="Impresión 3D · "+gramsUsed+" g";
+  }
  }else if(isMirror){
   var mDays=Math.max(1,+$("qMirDays").value||1),mBase=Math.max(0,+$("qMirBase").value||0);
   var useV=$("qMirVinyl").checked,vCost=useV?Math.max(0,+$("qMirVinylCost").value||0):0;
@@ -8897,7 +9064,7 @@ function currentQuoteSnapshot(){
   qty:lastCalc.qty,mat:+$("qMat").value||0,con:+$("qCon").value||0,
   min:+$("qMin").value||0,lab:+$("qLab").value||0,wearHr:lastCalc.wearHr,kwhPrice:lastCalc.kwhPrice,
   supply:supplyMode,tripMin:lastCalc.tripMin,distKm:lastCalc.distKm,gas:lastCalc.gas,
-  gramsUsed:lastCalc.gramsUsed,sheetsPrinted:lastCalc.sheetsPrinted,vinylUsedCm:lastCalc.vinylUsedCm||0,usedScrapId:lastCalc.usedScrapId||"",summaryNote:lastCalc.summaryNote,
+  gramsUsed:lastCalc.gramsUsed,sheetsPrinted:lastCalc.sheetsPrinted,vinylUsedCm:lastCalc.vinylUsedCm||0,usedScrapId:lastCalc.usedScrapId||"",amsMode:tdAmsMode,amsSlots:(machineCalcType(tech)==="3d"&&tdAmsMode==="multi")?amsSlots.map(function(s){return {invId:s.invId,grams:+s.grams||0}}):[],summaryNote:lastCalc.summaryNote,
   mar:+$("qMar").value||42,depPct:lastCalc.depPct,due:$("qDue").value||"",
   cost:Math.round(lastCalc.cost),total:Math.round(lastCalc.total),profit:Math.round(lastCalc.profit),
   hours:+Math.max(.1,lastCalc.hours).toFixed(1),invId:$("qInv").value||"",
@@ -8908,7 +9075,7 @@ function currentQuoteSnapshot(){
 function saveQuote(confirmSale){
  var qObj=currentQuoteSnapshot();
  qObj.id=uid();qObj.status=confirmSale?"Confirmada":"Cotizada";
- var deduct=!!(qObj.invId&&$("qDeduct").checked);
+ var deduct=!!((qObj.invId&&$("qDeduct").checked)||(machineCalcType(qObj.tech)==="3d"&&qObj.amsMode==="multi"&&Array.isArray(qObj.amsSlots)&&qObj.amsSlots.some(function(s){return s.invId&&s.grams>0})));
  db.quotes.unshift(qObj);
  if(confirmSale)applyConfirmedQuote(qObj,deduct);
  save();refreshCounts();renderQuotes();renderProdCobros();renderInv();
@@ -8922,7 +9089,17 @@ function applyConfirmedQuote(qObj,deduct){
   c.spent+=qObj.total;
   if(qObj.total>=minPod)c.orders++;
  }
- if(deduct&&qObj.invId){
+ if(deduct&&machineCalcType(qObj.tech)==="3d"&&qObj.amsMode==="multi"&&Array.isArray(qObj.amsSlots)&&qObj.amsSlots.length){
+  var deductedN=0;
+  qObj.amsSlots.forEach(function(sl){
+   if(!sl.invId||!(+sl.grams>0))return;
+   var it=db.inv.filter(function(i){return i.id===sl.invId})[0];
+   if(!it)return;
+   it.stock=Math.max(0,+(it.stock-(+sl.grams)).toFixed(2));
+   deductedN++;
+  });
+  if(deductedN>0)setTimeout(function(){toast("AMS: "+deductedN+" filamento"+(deductedN>1?"s":"")+" descontado"+(deductedN>1?"s":"")+" de tu stock")},1400);
+ }else if(deduct&&qObj.invId){
   var item=db.inv.filter(function(i){return i.id===qObj.invId})[0];
   if(item){
    var qct=machineCalcType(qObj.tech);
@@ -10868,6 +11045,9 @@ function invCapacity(i){
  if(i.matType==="vinyl"){
   return Math.max(300,+i.stock||0,(+i.min||100)*3);
  }
+ if(i.matType==="sheets"){
+  return Math.max(+i.packQty||20,+i.stock||0,(+i.min||5)*3);
+ }
  return Math.max((+i.min||5)*3,+i.stock||0,10);
 }
 function invHealthInfo(i){
@@ -10910,26 +11090,52 @@ function onInvSupplyTypeChange(){
  var low=val.toLowerCase();
  if(/filamento|pla|petg|tpu|abs/.test(low))setInvMatType("filament");
  else if(/rollo|vinil de corte|vinil textil/.test(low))setInvMatType("vinyl");
- else if(/hoja|termo|tabla|llavero|vaso|taza|acrílico|acrilico|boquilla|pila|led|empaque|caja/.test(low))setInvMatType("standard");
+ else if(/hoja|laminado|papel/.test(low)&&machineCalcType($("iTech").value)==="vinyl")setInvMatType("sheets");
+ else if(/termo|tabla|llavero|vaso|taza|acrílico|acrilico|boquilla|pila|led|empaque|caja/.test(low))setInvMatType("standard");
  if($("iName")&&!$("iName").value.trim())$("iName").value=val+" ";
+}
+function syncInvMatPillsForTech(){
+ var tk=$("iTech")?$("iTech").value:"laser";
+ var ct=machineCalcType(tk);
+ var allowed=ct==="3d"?["filament"]:(ct==="vinyl"?["vinyl","sheets"]:["standard"]);
+ var wrap=$("invMatPillsWrap");
+ if(wrap)wrap.style.display=allowed.length>1?"block":"none";
+ var bs=document.querySelectorAll("#invMatPills [data-mt]");
+ for(var i=0;i<bs.length;i++){
+  var mt=bs[i].getAttribute("data-mt");
+  bs[i].style.display=allowed.indexOf(mt)>=0?"inline-flex":"none";
+ }
+ if(allowed.indexOf(invMatType)<0)setInvMatType(allowed[0]);
 }
 function onInvTechChange(){
  renderInvSupplyOptions("");
+ syncInvMatPillsForTech();
  if(editInv)return;
- var ct=machineCalcType($("iTech").value||"general");
+ var ct=machineCalcType($("iTech").value||"laser");
  if(ct==="3d")setInvMatType("filament");
  else if(ct==="vinyl")setInvMatType("vinyl");
  else setInvMatType("standard");
 }
 function setInvMatType(t){
- invMatType=(t==="filament"||t==="vinyl")?t:"standard";
+ invMatType=(t==="filament"||t==="vinyl"||t==="sheets")?t:"standard";
  var bs=document.querySelectorAll("#invMatPills [data-mt]");
  for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-mt")===invMatType);
  if($("invStdBox"))$("invStdBox").style.display=invMatType==="standard"?"grid":"none";
  if($("invFilBox"))$("invFilBox").style.display=invMatType==="filament"?"grid":"none";
  if($("invVinBox"))$("invVinBox").style.display=invMatType==="vinyl"?"grid":"none";
+ if($("invSheetsBox"))$("invSheetsBox").style.display=invMatType==="sheets"?"grid":"none";
  if(invMatType==="filament")syncInvFilCalc();
  if(invMatType==="vinyl"){syncInvVinCalc();renderInvScrapList()}
+ if(invMatType==="sheets")syncInvSheetsCalc();
+}
+function syncInvSheetsCalc(syncStock){
+ var pp=Math.max(0,$("iShPackPrice")?+$("iShPackPrice").value:0);
+ var pq=Math.max(1,$("iShPackQty")?+$("iShPackQty").value:1);
+ if(syncStock&&!editInv&&$("iShStock"))$("iShStock").value=pq;
+ var st=Math.max(0,$("iShStock")?+$("iShStock").value:0);
+ var sz=$("iShSize")?$("iShSize").value:"Carta";
+ var perSh=pp/pq;
+ if($("iShCalcInfo"))$("iShCalcInfo").innerHTML='<span>Costo por hoja: <b>$'+perSh.toFixed(2)+'</b> · Paquete de '+pq+' hojas</span><span>'+esc(sz.split(" ")[0])+' · <b>'+st+' disponibles</b></span>';
 }
 function setInvFilUnit(u){
  var next=u==="kg"?"kg":"g";
@@ -11071,11 +11277,13 @@ function syncInvToolIcons(){
 function renderInvRowHtml(i){
  var s=invState(i);
  var step=i.matType==="filament"?50:(i.matType==="vinyl"?10:1);
- var costStr=i.matType==="filament"?("$"+Number(i.cost).toFixed(3)+"/g · "+mx(i.pricePerKg||Math.round(i.cost*1000))+"/kg"):(i.matType==="vinyl"?("$"+Number(i.cost).toFixed(2)+"/cm · "+mx(i.pricePerM||Math.round(i.cost*100))+"/m"):(i.cost<10?"$"+Number(i.cost).toFixed(2):mx(i.cost))+"/"+i.unit);
- var stockDisp=i.matType==="filament"?(i.stock+' g'):(i.matType==="vinyl"?(i.stock+' cm'):(i.stock+' '+esc(i.unit)));
+ var costStr=i.matType==="filament"?("$"+Number(i.cost).toFixed(3)+"/g · "+mx(i.pricePerKg||Math.round(i.cost*1000))+"/kg"):(i.matType==="vinyl"?("$"+Number(i.cost).toFixed(2)+"/cm · "+mx(i.pricePerM||Math.round(i.cost*100))+"/m"):(i.matType==="sheets"?("$"+Number(i.cost).toFixed(2)+"/hoja · "+(i.sheetSize?esc(i.sheetSize.split(" ")[0]):"Hoja")):(i.cost<10?"$"+Number(i.cost).toFixed(2):mx(i.cost))+"/"+i.unit));
+ var stockDisp=i.matType==="filament"?(i.stock+' g'):(i.matType==="vinyl"?(i.stock+' cm'):(i.matType==="sheets"?(i.stock+' hojas'):(i.stock+' '+esc(i.unit))));
  var subParts=[costStr];
  if(i.supplyType)subParts.unshift(esc(i.supplyType));
  if(i.matType==="filament"&&i.filMat)subParts.unshift(esc(i.filMat)+(i.color?" "+esc(i.color):""));
+ if(i.matType==="sheets"&&i.sheetType)subParts.unshift(esc(i.sheetType));
+ if(i.matType==="standard"&&i.color)subParts.unshift(esc(i.color));
  if(i.matType==="vinyl"&&Array.isArray(i.scraps)&&i.scraps.length)subParts.push('<span style="color:var(--a-ink);font-weight:700">♻️ '+i.scraps.length+'</span>');
  var h=invHealthInfo(i);
  var uShort=i.matType==="filament"?"g":(i.matType==="vinyl"?"cm":esc(i.unit));
@@ -11139,13 +11347,27 @@ function openInv(id,preTech){
  var curFilterTech=$("invTechFilter")&&$("invTechFilter").value!=="all"?$("invTechFilter").value:"laser";
  $("invTitle").textContent=item?"Editar artículo":"Nuevo artículo";
  $("iName").value=item?item.name:"";
- $("iTech").value=item?(item.tech||"general"):(preTech||curFilterTech);
+ $("iTech").value=item?((item.tech&&item.tech!=="general")?item.tech:"laser"):(preTech&&preTech!=="general"?preTech:curFilterTech);
  renderInvSupplyOptions(item?(item.supplyType||""):"");
  $("iStock").value=item?item.stock:"";
  $("iMin").value=item?item.min:"";
  $("iUnit").value=item?item.unit:"pz";
  $("iCost").value=item?item.cost:"";
- var detectedMt=item?(item.matType||((item.tech==="3d"&&item.unit==="g")?"filament":((item.tech==="vinyl"&&(item.unit==="m"||item.unit==="cm"))?"vinyl":"standard"))):(machineCalcType($("iTech").value)==="3d"?"filament":(machineCalcType($("iTech").value)==="vinyl"?"vinyl":"standard"));
+ if($("iStdColor"))$("iStdColor").value=(item&&item.color)||"";
+ if($("iStdColorHex"))$("iStdColorHex").value=(item&&item.colorHex)||"#18181b";
+ // Sheets defaults
+ if($("iShSize"))$("iShSize").value=(item&&item.sheetSize)||"Carta (21.5 × 28 cm)";
+ if($("iShType"))$("iShType").value=(item&&item.sheetType)||"Vinil imprimible brillante";
+ if($("iShColor"))$("iShColor").value=(item&&item.color)||"";
+ if($("iShColorHex"))$("iShColorHex").value=(item&&item.colorHex)||"#f8fafc";
+ var shPackQ=(item&&item.packQty)?+item.packQty:(item?Math.max(1,+item.stock||20):20);
+ var shPackP=(item&&item.packPrice!=null)?+item.packPrice:(item?Math.round((+item.cost||9)*shPackQ):180);
+ if($("iShPackQty"))$("iShPackQty").value=shPackQ;
+ if($("iShPackPrice"))$("iShPackPrice").value=shPackP;
+ if($("iShStock"))$("iShStock").value=item?+item.stock||0:20;
+ if($("iShMin"))$("iShMin").value=item?+item.min||0:5;
+ var isSheetItem=item&&(item.matType==="sheets"||(item.tech==="vinyl"&&(item.unit==="hojas"||/hoja|papel/i.test(item.name||""))));
+ var detectedMt=item?(isSheetItem?"sheets":(item.matType||((item.tech==="3d"&&item.unit==="g")?"filament":((item.tech==="vinyl"&&(item.unit==="m"||item.unit==="cm"))?"vinyl":"standard")))):(machineCalcType($("iTech").value)==="3d"?"filament":(machineCalcType($("iTech").value)==="vinyl"?"vinyl":"standard"));
  // Filament defaults
  invFilUnit=(item&&item.filUnit==="kg")?"kg":"g";
  invSpoolType=(item&&item.spoolType)?item.spoolType:"1000";
@@ -11182,6 +11404,7 @@ function openInv(id,preTech){
  $("iVinStockLbl").textContent=invVinUnit==="m"?"Largo disponible (m)":"Largo disponible (cm)";
  $("iVinMinLbl").textContent=invVinUnit==="m"?"Mínimo alerta (m)":"Mínimo alerta (cm)";
  setInvMatType(detectedMt);
+ syncInvMatPillsForTech();
  openDrawer("invDrawer");
 }
 function adj(id,d){
@@ -11226,11 +11449,26 @@ function saveInv(){
   obj.color=$("iVinColor").value.trim();
   obj.colorHex=$("iVinColorHex").value||"#18181b";
   obj.scraps=invDraftScraps.slice();
+ }else if(invMatType==="sheets"){
+  var shPq=Math.max(1,+$("iShPackQty").value||1);
+  var shPp=Math.max(0,+$("iShPackPrice").value||0);
+  obj.stock=Math.max(0,+$("iShStock").value||0);
+  obj.min=Math.max(0,+$("iShMin").value||0);
+  obj.unit="hojas";
+  obj.packQty=shPq;
+  obj.packPrice=shPp;
+  obj.cost=+(shPp/shPq).toFixed(4);
+  obj.sheetSize=$("iShSize").value||"Carta (21.5 × 28 cm)";
+  obj.sheetType=$("iShType").value||"Vinil imprimible brillante";
+  obj.color=$("iShColor").value.trim();
+  obj.colorHex=$("iShColorHex").value||"#f8fafc";
  }else{
   obj.stock=Math.max(0,+$("iStock").value||0);
   obj.min=Math.max(0,+$("iMin").value||0);
   obj.unit=$("iUnit").value.trim()||"pz";
   obj.cost=Math.max(0,+$("iCost").value||0);
+  obj.color=$("iStdColor")?$("iStdColor").value.trim():"";
+  obj.colorHex=$("iStdColorHex")?$("iStdColorHex").value:"#18181b";
  }
  if(editInv){
   for(var i=0;i<db.inv.length;i++)if(db.inv[i].id===editInv){
@@ -12794,7 +13032,7 @@ function openCompareModal(){
    '<div class="drw"><span>Entrega</span><b>'+p.days+' días hábiles</b></div>'+
    (db.look.dep?'<div class="drw"><span>Anticipo</span><b>'+dep+'</b></div>':'')+
    '<div class="drw"><span>Categoría</span><b>'+esc(pubSectionNameFor(p))+'</b></div>'+
-   '<div class="drw" style="border:0"><span>Variantes</span><b>'+esc(p.var||"Estándar")+'</b></div>'+
+   '<div class="drw" style="border:0"><span>Colores</span><b>'+(function(){var cs=productColorOptions(p);return cs.length?cs.slice(0,6).map(function(c){return '<span class="pub-clr-mini" title="'+esc(c.name)+'" style="background:'+esc(c.hex)+'"></span>'}).join(""):"Personalizable"})()+'</b></div>'+
    '<button class="p1 sm" style="width:100%;margin-top:12px" onclick="closeCompareModal();openDetail(\''+p.id+'\')">Elegir este →</button></div>';
  }).join("");
  $("cmpModal").classList.add("on");
@@ -13347,11 +13585,77 @@ function onGalScroll(){
  var ds=document.querySelectorAll("#detGalDots .gal-dot");
  for(var i=0;i<ds.length;i++)ds[i].classList.toggle("on",i===idx);
 }
+function colorNameToHex(name){
+ var s=String(name||"").toLowerCase().trim();
+ if(/hologr|iridis|arco/.test(s))return "linear-gradient(135deg,#f472b6,#60a5fa,#34d399,#facc15)";
+ if(/transp|cristal|clear/.test(s))return "repeating-conic-gradient(#cbd5e1 0% 25%,#f8fafc 0% 50%) 50%/10px 10px";
+ if(/negro|black|mate/.test(s)&&!/blanco|azul|rojo|verde|rosa|dorado|plata/.test(s))return "#18181b";
+ if(/blanco|white|hueso|marfil|perla/.test(s))return "#f8fafc";
+ if(/acero|plata|silver|inox|gris|cromo/.test(s))return "linear-gradient(135deg,#e2e8f0,#94a3b8)";
+ if(/oro|dorado|gold/.test(s))return "linear-gradient(135deg,#fde047,#ca8a04)";
+ if(/cobre|bronce|rose\s*gold/.test(s))return "linear-gradient(135deg,#f9a8d4,#d97706)";
+ if(/vino|guinda|borgo|tinto/.test(s))return "#7f1d1d";
+ if(/rojo|red|carm/.test(s))return "#dc2626";
+ if(/coral|salm/.test(s))return "#fb7185";
+ if(/rosa|pink|fucsia|magenta/.test(s))return "#ec4899";
+ if(/marino|navy/.test(s))return "#1e3a8a";
+ if(/celeste|cielo|sky/.test(s))return "#38bdf8";
+ if(/turquesa|aqua|cian|teal/.test(s))return "#14b8a6";
+ if(/azul|blue/.test(s))return "#2563eb";
+ if(/menta|mint/.test(s))return "#6ee7b7";
+ if(/verde|green|oliva|esmeralda/.test(s))return "#16a34a";
+ if(/amarillo|yellow|lim/.test(s))return "#eab308";
+ if(/naranja|orange/.test(s))return "#f97316";
+ if(/lila|lavanda/.test(s))return "#c084fc";
+ if(/morado|violeta|p[uú]rpura|purple/.test(s))return "#7c3aed";
+ if(/caf[eé]|marr[oó]n|madera|parota|chocolate/.test(s))return "#78350f";
+ if(/beige|arena|kraft|crema/.test(s))return "#d6b892";
+ return "#64748b";
+}
+function productColorOptions(p){
+ var out=[],seen={};
+ var add=function(name,hex){
+  var nm=String(name||"").trim();if(!nm)return;
+  var k=nm.toLowerCase();if(seen[k])return;
+  seen[k]=true;
+  out.push({name:nm,hex:hex||colorNameToHex(nm)});
+ };
+ var pSec=pubSectionKeyFor(p);
+ // 1) Colores reales disponibles en tu stock (con existencia > 0)
+ var invList=(db.inv||[]).filter(function(i){return (+i.stock||0)>0&&(i.color||i.colorHex)});
+ if(p.invId){
+  var linked=invList.filter(function(i){return i.id===p.invId})[0];
+  if(linked&&(linked.color||linked.name))add(linked.color||linked.name,linked.colorHex||colorNameToHex(linked.color||linked.name));
+ }
+ var matchedInv=invList.filter(function(i){
+  var iSec=pubSectionKeyFor({tech:i.tech});
+  if(iSec!==pSec)return false;
+  if(pSec==="3d"||pSec==="vinyl")return true;
+  var kw=String(p.name||"").toLowerCase().split(/\s+/)[0]||"";
+  return kw.length>=3&&String(i.name||"").toLowerCase().indexOf(kw)>=0;
+ });
+ matchedInv.forEach(function(i){
+  if(i.color)add(i.color,i.colorHex||colorNameToHex(i.color));
+ });
+ // 2) Colores adicionales escritos en el producto (sin mostrar medidas/materiales genéricos si ya hay colores en stock)
+ var vars=(p.var||"").split(",").map(function(v){return v.trim()}).filter(Boolean);
+ vars.forEach(function(v){
+  if(/^(chica|mediana|grande|pla|petg|tpu|abs|est[aá]ndar|brillante|mate)$/i.test(v)&&out.length>0)return;
+  add(v,colorNameToHex(v));
+ });
+ return out;
+}
+function pickDetailColor(idx,name){
+ var dots=document.querySelectorAll("#dColorDots .pub-clr-dot");
+ for(var i=0;i<dots.length;i++)dots[i].classList.toggle("on",i===idx);
+ if($("dVar"))$("dVar").value=name||"";
+ if($("dColorLbl"))$("dColorLbl").textContent=name||"";
+}
 function openDetail(id){
  var p=null;for(var i=0;i<db.products.length;i++)if(db.products[i].id===id)p=db.products[i];
  if(!p)return;
  var dep=p.mode==="quote"?p.dep+"% del total":mx(p.price*p.dep/100);
- var vars=(p.var||"").split(",").filter(function(v){return v.trim()});
+ var colors=productColorOptions(p);
  var detBdgs=renderProdBadgeTags(p);
  var imgs=Array.isArray(p.imgs)&&p.imgs.length?p.imgs:(p.img?[p.img]:[]);
  var mediaHtml=imgs.length>1?('<div class="gal-wrap"><div class="gal-track" id="detGalTrack" onscroll="onGalScroll()">'+
@@ -13359,17 +13663,21 @@ function openDetail(id){
   '</div><button class="gal-nav prev" type="button" onclick="galStep(-1)">‹</button><button class="gal-nav next" type="button" onclick="galStep(1)">›</button>'+
   '<div class="gal-dots" id="detGalDots">'+imgs.map(function(_,ix){return '<button class="gal-dot'+(ix===0?' on':'')+'" type="button" onclick="galGo('+ix+')"></button>'}).join("")+'</div></div>'):
   ('<div class="dim">'+(imgs[0]?'<img src="'+imgs[0]+'" alt="'+esc(p.name)+'">':'<span style="font-size:40px;font-weight:800">'+esc(p.name.slice(0,1))+'</span>')+'</div>');
+ var colorPickerHtml=colors.length?(
+  '<div class="ds"><div class="pub-clr-hd"><label class="lb" style="margin:0">Colores disponibles</label><span class="pub-clr-sel" id="dColorLbl">'+esc(colors[0].name)+'</span></div>'+
+  '<div class="pub-clr-row" id="dColorDots">'+colors.map(function(c,ix){
+   return '<button type="button" class="pub-clr-dot'+(ix===0?' on':'')+'" title="'+esc(c.name)+'" aria-label="'+esc(c.name)+'" style="background:'+esc(c.hex)+'" onclick="pickDetailColor('+ix+',\''+esc(c.name).replace(/'/g,"\\'")+'\')"></button>';
+  }).join("")+'</div><input type="hidden" id="dVar" value="'+esc(colors[0].name)+'"></div>'
+ ):'';
  $("detBody").innerHTML='<h2>'+esc(p.name)+'</h2><p class="dd">'+esc(pubSectionNameFor(p))+'</p>'+
  (detBdgs?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px">'+detBdgs+'</div>':'')+
  mediaHtml+
  '<div class="ds"><p style="margin:0 0 14px;color:var(--m);line-height:1.6">'+esc(p.desc)+'</p>'+
  '<div class="drw"><span>Precio</span><b>'+priceHtml(p)+'</b></div>'+
  '<div class="drw"><span>Tiempo de entrega</span><b>'+p.days+' días hábiles</b></div>'+
- (db.look.dep?'<div class="drw"><span>Anticipo obligatorio</span><b>'+dep+'</b></div>':'')+
- (vars.length?'<div class="drw"><span>Variantes</span><b>'+esc(vars.join(", "))+'</b></div>':'')+
+ (db.look.dep?'<div class="drw" style="border:0"><span>Anticipo obligatorio</span><b>'+dep+'</b></div>':'')+
  '</div>'+
- (vars.length?'<div class="ds"><label class="lb">Variante</label><select id="dVar" class="fd">'+
-  vars.map(function(v){return '<option>'+esc(v.trim())+'</option>'}).join("")+'</select></div>':'')+
+ colorPickerHtml+
  '<div class="ds fg"><div class="fg two"><div><label class="lb">Cantidad'+((db.look.saleMode==="wholesale")?' (mín. '+(db.look.whMinQty||6)+')':'')+'</label>'+
  '<input id="dQty" class="fd" type="number" min="'+((db.look.saleMode==="wholesale")?(db.look.whMinQty||6):1)+'" value="'+((db.look.saleMode==="wholesale")?(db.look.whMinQty||6):1)+'" oninput="updateDetailBulk(\''+p.id+'\')"></div>'+
  '<div><label class="lb">Tu nombre</label><input id="dName" class="fd" placeholder="Nombre"></div></div>'+
