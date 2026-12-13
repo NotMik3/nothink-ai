@@ -15,9 +15,20 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <title>Nothink AI</title>
-<meta property="og:title" content="Nothink AI · Catálogo Personalizado">
-<meta property="og:description" content="Piezas hechas a tu medida: grabado láser, impresión 3D, stickers y servicios personalizados. Cotiza fácil por WhatsApp.">
+<meta name="description" content="Catálogo personalizado: grabado láser, impresión 3D, stickers y servicios para eventos. Cotiza al instante por WhatsApp.">
+<meta property="og:site_name" content="Nothink AI">
+<meta property="og:locale" content="es_MX">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://notmik3.github.io/nothink-ai/?catalogo=1">
+<meta property="og:title" content="Nothink AI · Catálogo Personalizado">
+<meta property="og:description" content="Piezas hechas a tu medida: grabado láser, impresión 3D, stickers y servicios para eventos. Explora colores disponibles y cotiza por WhatsApp.">
+<meta property="og:image" content="https://notmik3.github.io/nothink-ai/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nothink AI · Catálogo Personalizado">
+<meta name="twitter:description" content="Piezas hechas a tu medida: grabado láser, impresión 3D, stickers y servicios para eventos.">
+<meta name="twitter:image" content="https://notmik3.github.io/nothink-ai/og-preview.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--a:#0f6f66;--ar:15,111,102;--a2:#77c8ba;--bg:#f6f6f4;--s:#fff;--soft:#ecece8;--sr:rgba(24,25,29,.055);--as:rgba(var(--ar),.11);--t:#18191d;--i:#18191d;--m:#70737b;--f:#a2a5ad;--l:rgba(24,25,29,.07);--g:#14805b;--w:#a96310;--b:#bd3e4d;--e:cubic-bezier(.16,1,.3,1);--sh:0 8px 28px rgba(18,20,28,.045)}
@@ -3615,6 +3626,50 @@ body[data-bg="horizon"] #bgFx::before{
   backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
  }
 }
+/* v5.34 Encuadre interactivo de fotos (1:1, 4:5, 16:9) + Control ligero de pedidos en Cotizador */
+#imgCropModal{z-index:98}
+.crop-stage-wrap{
+ position:relative;margin:0 auto 14px;border-radius:22px;overflow:hidden;
+ background:#090b10;border:1.5px solid var(--gb);
+ display:grid;place-items:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+ max-width:340px;width:100%;
+}
+.crop-stage-wrap:active{cursor:grabbing}
+.crop-stage-wrap canvas{display:block;width:100%;height:auto;pointer-events:none}
+.crop-grid{
+ position:absolute;inset:0;pointer-events:none;
+ background-image:
+  linear-gradient(to right,rgba(255,255,255,.16) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(255,255,255,.16) 1px,transparent 1px);
+ background-size:33.333% 33.333%;
+ border-radius:22px;
+}
+.crop-aspect-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.crop-aspect-row .pill-opt{justify-content:center;padding:8px 6px;font-size:11.5px;margin:0}
+.crop-tools-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.crop-tools-row input[type=range]{flex:1}
+
+.q-orders-dock{margin-top:26px}
+.q-orders-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding:0 2px}
+.q-orders-hd h3{margin:0;font-size:15px;font-weight:800;color:var(--t)}
+.q-orders-list{display:grid;gap:9px}
+.q-ord-card{
+ padding:13px 14px;border-radius:20px;border:1px solid var(--gb);background:var(--gbg);
+ display:flex;flex-direction:column;gap:9px;
+}
+[data-surface="solid"] .q-ord-card{background:var(--s)}
+.q-ord-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.q-ord-nm{font-size:13.5px;font-weight:800;color:var(--t);line-height:1.25}
+.q-ord-sub{font-size:11.5px;color:var(--m);margin-top:2px}
+.q-ord-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--l)}
+.q-ord-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.q-ord-step{
+ display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+ font-size:11px;font-weight:800;white-space:nowrap;
+}
+.q-ord-step.st-pending{background:rgba(245,158,11,.16);color:#f59e0b}
+.q-ord-step.st-deposit{background:rgba(59,130,246,.16);color:var(--a-ink)}
+.q-ord-step.st-delivered{background:rgba(16,185,129,.16);color:var(--g)}
 .pub-vis-tabs button{
  padding:9px 8px;border-radius:999px;border:1px solid var(--gb);background:var(--sr);
  color:var(--m);font-size:12px;font-weight:800;cursor:pointer;transition:background .15s,color .15s;
@@ -3841,6 +3896,22 @@ body[data-bg="horizon"] #bgFx::before{
         </div>
 
         <div class="st-grid" id="macStrip"></div>
+
+        <!-- CONTROL LIGERO DE PEDIDOS (1 TOQUE: ANTICIPO PAGADO -> ENTREGADO / LIQUIDADO) -->
+        <div class="q-orders-dock" id="qOrdersDock" style="display:none">
+          <div class="q-orders-hd">
+            <div>
+              <h3>Seguimiento de pedidos</h3>
+              <div class="ss" id="qOrdersSub">Marca en 1 toque el avance de cobro y entrega</div>
+            </div>
+            <div class="pill-grp" id="qOrdFilterPills" style="margin:0">
+              <button class="pill-opt sm on" type="button" data-qof="active" onclick="setQOrderFilter('active')">Activos</button>
+              <button class="pill-opt sm" type="button" data-qof="delivered" onclick="setQOrderFilter('delivered')">Entregados</button>
+              <button class="pill-opt sm" type="button" data-qof="all" onclick="setQOrderFilter('all')">Todos</button>
+            </div>
+          </div>
+          <div class="q-orders-list" id="qOrdersList"></div>
+        </div>
       </div>
 
       <!-- 2. PRODUCTOS DISPONIBLES DE LA ESTACIÓN (CON FOTO, SIN ICONOS) -->
@@ -6621,6 +6692,46 @@ body[data-bg="horizon"] #bgFx::before{
   </div>
 </div>
 
+<!-- MODAL CENTRADO ONE UI: ACOMODAR Y ENCUADRAR FOTO (1:1 / 4:5 / 16:9) -->
+<div class="modal" id="imgCropModal" onclick="if(event.target===this)cancelImgCrop()">
+  <div class="mbox" style="width:min(440px,95vw)!important">
+    <div class="emp-modal-hd" style="margin-bottom:10px;padding-bottom:10px">
+      <div>
+        <h3 id="cropModalTitle">Acomodar foto</h3>
+        <div class="ss" id="cropModalSub">Arrastra la imagen para centrarla y ajusta el zoom</div>
+      </div>
+      <button class="ic" type="button" onclick="cancelImgCrop()">✕</button>
+    </div>
+
+    <div class="crop-aspect-row" id="cropAspectPills">
+      <button class="pill-opt sm on" type="button" data-ca="1:1" onclick="setCropAspect('1:1')">1:1 Cuadrada</button>
+      <button class="pill-opt sm" type="button" data-ca="4:5" onclick="setCropAspect('4:5')">4:5 Vertical</button>
+      <button class="pill-opt sm" type="button" data-ca="16:9" onclick="setCropAspect('16:9')">16:9 Panorámica</button>
+    </div>
+
+    <div class="crop-stage-wrap" id="cropStage">
+      <canvas id="cropCanvas" width="320" height="320"></canvas>
+      <div class="crop-grid"></div>
+    </div>
+
+    <div class="crop-tools-row">
+      <span class="ss" style="min-width:42px;font-weight:700">Zoom</span>
+      <input id="cropZoom" class="rng" type="range" min="1" max="3" step="0.02" value="1" oninput="onCropZoomInput(this.value)">
+      <span class="mono" id="cropZoomLbl" style="font-size:11.5px;min-width:38px;text-align:right;color:var(--m)">100%</span>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px">
+      <button class="gh sm" type="button" onclick="resetCropTransform()">↺ Centrar</button>
+      <button class="gh sm" type="button" onclick="rotateCrop90()">↻ Girar 90°</button>
+    </div>
+
+    <div class="mact">
+      <button class="p2" type="button" onclick="cancelImgCrop()">Cancelar</button>
+      <button class="p1" type="button" onclick="confirmImgCrop()">Usar foto ✓</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL CENTRADO ONE UI: ACCESO PROTEGIDO CON SUPABASE AUTH -->
 <div class="modal" id="sbLoginModal" style="z-index:96" onclick="if(event.target===this)closeSbLoginModal()">
   <div class="mbox pin-box">
@@ -6939,7 +7050,7 @@ body[data-bg="horizon"] #bgFx::before{
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.33";
+var KEY="nothink_ai_v4",APP_VERSION="v5.34";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -9008,28 +9119,18 @@ function handleQuickProdImg(ev){
  var f=ev.target.files&&ev.target.files[0];
  if(!f||!quickProdImgTargetId)return;
  var pid=quickProdImgTargetId;quickProdImgTargetId=null;
- var r=new FileReader();
- r.onload=function(e){
-  var img=new Image();
-  img.onload=function(){
-   var cv=document.createElement("canvas"),max=720,sc=Math.min(1,max/Math.max(img.width,img.height));
-   cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
-   cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-   var data=cv.toDataURL("image/jpeg",.82);
-   for(var i=0;i<db.products.length;i++){
-    if(db.products[i].id===pid){
-     db.products[i].img=data;
-     if(!Array.isArray(db.products[i].imgs))db.products[i].imgs=[data];
-     else db.products[i].imgs[0]=data;
-     break;
-    }
-   }
-   save();renderStep1Products();renderProducts();toast("Imagen del producto guardada");
-  };
-  img.src=e.target.result;
- };
- r.readAsDataURL(f);
  ev.target.value="";
+ openImgCropper(f,{aspect:"1:1",title:"Acomodar foto del producto"},function(data){
+  for(var i=0;i<db.products.length;i++){
+   if(db.products[i].id===pid){
+    db.products[i].img=data;
+    if(!Array.isArray(db.products[i].imgs))db.products[i].imgs=[data];
+    else db.products[i].imgs[0]=data;
+    break;
+   }
+  }
+  save();renderStep1Products();renderProducts();syncPubAdminAfterMutation();toast("Imagen encuadrada y guardada ✓");
+ });
 }
 function renderStationProdCard(p,mObj){
  var inv=matchInvForProduct(p);
@@ -9985,6 +10086,7 @@ function applyConfirmedQuote(qObj,deduct){
    }
   }
  }
+ if(!qObj.orderState)qObj.orderState="pending";
  var depPct=qObj.depPct!=null?+qObj.depPct:50;
  var totAmt=Math.round(+qObj.total||0);
  var depAmt=Math.round(totAmt*(depPct/100));
@@ -10376,19 +10478,124 @@ function delDtfSheet(idx){
  if(db.services.dtfSheets.length<=1)return toast("Debe quedar al menos un formato");
  db.services.dtfSheets.splice(idx,1);save();renderServices();fillDtfSelect();
 }
+var qOrderFilter="active";
+function setQOrderFilter(f){
+ qOrderFilter=f||"active";
+ var ps=document.querySelectorAll("#qOrdFilterPills [data-qof]");
+ for(var i=0;i<ps.length;i++)ps[i].classList.toggle("on",ps[i].getAttribute("data-qof")===qOrderFilter);
+ renderQuoteOrders();
+}
+function quoteOrderState(q){
+ if(q.orderState==="delivered"||q.orderState==="deposit"||q.orderState==="pending")return q.orderState;
+ var j=(db.jobs||[]).filter(function(x){return x.folio&&x.folio===q.folio})[0];
+ if(j&&(j.stage==="delivered"||(+j.balance<=0&&j.paidStatus==="Liquidado")))return "delivered";
+ if(j&&(j.paidStatus==="Anticipo"||jobPaidSum(j)>0))return "deposit";
+ return "pending";
+}
+function advanceQuoteOrder(id,nextState){
+ var q=(db.quotes||[]).filter(function(x){return x.id===id})[0];
+ if(!q)return;
+ q.orderState=nextState;
+ var depPct=q.depPct!=null?+q.depPct:50;
+ var tot=Math.round(+q.total||0);
+ var depAmt=Math.round(tot*(depPct/100));
+ var j=(db.jobs||[]).filter(function(x){return x.folio&&x.folio===q.folio})[0];
+ if(j){
+  if(!Array.isArray(j.payments))j.payments=[];
+  if(nextState==="deposit"){
+   if(!j.payments.length&&depAmt>0)j.payments.push({id:uid(),date:new Date().toLocaleDateString("es-MX"),amount:depAmt,method:"Transferencia",note:"Anticipo confirmado"});
+   j.paidStatus="Anticipo";
+   j.balance=Math.max(0,tot-jobPaidSum(j));
+   if(j.stage==="delivered")j.stage="production";
+  }else if(nextState==="delivered"){
+   var rem=Math.max(0,tot-jobPaidSum(j));
+   if(rem>0)j.payments.push({id:uid(),date:new Date().toLocaleDateString("es-MX"),amount:rem,method:"Transferencia",note:"Liquidación contra entrega"});
+   j.balance=0;j.paidStatus="Liquidado";j.stage="delivered";
+  }else{
+   j.paidStatus="Pendiente";j.balance=tot;j.stage="queue";
+  }
+ }
+ save();refreshCounts();renderQuotes();renderProdCobros();
+ if($("v-dashboard")&&$("v-dashboard").classList.contains("on"))startDash();
+ if(nextState==="deposit")toast("✓ Anticipo pagado registrado");
+ else if(nextState==="delivered")toast("✓ Pedido marcado como Entregado / Liquidado");
+ else toast("Pedido regresado a pendiente");
+}
+function waQuoteOrderUpdate(id){
+ var q=(db.quotes||[]).filter(function(x){return x.id===id})[0];if(!q)return;
+ var c=(db.clients||[]).filter(function(x){return x.name===q.client})[0];
+ var num=c?formatWa(c.phone):"";
+ var st=quoteOrderState(q);
+ var depAmt=Math.round((+q.total||0)*((q.depPct!=null?+q.depPct:50)/100));
+ var sal=Math.max(0,Math.round((+q.total||0)-depAmt));
+ var txt=st==="pending"
+  ?("Hola "+q.client+", confirmamos tu pedido "+q.folio+" ("+q.product+"). Para iniciar producción necesitamos el anticipo de "+mx(depAmt)+".")
+  :(st==="deposit"
+   ?("Hola "+q.client+", ¡tu pedido "+q.folio+" ("+q.product+") ya está listo para entrega! Saldo restante: "+mx(sal)+".")
+   :("¡Gracias por tu compra "+q.client+"! Esperamos que disfrutes tu pedido "+q.folio+" ("+q.product+")."));
+ window.open("https://wa.me/"+(num||"")+"?text="+encodeURIComponent(txt),"_blank");
+}
+function renderQuoteOrders(){
+ var dock=$("qOrdersDock"),box=$("qOrdersList");
+ if(!dock||!box)return;
+ var confirmed=(db.quotes||[]).filter(function(q){return q.status==="Confirmada"});
+ if(!confirmed.length){dock.style.display="none";return}
+ dock.style.display="block";
+ var actN=confirmed.filter(function(q){return quoteOrderState(q)!=="delivered"}).length;
+ var delN=confirmed.length-actN;
+ if($("qOrdersSub"))$("qOrdersSub").textContent=actN+" activo"+(actN===1?"":"s")+" · "+delN+" entregado"+(delN===1?"":"s");
+ var list=confirmed.filter(function(q){
+  var st=quoteOrderState(q);
+  if(qOrderFilter==="active")return st!=="delivered";
+  if(qOrderFilter==="delivered")return st==="delivered";
+  return true;
+ }).slice(0,25);
+ box.innerHTML=list.length?list.map(function(q){
+  var st=quoteOrderState(q);
+  var depPct=q.depPct!=null?+q.depPct:50;
+  var tot=Math.round(+q.total||0);
+  var depAmt=Math.round(tot*(depPct/100));
+  var sal=Math.max(0,tot-depAmt);
+  var pill=st==="delivered"
+   ?'<span class="q-ord-step st-delivered">✓ Entregado / Liquidado</span>'
+   :(st==="deposit"?'<span class="q-ord-step st-deposit">● Anticipo pagado · Saldo '+mx(sal)+'</span>'
+   :'<span class="q-ord-step st-pending">○ Esperando anticipo ('+mx(depAmt)+')</span>');
+  var cta=st==="pending"
+   ?'<button class="p1 sm" type="button" onclick="advanceQuoteOrder(\''+q.id+'\',\'deposit\')">✓ Anticipo pagado</button>'
+   :(st==="deposit"?'<button class="p1 sm" type="button" onclick="advanceQuoteOrder(\''+q.id+'\',\'delivered\')">✓ Entregado / Liquidado</button>'
+   :'<button class="gh sm" type="button" onclick="advanceQuoteOrder(\''+q.id+'\',\'deposit\')" title="Regresar a Anticipo pagado">↺</button>');
+  return '<div class="q-ord-card">'+
+   '<div class="q-ord-top">'+
+    '<div style="min-width:0"><div class="q-ord-nm">'+esc(q.client||"Cliente")+' <span class="tag">'+esc(q.folio||"")+'</span></div>'+
+    '<div class="q-ord-sub">'+esc(q.product)+(q.qty?' · '+q.qty+' pz':'')+(q.due?' · Entrega '+esc(q.due):'')+'</div></div>'+
+    '<div class="mono" style="font-weight:800;font-size:13.5px;white-space:nowrap">'+mx(tot)+'</div>'+
+   '</div>'+
+   '<div class="q-ord-foot">'+pill+
+    '<div class="q-ord-acts">'+cta+'<button class="p2 sm" type="button" onclick="waQuoteOrderUpdate(\''+q.id+'\')" title="Avisar por WhatsApp">WhatsApp</button></div>'+
+   '</div></div>';
+ }).join(""):'<div class="emp" style="background:none;padding:18px">'+(qOrderFilter==="active"?"¡Todo al día! No tienes pedidos pendientes de entrega.":"Aún no hay pedidos en este filtro.")+'</div>';
+}
 function renderQuotes(){
+ renderQuoteOrders();
  var ct=$("histCount");if(ct)ct.textContent=db.quotes.length;
  var tb=$("quoteRows");if(!tb)return;
  tb.innerHTML=db.quotes.length?db.quotes.map(function(q){
   var isOk=q.status==="Confirmada";
+  var ost=isOk?quoteOrderState(q):"draft";
+  var stLbl=!isOk?(q.status||"Borrador"):(ost==="delivered"?"Entregado ✓":(ost==="deposit"?"Anticipo pagado":"Confirmada"));
+  var stCls=!isOk?"wn":(ost==="delivered"?"ok":(ost==="deposit"?"ac":"wn"));
+  var quickAct=!isOk
+   ?'<button class="p1 sm" onclick="confirmSavedQuote(\''+q.id+'\')">Confirmar</button> '
+   :(ost==="pending"?'<button class="p1 sm" onclick="advanceQuoteOrder(\''+q.id+'\',\'deposit\')">Anticipo ✓</button> '
+   :(ost==="deposit"?'<button class="p1 sm" onclick="advanceQuoteOrder(\''+q.id+'\',\'delivered\')">Entregado ✓</button> '
+   :'<button class="p2 sm" onclick="loadQuote(\''+q.id+'\')">Cargar</button> '));
   return '<tr><td class="mono"><b>'+esc(q.folio||"—")+'</b> <span style="color:var(--m);font-weight:500">· '+esc(q.client)+'</span></td>'+
   '<td data-lbl="Fecha" class="mono">'+esc(q.date||"")+'</td>'+
   '<td data-lbl="Cliente"><b>'+esc(q.client)+'</b></td>'+
   '<td data-lbl="Trabajo">'+esc(q.product)+(q.qty?' ('+q.qty+' pz)':'')+'<div style="color:var(--m);font-size:10px">'+techName(q.tech||'laser')+(q.hours?' · '+q.hours+' h':'')+(q.supply==="provider"?' · Proveedor':'')+'</div></td>'+
   '<td data-lbl="Total" class="mono"><b>'+mx(q.total)+'</b>'+(q.profit!=null?'<div style="color:var(--g);font-size:10px">Utilidad '+mx(q.profit)+'</div>':'')+'</td>'+
-  '<td data-lbl="Estado"><span class="bg '+(isOk?"ok":"wn")+'">'+esc(q.status||"Confirmada")+'</span></td>'+
-  '<td style="text-align:right;white-space:nowrap">'+
-  (!isOk?'<button class="p1 sm" onclick="confirmSavedQuote(\''+q.id+'\')">Confirmar</button> ':'<button class="p2 sm" onclick="loadQuote(\''+q.id+'\')">Cargar</button> ')+
+  '<td data-lbl="Estado"><span class="bg '+stCls+'">'+esc(stLbl)+'</span></td>'+
+  '<td style="text-align:right;white-space:nowrap">'+quickAct+
   '<button class="ctx-btn" type="button" title="Más acciones" onclick="openQuoteMenu(event,\''+q.id+'\')">···</button></td></tr>';
  }).join(""):'<tr><td colspan="7"><div class="emp">Aún no hay cotizaciones guardadas.</div></td></tr>';
 }
@@ -12666,27 +12873,163 @@ function openProduct(id,defTech){
  renderProdImgsStrip();
  openDrawer("prodDrawer");
 }
+/* =========================================================================
+   v5.34 ENCUADRE Y RECORTE INTERACTIVO DE FOTOS (1:1 / 4:5 / 16:9)
+   ========================================================================= */
+var cropSt={img:null,aspect:"1:1",zoom:1,ox:0,oy:0,rot:0,cb:null,maxOut:800,quality:0.86,drag:false,sx:0,sy:0,sox:0,soy:0,bound:false};
+var CROP_RATIOS={"1:1":{w:320,h:320,ow:800,oh:800},"4:5":{w:288,h:360,ow:800,oh:1000},"16:9":{w:336,h:189,ow:960,oh:540}};
+function openImgCropper(file,opts,cb){
+ opts=opts||{};
+ var r=new FileReader();
+ r.onload=function(e){
+  var img=new Image();
+  img.onload=function(){
+   cropSt.img=img;
+   cropSt.aspect=CROP_RATIOS[opts.aspect]?opts.aspect:"1:1";
+   cropSt.zoom=1;cropSt.ox=0;cropSt.oy=0;cropSt.rot=0;
+   cropSt.cb=cb||null;
+   cropSt.maxOut=opts.maxOut||800;
+   cropSt.quality=opts.quality||0.86;
+   if($("cropModalTitle"))$("cropModalTitle").textContent=opts.title||"Acomodar foto";
+   if($("cropModalSub"))$("cropModalSub").textContent=opts.sub||"Arrastra la imagen para encuadrarla y ajusta el zoom";
+   if($("cropAspectPills"))$("cropAspectPills").style.display=opts.lockAspect?"none":"grid";
+   bindCropStageEvents();
+   setCropAspect(cropSt.aspect);
+   if($("imgCropModal"))$("imgCropModal").classList.add("on");
+  };
+  img.src=e.target.result;
+ };
+ r.readAsDataURL(file);
+}
+function openImgCropQueue(files,opts,onEach){
+ var list=Array.prototype.slice.call(files||[]),idx=0;
+ function next(){
+  if(idx>=list.length)return;
+  var cur=list[idx],curNum=idx+1,total=list.length;
+  idx++;
+  var o=Object.assign({},opts,{title:(opts&&opts.title?opts.title:"Acomodar foto")+(total>1?" ("+curNum+" de "+total+")":"")});
+  openImgCropper(cur,o,function(dataUrl){
+   if(onEach)onEach(dataUrl);
+   setTimeout(next,80);
+  });
+ }
+ next();
+}
+function bindCropStageEvents(){
+ if(cropSt.bound)return;
+ var st=$("cropStage");if(!st)return;
+ cropSt.bound=true;
+ st.addEventListener("pointerdown",function(e){
+  if(!cropSt.img)return;
+  cropSt.drag=true;cropSt.sx=e.clientX;cropSt.sy=e.clientY;cropSt.sox=cropSt.ox;cropSt.soy=cropSt.oy;
+  try{st.setPointerCapture(e.pointerId)}catch(err){}
+ });
+ st.addEventListener("pointermove",function(e){
+  if(!cropSt.drag||!cropSt.img)return;
+  var cv=$("cropCanvas");
+  var scaleF=cv?(cv.width/Math.max(1,cv.getBoundingClientRect().width)):1;
+  cropSt.ox=cropSt.sox+(e.clientX-cropSt.sx)*scaleF;
+  cropSt.oy=cropSt.soy+(e.clientY-cropSt.sy)*scaleF;
+  clampCropOffset();drawCropPreview();
+ });
+ var stopDrag=function(){cropSt.drag=false};
+ st.addEventListener("pointerup",stopDrag);
+ st.addEventListener("pointercancel",stopDrag);
+ st.addEventListener("wheel",function(e){
+  if(!cropSt.img)return;
+  e.preventDefault();
+  var nz=Math.max(1,Math.min(3,cropSt.zoom+(e.deltaY<0?0.1:-0.1)));
+  onCropZoomInput(nz);
+ },{passive:false});
+}
+function setCropAspect(a){
+ cropSt.aspect=CROP_RATIOS[a]?a:"1:1";
+ var ps=document.querySelectorAll("#cropAspectPills [data-ca]");
+ for(var i=0;i<ps.length;i++)ps[i].classList.toggle("on",ps[i].getAttribute("data-ca")===cropSt.aspect);
+ var spec=CROP_RATIOS[cropSt.aspect];
+ var cv=$("cropCanvas");
+ if(cv){cv.width=spec.w;cv.height=spec.h}
+ cropSt.ox=0;cropSt.oy=0;
+ if($("cropZoom"))$("cropZoom").value=cropSt.zoom;
+ if($("cropZoomLbl"))$("cropZoomLbl").textContent=Math.round(cropSt.zoom*100)+"%";
+ clampCropOffset();drawCropPreview();
+}
+function onCropZoomInput(v){
+ cropSt.zoom=Math.max(1,Math.min(3,+v||1));
+ if($("cropZoom"))$("cropZoom").value=cropSt.zoom;
+ if($("cropZoomLbl"))$("cropZoomLbl").textContent=Math.round(cropSt.zoom*100)+"%";
+ clampCropOffset();drawCropPreview();
+}
+function resetCropTransform(){
+ cropSt.zoom=1;cropSt.ox=0;cropSt.oy=0;cropSt.rot=0;
+ onCropZoomInput(1);
+}
+function rotateCrop90(){
+ cropSt.rot=(cropSt.rot+90)%360;
+ cropSt.ox=0;cropSt.oy=0;
+ clampCropOffset();drawCropPreview();
+}
+function cropImgDims(){
+ if(!cropSt.img)return {w:1,h:1};
+ var swapped=(cropSt.rot%180!==0);
+ return {w:swapped?cropSt.img.height:cropSt.img.width,h:swapped?cropSt.img.width:cropSt.img.height};
+}
+function clampCropOffset(){
+ var cv=$("cropCanvas");if(!cv||!cropSt.img)return;
+ var d=cropImgDims();
+ var baseScale=Math.max(cv.width/d.w,cv.height/d.h);
+ var dw=d.w*baseScale*cropSt.zoom,dh=d.h*baseScale*cropSt.zoom;
+ var maxX=Math.max(0,(dw-cv.width)/2),maxY=Math.max(0,(dh-cv.height)/2);
+ cropSt.ox=Math.max(-maxX,Math.min(maxX,cropSt.ox));
+ cropSt.oy=Math.max(-maxY,Math.min(maxY,cropSt.oy));
+}
+function drawCropToCanvas(cv,scaleMul){
+ if(!cv||!cropSt.img)return;
+ var ctx=cv.getContext("2d");
+ ctx.fillStyle="#0b0d10";
+ ctx.fillRect(0,0,cv.width,cv.height);
+ var d=cropImgDims();
+ var baseScale=Math.max(cv.width/d.w,cv.height/d.h);
+ var sc=baseScale*cropSt.zoom;
+ ctx.save();
+ ctx.translate(cv.width/2+cropSt.ox*(scaleMul||1),cv.height/2+cropSt.oy*(scaleMul||1));
+ ctx.rotate(cropSt.rot*Math.PI/180);
+ ctx.scale(sc,sc);
+ ctx.drawImage(cropSt.img,-cropSt.img.width/2,-cropSt.img.height/2);
+ ctx.restore();
+}
+function drawCropPreview(){
+ drawCropToCanvas($("cropCanvas"),1);
+}
+function cancelImgCrop(){
+ cropSt.img=null;cropSt.cb=null;
+ if($("imgCropModal"))$("imgCropModal").classList.remove("on");
+}
+function confirmImgCrop(){
+ if(!cropSt.img)return cancelImgCrop();
+ var spec=CROP_RATIOS[cropSt.aspect]||CROP_RATIOS["1:1"];
+ var prevCv=$("cropCanvas");
+ var outW=Math.min(spec.ow,cropSt.maxOut||spec.ow);
+ var outH=Math.round(outW*(spec.oh/spec.ow));
+ var outCv=document.createElement("canvas");
+ outCv.width=outW;outCv.height=outH;
+ var ratio=prevCv?(outW/prevCv.width):1;
+ drawCropToCanvas(outCv,ratio);
+ var data=outCv.toDataURL("image/jpeg",cropSt.quality||0.86);
+ var cb=cropSt.cb;
+ cancelImgCrop();
+ if(cb)cb(data);
+}
 function uploadImg(ev){
  var files=Array.prototype.slice.call(ev.target.files||[]);
  if(!files.length)return;
  var left=4-prodDraftImgs.length;
- if(left<=0){ev.target.value="";return toast("Máximo 4 fotos por producto")}
- files.slice(0,left).forEach(function(f){
-  var r=new FileReader();
-  r.onload=function(e){
-   var img=new Image();
-   img.onload=function(){
-    var cv=document.createElement("canvas"),max=720,sc=Math.min(1,max/Math.max(img.width,img.height));
-    cv.width=img.width*sc;cv.height=img.height*sc;
-    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-    prodDraftImgs.push(cv.toDataURL("image/jpeg",.80));
-    renderProdImgsStrip();
-   };
-   img.src=e.target.result;
-  };
-  r.readAsDataURL(f);
- });
  ev.target.value="";
+ if(left<=0)return toast("Máximo 4 fotos por producto");
+ openImgCropQueue(files.slice(0,left),{aspect:"1:1",title:"Acomodar foto del producto"},function(data){
+  prodDraftImgs.push(data);
+  renderProdImgsStrip();
+ });
 }
 function saveProduct(){
  var n=$("pName").value.trim();if(!n)return toast("Escribe un nombre");
@@ -12742,22 +13085,12 @@ function openCombo(id){
  openDrawer("comboDrawer");
 }
 function uploadComboImg(ev){
- var f=ev.target.files[0];if(!f)return;
- var r=new FileReader();
- r.onload=function(e){
-  var img=new Image();
-  img.onload=function(){
-   var cv=document.createElement("canvas"),max=720,sc=Math.min(1,max/Math.max(img.width,img.height));
-   cv.width=img.width*sc;cv.height=img.height*sc;
-   cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-   var data=cv.toDataURL("image/jpeg",.80);
-   $("comboDrawer").setAttribute("data-img",data);
-   $("comboImgPrev").innerHTML='<img src="'+data+'">';
-  };
-  img.src=e.target.result;
- };
- r.readAsDataURL(f);
+ var f=ev.target.files&&ev.target.files[0];if(!f)return;
  ev.target.value="";
+ openImgCropper(f,{aspect:"1:1",title:"Acomodar foto del combo"},function(data){
+  $("comboDrawer").setAttribute("data-img",data);
+  $("comboImgPrev").innerHTML='<img src="'+data+'">';
+ });
 }
 function renderComboProdPicker(){
  var box=$("cbProdPicker");if(!box)return;
@@ -13541,20 +13874,12 @@ function renderProfileAndRating(){
  if($("revAvgBadge"))$("revAvgBadge").textContent="★ "+st.avg+" ("+st.count+")";
 }
 function uploadProfileImg(ev){
- var f=ev.target.files[0];if(!f)return;
- var r=new FileReader();
- r.onload=function(e){
-  var img=new Image();
-  img.onload=function(){
-   var cv=document.createElement("canvas"),max=260,sc=Math.min(1,max/Math.max(img.width,img.height));
-   cv.width=img.width*sc;cv.height=img.height*sc;
-   cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-   db.settings.avatar=cv.toDataURL("image/jpeg",0.85);
-   save();renderProfileAndRating();toast("Foto de perfil actualizada");
-  };
-  img.src=e.target.result;
- };
- r.readAsDataURL(f);ev.target.value="";
+ var f=ev.target.files&&ev.target.files[0];if(!f)return;
+ ev.target.value="";
+ openImgCropper(f,{aspect:"1:1",lockAspect:true,maxOut:320,title:"Acomodar logotipo / foto"},function(data){
+  db.settings.avatar=data;
+  save();renderProfileAndRating();toast("Foto de perfil actualizada ✓");
+ });
 }
 function removeProfileImg(){
  db.settings.avatar="";save();renderProfileAndRating();toast("Foto de perfil quitada");
@@ -14732,20 +15057,11 @@ function openPortAddModal(){
 function closePortAddModal(){if($("portAddModal"))$("portAddModal").classList.remove("on")}
 function handlePortImgUpload(e){
  var f=e&&e.target&&e.target.files&&e.target.files[0];if(!f)return;
- var r=new FileReader();
- r.onload=function(ev){
-  var img=new Image();
-  img.onload=function(){
-   var maxW=1000,w=img.width,h=img.height;
-   if(w>maxW){h=Math.round(h*(maxW/w));w=maxW}
-   var cv=document.createElement("canvas");cv.width=w;cv.height=h;
-   cv.getContext("2d").drawImage(img,0,0,w,h);
-   portDraftImg=cv.toDataURL("image/jpeg",.82);
-   if($("portPreviewBox"))$("portPreviewBox").innerHTML='<img src="'+portDraftImg+'" alt="Vista previa">';
-  };
-  img.src=ev.target.result;
- };
- r.readAsDataURL(f);
+ e.target.value="";
+ openImgCropper(f,{aspect:"4:5",title:"Acomodar foto del trabajo"},function(data){
+  portDraftImg=data;
+  if($("portPreviewBox"))$("portPreviewBox").innerHTML='<img src="'+portDraftImg+'" alt="Vista previa">';
+ });
 }
 function savePortItem(){
  if(!portDraftImg)return toast("Elige primero una foto del trabajo");
@@ -15893,7 +16209,7 @@ document.addEventListener("keydown",function(e){
   return;
  }
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==="E"||e.key==="e")){e.preventDefault();triggerSecretPubAdmin();return}
- if(e.key==="Escape"){closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
 </script>

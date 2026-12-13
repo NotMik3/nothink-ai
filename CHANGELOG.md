@@ -798,3 +798,11 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Preconfigurado con tu proyecto `https://algktlkhcmgwffjfmqwb.supabase.co` y llave moderna `sb_publishable_...` en `cloud-config.json` (cero llaves privadas ni secretos expuestos).
     - **Rutas protegidas (`#sbLoginModal`):** opción activable *"Proteger rutas Admin con Supabase Auth"* que bloquea `Inicio`, `Cotizador`, `Inventario`, `Gastos`, `Clientes`, `Configuración` y el `Modo Admin` del catálogo si no hay sesión verificada, dejando `?catalogo=1` 100% abierto para clientes.
     - Auto-sincronización a los 2.5 s al editar + importación automática del buzón de reseñas/solicitudes de clientes.
+
+
+## v5.34 — Tarjeta Open Graph para WhatsApp (`og-preview.png`) + Encuadre Interactivo de Fotos (1:1 / 4:5 / 16:9) + Seguimiento Ligero de Pedidos (1 Toque)
+- **Archivo de respaldo:** `versiones/v5.34-og-preview-recorte-fotos-pedidos-1toque.html`
+- **Cambios:**
+  - **Tarjeta Open Graph / WhatsApp (`og-preview.png`, 1200×630):** banner oficial Midnight Studio One UI con metadatos completos `og:title`, `og:description`, `og:image` y `twitter:card` para que al compartir tu enlace en WhatsApp, Instagram Bio o Facebook aparezca una tarjeta visual llamativa.
+  - **Encuadre y recorte interactivo de fotos (`#imgCropModal`):** al subir cualquier foto (**Productos**, **Foto rápida en Cotizador**, **Combos**, **Trabajos realizados / Portafolio** y **Logotipo / Perfil**) se abre una burbuja One UI para elegir formato (**`1:1 Cuadrada`**, **`4:5 Vertical`**, **`16:9 Panorámica`**), arrastrar con el dedo o mouse, hacer zoom (100%–300%), centrar o girar 90°, logrando fotos 100% uniformes y ligeras en todo tu catálogo.
+  - **Seguimiento ligero de pedidos en el Cotizador (`#qOrdersDock`):** debajo de tus máquinas del Paso 1 (y en el Historial) aparecen tus cotizaciones confirmadas para avanzarlas en **1 toque** (`Esperando anticipo` → **`✓ Anticipo pagado`** → **`✓ Entregado / Liquidado`**), con filtro *Activos / Entregados / Todos* y botón directo de **WhatsApp** con mensaje automático según el estado del pedido.
