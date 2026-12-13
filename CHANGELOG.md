@@ -483,3 +483,21 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - En el paso **3 (Cotizar)** se transforma suavemente mostrando los pasos compactos tocables (`✓ ✓ 3`), el **Total en vivo** actualizado al instante y el botón directo **`Resumen →`**.
   - **Corrección completa de tarjetas de máquinas y productos en celular (`.st-grid` / `.st-card`):**
     - Reorganización vertical limpia dentro de cada tarjeta en móvil (icono arriba izquierda, contador fijo en esquina superior derecha, título en 2 líneas uniformes y especificaciones en 1 línea con recorte limpio), eliminando cualquier desborde horizontal e igualando el ancho y altura de todos los cuadros.
+
+## v5.7 — Cotizador One UI Pastel, Productos con Foto, Paso 3 Minimizado y Burbuja de Resumen Centrada
+- **Archivo de respaldo:** `versiones/v5.7-cotizador-pastel-fotos-paso3-minimizado-burbuja-centrada.html`
+- **Cambios:**
+  - **Paso 1 (Máquinas en tonos pastel One UI):**
+    - **Atomstack:** azul cielo pastel (`#cde8ff` → `#ebf6ff`).
+    - **Cricut:** verde pastel (`#cbf2de` → `#ebfcf3`).
+    - **Bambu Lab:** blanco hueso (`#f4efe2` → `#fcfaf4`).
+    - **Servicios:** amarillo pastel (`#feeea8` → `#fff9db`).
+    - Máquinas extra adicionales en lavanda pastel suave, todas con contraste alto y esquinas suaves One UI.
+  - **Paso 2 (Productos con imagen, sin iconos y pregunta superior):**
+    - Encabezado con pregunta **`¿Qué producto vas a cotizar?`** + píldora de la máquina seleccionada.
+    - Se eliminaron los iconos genéricos de las tarjetas de productos; ahora cada producto muestra su **foto arriba**, **botón rápido `+ Foto` / `Foto`** para subir o cambiar la imagen directo desde el cotizador, título limpio y **descripción sutil**.
+  - **Paso 3 (Pregunta superior, sin caja de máquina y todos los bloques minimizados):**
+    - Se ocultó la caja superior de máquina (`#qPickedBar`) y se agregó la pregunta **`¿Qué detalles lleva tu cotización?`**.
+    - Los 4 bloques (**Inventario / Margen**, **Material e insumo**, **Uso de máquina** y **Cliente / Anticipo**) inician todos **minimizados** dentro de una isla agrupada One UI, cada uno con título claro y descripción corta.
+  - **Burbuja de resumen centrada en pantalla:** `#qSummaryModal` ahora se centra vertical y horizontalmente en celular y escritorio, con filas y botones ajustados para que ningún texto se corte ni se salga.
+  - **Botones de utilidad hasta abajo:** `Reiniciar`, `Costos fijos`, `Historial`, `Cobros` y `+ Máquina` quedaron reunidos al pie de la página del Cotizador.
