@@ -546,3 +546,16 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Inputs redondeados One UI en toda la app:** todos los cuadros editables (`input`, `select`, `textarea`) ahora tienen esquinas suaves (`16px–18px`), fondo sutil y foco luminoso One UI.
   - **Gastos (`#expStrip`):** el contador de gastos fijos pendientes quedó alineado inline a un lado del texto `Gastos fijos` (ya no se encima sobre la palabra).
   - **Todas las burbujas, modales, menús y formularios centrados:** cada ventana emergente (`.modal`, `.sh-sheet`, `.dr`) abre centrada vertical y horizontalmente con esquinas `28px` y efecto blur, igual que el Resumen del ticket.
+
+## v5.13 — Dashboard Bento Pastel One UI + Identidad Pastel por Máquina en toda la App
+- **Archivo de respaldo:** `versiones/v5.13-dashboard-bento-pastel-identidad-maquinas.html`
+- **Cambios:**
+  - **Nuevo Dashboard (`Inicio`) Bento Pastel One UI de 3 zonas limpias:**
+    - **Zona 1 (Hero Principal en blanco hueso pastel):** Ventas del mes en grande, avance visual hacia la meta mensual (tocable para editar), utilidad neta del mes y saldo por cobrar.
+    - **Zona 2 (Rejilla Bento 2×2 en los 4 tonos pastel One UI):** **Cotizar rápido** (azul cielo pastel), **Por cobrar** (amarillo pastel), **Inventario** (verde pastel) y **Gastos del mes** (blanco hueso), cada uno con acceso directo a su módulo.
+    - **Zona 3 (Isla oscura Midnight Studio):** Radar de pendientes del día + acordeón compacto plegado por defecto con **Gráficas 6M/12M, Meta del mes, Salud operativa y Top 3 Clientes**.
+  - **Identidad de color pastel replicada en toda la app:**
+    - **Inventario y Gastos:** píldoras de filtro por máquina (y se retiró también `General` de las píldoras de Gastos) e iconos de encabezado de grupo pintados con el pastel de cada máquina (**Atomstack** azul cielo, **Cricut** verde pastel, **Bambu Lab** blanco hueso, **Servicios** amarillo pastel).
+    - **Cotizador Paso 2:** la píldora superior de máquina y los placeholders sin foto de los productos adoptan suavemente el tono pastel de la estación elegida.
+    - **Clientes:** tarjetas del **Top 3** en tonos pastel (amarillo crema `#1`, azul hielo `#2`, durazno `#3`).
+    - **Gastos:** tarjeta de **Presupuesto de este mes** en durazno pastel suave (y coral pastel si excede el 100%).
