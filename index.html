@@ -1904,6 +1904,142 @@ body:not(.pub) #v-settings .q-acc-stack .acc:nth-child(4n) summary::before{
  border-color:rgba(168,85,247,.28);
 }
 
+/* =========================================================================
+   v5.6 COTIZADOR: BARRA INFERIOR DE AVANCE + REGRESAR A INICIO + TARJETAS UNIFORMES
+   ========================================================================= */
+/* Ocultar dock principal y barra sticky vieja cuando estamos dentro del Cotizador */
+body.on-quote #oneuiBottomDock{transform:translateY(140%)!important;opacity:0!important;pointer-events:none!important}
+body.on-quote #qStickyBar{display:none!important}
+
+/* Barra inferior One UI de avance del Cotizador */
+.q-step-dock{
+ position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,12px));z-index:49;
+ max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;
+ transform:translateY(140%);opacity:0;pointer-events:none;
+ transition:transform .26s var(--e),opacity .22s;
+}
+body.on-quote:not(.pub):not(.dro) .q-step-dock{transform:none;opacity:1;pointer-events:auto}
+.q-dock-home{
+ width:56px;height:56px;border-radius:50%;flex-shrink:0;border:1px solid var(--gb);
+ background:color-mix(in srgb,var(--s) 86%,transparent);color:var(--t);
+ backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);
+ box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 var(--ghi);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ cursor:pointer;transition:transform .16s var(--e),background .16s,border-color .16s;
+}
+[data-surface="solid"] .q-dock-home{background:var(--s);backdrop-filter:none}
+.q-dock-home svg{width:19px;height:19px}
+.q-dock-home span{font-size:8.5px;font-weight:700;color:var(--m);line-height:1}
+.q-dock-home:hover{border-color:var(--gbh)}
+.q-dock-home:active{transform:scale(.93)}
+
+.q-step-pill{
+ flex:1;min-width:0;border-radius:999px;padding:5px 6px;
+ border:1px solid var(--gb);
+ background:color-mix(in srgb,var(--s) 86%,transparent);
+ backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);
+ box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 var(--ghi);
+ display:flex;align-items:center;gap:4px;height:56px;
+}
+[data-surface="solid"] .q-step-pill{background:var(--s);backdrop-filter:none}
+.q-sp-steps{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;height:100%}
+.q-sp-btn{
+ border:0;background:transparent;color:var(--m);border-radius:999px;padding:0 6px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ cursor:pointer;transition:background .18s var(--e),color .18s,opacity .18s;min-width:0;
+}
+.q-sp-btn:disabled{opacity:.4;cursor:default}
+.q-sp-num{
+ width:18px;height:18px;border-radius:50%;font-size:10px;font-weight:800;
+ display:grid;place-items:center;background:var(--sr);color:var(--m);line-height:1;
+}
+.q-sp-lbl{font-size:9.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.q-sp-btn.on{background:rgba(var(--a-ink-rgb),.18);color:var(--t)}
+.q-sp-btn.on .q-sp-num{background:var(--a);color:var(--a-fg)}
+.q-sp-btn.done .q-sp-num{background:rgba(52,211,153,.2);color:var(--g)}
+.q-sp-btn.done{color:var(--t)}
+
+/* Modo Paso 3: progreso compacto + total en vivo + botón Resumen */
+.q-sp-live{
+ flex:1;min-width:0;display:none;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 0 8px;height:100%;
+}
+.q-step-dock.is-step3 .q-sp-steps{display:none}
+.q-step-dock.is-step3 .q-sp-live{display:flex}
+.q-sp-mini-dots{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.q-sp-mdot{
+ width:24px;height:24px;border-radius:50%;border:1px solid var(--gb);background:var(--sr);
+ color:var(--m);font-size:10px;font-weight:800;display:grid;place-items:center;cursor:pointer;padding:0;
+}
+.q-sp-mdot.done{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.35);color:var(--g)}
+.q-sp-mdot.on{background:var(--a);border-color:var(--a-btn-bd);color:var(--a-fg)}
+.q-sp-tot-box{display:flex;flex-direction:column;min-width:0;line-height:1.1}
+.q-sp-tot-box span{font-size:9px;color:var(--m);font-weight:700}
+.q-sp-tot-box strong{font-size:15px;font-weight:900;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-sp-res-btn{
+ flex-shrink:0;height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--a-btn-bd);
+ background:var(--a);color:var(--a-fg);font-size:12px;font-weight:800;cursor:pointer;
+ white-space:nowrap;transition:transform .15s var(--e);
+}
+.q-sp-res-btn:active{transform:scale(.95)}
+
+/* CORRECCIÓN DEFINITIVA DE TARJETAS DE MÁQUINAS Y PRODUCTOS (CERO DESBORDE + ALTURAS UNIFORMES) */
+body:not(.pub) .st-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;align-items:stretch!important;
+}
+body:not(.pub) .st-card{
+ min-width:0!important;width:100%!important;height:100%!important;overflow:hidden!important;
+ box-sizing:border-box!important;
+}
+body:not(.pub) .st-top,body:not(.pub) .st-top-l,body:not(.pub) .st-foot{min-width:0;max-width:100%}
+body:not(.pub) .st-name{
+ overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+ word-break:break-word;
+}
+body:not(.pub) .st-spec{
+ min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;
+}
+@media(max-width:720px){
+ .q-step-dock{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom,10px));gap:7px}
+ .q-dock-home{width:52px;height:52px}
+ .q-step-pill{height:52px;padding:4px 5px}
+ .q-sp-res-btn{height:38px;padding:0 12px;font-size:11.5px}
+ body:not(.pub) .st-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;align-items:stretch!important;
+ }
+ body:not(.pub) .st-card{
+  padding:14px 12px 12px!important;gap:10px!important;
+  min-height:164px!important;border-radius:22px!important;
+ }
+ body:not(.pub) .st-top{
+  flex-direction:column!important;align-items:flex-start!important;gap:8px!important;
+  position:relative;width:100%!important;
+ }
+ body:not(.pub) .st-top-l{
+  flex-direction:column!important;align-items:flex-start!important;gap:8px!important;width:100%!important;
+ }
+ body:not(.pub) .st-top-l>div{width:100%!important;min-width:0!important}
+ body:not(.pub) .st-ico{width:40px!important;height:40px!important;border-radius:13px!important}
+ body:not(.pub) .st-ico svg{width:20px!important;height:20px!important}
+ body:not(.pub) .st-cnt{
+  position:absolute;top:0;right:0;padding:3px 8px!important;font-size:9.5px!important;
+  max-width:calc(100% - 48px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ }
+ body:not(.pub) .st-tag{
+  font-size:9px!important;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;
+ }
+ body:not(.pub) .st-name{
+  font-size:13.5px!important;line-height:1.22!important;min-height:2.44em;
+ }
+ body:not(.pub) .st-foot{
+  flex-direction:column!important;align-items:flex-start!important;gap:5px!important;
+  padding-top:9px!important;width:100%!important;
+ }
+ body:not(.pub) .st-spec{font-size:9.5px!important;width:100%!important;display:block}
+ body:not(.pub) .st-go{font-size:11px!important}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -4216,6 +4352,42 @@ body:not(.pub) #v-settings .q-acc-stack .acc:nth-child(4n) summary::before{
   </div>
 </nav>
 
+<!-- BARRA INFERIOR ONE UI DEL COTIZADOR (AVANCE + BOTÓN INICIO) -->
+<nav class="q-step-dock" id="qStepDock" aria-label="Avance de cotización">
+  <button class="q-dock-home" id="qDockHomeBtn" type="button" title="Regresar a Inicio" onclick="route('dashboard')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg>
+    <span>Inicio</span>
+  </button>
+  <div class="q-step-pill">
+    <div class="q-sp-steps">
+      <button class="q-sp-btn on" id="qDockS1" type="button" onclick="quoteTab('calc');goStep(1)">
+        <span class="q-sp-num" id="qDockN1">1</span>
+        <span class="q-sp-lbl">Máquina</span>
+      </button>
+      <button class="q-sp-btn" id="qDockS2" type="button" onclick="if(activeStationTech)goStep(2)">
+        <span class="q-sp-num" id="qDockN2">2</span>
+        <span class="q-sp-lbl">Producto</span>
+      </button>
+      <button class="q-sp-btn" id="qDockS3" type="button" onclick="if(wizStep>=3)goStep(3)">
+        <span class="q-sp-num" id="qDockN3">3</span>
+        <span class="q-sp-lbl">Cotizar</span>
+      </button>
+    </div>
+    <div class="q-sp-live">
+      <div class="q-sp-mini-dots">
+        <button class="q-sp-mdot done" type="button" title="Paso 1: Máquina" onclick="goStep(1)">✓</button>
+        <button class="q-sp-mdot done" type="button" title="Paso 2: Producto" onclick="goStep(2)">✓</button>
+        <span class="q-sp-mdot on" title="Paso 3: Detalles">3</span>
+      </div>
+      <div class="q-sp-tot-box">
+        <span>Total en vivo</span>
+        <strong class="mono" id="qDockTot">$0</strong>
+      </div>
+      <button class="q-sp-res-btn" type="button" onclick="openQuoteSummaryModal()">Resumen →</button>
+    </div>
+  </div>
+</nav>
+
 <!-- HOJA RÁPIDA ONE UI (ACCIONES RÁPIDAS Y OPCIONES) -->
 <div class="sh-sheet-bg" id="mobQuickSheet" onclick="if(event.target===this)closeMobQuickMenu()">
   <div class="sh-sheet">
@@ -4405,7 +4577,7 @@ body:not(.pub) #v-settings .q-acc-stack .acc:nth-child(4n) summary::before{
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.5";
+var KEY="nothink_ai_v4",APP_VERSION="v5.6";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -4993,6 +5165,7 @@ function route(n){
  if(n==="catalog"){openPublic(true);return}
  document.body.classList.remove("pub");
  document.body.classList.toggle("on-dash",n==="dashboard");
+ document.body.classList.toggle("on-quote",n==="quote");
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
  var el=$("v-"+n);if(el){void el.offsetWidth;el.classList.add("on");}
  var sb=document.querySelectorAll("#shPillBar .sh-pbtn");for(var k=0;k<sb.length;k++)sb[k].classList.toggle("on",sb[k].getAttribute("data-sh")===n);
@@ -5021,6 +5194,7 @@ function openPublic(startEdit){
  stopDashAnim();
  closeMobQuickMenu();
  document.body.classList.remove("on-dash");
+ document.body.classList.remove("on-quote");
  document.body.classList.add("pub");
  pubAdminUnlockedSession=!!(startEdit&&isAdminUnlocked());
  pubAdminEditMode=pubAdminUnlockedSession;
@@ -5700,7 +5874,21 @@ function goStep(n){
    openQuoteSummaryModal();
   }
  }
+ syncQuoteDock();
  calc();
+}
+function syncQuoteDock(){
+ var dock=$("qStepDock");if(!dock)return;
+ var isStep3=(wizStep>=3);
+ dock.classList.toggle("is-step3",isStep3);
+ var s1=$("qDockS1"),s2=$("qDockS2"),s3=$("qDockS3");
+ var n1=$("qDockN1"),n2=$("qDockN2"),n3=$("qDockN3");
+ if(s1){s1.classList.toggle("on",wizStep===1);s1.classList.toggle("done",wizStep>1)}
+ if(s2){s2.classList.toggle("on",wizStep===2);s2.classList.toggle("done",wizStep>2);s2.disabled=!activeStationTech&&wizStep<2}
+ if(s3){s3.classList.toggle("on",wizStep>=3);s3.disabled=wizStep<3}
+ if(n1)n1.textContent=wizStep>1?"✓":"1";
+ if(n2)n2.textContent=wizStep>2?"✓":"2";
+ if(n3)n3.textContent="3";
 }
 function focusQuoteAcc(id,openIt){
  var stack=$("qAccStack");if(!stack)return;
@@ -6520,6 +6708,7 @@ function calc(){
  if($("accQMatVal"))$("accQMatVal").textContent=mx(materials);
  if($("accQMacVal"))$("accQMacVal").textContent=mx(machine+wear+elec+labor);
  if($("qBarTot"))$("qBarTot").textContent=mx(total);
+ if($("qDockTot"))$("qDockTot").textContent=mx(total);
  if($("qBarProf"))$("qBarProf").textContent="+"+mx(profit)+" gan.";
  if($("qMarRng"))$("qMarRng").value=Math.min(80,Math.max(10,mar));
 

@@ -472,3 +472,14 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - **Cotizar:** estaciones en Bento 2×2 limpias adaptadas a celular y escritorio.
     - **Configuración:** acordeones agrupados en islas continuas con iconos circulares de color suave estilo **Ajustes de Galaxy**.
   - **Inicio (Dashboard)** se mantiene limpio/vacío por el momento, y **Catálogo Público** conserva el acceso `Admin` discreto al final con PIN.
+
+## v5.6 — Cotizador: Barra inferior One UI de avance + Regresar a Inicio + Tarjetas de máquinas uniformes en móvil
+- **Archivo de respaldo:** `versiones/v5.6-cotizador-barra-avance-tarjetas-uniformes.html`
+- **Cambios:**
+  - **Barra inferior dedicada de avance dentro del Cotizador (`#qStepDock`):**
+    - Al entrar al **Cotizador**, la barra general de 5 módulos (`#oneuiBottomDock`) y la barra vieja de precio (`#qStickyBar`) desaparecen automáticamente, quedando **una sola barra flotante One UI abajo**.
+    - Incluye botón circular **`⌂ Inicio`** a la izquierda para volver al Inicio en cualquier momento.
+    - En los pasos **1 (Máquina)** y **2 (Producto)** muestra los 3 pasos interactivos de avance (`1 Máquina`, `2 Producto`, `3 Cotizar`) con marcas `✓` conforme avanzas.
+    - En el paso **3 (Cotizar)** se transforma suavemente mostrando los pasos compactos tocables (`✓ ✓ 3`), el **Total en vivo** actualizado al instante y el botón directo **`Resumen →`**.
+  - **Corrección completa de tarjetas de máquinas y productos en celular (`.st-grid` / `.st-card`):**
+    - Reorganización vertical limpia dentro de cada tarjeta en móvil (icono arriba izquierda, contador fijo en esquina superior derecha, título en 2 líneas uniformes y especificaciones en 1 línea con recorte limpio), eliminando cualquier desborde horizontal e igualando el ancho y altura de todos los cuadros.
