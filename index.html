@@ -3387,6 +3387,58 @@ body[data-bg="grid"] #bgFx{opacity:0!important}
 }
 [data-surface="solid"] .ap-cat-card{background:var(--s)}
 
+/* =========================================================
+   v5.22 — PASOS PEDIDO PERFECTOS + TRANSICIÓN FLUIDA CLARO/OSCURO + SIN BARRA INFERIOR ADMIN
+   ========================================================= */
+/* Ajuste perfecto texto vs cuadros en "¿Cómo funciona tu pedido?", FAQ y Reseñas */
+body.pub .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px;align-items:stretch}
+body.pub .step3-i{
+ padding:22px 20px!important;min-width:0;overflow-wrap:break-word;word-break:normal;
+ display:flex;flex-direction:column;gap:8px;text-align:left;
+}
+body.pub .step3-n{
+ display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;
+ background:rgba(var(--a-ink-rgb),.14);color:var(--a-ink);
+ font-size:10.5px;font-weight:800;letter-spacing:.06em;margin-bottom:2px;
+}
+body.pub .step3-i h4{margin:0;font-size:15.5px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--t)}
+body.pub .step3-i p{margin:0;color:var(--m);font-size:13px;line-height:1.58}
+body.pub .faq-list{gap:10px}
+body.pub .faq-q{padding:16px 18px;font-size:14px;line-height:1.35}
+body.pub .faq-a{padding:0 18px 18px;font-size:13px;line-height:1.6}
+body.pub .rev-card{padding:18px 20px!important}
+body.pub .combo-card{padding:16px!important}
+@media(max-width:720px){
+ body.pub .steps3{grid-template-columns:1fr!important;gap:12px!important}
+ body.pub .step3-i{padding:18px 18px!important}
+ body.pub .faq-q{padding:14px 15px;font-size:13.5px}
+ body.pub .faq-a{padding:0 15px 15px;font-size:12.5px}
+}
+
+/* Transición fluida sin parpadeo al cambiar Claro <-> Oscuro */
+html.theme-snap,html.theme-snap *,html.theme-snap *::before,html.theme-snap *::after{
+ transition:none!important;
+}
+::view-transition-old(root),::view-transition-new(root){
+ animation-duration:.26s;animation-timing-function:cubic-bezier(.22,1,.36,1);
+}
+
+/* Icono circular discreto de Modo Admin arriba en el encabezado (cero barras extra) */
+.pub-adm-gear{
+ position:relative;display:none!important;
+ border:1px solid var(--gb);background:var(--sr);color:var(--t);
+}
+body.pub .pub-adm-gear.on{display:grid!important}
+.pub-adm-gear.editing{
+ background:rgba(var(--a-ink-rgb),.2);border-color:var(--a-ink);color:var(--a-ink);
+}
+.pub-gear-dot{
+ position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;
+ border-radius:999px;background:#ef4444;color:#fff;font-size:9.5px;font-weight:800;
+ display:none;place-items:center;box-shadow:0 0 0 2px var(--bg);
+}
+.pub-gear-dot.on{display:grid}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -3430,6 +3482,10 @@ body[data-bg="grid"] #bgFx{opacity:0!important}
   <div class="ta">
     <select id="pubCurSel" class="cur-sel" title="Cambiar moneda del catálogo" onchange="setPubCurrency(this.value)"></select>
     <button class="ic" id="pubDarkBtn" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button>
+    <button class="ic pub-adm-gear" id="pubAdmGearBtn" type="button" title="Opciones de Modo Admin" onclick="openPubAdminToolsModal()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      <span class="pub-gear-dot" id="pubAdmNotifDot">0</span>
+    </button>
     <button class="p1 sm" onclick="openCart()"><span class="mob-hide">Tu pedido </span>(<span id="cartCount">0</span>)</button>
     <button class="p2 sm" id="pubAdminBtn" onclick="requestClosePublic()">Admin</button>
   </div>
@@ -5188,18 +5244,15 @@ body[data-bg="grid"] #bgFx{opacity:0!important}
   <span>¿Idea personalizada?</span>
 </button>
 
-<!-- DOCK FLOTANTE MINIMALISTA DE MODO ADMIN (SIN CUADRO GRANDE ARRIBA) -->
-<div class="pub-adm-dock" id="pubAdminDock">
-  <button id="pubAdmToggleBtn" type="button" onclick="togglePubAdminEdit()">✎ Admin</button>
-  <button type="button" onclick="openPubAdminToolsModal()">⚙ Opciones <span class="pad-dot" id="pubAdmNotifDot">0</span></button>
-  <button type="button" title="Volver al Panel Admin" onclick="requestClosePublic()">← App</button>
-</div>
-
 <!-- MODAL CENTRADO ONE UI: HERRAMIENTAS DE MODO ADMIN -->
 <div class="modal" id="pubAdminToolsModal" onclick="if(event.target===this)closePubAdminToolsModal()">
   <div class="mbox">
     <h3>Modo Admin · Catálogo</h3>
     <p>Administra todo tu catálogo público sin salir de aquí.</p>
+    <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:14px">
+      <div><b style="font-size:13px">Edición en vivo en pantalla</b><div class="ss">Muestra botones ✎ y + Agregar en las tarjetas</div></div>
+      <button class="sw" id="swPubEditModal" type="button" onclick="togglePubAdminEdit()"></button>
+    </div>
     <div class="adm-tools-grid">
       <button class="adm-tool-btn pri" type="button" onclick="closePubAdminToolsModal();openProduct()"><span>+ Producto</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openCombo()"><span>+ Combo especial</span><span>›</span></button>
@@ -6394,7 +6447,7 @@ body[data-bg="grid"] #bgFx{opacity:0!important}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.21";
+var KEY="nothink_ai_v4",APP_VERSION="v5.22";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -7100,14 +7153,13 @@ function togglePubAdminEdit(){
  toast(pubAdminEditMode?"Modo Admin activado: edita directamente tus productos":"Vista previa de cliente activada");
 }
 function syncPubAdminBar(){
- var dock=$("pubAdminDock");if(!dock)return;
+ var gear=$("pubAdmGearBtn");
  var allowed=!!pubAdminUnlockedSession&&isAdminUnlocked();
- dock.classList.toggle("on",allowed&&document.body.classList.contains("pub"));
- dock.classList.toggle("cmp-up",pubCompare.length>0);
- if($("pubAdmToggleBtn")){
-  $("pubAdmToggleBtn").classList.toggle("act",allowed&&pubAdminEditMode);
-  $("pubAdmToggleBtn").textContent=(allowed&&pubAdminEditMode)?"✎ Editando":"✎ Admin";
+ if(gear){
+  gear.classList.toggle("on",allowed&&document.body.classList.contains("pub"));
+  gear.classList.toggle("editing",allowed&&pubAdminEditMode);
  }
+ if($("swPubEditModal"))$("swPubEditModal").classList.toggle("on",allowed&&pubAdminEditMode);
  var newReqs=(db.requests||[]).filter(function(r){return r.status==="Nueva"}).length;
  var pendRev=(db.reviews||[]).filter(function(r){return r.status==="Pendiente"}).length;
  var totAlert=newReqs+pendRev;
@@ -12326,8 +12378,20 @@ function extractColorsFromAvatar(){
  };
  img.src=src;
 }
-function applyThemeVisuals(){
- clearCustomCssVars();
+function runSmoothThemeSwap(fn){
+ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var apply=function(){
+  document.documentElement.classList.add("theme-snap");
+  fn();
+  void document.documentElement.offsetHeight;
+  requestAnimationFrame(function(){document.documentElement.classList.remove("theme-snap")});
+ };
+ if(document.startViewTransition&&!reduced){
+  try{document.startViewTransition(apply);return}catch(e){}
+ }
+ apply();
+}
+function applyThemeVisuals(skipParticles){
  var k=db.look.theme||"midnight";
  var mode=effectiveColorMode();
  var surf=(db.look.surface==="solid")?"solid":"glass";
@@ -12362,8 +12426,13 @@ function applyThemeVisuals(){
     var darkS=hexLum(colA)<0.04?"#13151c":("color-mix(in srgb,"+colA+" 9%,#141720)");
     st.setProperty("--bg",darkBg);
     st.setProperty("--s",darkS);
+   }else{
+    st.removeProperty("--bg");
+    st.removeProperty("--s");
    }
   });
+ }else{
+  clearCustomCssVars();
  }
  var ct=resolveThemeContrast(colA,colA2,mode);
  [document.documentElement.style,document.body.style].forEach(function(st){
@@ -12376,7 +12445,9 @@ function applyThemeVisuals(){
  var label=(fSt.fest!=="none"&&fSt.label)?fSt.label:("Edición "+styleLbl);
  if($("dashEd"))$("dashEd").textContent=label;
  if($("edSub"))$("edSub").textContent=label+" · Resumen financiero, cobros y catálogo en vivo.";
- syncDarkBtn();particles();updateApLivePreview();
+ syncDarkBtn();
+ if(!skipParticles)particles();
+ updateApLivePreview();
  var mt=$("metaThemeColor");
  if(mt)mt.setAttribute("content",ct.ink||colA||"#3b82f6");
 }
@@ -12519,8 +12590,14 @@ function previewCustomTheme(){
  applyThemeVisuals();save();renderAppearance();
 }
 function setColorMode(m){
- db.look.mode=(m==="dark")?"dark":"light";
- save();applyThemeVisuals();renderAppearance();
+ var next=(m==="dark")?"dark":"light";
+ if(db.look.mode===next)return;
+ db.look.mode=next;
+ save();
+ runSmoothThemeSwap(function(){
+  applyThemeVisuals(true);
+  renderAppearance();
+ });
  toast(db.look.mode==="dark"?"Modo oscuro activado":"Modo claro activado");
 }
 function setSurfaceMode(s){
@@ -12567,8 +12644,13 @@ function syncDarkBtn(){
 }
 function toggleDark(){
  if(document.body.classList.contains("pub")&&db.look.pubMode!=="same"){
-  setPubColorMode(effectiveColorMode()==="dark"?"light":"dark");
-  applyThemeVisuals();
+  var nextPm=effectiveColorMode()==="dark"?"light":"dark";
+  db.look.pubMode=nextPm;
+  save();
+  runSmoothThemeSwap(function(){
+   applyThemeVisuals(true);
+   renderAppearance();
+  });
   return;
  }
  setColorMode(isDarkMode()?"light":"dark");

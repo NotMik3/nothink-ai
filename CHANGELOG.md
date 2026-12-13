@@ -669,3 +669,11 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Partículas animadas en 1 toque + Ajuste fino plegable:** 5 modos calibrados (*Apagado, Bokeh sutil, Estrellas zen, Burbujas, Según festividad*) + acordeón **`Ajuste fino (avanzado) ▾`** cerrado por defecto.
   - **Festividades de México unificadas en un solo lugar:** 8 tarjetas visuales con temporada, switch **`Cambiar también colores de marca`** y selector de alcance **`App y Catálogo Público`** vs. **`Solo Catálogo Público`**.
   - **Sin bloques duplicados:** retirados *Catálogo público* y *Top cliente* de *Apariencia* y reemplazados por acceso directo **`Abrir y editar Catálogo →`** (y `Beneficios Top` desde *Clientes* ahora abre la burbuja centrada `#pubPodiumModal` directo).
+
+
+## v5.22 — Cuadros "¿Cómo funciona tu pedido?" Perfectos + Transición Fluida Claro/Oscuro + Sin Barra Inferior Admin
+- **Archivo de respaldo:** `versiones/v5.22-pasos-perfectos-transicion-fluida-sin-barra-admin.html`
+- **Cambios:**
+  - **Texto perfectamente acomodado en `¿Cómo funciona tu pedido?`, FAQ y Reseñas:** agregado relleno interno generoso (`22px 20px`), `min-width: 0` para cero desbordes, etiqueta píldora limpia en cada paso (`01`, `02`, `03`) y altura uniforme en los 3 cuadros.
+  - **Cambio Modo Claro ↔ Modo Oscuro 100% fluido (sin parpadeo):** implementado cross-fade nativo (`View Transitions API` + `theme-snap` atómico de respaldo), eliminado el borrado prematuro de variables CSS y evitado el reinicio brusco de partículas al alternar Claro/Oscuro.
+  - **Eliminada la barra inferior de Modo Admin en el Catálogo:** ahora no aparece ninguna barra ni arriba ni abajo; solo un **icono circular discreto `⚙`** en la barra superior del catálogo (visible únicamente al entrar como Admin) que abre la burbuja centrada con todas las herramientas y el switch de edición en vivo.
