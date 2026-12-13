@@ -813,3 +813,16 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cambios:**
   - Agregado archivo `CNAME` oficial apuntando a `nothink.cc` (Opción 2: `https://nothink.cc` abre tu panel Admin y `https://nothink.cc/?catalogo=1` abre tu Catálogo Público).
   - Regenerado el banner `og-preview.png` (`1200×630`) con tu marca **`nothink.cc`** y actualizadas las etiquetas `og:url`, `og:image`, `twitter:image` y el respaldo de `getCatalogQrUrl()` a `https://nothink.cc/?catalogo=1`.
+
+
+## v5.36 — Blindaje Inteligente en `nothink.cc` + Motor Fluido 60/120 FPS (Adiós Lag y Parpadeos)
+- **Archivo de respaldo:** `versiones/v5.36-acceso-inteligente-nothink-cc-motor-fluido-sin-parpadeo.html`
+- **Cambios:**
+  - **Protección automática de raíz (`nothink.cc`):**
+    - Si entra **cualquier cliente** (sin sesión de Supabase) a `https://nothink.cc` (aunque borre `/?catalogo=1`), se abre **directamente tu Catálogo Público en vivo desde el primer milisegundo** (incluso desde `prePaint`, sin ningún destello del panel Admin ni pantallas vacías).
+    - Si entras **tú en tu celular, tablet o laptop** (con tu sesión de Supabase activa), `https://nothink.cc` sigue abriendo **directo tu Panel Admin**.
+    - En un dispositivo nuevo sin sesión, entras con **`https://nothink.cc/?admin=1`**, manteniendo **5 segundos el logo** o **`Ctrl + Shift + E`**.
+  - **Motor visual ultra-fluido (causa raíz del lag y parpadeo corregida):**
+    - Se reemplazó `filter: blur(80px/92px)` de los orbes `#bgFx` por degradados radiales puros en GPU (0 ms de blur en tiempo real).
+    - Se eliminó todo **`backdrop-filter` anidado** en overlays (`.modal`, `.ov`, `.sh-sheet-bg`, `.qsum-ov`) y se retiró el `backdrop-filter` pesado de todas las tarjetas desplazables (conservando el aspecto translúcido *Glass* con `color-mix` + borde especular, y dejando blur ligero `10px–12px` únicamente en barras flotantes y burbujas).
+    - Se limitó el redibujado de la onda de telemetría a 24 FPS suaves (pausándose en pestañas ocultas), se retiraron animaciones decorativas pesadas en reposo y se aligeraron las partículas en móvil (máx. 10 sin `filter: blur`).

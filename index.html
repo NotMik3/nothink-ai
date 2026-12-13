@@ -3676,11 +3676,67 @@ body[data-bg="horizon"] #bgFx::before{
 }
 .pub-vis-tabs button.on{background:var(--a-ink);color:#fff;border-color:transparent}
 
+/* =========================================================================
+   v5.36 MOTOR FLUIDO 60/120 FPS (CERO PARPADEO · CERO BLUR ANIDADO · CERO LAG)
+   ========================================================================= */
+/* 1. Orbes de fondo con radial-gradient puro en GPU (0 ms de filter:blur) */
+#bgFx span{
+ filter:none!important;
+ background:radial-gradient(circle,rgba(var(--ar),.26) 0%,rgba(var(--ar),.09) 42%,transparent 72%)!important;
+}
+#bgFx span:nth-child(2){
+ background:radial-gradient(circle,color-mix(in srgb,var(--a2) 24%,transparent) 0%,color-mix(in srgb,var(--a2) 8%,transparent) 42%,transparent 72%)!important;
+}
+#bgFx span:nth-child(3){
+ background:radial-gradient(circle,rgba(var(--ar),.18) 0%,rgba(var(--ar),.05) 45%,transparent 72%)!important;
+}
+@media (max-width:768px),(hover:none){
+ #bgFx span{animation:none!important}
+}
+
+/* 2. Cero backdrop-filter anidado en overlays (causante #1 de flashes y tirones) */
+.modal,.ov,.sh-sheet-bg,.qsum-ov{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ background:rgba(6,8,14,.64)!important;
+}
+/* Burbujas centradas con blur ligero y nítido (12px en vez de 30px) */
+.mbox,.dr,.sh-sheet,.qsum-win{
+ background:color-mix(in srgb,var(--s) 94%,transparent)!important;
+ backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+}
+
+/* 3. Tarjetas que hacen scroll: apariencia cristal translúcido SIN backdrop-filter por tarjeta (60/120 FPS fluidos) */
+.oui-grp,.acc,.pp,.combo-card,.step3-i,.faq-item,.rev-card,.st-card,.db-tile,.db-hero,
+.ap-prev,.ws-banner,.q-ord-card,.kp,.kp.kp-row3,.tw,.q-ticket-card,.pub-search-tray,
+.pub-promo,.pbn,.prow,.k,.mac-card-wrap,.cloud-card,.set-sub-card{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body[data-surface="glass"] .oui-grp,body[data-surface="glass"] .acc,body[data-surface="glass"] .ap-prev,
+body[data-surface="glass"] .ws-banner,body[data-surface="glass"] .q-ord-card,
+body.pub[data-surface="glass"] .pp,body.pub[data-surface="glass"] .combo-card,
+body.pub[data-surface="glass"] .step3-i,body.pub[data-surface="glass"] .faq-item,
+body.pub[data-surface="glass"] .rev-card{
+ background:color-mix(in srgb,var(--s) 86%,transparent)!important;
+ box-shadow:inset 0 1px 0 var(--ghi),0 8px 24px rgba(0,0,0,.14);
+}
+body[data-surface="crystal"] .oui-grp,body[data-surface="crystal"] .acc,body[data-surface="crystal"] .ap-prev,
+body[data-surface="crystal"] .ws-banner,body.pub[data-surface="crystal"] .pp,
+body.pub[data-surface="crystal"] .combo-card,body.pub[data-surface="crystal"] .step3-i,
+body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev-card{
+ background:color-mix(in srgb,var(--s) 64%,transparent)!important;
+}
+/* Barras flotantes con blur ligero GPU-friendly (10px) */
+.tb,.ptb,.bnav,.qb-dock,.cmp-bar,.q-sticky{
+ backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+}
+/* Quitar animaciones decorativas pesadas en reposo */
+.kr .pg,.bar i:after,.pbk:after,.bud-bar i:after{animation:none!important}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
-<script id="prePaint">(function(){try{var r=localStorage.getItem("nothink_ai_v4");if(!r)return;var d=JSON.parse(r),lk=d&&d.look||{};var isP=location.search.indexOf("catalogo=1")>=0;var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
+<script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):{},lk=d&&d.look||{};var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
 <div id="bgFx" aria-hidden="true"><span></span><span></span><span></span></div>
 <div id="par"></div>
 <div class="shell">
@@ -7050,7 +7106,7 @@ body[data-bg="horizon"] #bgFx::before{
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.35";
+var KEY="nothink_ai_v4",APP_VERSION="v5.36";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -8464,10 +8520,14 @@ function startDashLoop(){
  restartTelTimer();
  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(reduced){drawTelemetryWave(0);return}
+ var lastDraw=0;
  function loop(t){
   if(!$("v-dashboard")||!$("v-dashboard").classList.contains("on")){dashRaf=null;return}
-  dashClock=(t-dashStart)/1000;
-  drawTelemetryWave(dashClock);
+  if(!document.hidden&&t-lastDraw>=42){
+   lastDraw=t;
+   dashClock=(t-dashStart)/1000;
+   drawTelemetryWave(dashClock);
+  }
   dashRaf=requestAnimationFrame(loop);
  }
  dashRaf=requestAnimationFrame(loop);
@@ -13819,7 +13879,9 @@ function particles(){
  var rainbow=["#6ee7b7","#93c5fd","#c4b5fd","#f9a8d4","#fcd34d","#fca5a5"];
  var baseDur=Math.max(4,24-(pc.speed*1.85));
  var op=Math.max(0.05,Math.min(0.85,pc.opacity/100));
- for(var i=0;i<pc.count;i++){
+ var isMobPar=(window.innerWidth<=768);
+ var maxCnt=isMobPar?Math.min(10,pc.count):Math.min(28,pc.count);
+ for(var i=0;i<maxCnt;i++){
   var s=document.createElement("span");
   s.className="pt"+(pc.dir==="up"?" pt-up":(pc.dir==="float"?" pt-float":""));
   if(pc.style==="dots")s.innerHTML='<i class="pt-dot"></i>';
@@ -13829,7 +13891,7 @@ function particles(){
   var sz=Math.max(5,pc.size*(0.6+Math.random()*0.8));
   s.style.fontSize=sz.toFixed(1)+"px";
   s.style.opacity=(op*(0.55+Math.random()*0.65)).toFixed(2);
-  if(pc.blur>0)s.style.filter="blur("+(pc.blur*(0.5+Math.random()*0.8)).toFixed(1)+"px)";
+  if(pc.blur>0&&!isMobPar)s.style.filter="blur("+(pc.blur*(0.5+Math.random()*0.8)).toFixed(1)+"px)";
   if(pc.colorMode==="dual")s.style.color=(i%2===0?"var(--a)":"var(--a2)");
   else if(pc.colorMode==="rainbow")s.style.color=rainbow[i%rainbow.length];
   else if(pc.colorMode==="custom")s.style.color=pc.color;
@@ -15480,6 +15542,13 @@ function refreshCounts(){
 /* SEGURIDAD CONTRASEÑA / PIN LARGO, CATÁLOGO PROTEGIDO Y PWA */
 var deferredPwaPrompt=null,pinCallback=null,pubTapCount=0,pubTapTimer=null;
 var isPublicUrlMode=location.search.indexOf("catalogo=1")>=0;
+var isAdminUrlMode=location.search.indexOf("admin=1")>=0;
+function isHostedWeb(){
+ return location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname);
+}
+function isGuestPublicVisit(){
+ return isPublicUrlMode||(isHostedWeb()&&!sbHasActiveSession());
+}
 function hasAdminPin(){return !!(db.settings&&String(db.settings.adminPin||"").trim().length>=4)}
 function isAdminUnlocked(){
  if(!hasAdminPin())return true;
@@ -15724,8 +15793,9 @@ function sbHasActiveSession(){
  return !!(s&&s.access_token&&s.user&&s.user.id);
 }
 function sbRequiresAdminAuth(){
+ if(sbHasActiveSession())return false;
  var c=loadCloudCfg();
- return !!(c.protectAdmin&&!sbHasActiveSession());
+ return !!(isHostedWeb()||c.protectAdmin);
 }
 function toggleCloudAutoSync(){
  var cur=loadCloudCfg();
@@ -16096,7 +16166,7 @@ function cloudPullPrivate(silent){
 }
 function cloudSubmitInbox(kind,payload){
  var pub=effectivePublicCloud();
- if(!pub||!isPublicUrlMode)return;
+ if(!pub||!document.body.classList.contains("pub"))return;
  fetch(pub.url+"/rest/v1/nothink_public_inbox",{
   method:"POST",
   headers:Object.assign({"Prefer":"return=minimal"},sbHeaders(pub.publishableKey)),
@@ -16140,7 +16210,7 @@ function initRemoteCatalogOrCloud(){
   }
  }).catch(function(){});
  Promise.all([loadPubCfg,consumeAuthHashIfPresent()]).then(function(){
-  if(isPublicUrlMode){
+  if(isGuestPublicVisit()){
    var pub=effectivePublicCloud();
    if(pub){
     sbFetchPublicCatalog(pub).then(function(pl){
@@ -16187,12 +16257,17 @@ function boot(){
   });
  }
  if(isPublicUrlMode){
-  openPublic();
+  openPublic(false);
+ }else if(isAdminUrlMode&&!sbHasActiveSession()){
+  openPublic(false);
+  openSbLoginModal(function(){route("dashboard")});
+ }else if(isHostedWeb()&&!sbHasActiveSession()){
+  openPublic(false);
  }else if(sbRequiresAdminAuth()){
   openPublic(false);
   openSbLoginModal(function(){route("dashboard")});
  }else if(hasAdminPin()&&!isAdminUnlocked()){
-  openPublic();
+  openPublic(false);
   openPinModal(function(){route("dashboard")});
  }else{
   route("dashboard");
