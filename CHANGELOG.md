@@ -695,3 +695,12 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cambios:**
   - **Auto-actualización PWA limpia (`sw.js` + `index.html`):** el Service Worker ahora se registra con `updateViaCache: "none"`, recarga activos con `cache: "reload"` y siempre consulta el servidor con `cache: "no-store"`, recargando automáticamente cuando detecta una versión nueva en GitHub Pages.
   - **Versión visible + botón `↻ Actualizar app` en `Configuración → Respaldo`:** muestra la versión exacta activa (`v5.24`) y permite limpiar caché del navegador en 1 toque sin perder ninguno de tus datos locales.
+
+
+## v5.25 — Tema y Festividades Unificados (Sin Conflictos) + Apariencia 100% Limpia
+- **Archivo de respaldo:** `versiones/v5.25-tema-festividades-unificados-apariencia-limpia.html`
+- **Cambios:**
+  - **Un solo apartado `Tema y festividades`:** se fusionaron *Colores de tu marca* y *Festividades de México* bajo un selector claro de 2 modos mutuamente excluyentes (**`🎨 Mi marca`** vs. **`✨ Festividad MX`**) para que nunca se peleen ni se empalmen entre sí.
+    - En **`Mi marca`**: eliges entre los 8 Estilos Estudio, colores personalizados o extraer colores de tu foto de perfil.
+    - En **`Festividad MX`**: eliges Automático MX o cualquier temporada, si deseas usar los colores festivos (o conservar tu marca y cambiar solo partículas/frases) y si aplica en *App y Catálogo* o *Solo Catálogo Público*.
+  - **Eliminado el bloque de Escaparate / Frases / Top de Configuración:** todo lo del escaparate ahora vive y se edita exclusivamente dentro del Catálogo Público.

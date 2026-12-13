@@ -4888,8 +4888,7 @@ body.pub .faq-a{
         </div>
         <div class="ap-prev-acts">
           <span class="bg ok">Listo</span>
-          <button class="p2 sm" type="button" onclick="openPublic(true)">Ver catálogo</button>
-          <button class="p1 sm" type="button" onclick="toast('Así lucen tus botones principales')">Acción</button>
+          <button class="p1 sm" type="button" onclick="toast('Así lucen tus botones principales')">Botón</button>
         </div>
       </div>
 
@@ -4931,26 +4930,53 @@ body.pub .faq-a{
         </div>
       </details>
 
-      <!-- 2. PALETAS Y COLORES DE TU MARCA -->
+      <!-- 2. TEMA Y FESTIVIDADES (UNIFICADO: MI MARCA O FESTIVIDAD MX, CERO CONFLICTOS) -->
       <details class="acc">
         <summary>
           <div class="oui-acc-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg></span>
-            <div><div class="acc-t">Colores de tu marca</div><div class="acc-s">8 estilos estudio (claros y oscuros), colores propios o extraídos de tu logo.</div></div>
+            <div><div class="acc-t">Tema y festividades</div><div class="acc-s" id="mxFestInfo">Elige entre los colores de tu marca o un tema de festividad de México.</div></div>
           </div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
-          <label class="lb">Estilos Estudio (funcionan en Claro y Oscuro)</label>
-          <div class="ap-style-grid" id="apStyleGrid"></div>
-          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--l)">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-              <label class="lb" style="margin:0">Colores personalizados</label>
-              <button class="p2 sm" type="button" onclick="extractColorsFromAvatar()">🎨 Extraer de mi foto de perfil</button>
+          <div class="pill-grp" id="apThemeModePills" style="margin:0 0 16px">
+            <button class="pill-opt on" type="button" data-tm="brand" onclick="setApThemeSource('brand')">🎨 Mi marca</button>
+            <button class="pill-opt" type="button" data-tm="fest" onclick="setApThemeSource('fest')">✨ Festividad MX</button>
+          </div>
+
+          <!-- SUB-VISTA A: MI MARCA -->
+          <div id="apBrandPane">
+            <label class="lb">Estilos Estudio (funcionan en Claro y Oscuro)</label>
+            <div class="ap-style-grid" id="apStyleGrid"></div>
+            <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--l)">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+                <label class="lb" style="margin:0">Colores personalizados</label>
+                <button class="p2 sm" type="button" onclick="extractColorsFromAvatar()">🎨 Extraer de mi foto de perfil</button>
+              </div>
+              <div class="fg two" style="gap:14px 24px">
+                <div><label class="lb">Color principal</label><div class="clr-row"><input id="cPickA" type="color" value="#3b82f6" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickALbl" style="font-size:12px;color:var(--m)">#3b82f6</span></div></div>
+                <div><label class="lb">Color secundario</label><div class="clr-row"><input id="cPickA2" type="color" value="#60a5fa" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickA2Lbl" style="font-size:12px;color:var(--m)">#60a5fa</span></div></div>
+              </div>
             </div>
-            <div class="fg two" style="gap:14px 24px">
-              <div><label class="lb">Color principal</label><div class="clr-row"><input id="cPickA" type="color" value="#3b82f6" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickALbl" style="font-size:12px;color:var(--m)">#3b82f6</span></div></div>
-              <div><label class="lb">Color secundario</label><div class="clr-row"><input id="cPickA2" type="color" value="#60a5fa" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickA2Lbl" style="font-size:12px;color:var(--m)">#60a5fa</span></div></div>
+          </div>
+
+          <!-- SUB-VISTA B: FESTIVIDAD MX -->
+          <div id="apFestPane" style="display:none">
+            <label class="lb">Temporada o festividad de México</label>
+            <div class="fest-vgrid" id="festCardsGrid"></div>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l);display:grid;gap:12px">
+              <div class="set-row" style="padding:0">
+                <div><b style="font-size:13px">Usar colores de la festividad</b><div class="ss">Apagado: conserva tus colores de marca y solo adapta partículas y frases.</div></div>
+                <button class="sw" id="swFestColors" type="button" onclick="toggleFestColors()"></button>
+              </div>
+              <div>
+                <label class="lb">¿Dónde aplicar el ambiente festivo?</label>
+                <div class="pill-grp" id="festScopePills" style="margin:0">
+                  <button class="pill-opt sm on" type="button" data-fs="both" onclick="setFestScope('both')">App y Catálogo Público</button>
+                  <button class="pill-opt sm" type="button" data-fs="pub" onclick="setFestScope('pub')">Solo Catálogo Público</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -5051,42 +5077,6 @@ body.pub .faq-a{
           </details>
         </div>
       </details>
-
-      <!-- 5. FESTIVIDADES DE MÉXICO (UNIFICADO: TARJETAS + COLORES + ALCANCE) -->
-      <details class="acc">
-        <summary>
-          <div class="oui-acc-l">
-            <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
-            <div><div class="acc-t">Festividades de México</div><div class="acc-s" id="mxFestInfo">Adapta partículas, frases y colores opcionales a la temporada actual.</div></div>
-          </div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body">
-          <div class="fest-vgrid" id="festCardsGrid"></div>
-          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l);display:grid;gap:12px">
-            <div class="set-row" style="padding:0">
-              <div><b style="font-size:13px">Cambiar también colores de marca en festividad</b><div class="ss">Apagado: mantiene tus colores de marca y solo cambia partículas y frases.</div></div>
-              <button class="sw" id="swFestColors" type="button" onclick="toggleFestColors()"></button>
-            </div>
-            <div>
-              <label class="lb">¿Dónde aplicar el ambiente festivo?</label>
-              <div class="pill-grp" id="festScopePills" style="margin:0">
-                <button class="pill-opt sm on" type="button" data-fs="both" onclick="setFestScope('both')">App y Catálogo Público</button>
-                <button class="pill-opt sm" type="button" data-fs="pub" onclick="setFestScope('pub')">Solo Catálogo Público</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <!-- ACCESO LIMPIO AL CATÁLOGO (SIN DUPLICAR AJUSTES AQUÍ) -->
-      <div class="ap-cat-card">
-        <div>
-          <div style="font-size:14px;font-weight:800;color:var(--t)">Escaparate, frases y Top 3 Clientes</div>
-          <div class="ss">Edítalos en vivo directamente dentro del Catálogo Público en Modo Admin.</div>
-        </div>
-        <button class="p2 sm" type="button" onclick="openPublic(true)">Abrir y editar Catálogo →</button>
-      </div>
       </div>
     </div>
 
@@ -6483,7 +6473,7 @@ body.pub .faq-a{
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.24";
+var KEY="nothink_ai_v4",APP_VERSION="v5.25";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -12290,8 +12280,7 @@ var FEST_CARDS=[
  {k:"spring",n:"Primavera / Madres",sub:"Marzo – Mayo",a:"#059669",a2:"#f472b6"},
  {k:"patrias",n:"Fiestas Patrias",sub:"Septiembre MX",a:"#15803d",a2:"#dc2626"},
  {k:"muertos",n:"Día de Muertos",sub:"Noviembre",a:"#9333ea",a2:"#f59e0b"},
- {k:"halloween",n:"Halloween",sub:"Octubre",a:"#ea580c",a2:"#7c3aed"},
- {k:"none",n:"Sin festividad",sub:"Estilo normal",a:"#64748b",a2:"#94a3b8"}
+ {k:"halloween",n:"Halloween",sub:"Octubre",a:"#ea580c",a2:"#7c3aed"}
 ];
 function isDarkMode(){return (db&&db.look&&db.look.mode)==="dark"}
 function effectiveColorMode(){
@@ -12373,11 +12362,24 @@ function applyMidnightStudio(){
 }
 function applyStudioStyle(idx){
  var st=STUDIO_STYLES[idx];if(!st)return;
+ db.look.autoFestMx=false;db.look.fest="none";
  db.look.styleName=st.n;
  db.look.custom={a:st.a,a2:st.a2};
  db.look.theme=(st.k==="midnight")?"midnight":"custom";
  save();applyThemeVisuals();renderAppearance();
  toast("Estilo "+st.n+" aplicado");
+}
+function setApThemeSource(src){
+ if(src==="fest"){
+  if(!db.look.autoFestMx&&(!db.look.fest||db.look.fest==="none")){
+   db.look.autoFestMx=true;
+   db.look.festColors=true;
+  }
+ }else{
+  db.look.autoFestMx=false;
+  db.look.fest="none";
+ }
+ save();applyThemeVisuals();renderAppearance();
 }
 function extractColorsFromAvatar(){
  var src=db.settings&&db.settings.avatar;
@@ -12551,7 +12553,12 @@ function renderAppearance(){
  if($("parOpVal"))$("parOpVal").textContent=pc.opacity+"%";
  if($("parBlur"))$("parBlur").value=pc.blur;
  if($("parBlurVal"))$("parBlurVal").textContent=pc.blur+" px";
- var curFestKey=db.look.autoFestMx?"auto":(db.look.fest||"none");
+ var isFestActive=!!(db.look.autoFestMx||(db.look.fest&&db.look.fest!=="none"));
+ var tmps=document.querySelectorAll("#apThemeModePills [data-tm]");
+ for(var ti=0;ti<tmps.length;ti++)tmps[ti].classList.toggle("on",tmps[ti].getAttribute("data-tm")===(isFestActive?"fest":"brand"));
+ if($("apBrandPane"))$("apBrandPane").style.display=isFestActive?"none":"block";
+ if($("apFestPane"))$("apFestPane").style.display=isFestActive?"block":"none";
+ var curFestKey=db.look.autoFestMx?"auto":(db.look.fest||"auto");
  if($("festCardsGrid")){
   var mxNow=detectMexicoHoliday();
   $("festCardsGrid").innerHTML=FEST_CARDS.map(function(fc){
@@ -12566,7 +12573,11 @@ function renderAppearance(){
  var curFs=db.look.festScope||"both";
  var fsps=document.querySelectorAll("#festScopePills [data-fs]");
  for(var fi=0;fi<fsps.length;fi++)fsps[fi].classList.toggle("on",fsps[fi].getAttribute("data-fs")===curFs);
- if($("mxFestInfo")){var h=detectMexicoHoliday();$("mxFestInfo").textContent=(curFestKey==="auto"?("Automático · Hoy: "+h.label):("Detectado hoy en MX: "+h.label))}
+ if($("mxFestInfo")){
+  var h=detectMexicoHoliday();
+  var stLbl=db.look.styleName||(db.look.theme==="midnight"?"Midnight Studio":"Personalizado");
+  $("mxFestInfo").textContent=isFestActive?("Festividad activa: "+(curFestKey==="auto"?("Automático MX · "+h.label):(FEST_CARDS.filter(function(x){return x.k===curFestKey})[0]||{n:""}).n)):("Mi marca: "+stLbl);
+ }
  syncWholesaleUI();
  if($("cPickA"))$("cPickA").value=cu.a||"#3b82f6";
  if($("cPickA2"))$("cPickA2").value=cu.a2||"#60a5fa";
