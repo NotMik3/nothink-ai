@@ -607,3 +607,25 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Al tocar cualquier foto se abre un visor centrado con el botón directo **`Quiero algo similar por WhatsApp`**.
   - **Botón flotante discreto de WhatsApp (`¿Idea personalizada?`):**
     - Píldora flotante en la esquina inferior derecha del Catálogo Público (se desplaza hacia arriba automáticamente si el comparador está activo y puede activarse/desactivarse desde `Portada y avisos`).
+
+
+## v5.18 — Cotizador Pro (Atomstack, Cricut, Bambu Lab) + Monitor y Barra de Salud de Insumos + Catálogo Limpio y Carrusel Continuo
+- **Archivo de respaldo:** `versiones/v5.18-cotizador-pro-salud-insumos-catalogo-carrusel.html`
+- **Cambios:**
+  - **Cotizador Pro para las 3 máquinas:**
+    - **Atomstack (Grabado Láser):** selector **1 cara / 2 caras (×2 tiempo)** + **Diseño / vectorización (monto único por pedido)**.
+    - **Cricut (EPSON, Vinil de corte y DTF):**
+      - Corregido el tiempo de máquina (por hoja en EPSON y tiempo total en Vinil de corte, sin multiplicarse de más por pieza).
+      - **EPSON:** calculadora automática de stickers por hoja ingresando **ancho × alto (cm)** según área útil *Print Then Cut* de Cricut, selector **Planilla (Kiss-cut) vs. Individual (Die-cut)** y **Laminado protector por hoja** (*Brillante / Mate / Holográfico / Glitter*).
+      - **Vinil de corte:** calculadora por **medida del diseño (ancho × alto cm)** + **colores/capas (1–4)** que calcula el largo de rollo automáticamente, píldoras rápidas de **complejidad de depilado** (*Fácil / Medio / Detallado*) y opción de **guardar sobrante como retazo reciclable** directo al inventario al confirmar venta.
+      - **DTF:** selector **Con planchado / aplicación** vs. **Solo entrega de transfer**.
+    - **Bambu Lab (Impresión 3D):** tiempo estilo **Bambu Studio (`Horas + Minutos`)** eligiendo **Placa completa (total)** o **Por pieza**, modo **1 color vs. Multicolor AMS (2–4 colores)**, píldoras de **Margen de riesgo / fallo (`0% · 5% · 10% · 15%`)**, **extras rápidos de 1 toque** (`+ Argolla $6`, `+ Imán $8`, `+ Lijado/pintado $25`) y **Modelado / diseño 3D único por pedido**.
+  - **Coherencia y barra de salud de insumos consumibles:**
+    - En **Inventario**, cada artículo muestra su **barra de salud con `%` y capacidad real** (ej. `850 / 1000 g · 85%` en filamento, `200 / 300 cm · 67%` + retazos en vinil).
+    - En el **Cotizador**, el selector de insumos filtra estrictamente los materiales de esa máquina (mostrando su `%` de salud) y despliega un **Monitor de salud en vivo (antes → después de la venta)** para dar seguimiento real a filamentos, rollos y retazos de vinil.
+  - **Catálogo Público pulido:**
+    - Retirada la frase predeterminada de descuentos por mayoreo.
+    - Eliminado el cuadro grande de Modo Admin arriba (reemplazado por un **dock flotante discreto abajo a la izquierda** con modal centrado de herramientas).
+    - Eliminada la barra de pestañas (`Todo`, `Grabado Láser`, etc.) para subir **Grabado Láser** y alinearlo directamente con los iconos de **Buscador y Favoritos**.
+    - **Trabajos realizados** movido justo debajo de la portada y frase animada como un **carrusel continuo sin espacios** entre imágenes.
+    - Renombrado *Combos y kits especiales* a **Combo especial**.

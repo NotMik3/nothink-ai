@@ -3085,6 +3085,132 @@ body.dro .pub-wa-fab{display:none!important}
  .port-add{flex:0 0 176px;height:224px}
 }
 
+/* =========================================================
+   v5.18 — MONITOR DE SALUD DE INSUMOS + CARRUSEL SIN ESPACIOS + MODO ADMIN FLOTANTE
+   ========================================================= */
+/* Barra de salud de insumos (Inventario y Monitor en vivo en Cotizador) */
+.inv-hlth-card{
+ margin-top:12px;padding:12px 14px;border-radius:18px;border:1px solid var(--gb);
+ background:var(--sr);display:none;flex-direction:column;gap:8px;
+}
+.inv-hlth-card.on{display:flex}
+.inv-hlth-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
+.inv-hlth-top b{color:var(--t);font-weight:800}
+.inv-hlth-bar{
+ position:relative;height:9px;border-radius:999px;background:rgba(128,128,128,.2);overflow:hidden;
+}
+.inv-hlth-cur{
+ position:absolute;inset:0 auto 0 0;border-radius:999px;background:rgba(251,191,36,.45);
+ transition:width .35s var(--e);
+}
+.inv-hlth-rem{
+ position:absolute;inset:0 auto 0 0;border-radius:999px;background:#22c55e;
+ transition:width .35s var(--e),background .25s;
+}
+.inv-hlth-rem.wn{background:#f59e0b}
+.inv-hlth-rem.bd{background:#ef4444}
+.inv-hlth-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--m)}
+.oui-stk-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:var(--m);margin-top:4px;font-weight:700}
+.oui-stk-bar{height:6px!important;border-radius:999px;margin-top:3px!important;background:rgba(128,128,128,.2)!important;overflow:hidden}
+.oui-stk-bar i{display:block;height:100%;border-radius:999px;transition:width .35s var(--e)}
+.oui-stk-bar i.ok{background:linear-gradient(90deg,#10b981,#34d399)}
+.oui-stk-bar i.wn{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.oui-stk-bar i.bd{background:linear-gradient(90deg,#ef4444,#f87171)}
+.q-quick-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.q-quick-pills button{
+ padding:6px 11px;border-radius:999px;border:1px solid var(--gb);background:var(--sr);
+ color:var(--t);font-size:11.5px;font-weight:700;cursor:pointer;transition:transform .12s,border-color .15s,background .15s;
+}
+.q-quick-pills button:hover{border-color:var(--a-btn-bd);background:rgba(var(--a-ink-rgb),.14)}
+.q-quick-pills button:active{transform:scale(.95)}
+.q-scrap-save{
+ margin-top:10px;padding:10px 12px;border-radius:16px;border:1px dashed var(--gb);
+ background:rgba(var(--a-ink-rgb),.05);display:none;flex-direction:column;gap:8px;
+}
+.q-scrap-save.on{display:flex}
+
+/* Catálogo Público: Carrusel continuo pegado sin espacios (debajo de portada y frase) */
+.pub-port-hero{margin:0 auto 26px}
+.pub-port-hd{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.pub-port-lbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+.port-marquee{
+ position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--gb);
+ background:var(--s);
+ mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);
+}
+.port-track{
+ display:flex;gap:0;width:max-content;
+ animation:portMarquee var(--port-dur,28s) linear infinite;
+}
+.port-marquee:hover .port-track,.port-marquee:active .port-track{animation-play-state:paused}
+@keyframes portMarquee{
+ 0%{transform:translateX(0)}
+ 100%{transform:translateX(-50%)}
+}
+.port-tile{
+ position:relative;flex:0 0 210px;height:185px;margin:0;padding:0;border:0;border-radius:0;
+ overflow:hidden;cursor:pointer;background:var(--sr);
+}
+.port-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s var(--e)}
+.port-tile:hover img{transform:scale(1.06)}
+.port-tile .port-cap{
+ position:absolute;inset:auto 0 0 0;padding:22px 11px 9px;
+ background:linear-gradient(180deg,transparent 0%,rgba(6,8,12,.82) 100%);
+ opacity:0;transition:opacity .22s;pointer-events:none;
+}
+.port-tile:hover .port-cap{opacity:1}
+.port-tile .port-cap b{font-size:12px}
+@media(max-width:520px){
+ .port-tile{flex:0 0 156px;height:148px}
+}
+
+/* Catálogo Público: Sección Grabado Láser alineada con Buscador y Favoritos */
+.pub-catalog-stage{position:relative;margin-top:6px}
+.pub-top-icos{
+ position:absolute;top:0;right:2px;z-index:5;display:flex;align-items:center;gap:8px;
+}
+.pub-catalog-stage .pub-sec-grp:first-child .pub-sec-hd{
+ padding-right:94px;align-items:center;min-height:42px;
+}
+.pub-catalog-stage .pub-search-tray{margin:0 0 18px;max-width:none}
+
+/* Dock flotante minimalista de Modo Admin (reemplaza el cuadro grande de arriba) */
+.pub-adm-dock{
+ position:fixed;left:16px;bottom:20px;z-index:56;display:none;align-items:center;gap:6px;
+ padding:6px 8px;border-radius:999px;border:1px solid var(--a-btn-bd);
+ background:rgba(14,17,24,.86);color:#fff;
+ box-shadow:0 12px 30px rgba(0,0,0,.32);
+ backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+}
+body[data-mode="light"] .pub-adm-dock{
+ background:rgba(255,255,255,.94);color:#0f172a;box-shadow:0 10px 26px rgba(15,23,42,.15);
+}
+body.pub .pub-adm-dock.on{display:inline-flex}
+body.dro .pub-adm-dock{display:none!important}
+.pub-adm-dock.cmp-up{bottom:78px}
+.pub-adm-dock button{
+ border:0;background:transparent;color:inherit;font-size:12px;font-weight:800;
+ padding:6px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+ transition:background .15s,transform .12s;
+}
+.pub-adm-dock button:hover{background:rgba(var(--a-ink-rgb),.18)}
+.pub-adm-dock button.act{background:var(--a-ink);color:#fff}
+.pub-adm-dock .pad-dot{
+ min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;
+ font-size:10px;font-weight:800;display:none;place-items:center;
+}
+.pub-adm-dock .pad-dot.on{display:inline-grid}
+.adm-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.adm-tool-btn{
+ padding:12px 13px;border-radius:18px;border:1px solid var(--gb);background:var(--sr);
+ color:var(--t);font-size:12.5px;font-weight:700;cursor:pointer;text-align:left;
+ display:flex;align-items:center;justify-content:space-between;gap:6px;
+ transition:transform .14s,border-color .15s,background .15s;
+}
+.adm-tool-btn:hover{border-color:var(--a-btn-bd);background:rgba(var(--a-ink-rgb),.12);transform:translateY(-1px)}
+.adm-tool-btn.pri{background:var(--a-ink);color:#fff;border-color:transparent}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -3358,7 +3484,7 @@ body.dro .pub-wa-fab{display:none!important}
                     <label class="lb" id="qQtyLbl">Cantidad (pzs)</label>
                     <div class="q-step-qty">
                       <button type="button" onclick="stepQty(-1)">−</button>
-                      <input id="qQty" class="fd mono" type="number" min="1" value="10" oninput="calc()">
+                      <input id="qQty" class="fd mono" type="number" min="1" value="10" oninput="onQuoteQtyChange()">
                       <button type="button" onclick="stepQty(1)">+</button>
                     </div>
                   </div>
@@ -3399,21 +3525,69 @@ body.dro .pub-wa-fab{display:none!important}
             <div id="qInvWrap" style="margin-bottom:16px">
               <label class="lb">Cargar desde tu inventario (opcional)</label>
               <select id="qInv" class="fd" onchange="pickInvItem()"></select>
+              <div class="inv-hlth-card" id="qInvHealthCard">
+                <div class="inv-hlth-top">
+                  <span id="qInvHlthName">Insumo</span>
+                  <span class="bg ok" id="qInvHlthBadge">100%</span>
+                </div>
+                <div class="inv-hlth-bar">
+                  <div class="inv-hlth-cur" id="qInvHlthCur" style="width:85%"></div>
+                  <div class="inv-hlth-rem" id="qInvHlthRem" style="width:65%"></div>
+                </div>
+                <div class="inv-hlth-foot">
+                  <span id="qInvHlthUse">Consumo: 0</span>
+                  <span id="qInvHlthAfter">Quedarán: 0</span>
+                </div>
+              </div>
               <div class="qhint" id="qStockHint"><span id="qStockHintTxt"></span><button class="p2 sm" type="button" onclick="setSupply('provider');focusQuoteAcc('accQCli',true)">Ir a proveedor</button></div>
               <label id="qDeductWrap" style="display:none;margin-top:10px;font-size:12px;color:var(--m);align-items:center;gap:8px"><input id="qDeduct" type="checkbox" checked> <span id="qDeductLbl">Descontar cantidad del inventario al confirmar venta</span></label>
+              <div class="q-scrap-save" id="qSaveScrapBox">
+                <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t);font-weight:700"><input id="qSaveScrapChk" type="checkbox" onchange="toggleSaveScrapInputs()"> <span>♻️ Guardar sobrante de este corte como retazo reciclable</span></label>
+                <div id="qSaveScrapFields" class="fg two" style="display:none;gap:8px">
+                  <div><label class="lb">Ancho retazo (cm)</label><input id="qSaveScrapW" class="fd mono" type="number" min="1" step="0.5" placeholder="20"></div>
+                  <div><label class="lb">Alto retazo (cm)</label><input id="qSaveScrapH" class="fd mono" type="number" min="1" step="0.5" placeholder="15"></div>
+                </div>
+              </div>
             </div>
 
             <!-- LÁSER -->
-            <div id="blk-laser" class="fg two">
-              <div><label class="lb">Materia prima / artículo (c/u)</label><input id="qMat" class="fd" type="number" step="0.01" min="0" value="115" oninput="calc()"></div>
-              <div><label class="lb">Consumibles extra (c/u)</label><div class="qrow"><input id="qCon" class="fd" type="number" step="0.01" min="0" value="8" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qCon')">Asistente</button></div></div>
+            <div id="blk-laser" class="fg">
+              <div class="fg two">
+                <div><label class="lb">Materia prima / artículo (c/u)</label><input id="qMat" class="fd" type="number" step="0.01" min="0" value="115" oninput="calc()"></div>
+                <div><label class="lb">Consumibles extra (c/u)</label><div class="qrow"><input id="qCon" class="fd" type="number" step="0.01" min="0" value="8" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qCon')">Asistente</button></div></div>
+              </div>
+              <div>
+                <label class="lb">Caras a grabar</label>
+                <div class="pill-grp" style="margin:0">
+                  <button class="pill-opt sm on" type="button" id="qLaserS1" onclick="setLaserSides(1)">1 cara</button>
+                  <button class="pill-opt sm" type="button" id="qLaserS2" onclick="setLaserSides(2)">2 caras (frente y reverso ×2 tiempo)</button>
+                </div>
+              </div>
             </div>
 
             <!-- STICKERS EPSON -->
             <div id="blk-epson" style="display:none" class="fg">
               <div class="fg two">
-                <div><label class="lb">¿Cuántos stickers caben por hoja?</label><input id="qEpFit" class="fd" type="number" min="1" value="12" oninput="calc()"></div>
+                <div><label class="lb">Medida del sticker · Ancho (cm)</label><input id="qEpW" class="fd mono" type="number" step="0.5" min="1" value="5" oninput="calcEpsonFitFromSize()"></div>
+                <div><label class="lb">Medida del sticker · Alto (cm)</label><input id="qEpH" class="fd mono" type="number" step="0.5" min="1" value="5" oninput="calcEpsonFitFromSize()"></div>
+              </div>
+              <div class="fg two">
+                <div><label class="lb">Stickers por hoja (auto Print Then Cut)</label><input id="qEpFit" class="fd mono" type="number" min="1" value="12" oninput="calc()"></div>
                 <div><label class="lb">Tipo de hoja</label><select id="qEpType" class="fd" onchange="calc()"><option>Vinil imprimible brillante</option><option>Vinil imprimible mate</option><option>Papel fotográfico adhesivo</option><option>Vinil transparente</option><option>Holográfico adhesivo</option><option>Kraft adhesivo</option></select></div>
+              </div>
+              <div>
+                <label class="lb">Tipo de corte Cricut</label>
+                <div class="pill-grp" style="margin:0">
+                  <button class="pill-opt sm on" type="button" id="epCutKiss" onclick="setEpsonCutMode('kiss')">Planilla (Kiss-cut)</button>
+                  <button class="pill-opt sm" type="button" id="epCutDie" onclick="setEpsonCutMode('die')">Individual (Die-cut)</button>
+                </div>
+              </div>
+              <div class="chk-card">
+                <label class="chkh"><span>Con laminado protector (por hoja)</span><input id="qEpLam" type="checkbox" onchange="calc()"></label>
+                <div id="qEpLamBox" style="display:none" class="fg two">
+                  <div><label class="lb">Acabado laminado</label><select id="qEpLamType" class="fd" onchange="calc()"><option>Brillante</option><option>Mate</option><option>Holográfico</option><option>Glitter</option></select></div>
+                  <div><label class="lb">Costo laminado / hoja ($)</label><input id="qEpLamCost" class="fd mono" type="number" step="0.5" min="0" value="8" oninput="calc()"></div>
+                </div>
               </div>
               <div>
                 <label class="lb">¿Cómo vas a cobrar la hoja impresa?</label>
@@ -3426,10 +3600,10 @@ body.dro .pub-wa-fab{display:none!important}
               <details class="q-sub-acc">
                 <summary><span>Costos fijos EPSON (vienen de Configuración)</span><span>Ajustar ▾</span></summary>
                 <div class="q-sub-body fg two">
-                  <div><label class="lb">Medida de la hoja</label><select id="qEpSize" class="fd" onchange="calc()"><option>Carta (21.5 × 28 cm)</option><option>Tabloide (28 × 43 cm)</option><option>A4 (21 × 29.7 cm)</option><option>A3 (29.7 × 42 cm)</option><option>Personalizada</option></select></div>
+                  <div><label class="lb">Medida de la hoja</label><select id="qEpSize" class="fd" onchange="calcEpsonFitFromSize()"><option>Carta (21.5 × 28 cm)</option><option>Tabloide (28 × 43 cm)</option><option>A4 (21 × 29.7 cm)</option><option>A3 (29.7 × 42 cm)</option><option>Personalizada</option></select></div>
                   <div><label class="lb">Precio del paquete de hojas ($)</label><input id="qEpPackPrice" class="fd" type="number" step="0.5" min="0" value="180" oninput="calc()"></div>
                   <div><label class="lb">Hojas que trae el paquete</label><input id="qEpPackQty" class="fd" type="number" min="1" value="20" oninput="calc()"></div>
-                  <div><label class="lb">Tinta y laminado por hoja ($)</label><div class="qrow"><input id="qEpInk" class="fd" type="number" step="0.5" min="0" value="5" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qEpInk')">Asistente</button></div></div>
+                  <div><label class="lb">Tinta por hoja ($)</label><div class="qrow"><input id="qEpInk" class="fd" type="number" step="0.5" min="0" value="5" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qEpInk')">Asistente</button></div></div>
                 </div>
               </details>
             </div>
@@ -3447,6 +3621,29 @@ body.dro .pub-wa-fab{display:none!important}
                   <div class="pill-grp">
                     <button class="pill-opt sm on" type="button" id="scCostProp" onclick="setScrapCostMode('prop')">Cobrar costo proporcional</button>
                     <button class="pill-opt sm" type="button" id="scCostFree" onclick="setScrapCostMode('free')">$0 material (retazo reciclado)</button>
+                  </div>
+                </div>
+              </div>
+              <div class="fg two">
+                <div><label class="lb">Ancho del diseño (cm)</label><input id="qVrW" class="fd mono" type="number" step="0.5" min="0" placeholder="Ej. 12" oninput="calcVinylRollFromSize()"></div>
+                <div><label class="lb">Alto del diseño (cm)</label><input id="qVrH" class="fd mono" type="number" step="0.5" min="0" placeholder="Ej. 8" oninput="calcVinylRollFromSize()"></div>
+              </div>
+              <div class="fg two" style="align-items:end">
+                <div>
+                  <label class="lb">Colores / capas de vinil</label>
+                  <select id="qVrLayers" class="fd" onchange="calcVinylRollFromSize()">
+                    <option value="1">1 color</option>
+                    <option value="2">2 colores / capas</option>
+                    <option value="3">3 colores / capas</option>
+                    <option value="4">4 colores / capas</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lb">Depilado (weeding)</label>
+                  <div class="q-quick-pills" style="margin:0">
+                    <button type="button" onclick="setWeedingLevel(5,'Fácil')">Fácil</button>
+                    <button type="button" onclick="setWeedingLevel(12,'Medio')">Medio</button>
+                    <button type="button" onclick="setWeedingLevel(25,'Detallado')">Detallado</button>
                   </div>
                 </div>
               </div>
@@ -3474,9 +3671,34 @@ body.dro .pub-wa-fab{display:none!important}
             <!-- IMPRESIÓN 3D BAMBU LAB -->
             <div id="blk-3d" style="display:none" class="fg">
               <div id="q3dInvMeta" class="info-pill" style="display:none"></div>
+              <div>
+                <label class="lb">Modo de color (AMS Lite)</label>
+                <div class="pill-grp" style="margin:0">
+                  <button class="pill-opt sm on" type="button" id="tdAms1" onclick="setTdAmsMode('single')">1 color</button>
+                  <button class="pill-opt sm" type="button" id="tdAmsMulti" onclick="setTdAmsMode('multi')">Multicolor AMS (2–4 colores)</button>
+                </div>
+              </div>
               <div class="fg two">
-                <div><label class="lb">Gramos usados por pieza (g)</label><input id="q3dGrams" class="fd" type="number" step="0.5" min="0" value="38" oninput="calc()"></div>
-                <div><label class="lb">Purga / soportes / merma total (g)</label><input id="q3dWaste" class="fd" type="number" step="0.5" min="0" value="6" oninput="calc()"></div>
+                <div><label class="lb">Filamento del modelo (g c/u)</label><input id="q3dGrams" class="fd mono" type="number" step="0.5" min="0" value="38" oninput="calc()"></div>
+                <div><label class="lb" id="q3dWasteLbl">Soportes / purga total (g)</label><input id="q3dWaste" class="fd mono" type="number" step="0.5" min="0" value="6" oninput="calc()"></div>
+              </div>
+              <div>
+                <label class="lb">Margen de riesgo / fallo de impresión</label>
+                <div class="pill-grp" style="margin:0" id="tdRiskPills">
+                  <button class="pill-opt sm" type="button" data-rk="0" onclick="setTdRisk(0)">0%</button>
+                  <button class="pill-opt sm on" type="button" data-rk="5" onclick="setTdRisk(5)">5%</button>
+                  <button class="pill-opt sm" type="button" data-rk="10" onclick="setTdRisk(10)">10%</button>
+                  <button class="pill-opt sm" type="button" data-rk="15" onclick="setTdRisk(15)">15%</button>
+                </div>
+              </div>
+              <div>
+                <label class="lb">Extras rápidos por pieza (1 toque)</label>
+                <div class="q-quick-pills">
+                  <button type="button" onclick="add3dQuickExtra(6,'Argolla llavero')">+ Argolla ($6)</button>
+                  <button type="button" onclick="add3dQuickExtra(8,'Imán')">+ Imán ($8)</button>
+                  <button type="button" onclick="add3dQuickExtra(25,'Lijado / pintado')">+ Lijado/pintado ($25)</button>
+                  <button type="button" onclick="reset3dQuickExtra()">Limpiar</button>
+                </div>
               </div>
               <div class="info-pill" id="q3dInfo">Consumo: 0 g · Te quedarán: 0 g</div>
               <details class="q-sub-acc">
@@ -3484,7 +3706,7 @@ body.dro .pub-wa-fab{display:none!important}
                 <div class="q-sub-body fg two">
                   <div><label class="lb">Filamento disponible en bobina (g)</label><input id="q3dSpoolG" class="fd" type="number" min="0" value="850" oninput="calc()"></div>
                   <div><label class="lb">Costo por kg de filamento ($/kg)</label><input id="q3dKgCost" class="fd" type="number" step="1" min="0" value="420" oninput="calc()"></div>
-                  <div style="grid-column:1/-1"><label class="lb">Consumibles extra por pieza ($)</label><div class="qrow"><input id="q3dExtra" class="fd" type="number" step="0.5" min="0" value="0" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('q3dExtra')">Asistente</button></div></div>
+                  <div style="grid-column:1/-1"><label class="lb">Consumibles / herrajes extra por pieza ($)</label><div class="qrow"><input id="q3dExtra" class="fd" type="number" step="0.5" min="0" value="0" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('q3dExtra')">Asistente</button></div></div>
                 </div>
               </details>
             </div>
@@ -3540,6 +3762,13 @@ body.dro .pub-wa-fab{display:none!important}
                 <div id="qDtfFitWrap" style="display:none"><label class="lb">¿Cuántos stickers caben en esa hoja?</label><input id="qDtfFit" class="fd" type="number" min="1" value="12" oninput="calc()"></div>
                 <div><label class="lb">Prenda / artículo base (c/u, opc. $)</label><input id="qDtfGarment" class="fd" type="number" step="1" min="0" value="0" oninput="calc()"></div>
               </div>
+              <div>
+                <label class="lb">¿Incluye planchado o aplicación?</label>
+                <div class="pill-grp" style="margin:0">
+                  <button class="pill-opt sm on" type="button" id="dtfApply" onclick="setDtfApplyMode('apply')">Con planchado / aplicación</button>
+                  <button class="pill-opt sm" type="button" id="dtfOnly" onclick="setDtfApplyMode('only')">Solo entrega de transfer</button>
+                </div>
+              </div>
               <div class="info-pill" id="qDtfInfo">Impresión DTF incluye traslado y gasolina a proveedor abajo.</div>
             </div>
 
@@ -3557,9 +3786,21 @@ body.dro .pub-wa-fab{display:none!important}
             <span class="acc-r"><span class="q-acc-val mono" id="accQMacVal">$0</span><span class="acc-chev">›</span></span>
           </summary>
           <div class="acc-body" id="blk-machine">
+            <div id="q3dTimeWrap" style="display:none;margin-bottom:14px">
+              <label class="lb">Tiempo de impresión (Bambu Studio)</label>
+              <div class="pill-grp" style="margin:0 0 10px">
+                <button class="pill-opt sm on" type="button" id="tdTimePlate" onclick="setTdTimeMode('plate')">Placa completa (total)</button>
+                <button class="pill-opt sm" type="button" id="tdTimePiece" onclick="setTdTimeMode('piece')">Por pieza</button>
+              </div>
+              <div class="fg two">
+                <div><label class="lb">Horas</label><input id="q3dHrs" class="fd mono" type="number" min="0" step="1" value="1" oninput="calc()"></div>
+                <div><label class="lb">Minutos</label><input id="q3dMins" class="fd mono" type="number" min="0" max="59" step="1" value="30" oninput="calc()"></div>
+              </div>
+            </div>
             <div class="fg two">
               <div id="qMinWrap"><label class="lb" id="qMinLbl">Tiempo uso máquina (min c/u)</label><input id="qMin" class="fd" type="number" step="0.5" min="0" value="8" oninput="calc()"></div>
               <div><label class="lb" id="qLabLbl">Mano de obra (min c/u)</label><div class="qrow"><input id="qLab" class="fd" type="number" step="0.5" min="0" value="5" oninput="calc()"><button class="alnk" id="qLabAssistBtn" style="display:none" type="button" onclick="openMirLaborAssist()">Asistente</button></div></div>
+              <div id="qDesignWrap"><label class="lb" id="qDesignLbl">Diseño / preparación (monto único $)</label><input id="qDesignFee" class="fd mono" type="number" step="5" min="0" value="0" oninput="calc()"></div>
               <div id="qWearWrap"><label class="lb">Desgaste máquina ($/hora)</label><div class="qrow"><input id="qWearHr" class="fd" type="number" step="0.5" min="0" value="12" oninput="this.dataset.edited='1';calc()"><button class="alnk" type="button" onclick="openWearAssist()">Asistente</button></div></div>
               <div id="qKwhWrap"><label class="lb">Precio de luz ($/kWh)</label><input id="qKwh" class="fd" type="number" step="0.01" min="0" value="1.35" oninput="this.dataset.edited='1';calc()"></div>
             </div>
@@ -4630,47 +4871,27 @@ body.dro .pub-wa-fab{display:none!important}
 
 <section class="v" id="pubView">
   <div class="zen-stage" style="max-width:1080px;padding-top:6px">
-    <!-- BARRA MODO ADMIN INTEGRADA (SOLO DUEÑO, INVISIBLE PARA CLIENTES EN ?catalogo=1) -->
-    <div class="pub-adm-bar" id="pubAdminBar">
-      <div class="pub-adm-top">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <button class="sw" id="swPubAdminEdit" type="button" aria-label="Activar Modo Admin" onclick="togglePubAdminEdit()"></button>
-          <div>
-            <div style="font-size:13px;font-weight:800;color:var(--t)">Modo Admin del catálogo</div>
-            <div style="font-size:11px;color:var(--m)" id="pubAdminSub">Actívalo para agregar o editar productos, combos, categorías y reseñas aquí mismo.</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-          <button class="pub-adm-pill" type="button" onclick="copyPublicLink()">Copiar enlace</button>
-          <button class="pub-adm-pill" type="button" onclick="requestClosePublic()">← Panel Admin</button>
-        </div>
-      </div>
-      <div class="pub-adm-tools">
-        <button class="pub-adm-pill pri" type="button" onclick="openProduct()">+ Producto</button>
-        <button class="pub-adm-pill" type="button" onclick="openCombo()">+ Combo</button>
-        <button class="pub-adm-pill" type="button" onclick="openPortAddModal()">+ Trabajo</button>
-        <button class="pub-adm-pill" type="button" onclick="openPubAdminDrawer('cats')">Categorías</button>
-        <button class="pub-adm-pill" type="button" onclick="openPubAdminDrawer('reqs')">Solicitudes <span class="pub-adm-bdg" id="pubReqBdg" style="display:none">0</span></button>
-        <button class="pub-adm-pill" type="button" onclick="openPubAdminDrawer('revs')">Reseñas <span class="pub-adm-bdg" id="pubRevBdg" style="display:none">0</span></button>
-        <button class="pub-adm-pill" type="button" onclick="openPubLookModal()">Portada y avisos</button>
-        <button class="pub-adm-pill" type="button" onclick="openPubFaqModal()">Preguntas</button>
-        <button class="pub-adm-pill" type="button" onclick="openPubPodiumModal()">Top 3</button>
-      </div>
-    </div>
-
-    <div class="zhead center" style="margin-bottom:22px">
+    <div class="zhead center" style="margin-bottom:16px">
       <div class="zstep-num" id="pubHeroKicker">Catálogo personalizado</div>
       <h1 class="ztitle pub-phrase" id="pubHeroPhrase" style="font-size:clamp(28px,4.2vw,44px)">Piezas hechas a tu medida</h1>
       <p class="zdesc" id="pubHeroSub">Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.</p>
       <button class="pub-inline-edit" id="pubEditHeroBtn" type="button" onclick="openPubLookModal()" style="display:none">✎ Editar portada y frases</button>
     </div>
 
+    <!-- CARRUSEL CONTINUO DE TRABAJOS REALIZADOS (DEBAJO DE PORTADA Y FRASE) -->
+    <div class="pub-port-hero" id="pubPortfolioWrap" style="display:none">
+      <div class="pub-port-hd">
+        <span class="pub-port-lbl">Trabajos realizados</span>
+        <button class="pub-inline-edit" id="pubAddPortBtn" type="button" onclick="openPortAddModal()" style="display:none;margin-top:0">+ Agregar foto</button>
+      </div>
+      <div class="port-marquee" id="pubPortfolioStrip"></div>
+    </div>
+
     <div class="pbn" id="pubBanner"></div>
 
-    <!-- Barra limpia: 4 secciones + iconos de Buscador y Favoritos -->
-    <div class="pub-ctrl-bar">
-      <div class="chips" id="pubCats"></div>
-      <div class="pub-ctrl-icos">
+    <!-- Catálogo: Grabado Láser alineado arriba con Buscador y Favoritos -->
+    <div class="pub-catalog-stage">
+      <div class="pub-top-icos">
         <button class="pub-ico-btn" id="pubSearchBtn" type="button" title="Buscar en el catálogo" onclick="togglePubSearchTray()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
@@ -4679,43 +4900,33 @@ body.dro .pub-wa-fab{display:none!important}
           <span class="pub-ico-cnt" id="pubFavCnt">0</span>
         </button>
       </div>
-    </div>
 
-    <div class="pub-search-tray" id="pubSearchTray">
-      <div class="pub-search-row">
-        <input id="pubSearch" class="fd" placeholder="Buscar producto o material..." oninput="renderPublic()">
-        <select id="pubSort" class="fd" onchange="renderPublic()">
-          <option value="featured">Destacados</option><option value="low">Menor precio</option>
-          <option value="high">Mayor precio</option><option value="fast">Entrega rápida</option>
-        </select>
-        <button class="gh sm" type="button" onclick="clearPubSearch()">✕</button>
+      <div class="pub-search-tray" id="pubSearchTray">
+        <div class="pub-search-row">
+          <input id="pubSearch" class="fd" placeholder="Buscar producto o material..." oninput="renderPublic()">
+          <select id="pubSort" class="fd" onchange="renderPublic()">
+            <option value="featured">Destacados</option><option value="low">Menor precio</option>
+            <option value="high">Mayor precio</option><option value="fast">Entrega rápida</option>
+          </select>
+          <button class="gh sm" type="button" onclick="clearPubSearch()">✕</button>
+        </div>
       </div>
+
+      <div id="pubProducts"></div>
     </div>
 
-    <div id="pubProducts"></div>
-
-    <!-- COMBOS Y PAQUETES ESPECIALES -->
+    <!-- COMBO ESPECIAL -->
     <div class="pub-sec" id="pubCombosWrap" style="display:none">
       <div class="zhead center" style="margin-bottom:24px">
         <div class="zstep-num">Ahorra en paquete</div>
-        <h2 class="ztitle" style="font-size:clamp(21px,2.8vw,30px)">Combos y kits especiales</h2>
+        <h2 class="ztitle" style="font-size:clamp(21px,2.8vw,30px)">Combo especial</h2>
         <p class="zdesc">Combinaciones pensadas para regalo o evento con precio preferencial.</p>
       </div>
       <div class="combo-grid" id="pubCombosGrid"></div>
     </div>
 
-    <!-- Aviso promocional reubicado debajo del catálogo (nunca arriba del título) -->
+    <!-- Aviso promocional opcional (solo aparece si tú escribes uno) -->
     <div id="pubPromoWrap" style="display:none;text-align:center;margin:24px auto 8px"><div class="pub-promo" id="pubPromoTxt"></div></div>
-
-    <!-- GALERÍA DE TRABAJOS REALIZADOS (PORTAFOLIO REAL) -->
-    <div class="pub-sec" id="pubPortfolioWrap" style="display:none">
-      <div class="zhead center" style="margin-bottom:22px">
-        <div class="zstep-num">Portafolio real</div>
-        <h2 class="ztitle" style="font-size:clamp(21px,2.8vw,28px)">Trabajos realizados</h2>
-        <p class="zdesc">Pedidos reales entregados recientemente. Toca cualquiera para verlo en grande.</p>
-      </div>
-      <div class="port-strip" id="pubPortfolioStrip"></div>
-    </div>
 
     <!-- CÓMO FUNCIONA EN 3 PASOS -->
     <div class="pub-sec">
@@ -4814,6 +5025,37 @@ body.dro .pub-wa-fab{display:none!important}
   </span>
   <span>¿Idea personalizada?</span>
 </button>
+
+<!-- DOCK FLOTANTE MINIMALISTA DE MODO ADMIN (SIN CUADRO GRANDE ARRIBA) -->
+<div class="pub-adm-dock" id="pubAdminDock">
+  <button id="pubAdmToggleBtn" type="button" onclick="togglePubAdminEdit()">✎ Admin</button>
+  <button type="button" onclick="openPubAdminToolsModal()">⚙ Opciones <span class="pad-dot" id="pubAdmNotifDot">0</span></button>
+  <button type="button" title="Volver al Panel Admin" onclick="requestClosePublic()">← App</button>
+</div>
+
+<!-- MODAL CENTRADO ONE UI: HERRAMIENTAS DE MODO ADMIN -->
+<div class="modal" id="pubAdminToolsModal" onclick="if(event.target===this)closePubAdminToolsModal()">
+  <div class="mbox">
+    <h3>Modo Admin · Catálogo</h3>
+    <p>Administra todo tu catálogo público sin salir de aquí.</p>
+    <div class="adm-tools-grid">
+      <button class="adm-tool-btn pri" type="button" onclick="closePubAdminToolsModal();openProduct()"><span>+ Producto</span><span>›</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openCombo()"><span>+ Combo especial</span><span>›</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPortAddModal()"><span>+ Trabajo (carrusel)</span><span>›</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubLookModal()"><span>Portada y frases</span><span>›</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubFaqModal()"><span>Preguntas frecuentes</span><span>›</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubPodiumModal()"><span>Beneficios Top 3</span><span>›</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('cats')"><span>Categorías</span><span>›</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('reqs')"><span>Solicitudes</span><span class="bg ac" id="pubReqBdg" style="display:none">0</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('revs')"><span>Reseñas</span><span class="bg wn" id="pubRevBdg" style="display:none">0</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();copyPublicLink()"><span>Copiar enlace</span><span>›</span></button>
+    </div>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closePubAdminToolsModal()">Cerrar</button>
+      <button class="p1" type="button" onclick="closePubAdminToolsModal();requestClosePublic()">← Ir al Panel Admin</button>
+    </div>
+  </div>
+</div>
 
 <div class="ov" onclick="closeDrawers()"></div>
 
@@ -5954,7 +6196,7 @@ body.dro .pub-wa-fab{display:none!important}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.17";
+var KEY="nothink_ai_v4",APP_VERSION="v5.18";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -6034,7 +6276,7 @@ function defaultPublicFaqs(){
 }
 var seed={
 settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:4000,salesGoal:15000,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"5213310000000",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:"",quoteDefaults:defaultQuoteDefaults()},
-look:{theme:"midnight",mode:"dark",surface:"glass",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#60a5fa"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"✨ Descuentos por mayoreo desde 5 piezas · Envíos y entrega local",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
+look:{theme:"midnight",mode:"dark",surface:"glass",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#60a5fa"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
 clients:[{id:"cl1",name:"Carlos A.",phone:"8441000001",tier:"VIP / Revendedor",spent:6840,orders:8},
 {id:"cl2",name:"Mariana R.",phone:"8441000002",tier:"Frecuente",spent:4120,orders:5},
 {id:"cl3",name:"Lupita P.",phone:"8441000003",tier:"Empresa",spent:3760,orders:4}],
@@ -6144,6 +6386,10 @@ function migrateDb(d){
  d.settings.quoteDefaults=Object.assign(defaultQuoteDefaults(),d.settings.quoteDefaults||{});
  d.look=Object.assign({},base.look,d.look||{});
  if(!Array.isArray(d.look.faqs)||!d.look.faqs.length)d.look.faqs=defaultPublicFaqs();
+ if(!d.look._v518ClearPromo){
+  d.look._v518ClearPromo=true;
+  if(String(d.look.pubPromo||"").indexOf("Descuentos por mayoreo desde")>=0)d.look.pubPromo="";
+ }
  if(!Array.isArray(d.portfolio))d.portfolio=[];
  if(!d.look._v55Midnight){
   d.look._v55Midnight=true;
@@ -6656,16 +6902,27 @@ function togglePubAdminEdit(){
  toast(pubAdminEditMode?"Modo Admin activado: edita directamente tus productos":"Vista previa de cliente activada");
 }
 function syncPubAdminBar(){
- var bar=$("pubAdminBar");if(!bar)return;
+ var dock=$("pubAdminDock");if(!dock)return;
  var allowed=!!pubAdminUnlockedSession&&isAdminUnlocked();
- bar.classList.toggle("show",allowed);
- bar.classList.toggle("editing",allowed&&pubAdminEditMode);
- if($("swPubAdminEdit"))$("swPubAdminEdit").classList.toggle("on",allowed&&pubAdminEditMode);
- if($("pubAdminSub"))$("pubAdminSub").textContent=pubAdminEditMode?"Editando en vivo: toca cualquier producto o combo para editar, ocultar o eliminar.":"Actívalo para agregar o editar productos, combos, categorías y reseñas aquí mismo.";
+ dock.classList.toggle("on",allowed&&document.body.classList.contains("pub"));
+ dock.classList.toggle("cmp-up",pubCompare.length>0);
+ if($("pubAdmToggleBtn")){
+  $("pubAdmToggleBtn").classList.toggle("act",allowed&&pubAdminEditMode);
+  $("pubAdmToggleBtn").textContent=(allowed&&pubAdminEditMode)?"✎ Editando":"✎ Admin";
+ }
  var newReqs=(db.requests||[]).filter(function(r){return r.status==="Nueva"}).length;
  var pendRev=(db.reviews||[]).filter(function(r){return r.status==="Pendiente"}).length;
- if($("pubReqBdg")){$("pubReqBdg").textContent=newReqs;$("pubReqBdg").style.display=newReqs>0?"inline-grid":"none"}
- if($("pubRevBdg")){$("pubRevBdg").textContent=pendRev;$("pubRevBdg").style.display=pendRev>0?"inline-grid":"none"}
+ var totAlert=newReqs+pendRev;
+ if($("pubAdmNotifDot")){$("pubAdmNotifDot").textContent=totAlert;$("pubAdmNotifDot").classList.toggle("on",totAlert>0)}
+ if($("pubReqBdg")){$("pubReqBdg").textContent=newReqs;$("pubReqBdg").style.display=newReqs>0?"inline-flex":"none"}
+ if($("pubRevBdg")){$("pubRevBdg").textContent=pendRev;$("pubRevBdg").style.display=pendRev>0?"inline-flex":"none"}
+}
+function openPubAdminToolsModal(){
+ syncPubAdminBar();
+ if($("pubAdminToolsModal"))$("pubAdminToolsModal").classList.add("on");
+}
+function closePubAdminToolsModal(){
+ if($("pubAdminToolsModal"))$("pubAdminToolsModal").classList.remove("on");
 }
 function togglePubProdVis(id){
  for(var i=0;i<db.products.length;i++)if(db.products[i].id===id){db.products[i].vis=!db.products[i].vis;break}
@@ -7424,10 +7681,17 @@ function quoteTab(t){
  if(t==="hist")renderQuotes();
  if(t==="cobros")renderProdCobros();
 }
+function onQuoteQtyChange(){
+ if(machineCalcType(tech)==="vinyl"&&vinylMode==="roll"&&$("qVrW")&&+$("qVrW").value>0&&$("qVrH")&&+$("qVrH").value>0){
+  calcVinylRollFromSize();
+ }else{
+  calc();
+ }
+}
 function stepQty(d){
  var el=$("qQty");if(!el)return;
  el.value=Math.max(1,(+el.value||1)+d);
- calc();
+ onQuoteQtyChange();
 }
 function syncMarSlider(src){
  var num=$("qMar"),rng=$("qMarRng");if(!num||!rng)return;
@@ -7921,27 +8185,151 @@ function setEpsonCharge(m){
  $("epUnit").classList.toggle("on",epsonCharge==="unit");
  syncWizardUI();calc();
 }
+var laserSides=1,epsonCutMode="kiss",dtfApplyMode="apply",tdTimeMode="plate",tdAmsMode="single",tdRiskPct=5;
+function setLaserSides(n){
+ laserSides=n===2?2:1;
+ if($("qLaserS1"))$("qLaserS1").classList.toggle("on",laserSides===1);
+ if($("qLaserS2"))$("qLaserS2").classList.toggle("on",laserSides===2);
+ calc();
+}
+function setEpsonCutMode(m){
+ epsonCutMode=m==="die"?"die":"kiss";
+ if($("epCutKiss"))$("epCutKiss").classList.toggle("on",epsonCutMode==="kiss");
+ if($("epCutDie"))$("epCutDie").classList.toggle("on",epsonCutMode==="die");
+ calc();
+}
+function calcEpsonFitFromSize(){
+ var w=Math.max(0.5,+$("qEpW").value||0),h=Math.max(0.5,+$("qEpH").value||0);
+ if(!w||!h)return;
+ var sz=$("qEpSize")?$("qEpSize").value:"Carta";
+ var area={w:17.1,h:23.5};
+ if(sz.indexOf("A4")===0)area={w:16.8,h:25.0};
+ else if(sz.indexOf("Tabloide")===0)area={w:24.0,h:38.0};
+ else if(sz.indexOf("A3")===0)area={w:25.5,h:37.0};
+ var gap=0.4;
+ var fit1=Math.floor((area.w+gap)/(w+gap))*Math.floor((area.h+gap)/(h+gap));
+ var fit2=Math.floor((area.w+gap)/(h+gap))*Math.floor((area.h+gap)/(w+gap));
+ var best=Math.max(1,fit1,fit2);
+ if($("qEpFit"))$("qEpFit").value=best;
+ calc();
+}
+function calcVinylRollFromSize(){
+ var w=Math.max(0,+$("qVrW").value||0),h=Math.max(0,+$("qVrH").value||0);
+ var layers=Math.max(1,+$("qVrLayers").value||1);
+ if(w>0&&h>0&&!activeVinylScrapId){
+  var selInvId=$("qInv")?$("qInv").value:"";
+  var selInv=selInvId?db.inv.filter(function(i){return i.id===selInvId})[0]:null;
+  var rollW=Math.max(10,(selInv&&+selInv.vinWidth)||30);
+  var qty=Math.max(1,+$("qQty").value||1);
+  var gap=1;
+  var perRow1=Math.max(1,Math.floor((rollW+gap)/(w+gap)));
+  var len1=Math.ceil((qty*layers)/perRow1)*(h+gap);
+  var perRow2=Math.max(1,Math.floor((rollW+gap)/(h+gap)));
+  var len2=Math.ceil((qty*layers)/perRow2)*(w+gap);
+  var bestCm=Math.max(1,Math.ceil(Math.min(len1,len2)));
+  if($("qVrUsedCm"))$("qVrUsedCm").value=quoteVinylUnit==="m"?+(bestCm/100).toFixed(2):bestCm;
+ }
+ calc();
+}
+function setWeedingLevel(mins,lbl){
+ if($("qLab"))$("qLab").value=mins;
+ calc();
+ toast("Depilado "+lbl+": "+mins+" min totales");
+}
+function setDtfApplyMode(m){
+ dtfApplyMode=m==="only"?"only":"apply";
+ if($("dtfApply"))$("dtfApply").classList.toggle("on",dtfApplyMode==="apply");
+ if($("dtfOnly"))$("dtfOnly").classList.toggle("on",dtfApplyMode==="only");
+ if(dtfApplyMode==="only"&&$("qLab"))$("qLab").value=0;
+ else if(dtfApplyMode==="apply"&&$("qLab")&&+$("qLab").value===0)$("qLab").value=3;
+ syncWizardUI();calc();
+}
+function setTdTimeMode(m){
+ tdTimeMode=m==="piece"?"piece":"plate";
+ if($("tdTimePlate"))$("tdTimePlate").classList.toggle("on",tdTimeMode==="plate");
+ if($("tdTimePiece"))$("tdTimePiece").classList.toggle("on",tdTimeMode==="piece");
+ calc();
+}
+function setTdAmsMode(m){
+ tdAmsMode=m==="multi"?"multi":"single";
+ if($("tdAms1"))$("tdAms1").classList.toggle("on",tdAmsMode==="single");
+ if($("tdAmsMulti"))$("tdAmsMulti").classList.toggle("on",tdAmsMode==="multi");
+ if($("q3dWasteLbl"))$("q3dWasteLbl").textContent=tdAmsMode==="multi"?"Torre / purga AMS total (g)":"Soportes / purga total (g)";
+ if(tdAmsMode==="multi"&&$("q3dWaste")&&+$("q3dWaste").value<20)$("q3dWaste").value=35;
+ calc();
+}
+function setTdRisk(pct){
+ tdRiskPct=Math.max(0,Math.min(50,+pct||0));
+ var btns=document.querySelectorAll("#tdRiskPills [data-rk]");
+ for(var i=0;i<btns.length;i++)btns[i].classList.toggle("on",+btns[i].getAttribute("data-rk")===tdRiskPct);
+ calc();
+}
+function add3dQuickExtra(amt,lbl){
+ if(!$("q3dExtra"))return;
+ $("q3dExtra").value=+(Math.max(0,+$("q3dExtra").value||0)+amt).toFixed(2);
+ calc();
+ toast("+"+mx(amt)+" por "+lbl+" agregado");
+}
+function reset3dQuickExtra(){
+ if($("q3dExtra"))$("q3dExtra").value=0;
+ calc();
+}
+function toggleSaveScrapInputs(){
+ var on=$("qSaveScrapChk")&&$("qSaveScrapChk").checked;
+ if($("qSaveScrapFields"))$("qSaveScrapFields").style.display=on?"grid":"none";
+}
+function renderQuoteInvHealth(item,needed,scObj){
+ var card=$("qInvHealthCard"),scrapBox=$("qSaveScrapBox");
+ var ct=machineCalcType(tech);
+ var canSaveScrap=!!(item&&ct==="vinyl"&&vinylMode==="roll"&&!scObj&&$("qDeduct")&&$("qDeduct").checked);
+ if(scrapBox)scrapBox.classList.toggle("on",canSaveScrap);
+ if(!card)return;
+ if(!item){card.classList.remove("on");return}
+ card.classList.add("on");
+ var hNow=invHealthInfo(item);
+ var afterStock=scObj?item.stock:Math.max(0,+(item.stock-needed).toFixed(2));
+ var afterPct=Math.max(0,Math.min(100,Math.round((afterStock/hNow.cap)*100)));
+ var afterCls=(afterStock<=0||afterStock<item.min)?"bd":(afterPct<=35||afterStock<=item.min*1.5?"wn":"ok");
+ var uLbl=item.matType==="filament"?"g":(item.matType==="vinyl"?"cm":(item.unit||"pz"));
+ if($("qInvHlthName"))$("qInvHlthName").innerHTML='<b>'+esc(item.name)+'</b> <span style="color:var(--m);font-size:11px">('+item.stock+' / '+hNow.cap+' '+esc(uLbl)+')</span>';
+ if($("qInvHlthBadge")){
+  $("qInvHlthBadge").className="bg "+afterCls;
+  $("qInvHlthBadge").textContent=(afterStock<=0&&!scObj)?"Sin stock":(afterPct+"% tras venta");
+ }
+ if($("qInvHlthCur"))$("qInvHlthCur").style.width=hNow.pct+"%";
+ if($("qInvHlthRem")){
+  $("qInvHlthRem").style.width=afterPct+"%";
+  $("qInvHlthRem").className="inv-hlth-rem "+afterCls;
+ }
+ if($("qInvHlthUse"))$("qInvHlthUse").textContent=scObj?("♻️ Retazo "+scObj.w+"×"+scObj.h+" cm"):("Consumo pedido: "+needed+" "+uLbl);
+ if($("qInvHlthAfter"))$("qInvHlthAfter").textContent=scObj?("Rollo intacto: "+item.stock+" "+uLbl):("Quedarán: "+afterStock+" "+uLbl+" ("+afterPct+"%)");
+}
 function syncWizardUI(){
- var ct=machineCalcType(tech),isMirror=isMirrorMode(),isDtf=isDtfMode(),isEpson=(ct==="vinyl"&&vinylMode==="epson");
+ var ct=machineCalcType(tech),isMirror=isMirrorMode(),isDtf=isDtfMode(),isEpson=(ct==="vinyl"&&vinylMode==="epson"),isRoll=(ct==="vinyl"&&vinylMode==="roll"),is3d=(ct==="3d");
  renderStep1Products();
  $("blk-laser").style.display=ct==="piece"?"grid":"none";
  $("blk-epson").style.display=isEpson?"grid":"none";
- $("blk-roll").style.display=(ct==="vinyl"&&vinylMode==="roll")?"grid":"none";
- $("blk-3d").style.display=ct==="3d"?"grid":"none";
+ $("blk-roll").style.display=isRoll?"grid":"none";
+ $("blk-3d").style.display=is3d?"grid":"none";
  $("blk-mirror").style.display=isMirror?"grid":"none";
  $("blk-dtf").style.display=isDtf?"grid":"none";
  $("qInvWrap").style.display=(isMirror||isDtf)?"none":"block";
  $("qQtyLbl").textContent=isMirror?"Eventos / cantidad":((isEpson||(isDtf&&dtfCharge==="sticker"))?"Stickers que venderás (pzs)":"Cantidad (pzs)");
- $("qMinWrap").style.display=(isMirror||isDtf)?"none":"block";
+ if($("q3dTimeWrap"))$("q3dTimeWrap").style.display=is3d?"block":"none";
+ $("qMinWrap").style.display=(isMirror||isDtf||is3d)?"none":"block";
+ if($("qMinLbl"))$("qMinLbl").textContent=isEpson?"Tiempo corte Cricut (min por hoja)":(isRoll?"Tiempo total de corte (min)":"Tiempo uso máquina (min c/u)");
  $("qWearWrap").style.display=(isMirror||isDtf)?"none":"block";
- $("qKwhWrap").style.display=isMirror?"none":"block";
+ $("qKwhWrap").style.display=(isMirror||(isDtf&&dtfApplyMode==="only"))?"none":"block";
+ if($("qDesignWrap"))$("qDesignWrap").style.display=isMirror?"none":"block";
+ if($("qDesignLbl"))$("qDesignLbl").textContent=is3d?"Modelado / diseño 3D (monto único $)":(ct==="piece"?"Diseño / vectorización (monto único $)":"Diseño / preparación (monto único $)");
  $("blkMacTitle").textContent="Uso de máquina";
- $("qLabLbl").textContent=isMirror?"Mano de obra total (min)":(isDtf?"Planchado / aplicación (min c/u)":"Mano de obra (min c/u)");
+ $("qLabLbl").textContent=isMirror?"Mano de obra total (min)":(isRoll?"Depilado y transfer total (min)":(isDtf?(dtfApplyMode==="only"?"Empaque / entrega (min totales)":"Planchado / aplicación (min c/u)"):(isEpson?"Armado / empaque total (min)":"Mano de obra (min c/u)")));
  if($("qLabAssistBtn"))$("qLabAssistBtn").style.display=isMirror?"inline-flex":"none";
  if($("qDtfSheetsWrap"))$("qDtfSheetsWrap").style.display=dtfCharge==="full"?"block":"none";
  if($("qDtfFitWrap"))$("qDtfFitWrap").style.display=dtfCharge==="sticker"?"block":"none";
  if($("qMirVinylBox"))$("qMirVinylBox").style.display=$("qMirVinyl").checked?"grid":"none";
  if($("qMirLedBox"))$("qMirLedBox").style.display=$("qMirLed").checked?"grid":"none";
+ if($("qEpLamBox"))$("qEpLamBox").style.display=($("qEpLam")&&$("qEpLam").checked)?"grid":"none";
  // Logistics labels adapt for Mirror vs DTF vs Machine
  if(isMirror){
   $("qLogTitle").textContent="Entrega y recolección del espejo";
@@ -7961,7 +8349,7 @@ function syncWizardUI(){
  $("qTechLbl").textContent=stT==="service"?"Servicios · Espejo 1.85 m × 85 cm":(mObj?("$"+(mObj.rateMin!=null?mObj.rateMin:1.5)+"/min · "+(mObj.kw||0)+" kW · $"+(mObj.wearHr!=null?mObj.wearHr:10)+"/h"):techLabelFull());
  if($("ws1Sub"))$("ws1Sub").textContent=machineDisplayName(stT);
  if($("qInvLabel"))$("qInvLabel").textContent="Solo insumos de "+techName(tech);
- if($("qDeductLbl"))$("qDeductLbl").textContent=machineCalcType(tech)==="3d"?"Descontar gramos usados de este filamento al confirmar venta":(isEpson?"Descontar hojas impresas del inventario al confirmar venta":((machineCalcType(tech)==="vinyl"&&vinylMode==="roll")?"Descontar cm usados (o el retazo reciclado) del inventario al confirmar venta":"Descontar cantidad del inventario al confirmar venta"));
+ if($("qDeductLbl"))$("qDeductLbl").textContent=is3d?"Descontar gramos usados de este filamento al confirmar venta":(isEpson?"Descontar hojas impresas del inventario al confirmar venta":(isRoll?"Descontar cm usados (o el retazo reciclado) del inventario al confirmar venta":"Descontar cantidad del inventario al confirmar venta"));
 }
 function techLabelFull(){
  if(tech==="service")return isDtfMode()?"Impresión DTF (Proveedor)":"Servicio · Renta de Espejo 1.85×85";
@@ -7973,16 +8361,25 @@ function techLabelFull(){
 function fillInvSelect(){
  var s=$("qInv");if(!s)return;
  var cur=s.value;
- var filtered=db.inv.filter(function(i){return (i.tech||"general")===tech||(i.tech||"general")==="general"});
+ var ct=machineCalcType(tech);
+ var filtered=db.inv.filter(function(i){
+  var tk=i.tech||"general";
+  if(tk!==tech)return false;
+  if(ct==="vinyl"&&vinylMode==="epson"&&i.matType==="vinyl")return false;
+  if(ct==="vinyl"&&vinylMode==="roll"&&i.matType!=="vinyl"&&/hoja|epson|papel/i.test(i.name||""))return false;
+  return true;
+ });
+ if(!filtered.length)filtered=db.inv.filter(function(i){return (i.tech||"general")===tech});
  s.innerHTML='<option value="">— Ninguno (ingreso manual) —</option>'+filtered.map(function(i){
+  var h=invHealthInfo(i);
   var det="";
   if(i.matType==="filament"){
-   det=i.stock+" g · $"+(i.pricePerKg||Math.round(i.cost*1000))+"/kg"+(i.color?" · "+i.color:"");
+   det=i.stock+" g ["+h.pct+"%] · $"+(i.pricePerKg||Math.round(i.cost*1000))+"/kg"+(i.color?" · "+i.color:"");
   }else if(i.matType==="vinyl"){
    var scN=(Array.isArray(i.scraps)&&i.scraps.length)?(" · ♻️ "+i.scraps.length+" retazo"+(i.scraps.length>1?"s":"")):"";
-   det=i.stock+" cm ("+(i.stock/100).toFixed(2)+"m) · $"+(i.pricePerM||Math.round(i.cost*100))+"/m"+(i.color?" · "+i.color:"")+scN;
+   det=i.stock+" cm ["+h.pct+"%] · $"+(i.pricePerM||Math.round(i.cost*100))+"/m"+(i.color?" · "+i.color:"")+scN;
   }else{
-   det=i.stock+" "+i.unit+" · $"+Number(i.cost).toFixed(2)+"/"+i.unit;
+   det=i.stock+" "+i.unit+" ["+h.pct+"%] · $"+Number(i.cost).toFixed(2)+"/"+i.unit;
   }
   return '<option value="'+i.id+'">'+esc(i.name)+' ('+esc(det)+')</option>';
  }).join("");
@@ -8105,11 +8502,12 @@ function setVinylMode(m){
  var sv=db.services||seed.services;
  if(vinylMode==="epson"){
   $("qProd").value="Stickers impresos EPSON";
-  $("qQty").value=12;$("qMin").value=2;$("qLab").value=1;
+  $("qQty").value=12;$("qMin").value=4;$("qLab").value=8;
   setSupply("stock");
+  calcEpsonFitFromSize();
  }else if(vinylMode==="roll"){
   $("qProd").value="Vinil de corte personalizado";
-  $("qQty").value=10;$("qMin").value=3;$("qLab").value=2;
+  $("qQty").value=10;$("qMin").value=6;$("qLab").value=12;
   setSupply("stock");
  }else{
   fillDtfSelect();
@@ -8264,33 +8662,43 @@ function calc(){
  var depPct=Math.min(100,Math.max(0,+$("qDepPct").value||0));
  var isMirror=isMirrorMode();
  var isDtf=isDtfMode();
+ var designFee=(!isMirror&&$("qDesignFee"))?Math.max(0,+$("qDesignFee").value||0):0;
  if($("qMirVinylBox"))$("qMirVinylBox").style.display=$("qMirVinyl").checked?"grid":"none";
  if($("qMirLedBox"))$("qMirLedBox").style.display=$("qMirLed").checked?"grid":"none";
+ if($("qEpLamBox"))$("qEpLamBox").style.display=($("qEpLam")&&$("qEpLam").checked)?"grid":"none";
 
- var materials=0,gramsUsed=0,remainingG=0,sheetsPrinted=0,vinylUsedCm=0,usedScrapId="",summaryNote="",ct=machineCalcType(tech);
+ var materials=0,gramsUsed=0,remainingG=0,sheetsPrinted=0,vinylUsedCm=0,usedScrapId="",usedScrapObj=null,summaryNote="",ct=machineCalcType(tech);
+ var isEpson=(ct==="vinyl"&&vinylMode==="epson"),isRoll=(ct==="vinyl"&&vinylMode==="roll"),is3d=(ct==="3d");
  if(ct==="piece"){
   var mat=Math.max(0,+$("qMat").value||0),con=Math.max(0,+$("qCon").value||0);
   materials=(mat+con)*qty;
- }else if(ct==="vinyl"&&vinylMode==="epson"){
+  if(laserSides===2)summaryNote="Grabado a 2 caras (frente y reverso)";
+ }else if(isEpson){
   var pp=Math.max(0,+$("qEpPackPrice").value||0),pq=Math.max(1,+$("qEpPackQty").value||1);
   var fitEp=Math.max(1,+$("qEpFit").value||1),ink=Math.max(0,+$("qEpInk").value||0);
-  var perSheet=pp/pq,sheetTotal=perSheet+ink,perSticker=sheetTotal/fitEp;
+  var useLam=$("qEpLam")&&$("qEpLam").checked;
+  var lamCost=useLam?Math.max(0,+$("qEpLamCost").value||0):0;
+  var lamType=useLam&&$("qEpLamType")?$("qEpLamType").value:"";
+  var perSheet=pp/pq,sheetTotal=perSheet+ink+lamCost,perSticker=sheetTotal/fitEp;
   sheetsPrinted=Math.ceil(qty/fitEp);
   var surplus=(sheetsPrinted*fitEp)-qty;
+  var cutLbl=epsonCutMode==="die"?"Die-cut individual":"Planilla Kiss-cut";
+  var szLbl=($("qEpW")&&$("qEpH")&&+$("qEpW").value>0&&+$("qEpH").value>0)?($("qEpW").value+"×"+$("qEpH").value+" cm · "):"";
   if(epsonCharge==="full"){
    materials=sheetsPrinted*sheetTotal;
-   $("qEpInfo").innerHTML='<span><b>'+esc($("qEpType").value)+'</b> · '+esc($("qEpSize").value)+' · '+sheetsPrinted+' hoja'+(sheetsPrinted>1?'s':'')+'</span>'+
-   '<span>Hoja: <b>$'+perSheet.toFixed(2)+'</b> · Cobras hoja completa: <b>$'+materials.toFixed(2)+'</b></span>';
-   summaryNote=$("qEpType").value+" · "+$("qEpSize").value+" ("+sheetsPrinted+" hoja"+(sheetsPrinted>1?"s":"")+" completa"+(sheetsPrinted>1?"s":"")+")";
+   $("qEpInfo").innerHTML='<span><b>'+esc($("qEpType").value)+'</b> · '+szLbl+cutLbl+(useLam?' · Lam. '+esc(lamType):'')+' ('+sheetsPrinted+' hoja'+(sheetsPrinted>1?'s':'')+')</span>'+
+   '<span>Hoja+tinta'+(useLam?'+lam':'')+': <b>$'+sheetTotal.toFixed(2)+'</b> · Total: <b>$'+materials.toFixed(2)+'</b></span>';
+   summaryNote=$("qEpType").value+" · "+szLbl+cutLbl+(useLam?" · Laminado "+lamType:"")+" ("+sheetsPrinted+" hoja"+(sheetsPrinted>1?"s":"")+")";
   }else{
    materials=qty*perSticker;
-   $("qEpInfo").innerHTML='<span><b>$'+perSticker.toFixed(2)+'/sticker</b> ('+fitEp+'/hoja · imprimes '+sheetsPrinted+' hoja'+(sheetsPrinted>1?'s':'')+')</span>'+
-   '<span>'+(surplus>0?'<b style="color:var(--g)">+'+surplus+' stickers para tu stock personal</b>':'Hoja exacta sin sobrante')+'</span>';
-   summaryNote=$("qEpType").value+" · "+qty+" sticker"+(qty>1?"s":"")+(surplus>0?" (+"+surplus+" a stock personal)":"");
+   $("qEpInfo").innerHTML='<span><b>$'+perSticker.toFixed(2)+'/sticker</b> ('+fitEp+'/hoja · '+cutLbl+(useLam?' · Lam. '+esc(lamType):'')+')</span>'+
+   '<span>'+(surplus>0?'<b style="color:var(--g)">+'+surplus+' stickers a stock personal</b>':'Hoja exacta sin sobrante')+'</span>';
+   summaryNote=$("qEpType").value+" · "+szLbl+qty+" sticker"+(qty>1?"s":"")+" · "+cutLbl+(useLam?" · Laminado "+lamType:"");
   }
- }else if(ct==="vinyl"&&vinylMode==="roll"){
+ }else if(isRoll){
   var vc=Math.max(0,+$("qVrCost").value||0),vt=Math.max(1,+$("qVrTotalCm").value||1);
   var rawUsed=Math.max(0,+$("qVrUsedCm").value||0),ve=Math.max(0,+$("qVrExtra").value||0);
+  var layers=Math.max(1,$("qVrLayers")?+$("qVrLayers").value:1);
   var vu=quoteVinylUnit==="m"?+(rawUsed*100).toFixed(1):rawUsed;
   vinylUsedCm=vu;
   var perCm=vc/vt;
@@ -8298,7 +8706,7 @@ function calc(){
   var selInv=selInvId?db.inv.filter(function(i){return i.id===selInvId})[0]:null;
   var scObj=(activeVinylScrapId&&selInv&&Array.isArray(selInv.scraps))?selInv.scraps.filter(function(s){return s.id===activeVinylScrapId})[0]:null;
   if(scObj){
-   usedScrapId=scObj.id;
+   usedScrapId=scObj.id;usedScrapObj=scObj;
    var rw=Math.max(1,+selInv.vinWidth||30);
    var propCost=(scObj.w*scObj.h)*(perCm/rw);
    var matPart=scrapCostMode==="free"?0:propCost;
@@ -8307,10 +8715,10 @@ function calc(){
    summaryNote="Vinil retazo reciclado ("+scObj.w+"×"+scObj.h+" cm"+(selInv.color?" · "+selInv.color:"")+")";
   }else{
    materials=(perCm*vu)+ve;
-   $("qVrInfo").innerHTML='<span>Costo vinil: <b>$'+perCm.toFixed(2)+'/cm</b> ($'+(perCm*100).toFixed(2)+'/m)</span><span>Usado ('+vu+' cm / '+(vu/100).toFixed(2)+' m + transfer): <b>$'+materials.toFixed(2)+'</b></span>';
-   summaryNote="Vinil de corte ("+vu+" cm"+(selInv&&selInv.color?" · "+selInv.color:"")+")";
+   $("qVrInfo").innerHTML='<span>Costo vinil: <b>$'+perCm.toFixed(2)+'/cm</b> ($'+(perCm*100).toFixed(2)+'/m)'+(layers>1?' · '+layers+' capas':'')+'</span><span>Usado ('+vu+' cm / '+(vu/100).toFixed(2)+' m + transfer): <b>$'+materials.toFixed(2)+'</b></span>';
+   summaryNote="Vinil de corte ("+vu+" cm"+(layers>1?" · "+layers+" capas":"")+(selInv&&selInv.color?" · "+selInv.color:"")+")";
   }
- }else if(ct==="3d"){
+ }else if(is3d){
   var spG=Math.max(0,+$("q3dSpoolG").value||0),kgC=Math.max(0,+$("q3dKgCost").value||0);
   var gPc=Math.max(0,+$("q3dGrams").value||0),wst=Math.max(0,+$("q3dWaste").value||0);
   var ex3d=Math.max(0,+$("q3dExtra").value||0);
@@ -8320,8 +8728,8 @@ function calc(){
   materials=filCost+(ex3d*qty);
   var box3d=$("q3dInfo");
   box3d.classList.toggle("bad",remainingG<0);
-  box3d.innerHTML='<span>Usarás <b>'+gramsUsed+' g</b> ($'+filCost.toFixed(2)+' filamento)</span><span>'+(remainingG<0?'<b>Faltan '+Math.abs(remainingG)+' g en bobina</b>':'Te quedarán <b>'+remainingG+' g</b> en bobina')+'</span>';
-  summaryNote=machineDisplayName(tech)+" · "+gramsUsed+" g usados (quedan "+Math.max(0,remainingG)+" g)";
+  box3d.innerHTML='<span>Usarás <b>'+gramsUsed+' g</b> ($'+filCost.toFixed(2)+')'+(tdAmsMode==="multi"?' · AMS multicolor':'')+(tdRiskPct>0?' · +'+tdRiskPct+'% riesgo':'')+'</span><span>'+(remainingG<0?'<b>Faltan '+Math.abs(remainingG)+' g en bobina</b>':'Quedarán <b>'+remainingG+' g</b> en bobina')+'</span>';
+  summaryNote="Impresión 3D"+(tdAmsMode==="multi"?" multicolor":"")+" · "+gramsUsed+" g";
  }else if(isMirror){
   var mDays=Math.max(1,+$("qMirDays").value||1),mBase=Math.max(0,+$("qMirBase").value||0);
   var useV=$("qMirVinyl").checked,vCost=useV?Math.max(0,+$("qMirVinylCost").value||0):0;
@@ -8335,36 +8743,55 @@ function calc(){
   var provP=Math.max(0,+$("qDtfProvPrice").value||0);
   var garm=Math.max(0,+$("qDtfGarment").value||0);
   var dtfMat=0;
+  var apLbl=dtfApplyMode==="only"?"Solo transfer":"Con planchado";
   if(dtfCharge==="full"){
    var dSh=Math.max(0.5,+$("qDtfSheets").value||1);
    dtfMat=dSh*provP;
-   $("qDtfInfo").innerHTML='<span>Cobro: <b>Espacio completo</b> ('+dSh+' formato/s)</span><span>Proveedor DTF: <b>'+mx(dtfMat)+'</b></span>';
-   summaryNote="DTF espacio completo ("+dSh+"× formato)";
+   $("qDtfInfo").innerHTML='<span>Cobro: <b>Espacio completo</b> ('+dSh+' formato/s · '+apLbl+')</span><span>Proveedor DTF: <b>'+mx(dtfMat)+'</b></span>';
+   summaryNote="DTF espacio completo ("+dSh+"× formato · "+apLbl+")";
   }else{
    var fit=Math.max(1,+$("qDtfFit").value||1);
    var perSt=provP/fit;
    dtfMat=perSt*qty;
-   $("qDtfInfo").innerHTML='<span>Cobro: <b>Solo sticker</b> ($'+perSt.toFixed(2)+' c/u · caben '+fit+'/hoja)</span><span>Costo DTF ('+qty+' pzs): <b>$'+dtfMat.toFixed(2)+'</b></span>';
-   summaryNote="DTF por sticker ("+qty+" pzs de "+fit+"/hoja)";
+   $("qDtfInfo").innerHTML='<span>Cobro: <b>Solo sticker</b> ($'+perSt.toFixed(2)+' c/u · '+apLbl+')</span><span>Costo DTF ('+qty+' pzs): <b>$'+dtfMat.toFixed(2)+'</b></span>';
+   summaryNote="DTF por sticker ("+qty+" pzs · "+apLbl+")";
   }
   materials=dtfMat+(garm*qty);
  }
 
- var hours=isMirror?0:(isDtf?(lab*qty)/60:(min*qty)/60);
- var kw=techKw();
- var machine=(isMirror||isDtf)?0:(min*qty*techRate());
+ var totalMacMins=0;
+ if(isMirror)totalMacMins=0;
+ else if(isDtf)totalMacMins=dtfApplyMode==="apply"?(lab*qty):0;
+ else if(is3d){
+  var h3d=Math.max(0,$("q3dHrs")?+$("q3dHrs").value:0);
+  var m3d=Math.max(0,$("q3dMins")?+$("q3dMins").value:0);
+  var plateM=(h3d*60)+m3d;
+  totalMacMins=tdTimeMode==="piece"?(plateM*qty):plateM;
+ }else if(isEpson){
+  totalMacMins=min*Math.max(1,sheetsPrinted);
+ }else if(isRoll){
+  totalMacMins=min;
+ }else{
+  totalMacMins=min*qty*laserSides;
+ }
+ var hours=totalMacMins/60;
+ var kw=(isDtf&&dtfApplyMode==="apply")?0.8:techKw();
+ var machine=(isMirror||isDtf)?0:(totalMacMins*techRate());
  var wear=(isMirror||isDtf)?0:(hours*wearHr);
- var elec=isMirror?0:(hours*kw*kwhPrice);
- var labor=isMirror?((lab/60)*(+db.settings.labor||0)):((lab*qty/60)*(+db.settings.labor||0));
+ var elec=(isMirror||(isDtf&&dtfApplyMode==="only"))?0:(hours*kw*kwhPrice);
+ var laborTotalMin=(isMirror||isRoll||isEpson||(isDtf&&dtfApplyMode==="only"))?lab:(lab*qty);
+ var labor=((laborTotalMin/60)*(+db.settings.labor||0))+designFee;
+ var risk3d=(is3d&&tdRiskPct>0)?((materials+machine+wear+elec)*(tdRiskPct/100)):0;
  var trip=(tripMin/60)*(+db.settings.labor||0);
- var cost=materials+machine+wear+elec+labor+trip+gas;
+ var cost=materials+machine+wear+elec+labor+risk3d+trip+gas;
  var total=cost/(1-mar/100);
  var profit=total-cost,unit=total/qty,dep=total*(depPct/100),bal=total-dep;
+ if(designFee>0)summaryNote=(summaryNote?summaryNote+" · ":"")+"Incluye diseño "+mx(designFee);
 
  lastCalc={cost:cost,total:total,profit:profit,unit:unit,dep:dep,bal:bal,hours:hours,qty:qty,depPct:depPct,
   mat:materials,mac:machine,wear:wear,elec:elec,lab:labor,trip:trip,gas:gas,tripMin:tripMin,distKm:distKm,wearHr:wearHr,kwhPrice:kwhPrice,gramsUsed:gramsUsed,remainingG:remainingG,sheetsPrinted:sheetsPrinted,vinylUsedCm:vinylUsedCm,usedScrapId:usedScrapId,summaryNote:summaryNote};
 
- $("oMat").textContent=mx(materials);$("oMac").textContent=mx(machine);
+ $("oMat").textContent=mx(materials+risk3d);$("oMac").textContent=mx(machine);
  $("oWear").textContent="$"+wear.toFixed(2);
  $("oKwhInfo").textContent=kw+" kW · $"+kwhPrice.toFixed(2);
  $("oElec").textContent="$"+elec.toFixed(2);$("oLab").textContent=mx(labor);
@@ -8379,21 +8806,22 @@ function calc(){
  if($("qEssUnit"))$("qEssUnit").textContent=mx(unit);
  if($("qEssCost"))$("qEssCost").textContent=mx(cost);
  if($("qEssProf"))$("qEssProf").textContent=mx(profit);
- if($("accQMatVal"))$("accQMatVal").textContent=mx(materials);
+ if($("accQMatVal"))$("accQMatVal").textContent=mx(materials+risk3d);
  if($("accQMacVal"))$("accQMacVal").textContent=mx(machine+wear+elec+labor);
  if($("qBarTot"))$("qBarTot").textContent=mx(total);
  if($("qDockTot"))$("qDockTot").textContent=mx(total);
  if($("qBarProf"))$("qBarProf").textContent="+"+mx(profit)+" gan.";
  if($("qMarRng"))$("qMarRng").value=Math.min(80,Math.max(10,mar));
 
- // Smart inventory stock hint
+ // Smart inventory stock hint + live health monitor bar
  var invId=$("qInv")?$("qInv").value:"";
  var hint=$("qStockHint");
- if(invId&&hint&&!usedScrapId){
-  var item=db.inv.filter(function(i){return i.id===invId})[0];
-  var needed=ct==="3d"?gramsUsed:((ct==="vinyl"&&vinylMode==="epson"&&sheetsPrinted>0)?sheetsPrinted:((ct==="vinyl"&&vinylMode==="roll")?(item&&item.unit==="m"?+(vinylUsedCm/100).toFixed(2):vinylUsedCm):qty));
-  if(item&&item.stock<needed&&supplyMode==="stock"){
-   $("qStockHintTxt").textContent="Stock actual: "+item.stock+" "+item.unit+" (necesitas "+needed+" "+item.unit+").";
+ var itemInv=invId?db.inv.filter(function(i){return i.id===invId})[0]:null;
+ var neededInv=is3d?gramsUsed:(isEpson&&sheetsPrinted>0?sheetsPrinted:(isRoll?(itemInv&&itemInv.unit==="m"?+(vinylUsedCm/100).toFixed(2):vinylUsedCm):qty));
+ renderQuoteInvHealth(itemInv,neededInv,usedScrapObj);
+ if(itemInv&&hint&&!usedScrapId){
+  if(itemInv.stock<neededInv&&supplyMode==="stock"){
+   $("qStockHintTxt").textContent="Stock actual: "+itemInv.stock+" "+itemInv.unit+" (necesitas "+neededInv+" "+itemInv.unit+").";
    hint.classList.add("on");
   }else hint.classList.remove("on");
  }else if(hint)hint.classList.remove("on");
@@ -8427,6 +8855,14 @@ function resetQuote(){
  $("qWearHr").value=techWearHr(firstTech);delete $("qWearHr").dataset.edited;
  $("qKwh").value=db.settings.kwh;delete $("qKwh").dataset.edited;
  $("qDue").value="";
+ if($("qDesignFee"))$("qDesignFee").value=0;
+ if($("qEpLam"))$("qEpLam").checked=false;
+ if($("qVrW"))$("qVrW").value="";
+ if($("qVrH"))$("qVrH").value="";
+ if($("qVrLayers"))$("qVrLayers").value="1";
+ if($("qSaveScrapChk"))$("qSaveScrapChk").checked=false;
+ toggleSaveScrapInputs();
+ setLaserSides(1);setEpsonCutMode("kiss");setDtfApplyMode("apply");setTdTimeMode("plate");setTdAmsMode("single");setTdRisk(5);
  $("qMirVinyl").checked=false;$("qMirLed").checked=false;$("qMirVinylText").value="";
  setSupply("stock");
  setTech(firstTech);
@@ -8496,7 +8932,17 @@ function applyConfirmedQuote(qObj,deduct){
    }else{
     var amt=(qct==="3d"&&qObj.gramsUsed>0)?qObj.gramsUsed:((qct==="vinyl"&&qObj.vinylMode==="epson"&&qObj.sheetsPrinted>0)?qObj.sheetsPrinted:((qct==="vinyl"&&qObj.vinylMode==="roll"&&qObj.vinylUsedCm>0)?(item.unit==="m"?+(qObj.vinylUsedCm/100).toFixed(2):qObj.vinylUsedCm):qObj.qty));
     item.stock=Math.max(0,+(item.stock-amt).toFixed(2));
-    if(item.stock<item.min)setTimeout(function(){toast("Aviso: stock bajo en "+item.name)},2000);
+    if(qct==="vinyl"&&qObj.vinylMode==="roll"&&$("qSaveScrapChk")&&$("qSaveScrapChk").checked){
+     var sw=+$("qSaveScrapW").value||0,sh=+$("qSaveScrapH").value||0;
+     if(sw>0&&sh>0){
+      if(!Array.isArray(item.scraps))item.scraps=[];
+      item.scraps.push({id:uid(),w:sw,h:sh,note:"Sobrante "+qObj.folio});
+      $("qSaveScrapChk").checked=false;toggleSaveScrapInputs();
+     }
+    }
+    var hPost=invHealthInfo(item);
+    var uLbl=item.matType==="filament"?"g":(item.matType==="vinyl"?"cm":(item.unit||"pz"));
+    setTimeout(function(){toast(item.name+": quedan "+item.stock+" "+uLbl+" ("+hPost.pct+"%)")},1400);
    }
   }
  }
@@ -10411,6 +10857,27 @@ function invState(i){
  if(i.stock<i.min)return {c:"wn",t:"Bajo"};
  return {c:"ok",t:"Sano"};
 }
+function invCapacity(i){
+ if(!i)return 100;
+ var cap=+i.capacity||0;
+ if(cap>=Math.max(1,+i.stock||0))return cap;
+ if(i.matType==="filament"){
+  var sp=i.spoolType==="500"?500:(i.spoolType==="250"?250:1000);
+  return Math.max(sp,+i.stock||0,100);
+ }
+ if(i.matType==="vinyl"){
+  return Math.max(300,+i.stock||0,(+i.min||100)*3);
+ }
+ return Math.max((+i.min||5)*3,+i.stock||0,10);
+}
+function invHealthInfo(i){
+ var st=Math.max(0,+i.stock||0);
+ var cap=Math.max(1,invCapacity(i));
+ var pct=Math.max(0,Math.min(100,Math.round((st/cap)*100)));
+ var s=invState(i);
+ var cls=s.c==="bd"?"bd":(s.c==="wn"||pct<=30?"wn":"ok");
+ return {pct:pct,cap:cap,cls:cls,label:s.t};
+}
 var invMatType="standard",invFilUnit="g",invSpoolType="1000",invVinUnit="cm",invDraftScraps=[];
 function renderInvSupplyOptions(selectedVal){
  var tk=$("iTech")?$("iTech").value:"laser";
@@ -10610,14 +11077,15 @@ function renderInvRowHtml(i){
  if(i.supplyType)subParts.unshift(esc(i.supplyType));
  if(i.matType==="filament"&&i.filMat)subParts.unshift(esc(i.filMat)+(i.color?" "+esc(i.color):""));
  if(i.matType==="vinyl"&&Array.isArray(i.scraps)&&i.scraps.length)subParts.push('<span style="color:var(--a-ink);font-weight:700">♻️ '+i.scraps.length+'</span>');
- var dotStyle=i.colorHex?('background:'+esc(i.colorHex)+';box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 15%,transparent)'):(s.c==="bd"?'background:var(--b)':(s.c==="wn"?'background:var(--w)':'background:var(--a-ink)'));
- var minRef=Math.max(1,(+i.min||1)*2);
- var barPct=Math.max(6,Math.min(100,Math.round(((+i.stock||0)/minRef)*100)));
+ var h=invHealthInfo(i);
+ var uShort=i.matType==="filament"?"g":(i.matType==="vinyl"?"cm":esc(i.unit));
+ var dotStyle=i.colorHex?('background:'+esc(i.colorHex)+';box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 15%,transparent)'):(h.cls==="bd"?'background:var(--b)':(h.cls==="wn"?'background:var(--w)':'background:var(--a-ink)'));
  return '<div class="prow inv-col-row" style="cursor:pointer" onclick="openInv(\''+i.id+'\')">'+
  '<div class="inv-c-name"><span class="prow-mark"><i class="prow-dot" style="'+dotStyle+'"></i></span>'+
  '<div class="prow-info"><div class="prow-name">'+esc(i.name)+'</div>'+
  '<div class="prow-sub">'+subParts.join(" · ")+'</div>'+
- '<div class="oui-stk-bar"><i class="'+s.c+'" style="width:'+barPct+'%"></i></div></div></div>'+
+ '<div class="oui-stk-meta"><span>Salud: '+h.pct+'%</span><span class="mono">'+i.stock+' / '+h.cap+' '+uShort+'</span></div>'+
+ '<div class="oui-stk-bar"><i class="'+h.cls+'" style="width:'+Math.max(4,h.pct)+'%"></i></div></div></div>'+
  '<div class="inv-c-stat"><span class="bg '+s.c+'">'+s.t+'</span></div>'+
  '<div class="inv-c-stk" onclick="event.stopPropagation()">'+
  '<button class="gh sm" type="button" onclick="adj(\''+i.id+'\',-'+step+')">−</button><b class="mono">'+stockDisp+'</b><button class="gh sm" type="button" onclick="adj(\''+i.id+'\','+step+')">+</button>'+
@@ -10717,7 +11185,10 @@ function openInv(id,preTech){
  openDrawer("invDrawer");
 }
 function adj(id,d){
- for(var i=0;i<db.inv.length;i++)if(db.inv[i].id===id)db.inv[i].stock=Math.max(0,+(db.inv[i].stock+d).toFixed(2));
+ for(var i=0;i<db.inv.length;i++)if(db.inv[i].id===id){
+  db.inv[i].stock=Math.max(0,+(db.inv[i].stock+d).toFixed(2));
+  if(db.inv[i].stock>(+db.inv[i].capacity||0))db.inv[i].capacity=db.inv[i].stock;
+ }
  save();renderInv();
 }
 function delInv(id){
@@ -10762,9 +11233,13 @@ function saveInv(){
   obj.cost=Math.max(0,+$("iCost").value||0);
  }
  if(editInv){
-  for(var i=0;i<db.inv.length;i++)if(db.inv[i].id===editInv){obj.id=editInv;db.inv[i]=obj}
+  for(var i=0;i<db.inv.length;i++)if(db.inv[i].id===editInv){
+   obj.id=editInv;
+   obj.capacity=Math.max(+db.inv[i].capacity||0,obj.stock,invCapacity(obj));
+   db.inv[i]=obj;
+  }
  }else{
-  obj.id=uid();db.inv.push(obj);
+  obj.id=uid();obj.capacity=Math.max(obj.stock,invCapacity(obj));db.inv.push(obj);
  }
  editInv=null;save();closeDrawers();renderInv();fillInvSelect();toast("Artículo guardado");
 }
@@ -12481,18 +12956,12 @@ function renderPublicAll(){
  if(pubCat==="favs"&&!validFavs.length)pubCat="all";
  if($("pubFavBtn"))$("pubFavBtn").classList.toggle("fav-act",pubCat==="favs");
  if($("pubFavCnt")){$("pubFavCnt").textContent=validFavs.length;$("pubFavCnt").classList.toggle("on",validFavs.length>0)}
- var visCombos=(db.combos||[]).filter(function(cb){return cb.vis});
- var validKeys=["all","favs","laser","3d","vinyl","service"];
- if(validKeys.indexOf(pubCat)<0)pubCat="all";
- $("pubCats").innerHTML='<button class="chip'+(pubCat==="all"?" on":"")+'" onclick="setPubCat(\'all\')">Todo</button>'+
-  PUB_SECTIONS.map(function(sec){
-   return '<button class="chip '+sec.pCls+(pubCat===sec.k?" on":"")+'" onclick="setPubCat(\''+sec.k+'\')">'+esc(sec.name)+'</button>';
-  }).join("")+
-  (visCombos.length?'<button class="chip" type="button" onclick="scrollToCombos()">🎁 Combos ('+visCombos.length+')</button>':'');
+ if(pubCat!=="favs")pubCat="all";
  $("pubFooter").innerHTML='<b>'+esc(db.settings.name)+'</b><br>Pedidos y dudas por WhatsApp. Todos los trabajos requieren anticipo para iniciar producción.'+
   '<div class="pub-foot-meta"><span>Actualizado el <b class="mono" id="pubDate">'+esc(dateStr)+'</b></span><span>·</span><span class="bg '+p.c+'" id="pubStatus">'+esc(p.t)+'</span><span>·</span><button type="button" onclick="openPubAdminWithPin()">Admin</button></div>';
  updateCartBadges();
  updateCompareBar();
+ syncPubAdminBar();
  syncPubWaFab();
  renderProfileAndRating();
  renderPublic();
@@ -12507,6 +12976,7 @@ function syncPubWaFab(){
  var show=(db.look.showWaFab!==false)&&document.body.classList.contains("pub");
  fab.classList.toggle("on",show);
  fab.classList.toggle("cmp-up",pubCompare.length>0);
+ syncPubAdminBar();
 }
 function waPubCustomIdea(){
  var txt="Hola "+db.settings.name+", tengo una idea personalizada que me gustaría cotizar contigo. ¿Me puedes orientar?";
@@ -12660,22 +13130,25 @@ function renderPublicPortfolio(){
  var enabled=db.look.showPortfolio!==false;
  var show=(enabled&&list.length>0)||isEd;
  wrap.style.display=show?"block":"none";
+ if($("pubAddPortBtn"))$("pubAddPortBtn").style.display=isEd?"inline-flex":"none";
  if(!show)return;
- var secName=function(k){
-  var s=PUB_SECTIONS.filter(function(x){return x.k===k})[0];
-  return s?s.name:"Personalizado";
- };
- var html=list.map(function(it){
-  return '<article class="port-card" onclick="openPortView(\''+it.id+'\')">'+
-   (isEd?'<button class="port-del" type="button" title="Eliminar foto" onclick="event.stopPropagation();delPortItem(\''+it.id+'\')">×</button>':'')+
-   '<img src="'+it.img+'" alt="'+esc(it.title||"Trabajo realizado")+'">'+
-   '<div class="port-cap"><small>'+esc(secName(it.sec))+'</small><b>'+esc(it.title||"Pedido entregado")+'</b></div>'+
-  '</article>';
- }).join("");
- if(isEd){
-  html+='<button class="port-add" type="button" onclick="openPortAddModal()"><span class="pp-add-ico">+</span><b>Agregar foto</b><small>Sube un trabajo real entregado</small></button>';
+ if(!list.length){
+  strip.innerHTML='<div style="padding:22px;text-align:center;color:var(--m);font-size:12.5px">Agrega fotos reales de tus pedidos para activar el carrusel continuo aquí.</div>';
+  return;
  }
- strip.innerHTML=html;
+ // Repetir elementos para asegurar un bucle continuo sin espacios (2 mitades exactas para translateX(-50%))
+ var base=[];
+ while(base.length<6)base=base.concat(list);
+ var full=base.concat(base);
+ var dur=Math.max(16,base.length*4.5);
+ var tiles=full.map(function(it){
+  return '<div class="port-tile" onclick="openPortView(\''+it.id+'\')">'+
+   (isEd?'<button class="port-del" type="button" title="Eliminar foto" onclick="event.stopPropagation();delPortItem(\''+it.id+'\')">×</button>':'')+
+   '<img src="'+it.img+'" alt="'+esc(it.title||"Trabajo realizado")+'" loading="lazy">'+
+   '<div class="port-cap"><b>'+esc(it.title||"Trabajo realizado")+'</b></div>'+
+  '</div>';
+ }).join("");
+ strip.innerHTML='<div class="port-track" style="--port-dur:'+dur+'s">'+tiles+'</div>';
 }
 function openPortAddModal(){
  portDraftImg="";
@@ -13201,7 +13674,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closePinModal();return}
  }
  if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();requestClosePublic();return}
- if(e.key==="Escape"){closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
 </script>
