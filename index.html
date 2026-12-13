@@ -15,6 +15,9 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <title>Nothink AI</title>
+<meta property="og:title" content="Nothink AI · Catálogo Personalizado">
+<meta property="og:description" content="Piezas hechas a tu medida: grabado láser, impresión 3D, stickers y servicios personalizados. Cotiza fácil por WhatsApp.">
+<meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--a:#0f6f66;--ar:15,111,102;--a2:#77c8ba;--bg:#f6f6f4;--s:#fff;--soft:#ecece8;--sr:rgba(24,25,29,.055);--as:rgba(var(--ar),.11);--t:#18191d;--i:#18191d;--m:#70737b;--f:#a2a5ad;--l:rgba(24,25,29,.07);--g:#14805b;--w:#a96310;--b:#bd3e4d;--e:cubic-bezier(.16,1,.3,1);--sh:0 8px 28px rgba(18,20,28,.045)}
@@ -3569,6 +3572,28 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
  stroke-dasharray:151;stroke-dashoffset:151;
 }
 .pbr-av.holding .pbr-av-ring circle{stroke-dashoffset:0;transition:stroke-dashoffset 5s linear}
+/* v5.31 Apariencia en burbujas + Centro de Publicación y Nube */
+#apModal{z-index:55}
+#cloudModal{z-index:65}
+.cloud-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.cloud-tabs button{
+ padding:10px;border-radius:999px;border:1px solid var(--gb);background:var(--sr);
+ color:var(--m);font-size:12px;font-weight:700;cursor:pointer;transition:.15s;
+}
+.cloud-tabs button.on{background:var(--a);border-color:var(--a);color:var(--a-fg)}
+.cloud-card{
+ padding:14px 15px;border-radius:20px;border:1px solid var(--gb);background:var(--sr);
+ display:flex;flex-direction:column;gap:10px;margin-bottom:14px;
+}
+.cloud-step{
+ display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:14px;
+ background:var(--s);border:1px solid var(--l);font-size:12px;line-height:1.45;color:var(--m);
+}
+.cloud-step b{color:var(--t)}
+.cloud-num{
+ width:22px;height:22px;border-radius:999px;background:rgba(var(--a-ink-rgb),.14);
+ color:var(--a-ink);font-size:11px;font-weight:800;display:grid;place-items:center;flex-shrink:0;
+}
 .pub-vis-tabs button{
  padding:9px 8px;border-radius:999px;border:1px solid var(--gb);background:var(--sr);
  color:var(--m);font-size:12px;font-weight:800;cursor:pointer;transition:background .15s,color .15s;
@@ -4815,7 +4840,7 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
       </div>
     </div>
 
-    <!-- APARIENCIA (APP INDEPENDIENTE · 4 SECCIONES CLARAS) -->
+    <!-- APARIENCIA (APP INDEPENDIENTE · 4 BURBUJAS CENTRADAS ONE UI) -->
     <div class="set-panel" id="set-theme">
       <!-- Vista Previa en Vivo -->
       <div class="ap-prev" id="apLivePreview">
@@ -4830,201 +4855,55 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
         </div>
       </div>
 
-      <div class="q-acc-stack">
-      <!-- 1. MODO VISUAL -->
-      <details class="acc" open>
-        <summary>
-          <div class="oui-acc-l">
+      <div class="oui-grp" style="padding:2px 0">
+        <button class="emp-row" type="button" onclick="openApModal('mode')">
+          <div class="emp-row-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
-            <div><div class="acc-t">Modo visual</div><div class="acc-s">Claro / Oscuro, 5 estilos de cuadros y modo independiente del catálogo.</div></div>
+            <div class="emp-row-t"><b>Modo visual</b><span id="apModeRowSub">Claro / Oscuro, 5 estilos de cuadros y modo del catálogo</span></div>
           </div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px">
-            <div>
-              <label class="lb" style="margin:0 0 2px">Modo de tu app</label>
-              <div class="ss">Alterna entre claro y oscuro</div>
-            </div>
-            <div class="mode-ico-grp" id="modePills">
-              <button class="mode-ico-btn" type="button" data-mode="light" title="Modo Claro" aria-label="Modo Claro" onclick="setColorMode('light')">☀</button>
-              <button class="mode-ico-btn on" type="button" data-mode="dark" title="Modo Oscuro" aria-label="Modo Oscuro" onclick="setColorMode('dark')">☾</button>
-            </div>
-          </div>
-
-          <div style="padding-top:14px;border-top:1px solid var(--l);margin-bottom:16px">
-            <label class="lb">Estilo de cuadros</label>
-            <div class="surf-pills-grid" id="surfacePills">
-              <button class="pill-opt on" type="button" data-surf="glass" onclick="setSurfaceMode('glass')">✨ Glass Blur</button>
-              <button class="pill-opt" type="button" data-surf="solid" onclick="setSurfaceMode('solid')">◻ Sólido Mate</button>
-              <button class="pill-opt" type="button" data-surf="crystal" onclick="setSurfaceMode('crystal')">🫧 Cristal Ultra</button>
-              <button class="pill-opt" type="button" data-surf="outline" onclick="setSurfaceMode('outline')">▭ Contorno Fino</button>
-              <button class="pill-opt" type="button" data-surf="soft" onclick="setSurfaceMode('soft')">☁ Elevado Suave</button>
-            </div>
-          </div>
-
-          <div style="padding-top:14px;border-top:1px solid var(--l)">
-            <label class="lb">Modo independiente del Catálogo Público</label>
-            <div class="pill-grp pub-mode-row3" id="pubModePills" style="margin:0">
-              <button class="pill-opt sm on" type="button" data-pm="same" onclick="setPubColorMode('same')">Igual</button>
-              <button class="pill-opt sm" type="button" data-pm="light" onclick="setPubColorMode('light')">☀ Claro</button>
-              <button class="pill-opt sm" type="button" data-pm="dark" onclick="setPubColorMode('dark')">☾ Oscuro</button>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <!-- 2. TEMA PERSONALIZADO (PARA LA APP · INDEPENDIENTE DEL CATÁLOGO) -->
-      <details class="acc">
-        <summary>
-          <div class="oui-acc-l">
+          <span class="acc-chev">›</span>
+        </button>
+        <button class="emp-row" type="button" onclick="openApModal('theme')">
+          <div class="emp-row-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg></span>
-            <div><div class="acc-t">Tema personalizado</div><div class="acc-s" id="mxFestInfo">Colores de tu app o festividad MX (el catálogo se personaliza aparte allá).</div></div>
+            <div class="emp-row-t"><b>Tema personalizado</b><span id="mxFestInfo">Colores de tu app o festividad MX (el catálogo se edita aparte allá)</span></div>
           </div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body">
-          <div class="pill-grp" id="apThemeModePills" style="margin:0 0 16px">
-            <button class="pill-opt on" type="button" data-tm="brand" onclick="setApThemeSource('brand')">🎨 Mi marca</button>
-            <button class="pill-opt" type="button" data-tm="fest" onclick="setApThemeSource('fest')">✨ Festividad MX</button>
-          </div>
-
-          <div id="apBrandPane">
-            <label class="lb">Estilos Estudio (Claro y Oscuro)</label>
-            <div class="ap-style-grid" id="apStyleGrid"></div>
-            <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--l)">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-                <label class="lb" style="margin:0">Colores propios</label>
-                <button class="p2 sm" type="button" onclick="extractColorsFromAvatar()">🎨 Extraer de mi foto</button>
-              </div>
-              <div class="fg two" style="gap:14px 24px">
-                <div><label class="lb">Color principal</label><div class="clr-row"><input id="cPickA" type="color" value="#3b82f6" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickALbl" style="font-size:12px;color:var(--m)">#3b82f6</span></div></div>
-                <div><label class="lb">Color secundario</label><div class="clr-row"><input id="cPickA2" type="color" value="#60a5fa" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickA2Lbl" style="font-size:12px;color:var(--m)">#60a5fa</span></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div id="apFestPane" style="display:none">
-            <label class="lb">Temporada o festividad de México</label>
-            <div class="fest-vgrid" id="festCardsGrid"></div>
-            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l);display:grid;gap:12px">
-              <div class="set-row" style="padding:0">
-                <div><b style="font-size:13px">Usar colores de la festividad</b><div class="ss">Apagado: conserva tus colores de marca y solo adapta partículas.</div></div>
-                <button class="sw" id="swFestColors" type="button" onclick="toggleFestColors()"></button>
-              </div>
-              <div>
-                <label class="lb">Alcance de la festividad</label>
-                <div class="pill-grp" id="festScopePills" style="margin:0">
-                  <button class="pill-opt sm on" type="button" data-fs="both" onclick="setFestScope('both')">App y Catálogo</button>
-                  <button class="pill-opt sm" type="button" data-fs="pub" onclick="setFestScope('pub')">Solo Catálogo</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <!-- 3. EFECTO DE FONDO -->
-      <details class="acc">
-        <summary>
-          <div class="oui-acc-l">
+          <span class="acc-chev">›</span>
+        </button>
+        <button class="emp-row" type="button" onclick="openApModal('bg')">
+          <div class="emp-row-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 15 5-5 4 4 3-3 6 6"/></svg></span>
-            <div><div class="acc-t">Efecto de fondo</div><div class="acc-s">9 atmósferas visuales e intensidad ajustable para tu app.</div></div>
+            <div class="emp-row-t"><b>Efecto de fondo</b><span id="apBgRowSub">9 atmósferas visuales e intensidad ajustable</span></div>
           </div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body">
-          <div class="bg-vgrid" id="bgOpts"></div>
-          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l)">
-            <label class="lb">Intensidad del fondo</label>
-            <div class="pill-grp" id="bgIntPills" style="margin:0">
-              <button class="pill-opt sm" type="button" data-bi="subtle" onclick="setBgIntensity('subtle')">Sutil</button>
-              <button class="pill-opt sm on" type="button" data-bi="normal" onclick="setBgIntensity('normal')">Normal</button>
-              <button class="pill-opt sm" type="button" data-bi="vivid" onclick="setBgIntensity('vivid')">Intenso</button>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <!-- 4. PARTÍCULAS -->
-      <details class="acc">
-        <summary>
-          <div class="oui-acc-l">
+          <span class="acc-chev">›</span>
+        </button>
+        <button class="emp-row" type="button" onclick="openApModal('par')">
+          <div class="emp-row-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Zm6 11 1 2.2L21 17l-2 1-1 2-1-2-2-1 2-.8 1-2.2Z"/></svg></span>
-            <div><div class="acc-t">Partículas</div><div class="acc-s">5 modos rápidos de 1 toque + ajuste fino para tu app.</div></div>
+            <div class="emp-row-t"><b>Partículas</b><span id="apParRowSub">5 modos de 1 toque + ajuste fino para tu app</span></div>
           </div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body">
-          <label class="lb">Modo rápido (1 toque)</label>
-          <div class="pill-grp" id="parPresetPills" style="margin:0 0 14px">
-            <button class="pill-opt sm" type="button" data-pp="off" onclick="applyParPreset('off')">Apagado</button>
-            <button class="pill-opt sm" type="button" data-pp="bokeh" onclick="applyParPreset('bokeh')">Bokeh sutil</button>
-            <button class="pill-opt sm" type="button" data-pp="stars" onclick="applyParPreset('stars')">Estrellas zen</button>
-            <button class="pill-opt sm" type="button" data-pp="bubbles" onclick="applyParPreset('bubbles')">Burbujas</button>
-            <button class="pill-opt sm on" type="button" data-pp="fest" onclick="applyParPreset('fest')">Según festividad</button>
-          </div>
-          <details class="q-sub-acc" id="parAdvAcc">
-            <summary><span>Ajuste fino (avanzado)</span><span>Personalizar ▾</span></summary>
-            <div class="q-sub-body">
-              <div class="fg two" style="gap:14px 20px;margin-bottom:14px">
-                <div>
-                  <label class="lb">Estilo de partícula</label>
-                  <select id="parStyle" class="fd" onchange="saveParCfg()">
-                    <option value="auto">Automático (festividad o destellos)</option>
-                    <option value="dots">Puntos luminosos / Bokeh</option>
-                    <option value="stars">Estrellas y destellos (✦ ★ ✧)</option>
-                    <option value="bubbles">Burbujas suaves (○)</option>
-                    <option value="snow">Copos de nieve (❄ ❅)</option>
-                    <option value="hearts">Corazones (♥ ❥)</option>
-                    <option value="petals">Pétalos y flores (✿ ❀)</option>
-                    <option value="custom">Símbolos personalizados</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="lb">Movimiento / dirección</label>
-                  <select id="parDir" class="fd" onchange="saveParCfg()">
-                    <option value="down">Caída suave (arriba → abajo)</option>
-                    <option value="up">Flotar hacia arriba (abajo → arriba)</option>
-                    <option value="float">Deriva zen (flotando en pantalla)</option>
-                  </select>
-                </div>
-                <div id="parCustomWrap" style="display:none;grid-column:1/-1">
-                  <label class="lb">Tus símbolos o emojis (separados por coma)</label>
-                  <input id="parChars" class="fd" placeholder="Ej. ✦, ★, •, ✨" oninput="saveParCfg()">
-                </div>
-                <div>
-                  <label class="lb">Color de las partículas</label>
-                  <select id="parColorMode" class="fd" onchange="saveParCfg()">
-                    <option value="accent">Color principal</option>
-                    <option value="dual">Mezcla (principal + secundario)</option>
-                    <option value="rainbow">Multicolor suave</option>
-                    <option value="custom">Color personalizado</option>
-                  </select>
-                </div>
-                <div id="parColorWrap" style="display:none">
-                  <label class="lb">Elegir color</label>
-                  <div class="clr-row"><input id="parColor" type="color" value="#60a5fa" oninput="saveParCfg()"><span class="mono" id="parColorLbl" style="font-size:12px;color:var(--m)">#60a5fa</span></div>
-                </div>
-              </div>
-              <div class="fg two" style="gap:14px 20px">
-                <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Cantidad</label><span id="parCountVal">20</span></div><input id="parCount" class="rng" type="range" min="4" max="50" value="20" oninput="saveParCfg()"></div>
-                <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Tamaño</label><span id="parSizeVal">16 px</span></div><input id="parSize" class="rng" type="range" min="6" max="34" value="16" oninput="saveParCfg()"></div>
-                <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Velocidad</label><span id="parSpeedVal">Media</span></div><input id="parSpeed" class="rng" type="range" min="1" max="10" value="5" oninput="saveParCfg()"></div>
-                <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Opacidad</label><span id="parOpVal">22%</span></div><input id="parOp" class="rng" type="range" min="5" max="70" value="22" oninput="saveParCfg()"></div>
-                <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Blur bokeh</label><span id="parBlurVal">0 px</span></div><input id="parBlur" class="rng" type="range" min="0" max="8" step="0.5" value="0" oninput="saveParCfg()"></div>
-                <div style="display:flex;align-items:flex-end"><button class="gh sm" type="button" onclick="resetParCfg()">Restaurar</button></div>
-              </div>
-            </div>
-          </details>
-        </div>
-      </details>
+          <span class="acc-chev">›</span>
+        </button>
       </div>
     </div>
 
-    <!-- RESPALDO LOCAL -->
+    <!-- RESPALDO LOCAL Y NUBE -->
     <div class="set-panel" id="set-backup">
       <div class="q-acc-stack">
+      <div class="cloud-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:14px;font-weight:800;color:var(--t)">☁ Publicar Catálogo y Nube en Vivo</div>
+            <div class="ss" id="cloudStatusSub">Comparte tu catálogo real con tus clientes por GitHub (catalogo.json) o en tiempo real con Supabase.</div>
+          </div>
+          <span class="bg ac" id="cloudStatusBadge">Solo local</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="p1 sm" type="button" onclick="openCloudModal('supabase')">⚡ Configurar Nube (Supabase)</button>
+          <button class="p2 sm" type="button" onclick="openCloudModal('github')">📦 Publicar en GitHub</button>
+          <button class="gh sm" id="btnQuickCloudSync" type="button" style="display:none" onclick="cloudPushAll(false)">↻ Sincronizar ahora</button>
+        </div>
+      </div>
       <details class="acc" open>
         <summary>
           <div class="oui-acc-l">
@@ -5268,6 +5147,7 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('cats')"><span>Categorías</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('reqs')"><span>Solicitudes</span><span class="bg ac" id="pubReqBdg" style="display:none">0</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('revs')"><span>Reseñas</span><span class="bg wn" id="pubRevBdg" style="display:none">0</span></button>
+      <button class="adm-tool-btn pri" type="button" onclick="closePubAdminToolsModal();openCloudModal('github')"><span>☁ Publicar / Nube</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();copyPublicLink()"><span>Copiar enlace</span><span>›</span></button>
     </div>
     <div class="mact">
@@ -6436,6 +6316,256 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
   </div>
 </div>
 
+<!-- MODAL CENTRADO ONE UI: APARIENCIA DE LA APP (4 BURBUJAS) -->
+<div class="modal" id="apModal" onclick="if(event.target===this)closeApModal()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd">
+      <div>
+        <h3 id="apModalTitle">Apariencia</h3>
+        <div class="ss" id="apModalSub">Los cambios se ven en vivo al instante</div>
+      </div>
+      <button class="ic" type="button" onclick="closeApModal()">✕</button>
+    </div>
+
+    <!-- 1. MODO VISUAL -->
+    <div class="ap-sec" id="apSec-mode" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+        <div>
+          <label class="lb" style="margin:0 0 2px">Modo de tu app</label>
+          <div class="ss">Alterna entre claro y oscuro</div>
+        </div>
+        <div class="mode-ico-grp" id="modePills">
+          <button class="mode-ico-btn" type="button" data-mode="light" title="Modo Claro" aria-label="Modo Claro" onclick="setColorMode('light')">☀</button>
+          <button class="mode-ico-btn on" type="button" data-mode="dark" title="Modo Oscuro" aria-label="Modo Oscuro" onclick="setColorMode('dark')">☾</button>
+        </div>
+      </div>
+
+      <div style="padding-top:14px;border-top:1px solid var(--l);margin-bottom:16px">
+        <label class="lb">Estilo de cuadros</label>
+        <div class="surf-pills-grid" id="surfacePills">
+          <button class="pill-opt on" type="button" data-surf="glass" onclick="setSurfaceMode('glass')">✨ Glass Blur</button>
+          <button class="pill-opt" type="button" data-surf="solid" onclick="setSurfaceMode('solid')">◻ Sólido Mate</button>
+          <button class="pill-opt" type="button" data-surf="crystal" onclick="setSurfaceMode('crystal')">🫧 Cristal Ultra</button>
+          <button class="pill-opt" type="button" data-surf="outline" onclick="setSurfaceMode('outline')">▭ Contorno Fino</button>
+          <button class="pill-opt" type="button" data-surf="soft" onclick="setSurfaceMode('soft')">☁ Elevado Suave</button>
+        </div>
+      </div>
+
+      <div style="padding-top:14px;border-top:1px solid var(--l)">
+        <label class="lb">Modo independiente del Catálogo Público</label>
+        <div class="pill-grp pub-mode-row3" id="pubModePills" style="margin:0">
+          <button class="pill-opt sm on" type="button" data-pm="same" onclick="setPubColorMode('same')">Igual</button>
+          <button class="pill-opt sm" type="button" data-pm="light" onclick="setPubColorMode('light')">☀ Claro</button>
+          <button class="pill-opt sm" type="button" data-pm="dark" onclick="setPubColorMode('dark')">☾ Oscuro</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. TEMA PERSONALIZADO -->
+    <div class="ap-sec" id="apSec-theme" style="display:none">
+      <div class="pill-grp" id="apThemeModePills" style="margin:0 0 16px">
+        <button class="pill-opt on" type="button" data-tm="brand" onclick="setApThemeSource('brand')">🎨 Mi marca</button>
+        <button class="pill-opt" type="button" data-tm="fest" onclick="setApThemeSource('fest')">✨ Festividad MX</button>
+      </div>
+
+      <div id="apBrandPane">
+        <label class="lb">Estilos Estudio (Claro y Oscuro)</label>
+        <div class="ap-style-grid" id="apStyleGrid"></div>
+        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--l)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <label class="lb" style="margin:0">Colores propios</label>
+            <button class="p2 sm" type="button" onclick="extractColorsFromAvatar()">🎨 Extraer de mi foto</button>
+          </div>
+          <div class="fg two" style="gap:14px 24px">
+            <div><label class="lb">Color principal</label><div class="clr-row"><input id="cPickA" type="color" value="#3b82f6" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickALbl" style="font-size:12px;color:var(--m)">#3b82f6</span></div></div>
+            <div><label class="lb">Color secundario</label><div class="clr-row"><input id="cPickA2" type="color" value="#60a5fa" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickA2Lbl" style="font-size:12px;color:var(--m)">#60a5fa</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="apFestPane" style="display:none">
+        <label class="lb">Temporada o festividad de México</label>
+        <div class="fest-vgrid" id="festCardsGrid"></div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l);display:grid;gap:12px">
+          <div class="set-row" style="padding:0">
+            <div><b style="font-size:13px">Usar colores de la festividad</b><div class="ss">Apagado: conserva tus colores de marca y solo adapta partículas.</div></div>
+            <button class="sw" id="swFestColors" type="button" onclick="toggleFestColors()"></button>
+          </div>
+          <div>
+            <label class="lb">Alcance de la festividad</label>
+            <div class="pill-grp" id="festScopePills" style="margin:0">
+              <button class="pill-opt sm on" type="button" data-fs="both" onclick="setFestScope('both')">App y Catálogo</button>
+              <button class="pill-opt sm" type="button" data-fs="pub" onclick="setFestScope('pub')">Solo Catálogo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. EFECTO DE FONDO -->
+    <div class="ap-sec" id="apSec-bg" style="display:none">
+      <div class="bg-vgrid" id="bgOpts"></div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l)">
+        <label class="lb">Intensidad del fondo</label>
+        <div class="pill-grp" id="bgIntPills" style="margin:0">
+          <button class="pill-opt sm" type="button" data-bi="subtle" onclick="setBgIntensity('subtle')">Sutil</button>
+          <button class="pill-opt sm on" type="button" data-bi="normal" onclick="setBgIntensity('normal')">Normal</button>
+          <button class="pill-opt sm" type="button" data-bi="vivid" onclick="setBgIntensity('vivid')">Intenso</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. PARTÍCULAS -->
+    <div class="ap-sec" id="apSec-par" style="display:none">
+      <label class="lb">Modo rápido (1 toque)</label>
+      <div class="pill-grp" id="parPresetPills" style="margin:0 0 14px">
+        <button class="pill-opt sm" type="button" data-pp="off" onclick="applyParPreset('off')">Apagado</button>
+        <button class="pill-opt sm" type="button" data-pp="bokeh" onclick="applyParPreset('bokeh')">Bokeh sutil</button>
+        <button class="pill-opt sm" type="button" data-pp="stars" onclick="applyParPreset('stars')">Estrellas zen</button>
+        <button class="pill-opt sm" type="button" data-pp="bubbles" onclick="applyParPreset('bubbles')">Burbujas</button>
+        <button class="pill-opt sm on" type="button" data-pp="fest" onclick="applyParPreset('fest')">Según festividad</button>
+      </div>
+      <details class="q-sub-acc" id="parAdvAcc">
+        <summary><span>Ajuste fino (avanzado)</span><span>Personalizar ▾</span></summary>
+        <div class="q-sub-body">
+          <div class="fg two" style="gap:14px 20px;margin-bottom:14px">
+            <div>
+              <label class="lb">Estilo de partícula</label>
+              <select id="parStyle" class="fd" onchange="saveParCfg()">
+                <option value="auto">Automático (festividad o destellos)</option>
+                <option value="dots">Puntos luminosos / Bokeh</option>
+                <option value="stars">Estrellas y destellos (✦ ★ ✧)</option>
+                <option value="bubbles">Burbujas suaves (○)</option>
+                <option value="snow">Copos de nieve (❄ ❅)</option>
+                <option value="hearts">Corazones (♥ ❥)</option>
+                <option value="petals">Pétalos y flores (✿ ❀)</option>
+                <option value="custom">Símbolos personalizados</option>
+              </select>
+            </div>
+            <div>
+              <label class="lb">Movimiento / dirección</label>
+              <select id="parDir" class="fd" onchange="saveParCfg()">
+                <option value="down">Caída suave (arriba → abajo)</option>
+                <option value="up">Flotar hacia arriba (abajo → arriba)</option>
+                <option value="float">Deriva zen (flotando en pantalla)</option>
+              </select>
+            </div>
+            <div id="parCustomWrap" style="display:none;grid-column:1/-1">
+              <label class="lb">Tus símbolos o emojis (separados por coma)</label>
+              <input id="parChars" class="fd" placeholder="Ej. ✦, ★, •, ✨" oninput="saveParCfg()">
+            </div>
+            <div>
+              <label class="lb">Color de las partículas</label>
+              <select id="parColorMode" class="fd" onchange="saveParCfg()">
+                <option value="accent">Color principal</option>
+                <option value="dual">Mezcla (principal + secundario)</option>
+                <option value="rainbow">Multicolor suave</option>
+                <option value="custom">Color personalizado</option>
+              </select>
+            </div>
+            <div id="parColorWrap" style="display:none">
+              <label class="lb">Elegir color</label>
+              <div class="clr-row"><input id="parColor" type="color" value="#60a5fa" oninput="saveParCfg()"><span class="mono" id="parColorLbl" style="font-size:12px;color:var(--m)">#60a5fa</span></div>
+            </div>
+          </div>
+          <div class="fg two" style="gap:14px 20px">
+            <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Cantidad</label><span id="parCountVal">20</span></div><input id="parCount" class="rng" type="range" min="4" max="50" value="20" oninput="saveParCfg()"></div>
+            <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Tamaño</label><span id="parSizeVal">16 px</span></div><input id="parSize" class="rng" type="range" min="6" max="34" value="16" oninput="saveParCfg()"></div>
+            <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Velocidad</label><span id="parSpeedVal">Media</span></div><input id="parSpeed" class="rng" type="range" min="1" max="10" value="5" oninput="saveParCfg()"></div>
+            <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Opacidad</label><span id="parOpVal">22%</span></div><input id="parOp" class="rng" type="range" min="5" max="70" value="22" oninput="saveParCfg()"></div>
+            <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Blur bokeh</label><span id="parBlurVal">0 px</span></div><input id="parBlur" class="rng" type="range" min="0" max="8" step="0.5" value="0" oninput="saveParCfg()"></div>
+            <div style="display:flex;align-items:flex-end"><button class="gh sm" type="button" onclick="resetParCfg()">Restaurar</button></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="mact" style="margin-top:18px">
+      <button class="p1" type="button" onclick="closeApModal()">Listo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CENTRADO ONE UI: PUBLICACIÓN EN GITHUB (catalogo.json) + NUBE EN VIVO (SUPABASE) -->
+<div class="modal" id="cloudModal" onclick="if(event.target===this)closeCloudModal()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd">
+      <div>
+        <h3>Publicar Catálogo y Nube</h3>
+        <div class="ss">Haz visible tu catálogo a todos tus clientes y sincroniza celular, tablet y laptop.</div>
+      </div>
+      <button class="ic" type="button" onclick="closeCloudModal()">✕</button>
+    </div>
+
+    <div class="cloud-tabs" id="cloudTabs">
+      <button class="on" type="button" data-ct="supabase" onclick="setCloudTab('supabase')">⚡ Nube en vivo (Supabase)</button>
+      <button type="button" data-ct="github" onclick="setCloudTab('github')">📦 GitHub (catalogo.json)</button>
+    </div>
+
+    <!-- OPCIÓN 2: NUBE EN TIEMPO REAL SUPABASE -->
+    <div id="clPane-supabase">
+      <div class="fg" style="gap:12px;margin-bottom:14px">
+        <div>
+          <label class="lb">Project URL (Supabase → Settings → API)</label>
+          <input id="clUrl" class="fd mono" placeholder="https://tuproyecto.supabase.co" oninput="saveCloudCfg()">
+        </div>
+        <div>
+          <label class="lb">Anon / Public Key</label>
+          <input id="clAnon" class="fd mono" placeholder="eyJhbGciOi..." oninput="saveCloudCfg()">
+        </div>
+        <div>
+          <label class="lb">Clave secreta de sincronización (la inventas tú · protege tus datos privados)</label>
+          <div class="pwd-wrap">
+            <input id="clSecret" class="fd mono" type="password" placeholder="Ej. NothinkCloud#2026" oninput="saveCloudCfg()">
+            <button class="pwd-eye" type="button" onclick="togglePwdVis('clSecret')" title="Mostrar / ocultar">👁</button>
+          </div>
+        </div>
+        <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+          <div><b style="font-size:13px">Sincronizar automáticamente al editar</b><div class="ss">Cada cambio que hagas sube a la nube en 2 segundos.</div></div>
+          <button class="sw" id="swCloudAuto" type="button" onclick="toggleCloudAutoSync()"></button>
+        </div>
+      </div>
+
+      <div id="clTestMsg" class="info-pill" style="margin:0 0 12px">Configura tu proyecto gratis en supabase.com y pega los datos arriba.</div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="p2 sm" type="button" onclick="copySupabaseSql()">📋 1. Copiar SQL de tablas</button>
+        <button class="p2 sm" type="button" onclick="testSupabaseConn()">🔌 2. Probar conexión</button>
+        <button class="p1 sm" type="button" onclick="cloudPushAll(false)">☁ Subir a la nube</button>
+        <button class="p2 sm" type="button" onclick="cloudPullPrivate(false)">⬇ Traer de la nube</button>
+      </div>
+
+      <div class="cloud-card" style="margin-bottom:0">
+        <div style="font-size:12.5px;font-weight:800;color:var(--t)">¿Cómo ven tus clientes los cambios en vivo?</div>
+        <div class="cloud-step"><span class="cloud-num">1</span><div>Pega el <b>SQL de tablas</b> en tu proyecto de <b>Supabase → SQL Editor → Run</b> (solo se hace 1 vez).</div></div>
+        <div class="cloud-step"><span class="cloud-num">2</span><div>Descarga <b>cloud-config.json</b> (solo lleva tu URL y llave pública, nunca tu clave secreta), pégalo en tu carpeta de GitHub Desktop y haz Push una sola vez.</div></div>
+        <div class="cloud-step"><span class="cloud-num">3</span><div>¡Listo! Desde ese día, cada producto, precio o foto que edites en tu celular o laptop aparece <b>al instante</b> en el catálogo de tus clientes.</div></div>
+        <div><button class="p2 sm" type="button" onclick="downloadCloudConfigJson()">📄 Descargar cloud-config.json</button></div>
+      </div>
+    </div>
+
+    <!-- OPCIÓN 1: PUBLICAR CATÁLOGO ESTÁTICO EN GITHUB -->
+    <div id="clPane-github" style="display:none">
+      <div class="cloud-card">
+        <div style="font-size:13.5px;font-weight:800;color:var(--t)">Publicación rápida y 100% gratis en GitHub</div>
+        <div class="ss" id="clPubStats">Calculando resumen de tu catálogo visible...</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+          <button class="p1" type="button" onclick="exportPublicCatalogJson()">📤 Descargar catalogo.json</button>
+        </div>
+      </div>
+      <div style="display:grid;gap:8px">
+        <div class="cloud-step"><span class="cloud-num">1</span><div>Solo se exportan tus <b>productos visibles, fotos, colores, combos, portafolio, reseñas aprobadas y diseño del catálogo</b>. Tus costos, gastos, clientes y contraseñas <b>nunca salen de tu equipo</b>.</div></div>
+        <div class="cloud-step"><span class="cloud-num">2</span><div>Copia el archivo descargado <b>catalogo.json</b> dentro de tu carpeta del repositorio <b>nothink-ai</b> (reemplazando el anterior).</div></div>
+        <div class="cloud-step"><span class="cloud-num">3</span><div>Abre <b>GitHub Desktop → Commit → Push</b> y en 1 minuto cualquier cliente que abra tu enlace verá tu catálogo actualizado.</div></div>
+      </div>
+    </div>
+
+    <div class="mact" style="margin-top:18px">
+      <button class="p1" type="button" onclick="closeCloudModal()">Listo</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL CENTRADO ONE UI: CONFIGURAR PRECIOS VIGENTES (DESDE EL CATÁLOGO) -->
 <div class="modal" id="pubPricesModal" onclick="if(event.target===this)closePubPricesModal()">
   <div class="mbox">
@@ -6733,7 +6863,7 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.30";
+var KEY="nothink_ai_v4",APP_VERSION="v5.31";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -7223,6 +7353,8 @@ function load(){
 }
 function save(){
  try{
+  if(!db.meta)db.meta={};
+  db.meta.localUpdatedAt=new Date().toISOString();
   var pack=extractMediaForStorage(db);
   var json=JSON.stringify(pack.slim);
   localStorage.setItem(KEY,json);
@@ -7230,6 +7362,7 @@ function save(){
   if(pack.toStore.length)ntMediaPutBatch(pack.toStore).then(renderStorageMeter);
   renderStorageMeter();
   renderBackupReminder();
+  if(typeof scheduleCloudAutoPush==="function")scheduleCloudAutoPush();
   return true;
  }catch(e){
   logAppError("save",e&&e.message?e.message:"QuotaExceeded");
@@ -12961,16 +13094,47 @@ function applyThemeVisuals(skipParticles){
   if(bgCol)document.documentElement.style.backgroundColor=bgCol;
  }catch(e){}
 }
+var AP_META={
+ mode:{t:"Modo visual",s:"Claro / Oscuro, 5 estilos de cuadros y modo independiente del catálogo"},
+ theme:{t:"Tema personalizado",s:"Estilos estudio, colores propios o festividad de México para tu app"},
+ bg:{t:"Efecto de fondo",s:"9 atmósferas visuales e intensidad ajustable para tu app"},
+ par:{t:"Partículas",s:"5 modos de 1 toque + ajuste fino de velocidad, tamaño y color"}
+};
+function openApModal(key){
+ var meta=AP_META[key]||AP_META.mode;
+ var secs=document.querySelectorAll("#apModal .ap-sec");
+ for(var i=0;i<secs.length;i++)secs[i].style.display="none";
+ var target=$("apSec-"+key);
+ if(target)target.style.display="block";
+ if($("apModalTitle"))$("apModalTitle").textContent=meta.t;
+ if($("apModalSub"))$("apModalSub").textContent=meta.s;
+ renderAppearance();
+ var m=$("apModal");
+ if(m){
+  m.classList.add("on");
+  var box=m.querySelector(".emp-modal-box");
+  if(box)box.scrollTop=0;
+ }
+}
+function closeApModal(){
+ if($("apModal"))$("apModal").classList.remove("on");
+}
 function updateApLivePreview(){
  var styleLbl=db.look.styleName||(db.look.theme==="midnight"?"Midnight Studio":"Personalizado");
  var bgObj=bgs.filter(function(x){return x.k===(db.look.bg||"meshglow")})[0]||bgs[0];
  var curSurf=(VALID_SURFACES.indexOf(db.look.surface)>=0)?db.look.surface:"glass";
  var surfLbl=SURFACE_LABELS[curSurf]||"Glass Blur";
  var modeLbl=isDarkMode()?"Oscuro":"Claro";
+ var pmLbl=db.look.pubMode==="light"?"Catálogo Claro":(db.look.pubMode==="dark"?"Catálogo Oscuro":"Catálogo igual");
+ var biLbl=db.look.bgIntensity==="subtle"?"Sutil":(db.look.bgIntensity==="vivid"?"Intenso":"Normal");
+ var parLbl=!db.look.par?"Apagadas":({bokeh:"Bokeh sutil",stars:"Estrellas zen",bubbles:"Burbujas",fest:"Según festividad",custom:"Personalizadas"}[db.look.parPreset||"fest"]||"Activas");
  var fSt=effectiveFestState();
  if($("apPrevTag"))$("apPrevTag").textContent=(fSt.fest!=="none"&&fSt.label)?("Festividad: "+fSt.label):("Vista previa · "+modeLbl);
  if($("apPrevTitle"))$("apPrevTitle").textContent=(db.settings.name||"Nothink")+" AI · "+styleLbl;
  if($("apPrevSub"))$("apPrevSub").textContent=surfLbl+" · "+bgObj.n+" · "+(db.look.par?"Partículas activas":"Sin partículas");
+ if($("apModeRowSub"))$("apModeRowSub").textContent=modeLbl+" · "+surfLbl+" · "+pmLbl;
+ if($("apBgRowSub"))$("apBgRowSub").textContent=bgObj.n+" · Intensidad "+biLbl;
+ if($("apParRowSub"))$("apParRowSub").textContent="Modo: "+parLbl;
 }
 function renderAppearance(){
  var cu=db.look.custom||{a:"#3b82f6",a2:"#60a5fa"};
@@ -13348,8 +13512,10 @@ function submitReview(){
  var txt=($("rvText")?$("rvText").value:"").trim();
  if(!name)return toast("Escribe tu nombre");
  if(!txt)return toast("Escribe un comentario");
- db.reviews.unshift({id:uid(),date:new Date().toLocaleDateString("es-MX"),name:name,stars:rvStars,comment:txt,status:"Pendiente"});
+ var rvObj={id:uid(),date:new Date().toLocaleDateString("es-MX"),name:name,stars:rvStars,comment:txt,status:"Pendiente"};
+ db.reviews.unshift(rvObj);
  save();renderProfileAndRating();
+ if(typeof cloudSubmitInbox==="function")cloudSubmitInbox("review",rvObj);
  $("rvName").value="";$("rvText").value="";pickStar(5);
  toast("¡Gracias! Tu opinión aparecerá cuando sea aprobada");
 }
@@ -14697,6 +14863,7 @@ function colorNameToHex(name){
  return "#64748b";
 }
 function productColorOptions(p){
+ if(Array.isArray(p.pubColors)&&p.pubColors.length&&!(db.inv&&db.inv.length))return p.pubColors;
  var out=[],seen={};
  var add=function(name,hex){
   var nm=String(name||"").trim();if(!nm)return;
@@ -15100,6 +15267,382 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
  });
 }
 
+/* =========================================================================
+   v5.31 PUBLICACIÓN GITHUB (catalogo.json) + NUBE EN TIEMPO REAL (SUPABASE)
+   ========================================================================= */
+var CLOUD_CFG_KEY="nothink_cloud_cfg_v1",cloudPublicCfg=null,cloudAutoTimer=null,cloudSyncBusy=false,cloudBootDone=false;
+function loadCloudCfg(){
+ try{
+  var raw=localStorage.getItem(CLOUD_CFG_KEY);
+  var o=raw?JSON.parse(raw):{};
+  return {url:String(o.url||"").trim().replace(/\/+$/,""),anonKey:String(o.anonKey||"").trim(),secret:String(o.secret||"").trim(),autoSync:o.autoSync!==false,lastSyncIso:o.lastSyncIso||""};
+ }catch(e){return {url:"",anonKey:"",secret:"",autoSync:true,lastSyncIso:""}}
+}
+function saveCloudCfgObj(o){
+ try{localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify(o))}catch(e){}
+ syncCloudUI();
+}
+function saveCloudCfg(){
+ var cur=loadCloudCfg();
+ cur.url=($("clUrl")?$("clUrl").value:"").trim().replace(/\/+$/,"");
+ cur.anonKey=($("clAnon")?$("clAnon").value:"").trim();
+ cur.secret=($("clSecret")?$("clSecret").value:"").trim();
+ saveCloudCfgObj(cur);
+}
+function toggleCloudAutoSync(){
+ var cur=loadCloudCfg();
+ cur.autoSync=!cur.autoSync;
+ saveCloudCfgObj(cur);
+ toast(cur.autoSync?"Sincronización automática activada":"Sincronización manual");
+}
+function hasCloudAdmin(){
+ var c=loadCloudCfg();
+ return !!(c.url&&c.anonKey&&c.secret);
+}
+function effectivePublicCloud(){
+ var c=loadCloudCfg();
+ if(c.url&&c.anonKey)return {url:c.url,anonKey:c.anonKey};
+ if(cloudPublicCfg&&cloudPublicCfg.url&&cloudPublicCfg.anonKey)return cloudPublicCfg;
+ return null;
+}
+function syncCloudUI(){
+ var c=loadCloudCfg();
+ var on=!!(c.url&&c.anonKey&&c.secret);
+ if($("swCloudAuto"))$("swCloudAuto").classList.toggle("on",c.autoSync!==false);
+ if($("btnQuickCloudSync"))$("btnQuickCloudSync").style.display=on?"inline-flex":"none";
+ if($("cloudStatusBadge")){
+  $("cloudStatusBadge").className="bg "+(on?"ok":"ac");
+  $("cloudStatusBadge").textContent=on?"Nube lista ✓":"Solo local";
+ }
+ if($("cloudStatusSub")){
+  if(on){
+   var ts=c.lastSyncIso?(" · Última sync: "+new Date(c.lastSyncIso).toLocaleString("es-MX",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})):"";
+   $("cloudStatusSub").textContent="Conectado a Supabase ("+(c.autoSync?"auto-sync activo":"manual")+")"+ts;
+  }else{
+   $("cloudStatusSub").textContent="Comparte tu catálogo real con tus clientes por GitHub (catalogo.json) o en tiempo real con Supabase.";
+  }
+ }
+ var visProds=(db.products||[]).filter(function(p){return p.vis!==false}).length;
+ var visCombos=(db.combos||[]).filter(function(x){return x.vis!==false}).length;
+ var portN=(db.portfolio||[]).length;
+ var revN=approvedReviews().length;
+ if($("clPubStats"))$("clPubStats").textContent="Se publicarán: "+visProds+" productos visibles · "+visCombos+" combos · "+portN+" trabajos en carrusel · "+revN+" reseñas aprobadas.";
+}
+function setCloudTab(t){
+ var tab=(t==="github")?"github":"supabase";
+ var bs=document.querySelectorAll("#cloudTabs [data-ct]");
+ for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-ct")===tab);
+ if($("clPane-supabase"))$("clPane-supabase").style.display=(tab==="supabase")?"block":"none";
+ if($("clPane-github"))$("clPane-github").style.display=(tab==="github")?"block":"none";
+ syncCloudUI();
+}
+function openCloudModal(tab){
+ var c=loadCloudCfg();
+ if($("clUrl"))$("clUrl").value=c.url||"";
+ if($("clAnon"))$("clAnon").value=c.anonKey||"";
+ if($("clSecret"))$("clSecret").value=c.secret||"";
+ setCloudTab(tab||"supabase");
+ if($("cloudModal"))$("cloudModal").classList.add("on");
+}
+function closeCloudModal(){
+ if($("cloudModal"))$("cloudModal").classList.remove("on");
+}
+function buildPublicCatalogPayload(){
+ var s=db.settings||{};
+ var lk=db.look||{};
+ var sv=db.services||{};
+ var top=[];
+ if(lk.showPodium!==false&&typeof podiumQualifiedClients==="function"){
+  top=podiumQualifiedClients().slice(0,3).map(function(c){return {id:c.id,name:c.name,orders:c.orders,spent:c.spent}});
+ }
+ var visProds=(db.products||[]).filter(function(p){return p.vis!==false}).map(function(p){
+  var cp=JSON.parse(JSON.stringify(p));
+  cp.pubColors=productColorOptions(p);
+  delete cp.invId;
+  return cp;
+ });
+ var visCombos=(db.combos||[]).filter(function(cb){return cb.vis!==false});
+ return {
+  schema:"nothink_public_v1",
+  publishedAt:new Date().toISOString(),
+  appVersion:APP_VERSION,
+  publicSettings:{
+   name:s.name||"Nothink",wa:s.wa||"",social:s.social||"",avatar:s.avatar||"",
+   days:s.days||7,currency:s.currency||"MXN",
+   enabledCurrencies:s.enabledCurrencies||["MXN"],fxRates:s.fxRates||{MXN:1}
+  },
+  publicLook:JSON.parse(JSON.stringify(lk)),
+  cats:JSON.parse(JSON.stringify(db.cats||[])),
+  products:visProds,
+  combos:JSON.parse(JSON.stringify(visCombos)),
+  portfolio:JSON.parse(JSON.stringify(db.portfolio||[])),
+  reviews:approvedReviews(),
+  topClients:top,
+  services:{mirrorBase:sv.mirrorBase!=null?sv.mirrorBase:450,mirrorVinyl:sv.mirrorVinyl!=null?sv.mirrorVinyl:140,mirrorLed:sv.mirrorLed!=null?sv.mirrorLed:160}
+ };
+}
+function applyPublicCatalogPayload(data){
+ if(!data||data.schema!=="nothink_public_v1")return false;
+ var hasAnything=(Array.isArray(data.products)&&data.products.length)||(Array.isArray(data.combos)&&data.combos.length)||(Array.isArray(data.portfolio)&&data.portfolio.length)||(data.publicSettings&&data.publicSettings.wa);
+ if(!hasAnything&&!data.publishedAt)return false;
+ var localTs=(db.meta&&db.meta.localUpdatedAt)?Date.parse(db.meta.localUpdatedAt):0;
+ var remTs=data.publishedAt?Date.parse(data.publishedAt):0;
+ var hasLocalWork=(db.products&&db.products.length)||(db.quotes&&db.quotes.length);
+ if(hasLocalWork&&localTs&&remTs&&localTs>=remTs)return false;
+ if(data.publicSettings){
+  var ps=data.publicSettings;
+  db.settings.name=ps.name||db.settings.name;
+  db.settings.wa=ps.wa||"";
+  db.settings.social=ps.social||"";
+  if(ps.avatar)db.settings.avatar=ps.avatar;
+  if(ps.days)db.settings.days=ps.days;
+  if(ps.currency)db.settings.currency=ps.currency;
+  if(Array.isArray(ps.enabledCurrencies))db.settings.enabledCurrencies=ps.enabledCurrencies;
+  if(ps.fxRates)db.settings.fxRates=Object.assign({},db.settings.fxRates,ps.fxRates);
+ }
+ if(data.publicLook)db.look=Object.assign({},db.look,data.publicLook);
+ if(Array.isArray(data.cats)&&data.cats.length)db.cats=data.cats;
+ if(Array.isArray(data.products))db.products=data.products;
+ if(Array.isArray(data.combos))db.combos=data.combos;
+ if(Array.isArray(data.portfolio))db.portfolio=data.portfolio;
+ if(Array.isArray(data.reviews))db.reviews=data.reviews;
+ if(Array.isArray(data.topClients)&&data.topClients.length&&!(db.clients&&db.clients.length))db.clients=data.topClients;
+ if(data.services)db.services=Object.assign({},db.services,data.services);
+ applyThemeVisuals();syncCurrencyUI();renderPublicAll();
+ return true;
+}
+function exportPublicCatalogJson(){
+ var payload=buildPublicCatalogPayload();
+ var b=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(b);
+ a.download="catalogo.json";
+ a.click();
+ toast("catalogo.json descargado · súbelo en GitHub Desktop ✓");
+}
+function downloadCloudConfigJson(){
+ var c=loadCloudCfg();
+ if(!c.url||!c.anonKey)return toast("Primero escribe tu Project URL y Anon Key de Supabase");
+ var safe={url:c.url,anonKey:c.anonKey};
+ var b=new Blob([JSON.stringify(safe,null,2)],{type:"application/json"});
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(b);
+ a.download="cloud-config.json";
+ a.click();
+ toast("cloud-config.json descargado (sin clave secreta) ✓");
+}
+function buildSupabaseSql(sec){
+ var safeSec=String(sec||"CAMBIA_ESTA_CLAVE_SECRETA").replace(/'/g,"''");
+ return [
+  "-- Nothink AI · Tablas y funciones seguras (pega en Supabase -> SQL Editor -> Run)",
+  "create table if not exists nothink_secrets (id text primary key, secret text not null);",
+  "alter table nothink_secrets enable row level security;",
+  "insert into nothink_secrets (id, secret) values ('main', '"+safeSec+"') on conflict (id) do update set secret = excluded.secret;",
+  "",
+  "create table if not exists nothink_public_catalog (id text primary key default 'main', payload jsonb not null, updated_at timestamptz default now());",
+  "alter table nothink_public_catalog enable row level security;",
+  "drop policy if exists nt_pub_read on nothink_public_catalog;",
+  "create policy nt_pub_read on nothink_public_catalog for select to anon, authenticated using (true);",
+  "",
+  "create table if not exists nothink_private_workspace (id text primary key default 'main', payload jsonb not null, updated_at timestamptz default now());",
+  "alter table nothink_private_workspace enable row level security;",
+  "",
+  "create table if not exists nothink_public_inbox (id bigserial primary key, kind text not null, payload jsonb not null, created_at timestamptz default now());",
+  "alter table nothink_public_inbox enable row level security;",
+  "",
+  "create or replace function nt_check_secret(p_secret text) returns boolean language sql security definer as $$ select exists(select 1 from nothink_secrets where id='main' and secret = p_secret); $$;",
+  "",
+  "create or replace function nt_save_public(p_secret text, p_payload jsonb) returns jsonb language plpgsql security definer as $$",
+  "begin if not nt_check_secret(p_secret) then raise exception 'Unauthorized'; end if;",
+  "  insert into nothink_public_catalog(id, payload, updated_at) values ('main', p_payload, now()) on conflict (id) do update set payload = excluded.payload, updated_at = now();",
+  "  return jsonb_build_object('ok', true, 'updated_at', now()); end; $$;",
+  "",
+  "create or replace function nt_save_private(p_secret text, p_payload jsonb) returns jsonb language plpgsql security definer as $$",
+  "begin if not nt_check_secret(p_secret) then raise exception 'Unauthorized'; end if;",
+  "  insert into nothink_private_workspace(id, payload, updated_at) values ('main', p_payload, now()) on conflict (id) do update set payload = excluded.payload, updated_at = now();",
+  "  return jsonb_build_object('ok', true, 'updated_at', now()); end; $$;",
+  "",
+  "create or replace function nt_load_private(p_secret text) returns jsonb language plpgsql security definer as $$",
+  "declare res jsonb; begin if not nt_check_secret(p_secret) then raise exception 'Unauthorized'; end if;",
+  "  select jsonb_build_object('payload', payload, 'updated_at', updated_at) into res from nothink_private_workspace where id='main';",
+  "  return coalesce(res, '{}'::jsonb); end; $$;",
+  "",
+  "create or replace function nt_submit_inbox(p_kind text, p_payload jsonb) returns jsonb language plpgsql security definer as $$",
+  "begin if p_kind not in ('review','request') then raise exception 'Invalid kind'; end if;",
+  "  insert into nothink_public_inbox(kind, payload) values (p_kind, p_payload);",
+  "  return jsonb_build_object('ok', true); end; $$;",
+  "",
+  "create or replace function nt_get_inbox(p_secret text) returns jsonb language plpgsql security definer as $$",
+  "declare res jsonb; begin if not nt_check_secret(p_secret) then raise exception 'Unauthorized'; end if;",
+  "  select coalesce(jsonb_agg(jsonb_build_object('id', id, 'kind', kind, 'payload', payload)), '[]'::jsonb) into res from nothink_public_inbox;",
+  "  return res; end; $$;",
+  "",
+  "create or replace function nt_clear_inbox(p_secret text, p_ids bigint[]) returns jsonb language plpgsql security definer as $$",
+  "begin if not nt_check_secret(p_secret) then raise exception 'Unauthorized'; end if;",
+  "  delete from nothink_public_inbox where id = any(p_ids);",
+  "  return jsonb_build_object('ok', true); end; $$;",
+  "",
+  "grant execute on function nt_save_public(text, jsonb) to anon, authenticated;",
+  "grant execute on function nt_save_private(text, jsonb) to anon, authenticated;",
+  "grant execute on function nt_load_private(text) to anon, authenticated;",
+  "grant execute on function nt_submit_inbox(text, jsonb) to anon, authenticated;",
+  "grant execute on function nt_get_inbox(text) to anon, authenticated;",
+  "grant execute on function nt_clear_inbox(text, bigint[]) to anon, authenticated;"
+ ].join("\n");
+}
+function copySupabaseSql(){
+ var c=loadCloudCfg();
+ if(!c.secret)return toast("Primero inventa y escribe tu Clave secreta de sincronización arriba");
+ var sql=buildSupabaseSql(c.secret);
+ copyTxt(sql,"SQL copiado · Pégalo en Supabase → SQL Editor → Run ✓");
+}
+function sbHeaders(anon){
+ return {"Content-Type":"application/json","apikey":anon,"Authorization":"Bearer "+anon};
+}
+function sbRpc(cfg,fn,body){
+ return fetch(cfg.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:sbHeaders(cfg.anonKey),body:JSON.stringify(body||{})}).then(function(r){
+  if(!r.ok)return r.text().then(function(t){throw new Error(t||("HTTP "+r.status))});
+  return r.json();
+ });
+}
+function sbFetchPublicCatalog(cfg){
+ return fetch(cfg.url+"/rest/v1/nothink_public_catalog?id=eq.main&select=payload,updated_at",{headers:sbHeaders(cfg.anonKey),cache:"no-store"}).then(function(r){
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return r.json();
+ }).then(function(rows){
+  return (Array.isArray(rows)&&rows[0]&&rows[0].payload)?rows[0].payload:null;
+ });
+}
+function testSupabaseConn(){
+ var c=loadCloudCfg();
+ if(!c.url||!c.anonKey||!c.secret)return toast("Completa Project URL, Anon Key y Clave secreta");
+ if($("clTestMsg"))$("clTestMsg").textContent="Probando conexión con Supabase...";
+ sbRpc(c,"nt_load_private",{p_secret:c.secret}).then(function(){
+  if($("clTestMsg"))$("clTestMsg").textContent="✓ Conexión exitosa con Supabase · Tu nube y catálogo en vivo están listos.";
+  toast("Conexión con Supabase verificada ✓");
+ }).catch(function(err){
+  var msg=String(err&&err.message||err);
+  if($("clTestMsg"))$("clTestMsg").textContent="Error: "+(msg.indexOf("Unauthorized")>=0?"Clave secreta incorrecta (revisa el SQL)":msg.slice(0,110));
+  toast("No se pudo conectar · revisa URL, Key y SQL");
+ });
+}
+function cloudPushAll(silent){
+ var c=loadCloudCfg();
+ if(!c.url||!c.anonKey||!c.secret){if(!silent)toast("Configura primero Supabase");return Promise.resolve(false)}
+ if(cloudSyncBusy)return Promise.resolve(false);
+ cloudSyncBusy=true;
+ if($("cloudStatusBadge"))$("cloudStatusBadge").textContent="Subiendo...";
+ var pubPayload=buildPublicCatalogPayload();
+ return Promise.all([
+  sbRpc(c,"nt_save_private",{p_secret:c.secret,p_payload:db}),
+  sbRpc(c,"nt_save_public",{p_secret:c.secret,p_payload:pubPayload})
+ ]).then(function(){
+  cloudSyncBusy=false;
+  c.lastSyncIso=new Date().toISOString();
+  saveCloudCfgObj(c);
+  if($("clTestMsg"))$("clTestMsg").textContent="✓ Datos y catálogo público actualizados en la nube.";
+  if(!silent)toast("Nube y catálogo público actualizados ✓");
+  return true;
+ }).catch(function(err){
+  cloudSyncBusy=false;
+  syncCloudUI();
+  logAppError("cloudPush",err&&err.message?err.message:String(err));
+  if(!silent)toast("Error al subir a la nube · revisa tu conexión");
+  return false;
+ });
+}
+function cloudPullInbox(silent){
+ var c=loadCloudCfg();
+ if(!c.url||!c.anonKey||!c.secret)return Promise.resolve(0);
+ return sbRpc(c,"nt_get_inbox",{p_secret:c.secret}).then(function(items){
+  if(!Array.isArray(items)||!items.length)return 0;
+  var ids=[],added=0;
+  items.forEach(function(it){
+   ids.push(it.id);
+   var p=it.payload||{};
+   if(it.kind==="review"&&p.name){
+    if(!db.reviews.some(function(r){return r.id===p.id})){db.reviews.unshift(p);added++}
+   }else if(it.kind==="request"&&p.product){
+    if(!db.requests.some(function(r){return r.id===p.id})){db.requests.unshift(p);added++}
+   }
+  });
+  if(added){save();renderProfileAndRating();renderRequests();renderReviewsAdmin();refreshCounts();if(!silent)toast(added+" nuevo(s) mensaje(s) de clientes recibidos")}
+  return sbRpc(c,"nt_clear_inbox",{p_secret:c.secret,p_ids:ids}).then(function(){return added});
+ }).catch(function(){return 0});
+}
+function cloudPullPrivate(silent){
+ var c=loadCloudCfg();
+ if(!c.url||!c.anonKey||!c.secret){if(!silent)toast("Configura primero Supabase");return Promise.resolve(false)}
+ return sbRpc(c,"nt_load_private",{p_secret:c.secret}).then(function(res){
+  if(!res||!res.payload){
+   if(!silent)toast("La nube aún está vacía · usa 'Subir a la nube' primero");
+   return false;
+  }
+  var remTs=res.updated_at?Date.parse(res.updated_at):0;
+  var locTs=(db.meta&&db.meta.localUpdatedAt)?Date.parse(db.meta.localUpdatedAt):0;
+  if(silent&&locTs&&remTs&&locTs>=remTs){
+   return cloudPullInbox(true).then(function(){return false});
+  }
+  db=migrateDb(res.payload);
+  if(!db.meta)db.meta={};
+  db.meta.localUpdatedAt=res.updated_at||new Date().toISOString();
+  var pack=extractMediaForStorage(db);
+  try{localStorage.setItem(KEY,JSON.stringify(pack.slim))}catch(e){}
+  if(pack.toStore.length)ntMediaPutBatch(pack.toStore);
+  c.lastSyncIso=new Date().toISOString();
+  saveCloudCfgObj(c);
+  boot();
+  cloudPullInbox(false);
+  if(!silent)toast("Datos traídos desde la nube ✓");
+  return true;
+ }).catch(function(err){
+  logAppError("cloudPull",err&&err.message?err.message:String(err));
+  if(!silent)toast("Error al traer datos de la nube");
+  return false;
+ });
+}
+function cloudSubmitInbox(kind,payload){
+ var pub=effectivePublicCloud();
+ if(!pub||!isPublicUrlMode)return;
+ sbRpc(pub,"nt_submit_inbox",{p_kind:kind,p_payload:payload}).catch(function(){});
+}
+function scheduleCloudAutoPush(){
+ var c=loadCloudCfg();
+ if(!c.url||!c.anonKey||!c.secret||!c.autoSync)return;
+ clearTimeout(cloudAutoTimer);
+ cloudAutoTimer=setTimeout(function(){cloudPushAll(true)},2500);
+}
+function initRemoteCatalogOrCloud(){
+ if(cloudBootDone)return;
+ cloudBootDone=true;
+ syncCloudUI();
+ if(location.protocol.indexOf("http")!==0)return;
+ var loadPubCfg=fetch("./cloud-config.json?t="+Date.now(),{cache:"no-store"}).then(function(r){
+  return r.ok?r.json():null;
+ }).then(function(cfg){
+  if(cfg&&cfg.url&&cfg.anonKey)cloudPublicCfg={url:String(cfg.url).replace(/\/+$/,""),anonKey:String(cfg.anonKey)};
+ }).catch(function(){});
+ loadPubCfg.then(function(){
+  if(isPublicUrlMode){
+   var pub=effectivePublicCloud();
+   if(pub){
+    sbFetchPublicCatalog(pub).then(function(pl){
+     if(pl)applyPublicCatalogPayload(pl);
+     else throw new Error("empty");
+    }).catch(function(){
+     fetch("./catalogo.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)applyPublicCatalogPayload(d)}).catch(function(){});
+    });
+   }else{
+    fetch("./catalogo.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)applyPublicCatalogPayload(d)}).catch(function(){});
+   }
+  }else if(hasCloudAdmin()){
+   var c=loadCloudCfg();
+   if(c.autoSync)cloudPullPrivate(true);
+   else cloudPullInbox(true);
+  }
+ });
+}
+
 /* BOOT */
 function boot(){
  document.body.setAttribute("data-bg",db.look.bg);
@@ -15111,7 +15654,7 @@ function boot(){
  if(Date.now()-((db.settings&&db.settings.fxLastTs)||0)>12*3600*1000)fetchAutoFxRates(true);applyQuoteCostDefaults(true);syncQuoteDefaults();syncWizardUI();initQuoteAccFocus();goStep(1);calc();renderQuotes();
  if($("sfText"))$("sfText").textContent=APP_VERSION+" · Datos locales · Auto-guardado";
  if($("appVerBadge"))$("appVerBadge").textContent=APP_VERSION;
- renderSysHealth();renderBackupReminder();hydrateMediaFromIdb();
+ renderSysHealth();renderBackupReminder();hydrateMediaFromIdb();initRemoteCatalogOrCloud();
  if(!booted){
   booted=true;
   initPubLogoHold();
@@ -15146,7 +15689,7 @@ document.addEventListener("keydown",function(e){
   return;
  }
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==="E"||e.key==="e")){e.preventDefault();triggerSecretPubAdmin();return}
- if(e.key==="Escape"){closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
 </script>

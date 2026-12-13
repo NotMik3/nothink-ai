@@ -758,3 +758,17 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Se eliminó por completo la palabra **`Admin`** del pie del Catálogo Público (y tocar *"Precios vigentes"* ya no muestra contraseña a clientes).
     - **En celular/tablet:** mantén presionado tu **logotipo durante 5 segundos** (muestra un aro de progreso sutil solo después del primer segundo para no delatarse ante toques accidentales) y solicita tu contraseña/PIN.
     - **En laptop/PC:** atajo rápido **`Ctrl + Shift + E`** (o `Cmd + Shift + E` en Mac) para entrar o abrir las herramientas de Modo Admin al instante.
+
+
+## v5.31 — Apariencia en Burbujas One UI + Doble Publicación (GitHub `catalogo.json` + Nube en Tiempo Real con Supabase) + Metadatos WhatsApp (Open Graph)
+- **Archivo de respaldo:** `versiones/v5.31-apariencia-burbujas-publicacion-github-nube-supabase.html`
+- **Cambios:**
+  - **Configuración → Apariencia en burbujas centradas (`#apModal`):** los 4 apartados (*Modo visual*, *Tema personalizado*, *Efecto de fondo* y *Partículas*) ahora siguen el mismo estilo One UI de lista limpia que *Emprendimiento*, abriendo su propia burbuja centrada con subtítulos dinámicos en vivo.
+  - **Opción 1 — Publicación rápida y gratis en GitHub (`catalogo.json`):**
+    - Botón **`📤 Descargar catalogo.json`** desde `Configuración → Respaldo` y desde `Modo Admin (⚙) → Publicar / Nube`.
+    - Exporta **solo datos públicos** (productos visibles con fotos y círculos de color reales ya resueltos, combos, portafolio, reseñas aprobadas, términos, vigencia y apariencia del catálogo), protegiendo al 100% tus costos, gastos, clientes y contraseñas.
+    - Al abrir `?catalogo=1`, cualquier cliente carga automáticamente `catalogo.json` si no hay nube configurada.
+  - **Opción 2 — Nube en tiempo real con Supabase (`#cloudModal`):**
+    - Motor REST + RPC seguro (`nothink_secrets`, `nothink_public_catalog`, `nothink_private_workspace`, `nothink_public_inbox` con RLS y `SECURITY DEFINER`), con generador de **SQL listo en 1 clic**, prueba de conexión, subida/bajada manual, sincronización automática a los 2.5 s y exportación de `cloud-config.json` (solo llave pública, sin tu clave secreta).
+    - Las reseñas enviadas por clientes en `?catalogo=1` se guardan en el buzón en la nube y llegan automáticamente a tu panel Admin.
+  - **Metadatos Open Graph (`og:title`, `og:description`, `og:type`):** mejor vista previa al compartir tu enlace por WhatsApp y redes sociales.
