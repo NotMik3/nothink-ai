@@ -2858,6 +2858,93 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
 .ct-doc-sigs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:34px;padding-top:10px}
 .ct-doc-sig{border-top:1px solid #333;padding-top:8px;text-align:center;font-size:11px;color:#444}
 
+/* =========================================================================
+   v5.16 EFECTO SEDA EN "AI" + CATÁLOGO PÚBLICO POR 4 SECCIONES + MODO ADMIN INLINE
+   ========================================================================= */
+#aiWord{
+ display:inline-block;
+ background:linear-gradient(110deg,var(--a-ink) 0%,var(--a2) 28%,#86ebbe 54%,#fde68a 78%,var(--a-ink) 100%);
+ background-size:320% 100%;
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent!important;-webkit-text-fill-color:transparent;
+ animation:aiSilkFlow 11s ease-in-out infinite;
+}
+@keyframes aiSilkFlow{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+
+/* Barra compacta One UI del Catálogo Público (secciones + iconos lupa y favoritos) */
+.pub-ctrl-bar{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ margin:0 auto 18px;max-width:1040px;flex-wrap:wrap;
+}
+.pub-ctrl-bar .chips{margin:0!important;justify-content:flex-start;flex:1;min-width:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+.pub-ctrl-bar .chips::-webkit-scrollbar{display:none}
+.pub-ctrl-bar .chips .chip{flex-shrink:0}
+.pub-ctrl-icos{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pub-ico-btn{
+ position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);
+ background:var(--gbg);color:var(--t);display:grid;place-items:center;cursor:pointer;
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ transition:transform .15s var(--e),border-color .15s,background .15s,color .15s;
+}
+[data-surface="solid"] .pub-ico-btn{background:var(--s);backdrop-filter:none}
+.pub-ico-btn svg{width:18px;height:18px}
+.pub-ico-btn:active{transform:scale(.93)}
+.pub-ico-btn.on{border-color:var(--a-btn-bd);background:rgba(var(--a-ink-rgb),.18);color:var(--a-ink)}
+.pub-ico-btn.fav-act{color:#fb7185;border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.14)}
+.pub-ico-cnt{
+ position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;
+ background:#fb7185;color:#fff;font-size:9.5px;font-weight:800;display:none;place-items:center;
+ box-shadow:0 0 0 2px var(--bg);
+}
+.pub-ico-cnt.on{display:grid}
+
+.pub-search-tray{
+ display:none;max-width:740px;margin:0 auto 22px;padding:10px 12px;border-radius:20px;
+ border:1px solid var(--gb);background:var(--gbg);
+ backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%);
+ animation:panelIn .2s var(--e);
+}
+[data-surface="solid"] .pub-search-tray{background:var(--s);backdrop-filter:none}
+.pub-search-tray.on{display:block}
+.pub-search-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pub-search-row input.fd{flex:1;min-width:180px;border-radius:14px;border:1px solid var(--gb);background:var(--sr);padding:9px 13px;min-height:40px}
+.pub-search-row select.fd{flex:0 0 auto;border-radius:14px;border:1px solid var(--gb);background:var(--sr);padding:9px 12px;min-height:40px;font-size:12px;font-weight:700}
+
+/* Secciones del Catálogo Público */
+.pub-sec-grp{margin-bottom:38px}
+.pub-sec-grp:last-child{margin-bottom:10px}
+.pub-sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;padding:0 2px}
+.pub-sec-hd h2{margin:0;font-size:clamp(19px,2.5vw,24px);font-weight:800;letter-spacing:-.025em;color:var(--t)}
+.pub-sec-hd p{margin:3px 0 0;font-size:12px;color:var(--m)}
+.pub-sec-cnt{font-size:11px;font-weight:700;color:var(--m);white-space:nowrap}
+
+/* Tarjeta "+ Agregar" dentro de cada sección en Modo Admin */
+.pp-add-card{
+ border:1.5px dashed rgba(var(--a-ink-rgb),.42)!important;
+ background:linear-gradient(155deg,rgba(var(--a-ink-rgb),.1),rgba(var(--a-ink-rgb),.02))!important;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+ min-height:240px;padding:20px;text-align:center;cursor:pointer;border-radius:20px;
+ transition:transform .16s var(--e),border-color .16s,background .16s;
+}
+.pp-add-card:hover{transform:translateY(-2px);border-color:var(--a-ink)!important;background:rgba(var(--a-ink-rgb),.14)!important}
+.pp-add-ico{width:48px;height:48px;border-radius:50%;background:rgba(var(--a-ink-rgb),.18);color:var(--a-ink);font-size:26px;font-weight:700;display:grid;place-items:center}
+.pp-add-card b{font-size:14px;color:var(--t)}
+.pp-add-card small{font-size:11.5px;color:var(--m);max-width:200px;line-height:1.4}
+
+/* Pie del Catálogo con fecha de actualización discreta junto a Admin */
+.pub-foot-meta{
+ margin-top:14px;padding-top:12px;border-top:1px solid var(--l);
+ display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+ font-size:10.5px;color:var(--f);
+}
+.pub-foot-meta .bg{font-size:9.5px;padding:2px 7px}
+.pub-foot-meta button{border:0;background:none;padding:3px 6px;font-size:10.5px;font-weight:700;color:var(--f);opacity:.55;cursor:pointer;transition:opacity .18s,color .18s}
+.pub-foot-meta button:hover{opacity:1;color:var(--t)}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -4428,28 +4515,40 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
       </div>
     </div>
 
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px">
-      <div style="color:var(--m);font-size:11px">Actualizado el <b class="mono" id="pubDate"></b></div>
-      <span class="bg ok" id="pubStatus">Precios vigentes</span>
-    </div>
-
-    <div class="zhead center" style="margin-bottom:28px">
-      <div id="pubPromoWrap" style="display:none"><div class="pub-promo" id="pubPromoTxt"></div></div>
+    <div class="zhead center" style="margin-bottom:22px">
       <div class="zstep-num">Catálogo personalizado</div>
       <h1 class="ztitle pub-phrase" id="pubHeroPhrase" style="font-size:clamp(28px,4.2vw,44px)">Piezas hechas a tu medida</h1>
       <p class="zdesc" id="pubHeroSub">Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.</p>
     </div>
 
     <div class="pbn" id="pubBanner"></div>
-    <div class="chips" id="pubCats"></div>
-    <div class="tls" style="max-width:740px;margin:0 auto 34px">
-      <input id="pubSearch" class="fd" placeholder="Buscar producto, técnica o material..." oninput="renderPublic()">
-      <select id="pubSort" class="fd" onchange="renderPublic()">
-        <option value="featured">Destacados primero</option><option value="low">Menor precio</option>
-        <option value="high">Mayor precio</option><option value="fast">Entrega más rápida</option>
-      </select>
+
+    <!-- Barra limpia: 4 secciones + iconos de Buscador y Favoritos -->
+    <div class="pub-ctrl-bar">
+      <div class="chips" id="pubCats"></div>
+      <div class="pub-ctrl-icos">
+        <button class="pub-ico-btn" id="pubSearchBtn" type="button" title="Buscar en el catálogo" onclick="togglePubSearchTray()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="pub-ico-btn" id="pubFavBtn" type="button" title="Ver mis favoritos" onclick="togglePubFavView()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7-4.6-9.2-8.7C1.1 8.6 3.1 5 6.8 5c2 0 3.6 1.1 5.2 2.9C13.6 6.1 15.2 5 17.2 5c3.7 0 5.7 3.6 4 6.8-2.2 4.1-9.2 8.7-9.2 8.7Z"/></svg>
+          <span class="pub-ico-cnt" id="pubFavCnt">0</span>
+        </button>
+      </div>
     </div>
-    <div class="pg2" id="pubProducts"></div>
+
+    <div class="pub-search-tray" id="pubSearchTray">
+      <div class="pub-search-row">
+        <input id="pubSearch" class="fd" placeholder="Buscar producto o material..." oninput="renderPublic()">
+        <select id="pubSort" class="fd" onchange="renderPublic()">
+          <option value="featured">Destacados</option><option value="low">Menor precio</option>
+          <option value="high">Mayor precio</option><option value="fast">Entrega rápida</option>
+        </select>
+        <button class="gh sm" type="button" onclick="clearPubSearch()">✕</button>
+      </div>
+    </div>
+
+    <div id="pubProducts"></div>
 
     <!-- COMBOS Y PAQUETES ESPECIALES -->
     <div class="pub-sec" id="pubCombosWrap" style="display:none">
@@ -4460,6 +4559,9 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
       </div>
       <div class="combo-grid" id="pubCombosGrid"></div>
     </div>
+
+    <!-- Aviso promocional reubicado debajo del catálogo (nunca arriba del título) -->
+    <div id="pubPromoWrap" style="display:none;text-align:center;margin:24px auto 8px"><div class="pub-promo" id="pubPromoTxt"></div></div>
 
     <!-- CÓMO FUNCIONA EN 3 PASOS -->
     <div class="pub-sec">
@@ -5558,7 +5660,7 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.15";
+var KEY="nothink_ai_v4",APP_VERSION="v5.16";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -6717,11 +6819,7 @@ function saveGoalModal(){
  db.settings.salesGoal=v;save();closeGoalModal();renderLegend();drawDonut(dashClock);renderMobileDash();toast("Meta mensual actualizada a "+mx(v));
 }
 var aiTimer=null;
-function cycleAI(){
- if(aiTimer)return;
- var colors=["var(--a)","var(--a2)","var(--w)","var(--g)"],i=0;
- aiTimer=setInterval(function(){i=(i+1)%colors.length;var el=$("aiWord");if(el)el.style.color=colors[i]},1400);
-}
+function cycleAI(){}
 function stopMixCycle(){if(mixTimer){clearInterval(mixTimer);mixTimer=null}}
 function startMixCycle(){
  stopMixCycle();
@@ -11915,7 +12013,7 @@ function openCompareModal(){
    '<div class="drw"><span>Precio</span><b>'+priceLabel(p)+'</b></div>'+
    '<div class="drw"><span>Entrega</span><b>'+p.days+' días hábiles</b></div>'+
    (db.look.dep?'<div class="drw"><span>Anticipo</span><b>'+dep+'</b></div>':'')+
-   '<div class="drw"><span>Técnica</span><b>'+esc(machineDisplayName(p.tech||"laser"))+'</b></div>'+
+   '<div class="drw"><span>Categoría</span><b>'+esc(pubSectionNameFor(p))+'</b></div>'+
    '<div class="drw" style="border:0"><span>Variantes</span><b>'+esc(p.var||"Estándar")+'</b></div>'+
    '<button class="p1 sm" style="width:100%;margin-top:12px" onclick="closeCompareModal();openDetail(\''+p.id+'\')">Elegir este →</button></div>';
  }).join("");
@@ -12001,11 +12099,65 @@ function toggleFaq(btn){
  var item=btn.closest(".faq-item");if(!item)return;
  item.classList.toggle("open");
 }
+var PUB_SECTIONS=[
+ {k:"laser",name:"Grabado Láser",sub:"Termos, tablas, llaveros y piezas personalizadas con grabado",addLbl:"Agregar en Grabado Láser",defTech:"laser"},
+ {k:"3d",name:"Impresión 3D",sub:"Figuras, soportes y accesorios creados a medida",addLbl:"Agregar en Impresión 3D",defTech:"3d"},
+ {k:"vinyl",name:"Stickers",sub:"Stickers personalizados, vinil adhesivo y DTF",addLbl:"Agregar en Stickers",defTech:"vinyl"},
+ {k:"service",name:"Servicios",sub:"Renta de espejo y servicios especiales para eventos",addLbl:"Agregar servicio",defTech:"service"}
+];
+function pubSectionKeyFor(p){
+ var tk=String((p&&p.tech)||"laser").toLowerCase();
+ if(tk==="service")return "service";
+ var m=getMachine(tk);
+ var ct=m?(m.calcType||"piece"):(tk==="3d"?"3d":(tk==="vinyl"?"vinyl":"piece"));
+ if(ct==="3d"||tk==="3d")return "3d";
+ if(ct==="vinyl"||tk==="vinyl")return "vinyl";
+ if(ct==="service")return "service";
+ return "laser";
+}
+function pubSectionNameFor(p){
+ var k=pubSectionKeyFor(p);
+ var s=PUB_SECTIONS.filter(function(x){return x.k===k})[0];
+ return s?s.name:"Catálogo";
+}
+function togglePubSearchTray(){
+ var tr=$("pubSearchTray");if(!tr)return;
+ var on=!tr.classList.contains("on");
+ tr.classList.toggle("on",on);
+ if($("pubSearchBtn"))$("pubSearchBtn").classList.toggle("on",on||!!(($("pubSearch")&&$("pubSearch").value.trim())));
+ if(on&&$("pubSearch"))setTimeout(function(){$("pubSearch").focus()},40);
+}
+function clearPubSearch(){
+ if($("pubSearch"))$("pubSearch").value="";
+ if($("pubSearchTray"))$("pubSearchTray").classList.remove("on");
+ if($("pubSearchBtn"))$("pubSearchBtn").classList.remove("on");
+ renderPublic();
+}
+function togglePubFavView(){
+ pubCat=(pubCat==="favs")?"all":"favs";
+ renderPublicAll();
+}
+function waPubMirror(){
+ var sv=db.services||seed.services;
+ var base=sv.mirrorBase!=null?sv.mirrorBase:450;
+ var txt="Hola "+db.settings.name+", me interesa la Renta de Espejo (1.85 m × 85 cm) desde "+mx(base)+". ¿Tienes disponibilidad para mi fecha?";
+ db.requests.unshift({id:uid(),date:new Date().toLocaleDateString("es-MX"),client:"Cliente catálogo",product:"Renta de Espejo (1.85 m × 85 cm)",phone:"Por WhatsApp",notes:"Consulta desde catálogo público",status:"Nueva"});
+ save();
+ window.open("https://wa.me/"+formatWa(db.settings.wa)+"?text="+encodeURIComponent(txt),"_blank");
+ toast("Abriendo WhatsApp");
+}
+function addMirrorToCart(){
+ var sv=db.services||seed.services;
+ var base=sv.mirrorBase!=null?sv.mirrorBase:450;
+ var existing=cart.filter(function(it){return it.prodId==="svc_mirror"})[0];
+ if(existing)existing.qty+=1;
+ else cart.push({id:uid(),prodId:"svc_mirror",name:"Renta de Espejo (1.85 m × 85 cm)",vr:"Personalizable con vinil y luz LED",qty:1,price:+base||450,mode:"from",dep:50,days:1,notes:""});
+ updateCartBadges();toast("Renta de Espejo agregada a tu pedido");
+}
 function renderPublicAll(){
  var p=priceInfo();
  if($("pubBrand"))$("pubBrand").innerHTML=esc(db.settings.name)+' <span>|</span> Catálogo';
- $("pubDate").textContent=parseLocalDate(db.look.date).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"});
- var st=$("pubStatus");st.className="bg "+p.c;st.textContent=p.t;
+ var dateStr=parseLocalDate(db.look.date).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"});
  var isRetailOnly=(db.look.saleMode!=="wholesale");
  var promo=String(db.look.pubPromo||"").trim();
  if(isRetailOnly&&/mayoreo|volumen/i.test(promo))promo="";
@@ -12017,16 +12169,18 @@ function renderPublicAll(){
  else{ban.classList.add("on");ban.textContent=p.c==="wn"?"Los precios están próximos a revisión. Confirma el precio final por WhatsApp.":"Los precios pueden variar por actualización pendiente. Confirma el precio final por WhatsApp."}
  var validFavs=pubFavs.filter(function(fid){return db.products.some(function(pr){return pr.id===fid&&pr.vis})});
  if(pubCat==="favs"&&!validFavs.length)pubCat="all";
- var promoCount=db.products.filter(function(p){var b=productBadges(p);return p.vis&&(b.indexOf("promocion")>=0||b.indexOf("descuento")>=0)}).length;
+ if($("pubFavBtn"))$("pubFavBtn").classList.toggle("fav-act",pubCat==="favs");
+ if($("pubFavCnt")){$("pubFavCnt").textContent=validFavs.length;$("pubFavCnt").classList.toggle("on",validFavs.length>0)}
  var visCombos=(db.combos||[]).filter(function(cb){return cb.vis});
+ var validKeys=["all","favs","laser","3d","vinyl","service"];
+ if(validKeys.indexOf(pubCat)<0)pubCat="all";
  $("pubCats").innerHTML='<button class="chip'+(pubCat==="all"?" on":"")+'" onclick="setPubCat(\'all\')">Todo</button>'+
- (visCombos.length?'<button class="chip" type="button" onclick="scrollToCombos()">🎁 Combos ('+visCombos.length+')</button>':'')+
- (promoCount?'<button class="chip'+(pubCat==="promos"?" on":"")+'" onclick="setPubCat(\'promos\')">🔥 Promociones ('+promoCount+')</button>':'')+
- (validFavs.length?'<button class="chip'+(pubCat==="favs"?" on":"")+'" onclick="setPubCat(\'favs\')">♥ Favoritos ('+validFavs.length+')</button>':'')+
- db.cats.map(function(c){
-  return '<button class="chip'+(pubCat===c.id?" on":"")+'" onclick="setPubCat(\''+c.id+'\')">'+esc(c.name)+'</button>';
- }).join("");
- $("pubFooter").innerHTML='<b>'+esc(db.settings.name)+'</b><br>Pedidos y dudas por WhatsApp. Todos los trabajos requieren anticipo para iniciar producción.<div class="pub-foot-adm"><button type="button" onclick="openPubAdminWithPin()">Admin</button></div>';
+  PUB_SECTIONS.map(function(sec){
+   return '<button class="chip'+(pubCat===sec.k?" on":"")+'" onclick="setPubCat(\''+sec.k+'\')">'+esc(sec.name)+'</button>';
+  }).join("")+
+  (visCombos.length?'<button class="chip" type="button" onclick="scrollToCombos()">🎁 Combos ('+visCombos.length+')</button>':'');
+ $("pubFooter").innerHTML='<b>'+esc(db.settings.name)+'</b><br>Pedidos y dudas por WhatsApp. Todos los trabajos requieren anticipo para iniciar producción.'+
+  '<div class="pub-foot-meta"><span>Actualizado el <b class="mono" id="pubDate">'+esc(dateStr)+'</b></span><span>·</span><span class="bg '+p.c+'" id="pubStatus">'+esc(p.t)+'</span><span>·</span><button type="button" onclick="openPubAdminWithPin()">Admin</button></div>';
  updateCartBadges();
  updateCompareBar();
  renderProfileAndRating();
@@ -12081,45 +12235,79 @@ function waCombo(id){
  toast("Solicitud de combo registrada");
 }
 function setPubCat(id){pubCat=id;renderPublicAll()}
+function renderPublicCardHtml(p,i,isEd){
+ var dep=p.mode==="quote"?"Anticipo "+p.dep+"%":"Anticipo "+mx(p.price*p.dep/100);
+ var isFav=pubFavs.indexOf(p.id)>=0,isCmp=pubCompare.indexOf(p.id)>=0;
+ var badgesHtml=renderProdBadgeTags(p,2);
+ var imgCount=Array.isArray(p.imgs)?p.imgs.length:(p.img?1:0);
+ var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openProduct(\''+p.id+'\')">✎ Editar</button><button type="button" onclick="event.stopPropagation();togglePubProdVis(\''+p.id+'\')">'+(p.vis?'Ocultar':'Mostrar')+'</button><button class="del" type="button" onclick="event.stopPropagation();delProduct(\''+p.id+'\')">×</button></div>'):"";
+ return '<article class="pp'+(isEd&&!p.vis?' adm-hidden':'')+'" style="animation-delay:'+(i*35)+'ms" onclick="'+(isEd?'openProduct(\''+p.id+'\')':'openDetail(\''+p.id+'\')')+'">'+
+ '<div class="pim">'+(badgesHtml?'<div class="fb-stack">'+badgesHtml+'</div>':'')+
+ (isEd&&!p.vis?'<span class="pp-hid-tag">Oculto</span>':'')+
+ (imgCount>1?'<span class="pim-cnt">1/'+imgCount+' fotos</span>':'')+
+ '<div class="pacts">'+
+ '<button class="pact'+(isFav?' fav-on':'')+'" type="button" title="Guardar en favoritos" onclick="event.stopPropagation();togglePubFav(\''+p.id+'\')">'+(isFav?'♥':'♡')+'</button>'+
+ '<button class="pact'+(isCmp?' cmp-on':'')+'" type="button" title="Comparar lado a lado" onclick="event.stopPropagation();togglePubCompare(\''+p.id+'\')">⇄</button>'+
+ '</div>'+
+ (p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span style="font-size:28px;font-weight:800;opacity:.75">'+esc(p.name.slice(0,1))+'</span>')+'</div>'+
+ '<div class="pbd"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
+ '<div class="pm"><div><div class="ppr">'+priceHtml(p)+'</div>'+
+ '<div style="color:var(--m);font-size:10px;margin-top:3px">'+esc(catName(p.cat))+'</div></div>'+
+ '<div class="ptr">Entrega '+p.days+' días'+(db.look.dep?'<br>'+dep:'')+'</div></div>'+admRow+'</div></article>';
+}
+function renderPublicMirrorCardHtml(isEd){
+ var sv=db.services||seed.services;
+ var base=sv.mirrorBase!=null?sv.mirrorBase:450;
+ var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openContractEditor(\'mirror\',\'Renta de Espejo\')">📄 Contrato</button><button type="button" onclick="event.stopPropagation();goPublicCatalogSettings()">⚙ Tarifas</button></div>'):"";
+ return '<article class="pp" onclick="waPubMirror()">'+
+  '<div class="pim" style="background:linear-gradient(155deg,#feeea8 0%,#fff9db 100%);color:#3a2a04"><span style="font-size:15px;font-weight:800;letter-spacing:-.02em">Espejo 1.85 m × 85 cm</span></div>'+
+  '<div class="pbd"><h3>Renta de Espejo</h3><p>Ideal para eventos y fotos. Opcional con frase personalizada en vinil y luz LED.</p>'+
+  '<div class="pm"><div><div class="ppr">Desde '+mx(base)+'</div><div style="color:var(--m);font-size:10px;margin-top:3px">Por evento</div></div>'+
+  '<div style="display:flex;gap:6px" onclick="event.stopPropagation()"><button class="p2 sm" type="button" onclick="addMirrorToCart()">+ Pedido</button><button class="p1 sm" type="button" onclick="waPubMirror()">Pedir</button></div></div>'+admRow+'</div></article>';
+}
 function renderPublic(){
- var q=($("pubSearch")?$("pubSearch").value:"").toLowerCase();
+ var q=($("pubSearch")?$("pubSearch").value:"").toLowerCase().trim();
  var sort=$("pubSort")?$("pubSort").value:"featured";
  var isEd=pubAdminEditMode&&canUsePubAdmin();
- var list=db.products.filter(function(p){
-  if(!p.vis&&!isEd)return false;
-  if(pubCat==="favs"){if(pubFavs.indexOf(p.id)<0)return false}
-  else if(pubCat==="promos"){var pb=productBadges(p);if(pb.indexOf("promocion")<0&&pb.indexOf("descuento")<0)return false}
-  else if(pubCat!=="all"&&p.cat!==pubCat)return false;
-  if(q&&(p.name+" "+p.desc+" "+catName(p.cat)+" "+machineDisplayName(p.tech||"laser")).toLowerCase().indexOf(q)<0)return false;
-  return true;
- });
- list.sort(function(a,b){
+ if($("pubSearchBtn"))$("pubSearchBtn").classList.toggle("on",!!q||($("pubSearchTray")&&$("pubSearchTray").classList.contains("on")));
+ var sortFn=function(a,b){
   if(sort==="low")return (a.price||99999)-(b.price||99999);
   if(sort==="high")return (b.price||0)-(a.price||0);
   if(sort==="fast")return a.days-b.days;
   var ba=productBadges(a).length?1:0,bb=productBadges(b).length?1:0;
   return (bb+(b.feat?1:0))-(ba+(a.feat?1:0));
+ };
+ if(pubCat==="favs"){
+  var favList=db.products.filter(function(p){
+   if(!p.vis&&!isEd)return false;
+   if(pubFavs.indexOf(p.id)<0)return false;
+   if(q&&(p.name+" "+p.desc+" "+catName(p.cat)).toLowerCase().indexOf(q)<0)return false;
+   return true;
+  }).sort(sortFn);
+  $("pubProducts").innerHTML='<div class="pub-sec-grp"><div class="pub-sec-hd"><div><h2>Tus favoritos</h2><p>Productos que guardaste con ♡</p></div><span class="pub-sec-cnt">'+favList.length+'</span></div><div class="pg2">'+(favList.length?favList.map(function(p,i){return renderPublicCardHtml(p,i,isEd)}).join(""):'<div class="emp" style="grid-column:1/-1;background:none">Aún no tienes favoritos guardados.</div>')+'</div></div>';
+  return;
+ }
+ var sectionsToShow=(pubCat==="all")?PUB_SECTIONS:PUB_SECTIONS.filter(function(s){return s.k===pubCat});
+ var out=[];
+ sectionsToShow.forEach(function(sec){
+  var items=db.products.filter(function(p){
+   if(!p.vis&&!isEd)return false;
+   if(pubSectionKeyFor(p)!==sec.k)return false;
+   if(q&&(p.name+" "+p.desc+" "+catName(p.cat)+" "+sec.name).toLowerCase().indexOf(q)<0)return false;
+   return true;
+  }).sort(sortFn);
+  var showMirror=(sec.k==="service"&&(!q||"renta de espejo eventos vinil led servicios".indexOf(q)>=0));
+  var totalInSec=items.length+(showMirror?1:0);
+  if(!totalInSec&&!isEd)return;
+  var cardsHtml=[];
+  if(showMirror)cardsHtml.push(renderPublicMirrorCardHtml(isEd));
+  for(var i=0;i<items.length;i++)cardsHtml.push(renderPublicCardHtml(items[i],i,isEd));
+  if(isEd){
+   cardsHtml.push('<button class="pp-add-card" type="button" onclick="openProduct(null,\''+sec.defTech+'\')"><span class="pp-add-ico">+</span><b>'+esc(sec.addLbl)+'</b><small>Se publicará directo en '+esc(sec.name)+'</small></button>');
+  }
+  out.push('<div class="pub-sec-grp"><div class="pub-sec-hd"><div><h2>'+esc(sec.name)+'</h2><p>'+esc(sec.sub)+'</p></div><span class="pub-sec-cnt">'+totalInSec+(totalInSec===1?' opción':' opciones')+'</span></div><div class="pg2">'+cardsHtml.join("")+'</div></div>');
  });
- $("pubProducts").innerHTML=list.length?list.map(function(p,i){
-  var dep=p.mode==="quote"?"Anticipo "+p.dep+"%":"Anticipo "+mx(p.price*p.dep/100);
-  var isFav=pubFavs.indexOf(p.id)>=0,isCmp=pubCompare.indexOf(p.id)>=0;
-  var badgesHtml=renderProdBadgeTags(p,2);
-  var imgCount=Array.isArray(p.imgs)?p.imgs.length:(p.img?1:0);
-  var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openProduct(\''+p.id+'\')">✎ Editar</button><button type="button" onclick="event.stopPropagation();togglePubProdVis(\''+p.id+'\')">'+(p.vis?'Ocultar':'Mostrar')+'</button><button class="del" type="button" onclick="event.stopPropagation();delProduct(\''+p.id+'\')">×</button></div>'):"";
-  return '<article class="pp'+(isEd&&!p.vis?' adm-hidden':'')+'" style="animation-delay:'+(i*40)+'ms" onclick="'+(isEd?'openProduct(\''+p.id+'\')':'openDetail(\''+p.id+'\')')+'">'+
-  '<div class="pim">'+(badgesHtml?'<div class="fb-stack">'+badgesHtml+'</div>':'')+
-  (isEd&&!p.vis?'<span class="pp-hid-tag">Oculto</span>':'')+
-  (imgCount>1?'<span class="pim-cnt">1/'+imgCount+' fotos</span>':'')+
-  '<div class="pacts">'+
-  '<button class="pact'+(isFav?' fav-on':'')+'" type="button" title="Guardar en favoritos" onclick="event.stopPropagation();togglePubFav(\''+p.id+'\')">'+(isFav?'♥':'♡')+'</button>'+
-  '<button class="pact'+(isCmp?' cmp-on':'')+'" type="button" title="Comparar lado a lado" onclick="event.stopPropagation();togglePubCompare(\''+p.id+'\')">⇄</button>'+
-  '</div>'+
-  (p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span style="font-size:28px;font-weight:800;opacity:.75">'+esc(p.name.slice(0,1))+'</span>')+'</div>'+
-  '<div class="pbd"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
-  '<div class="pm"><div><div class="ppr">'+priceHtml(p)+'</div>'+
-  '<div style="color:var(--m);font-size:10px;margin-top:3px">'+esc(catName(p.cat))+'</div></div>'+
-  '<div class="ptr">Entrega '+p.days+' días'+(db.look.dep?'<br>'+dep:'')+'</div></div>'+admRow+'</div></article>';
- }).join(""):'<div class="emp" style="grid-column:1/-1;background:none">No encontramos productos con ese criterio.</div>';
+ $("pubProducts").innerHTML=out.length?out.join(""):'<div class="emp" style="background:none">No encontramos productos con ese criterio.</div>';
 }
 function galStep(dir){
  var tr=$("detGalTrack");if(!tr)return;
@@ -12150,7 +12338,7 @@ function openDetail(id){
   '</div><button class="gal-nav prev" type="button" onclick="galStep(-1)">‹</button><button class="gal-nav next" type="button" onclick="galStep(1)">›</button>'+
   '<div class="gal-dots" id="detGalDots">'+imgs.map(function(_,ix){return '<button class="gal-dot'+(ix===0?' on':'')+'" type="button" onclick="galGo('+ix+')"></button>'}).join("")+'</div></div>'):
   ('<div class="dim">'+(imgs[0]?'<img src="'+imgs[0]+'" alt="'+esc(p.name)+'">':'<span style="font-size:40px;font-weight:800">'+esc(p.name.slice(0,1))+'</span>')+'</div>');
- $("detBody").innerHTML='<h2>'+esc(p.name)+'</h2><p class="dd">'+esc(catName(p.cat))+' · '+esc(machineDisplayName(p.tech||"laser"))+'</p>'+
+ $("detBody").innerHTML='<h2>'+esc(p.name)+'</h2><p class="dd">'+esc(pubSectionNameFor(p))+'</p>'+
  (detBdgs?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px">'+detBdgs+'</div>':'')+
  mediaHtml+
  '<div class="ds"><p style="margin:0 0 14px;color:var(--m);line-height:1.6">'+esc(p.desc)+'</p>'+

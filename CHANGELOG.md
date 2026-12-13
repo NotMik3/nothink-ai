@@ -579,3 +579,15 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - En el **Resumen del Cotizador**, al cotizar cualquier servicio aparece automáticamente el botón **`📄 Contrato de servicio`** que genera el documento PDF formal e imprimible con todos los datos del cliente, servicio, montos y firmas de conformidad.
   - **Orden lógico One UI en `Configuración → Emprendimiento`:**
     1. Máquinas · 2. Servicios · 3. Reglas · 4. Perfil y contacto · 5. Envío cotización · 6. Divisa · 7. Seguridad / Acceso.
+
+## v5.16 — Efecto seda en "AI" + Catálogo Público por 4 Secciones y Modo Admin inline
+- **Archivo de respaldo:** `versiones/v5.16-efecto-seda-ai-catalogo-4-secciones-modo-admin.html`
+- **Cambios:**
+  - **Animación fluida en `AI` de `Nothink AI`:** se reemplazó el cambio brusco de color por un degradado continuo tipo seda (`aiSilkFlow`) sin cortes ni parpadeos.
+  - **Catálogo Público limpio y sin rastro de máquinas ni "técnica":**
+    - Buscador y Favoritos compactados a **iconos circulares One UI** (lupa desplegable + corazón con contador).
+    - Se eliminó cualquier referencia a nombres de máquinas (*Atomstack*, *Cricut*, *Bambu Lab*) o la palabra *técnica* en búsqueda, detalle de producto y comparador.
+    - **Actualizado el [fecha]** y estado de precios movidos discretamente **hasta abajo al lado de `Admin`**.
+    - Aviso promocional de mayoreo retirado de la parte superior (reubicado debajo del catálogo y oculto si estás en modo `Menudeo`).
+  - **Catálogo separado en 4 secciones limpias:** **1. Grabado Láser**, **2. Impresión 3D**, **3. Stickers** (incluye vinil y DTF) y **4. Servicios** (incluye tarjeta de *Renta de Espejo* + servicios extra).
+  - **Modo Admin integrado con cuadros `+ Agregar` en cada sección:** al activar Modo Admin aparecen tarjetas directas `+ Agregar en Grabado Láser`, `+ Agregar en Impresión 3D`, `+ Agregar en Stickers` y `+ Agregar servicio` en su sección correspondiente, con edición en vivo invisible para clientes.
