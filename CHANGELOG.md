@@ -527,3 +527,22 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cambios:**
   - El menú de los **3 puntos (`⋮`)** arriba a la derecha ahora contiene únicamente las 5 acciones solicitadas: **Editar catálogo**, **Copiar enlace**, **Nueva máquina**, **Nuevo insumo** y **Configuración**.
   - Se quitó el acceso directo a Configuración en la foto de perfil superior (`#shAvatar`), quedando solo como distintivo visual de marca.
+
+## v5.11 — Avatar a la izquierda + Emprendimiento unificado (Máquinas, Servicios, Reglas y Divisa automática)
+- **Archivo de respaldo:** `versiones/v5.11-avatar-izq-emprendimiento-unificado-reglas-divisa-auto.html`
+- **Cambios:**
+  - **Avatar `N` (o foto de perfil) a la izquierda de `Nothink AI`:** movido junto al nombre en la cabecera superior.
+  - **Configuración fusionada en 3 pestañas (`Emprendimiento`, `Apariencia`, `Respaldo`):** se unificaron `Emprendimiento` y `Negocio` bajo **Emprendimiento**, y se reemplazaron las bolitas de colores por **iconos SVG relacionados** en cada bloque.
+  - **Bloque 1 — `Máquinas`:** fusiona en un solo lugar **Costos compartidos** (luz CFE, mano de obra, gasolina, margen, anticipo y vigencia) + **Mis máquinas** ordenadas con botón **`+ Agregar máquina`**.
+  - **Bloque 2 — `Servicios`:** muestra primero la lista de **todos los servicios disponibles** + botón **`+ Agregar servicio`**, seguido de la configuración del espejo y sus asistentes.
+  - **Bloque 3 — `Reglas`:** se eliminó la opción `Ambas`, dejando solo **`Menudeo`** (bloquea y oculta por completo cualquier descuento, banner o FAQ de mayoreo en toda la app y catálogo) y **`Mayoreo`** (con tabla ordenada por **columnas**: `Nivel | Desde (pzs) | Descuento (%)`).
+  - **Bloque 4 — `Divisa`:** selección independiente de moneda para tu app y para el Catálogo Público, con **detección automática en tiempo real de tipos de cambio** (sin ajustes manuales) y botón `Actualizar ahora`.
+
+## v5.12 — Cotizador más limpio, Inputs redondeados One UI, Badge de Gastos corregido y Todas las Burbujas Centradas
+- **Archivo de respaldo:** `versiones/v5.12-cotizador-limpio-inputs-oneui-burbujas-centradas.html`
+- **Cambios:**
+  - **Cotizador Paso 2 y Paso 3:** se quitaron las barras superiores de regreso (`← Estaciones`, `← Productos`, `+ Nuevo producto`) y la barra inferior de enlaces (`Reiniciar`, `Costos fijos`, etc.); **`+ Agregar producto` / `+ Agregar servicio`** ahora aparece como un cuadro más dentro de la rejilla de productos.
+  - **Cotizador Paso 3 — `Cliente / Anticipo`:** se quitó el botón `Ir a resumen →` del bloque, se resaltó con estilo One UI + `✓` la opción seleccionada (`Recogen en domicilio` vs `Entrega y recolección`, y `Tengo en stock` vs `Comprar con proveedor`), se despliega/oculta automáticamente el bloque de traslado/km/gasolina según la elección, y el resumen del acordeón refleja el texto exacto.
+  - **Inputs redondeados One UI en toda la app:** todos los cuadros editables (`input`, `select`, `textarea`) ahora tienen esquinas suaves (`16px–18px`), fondo sutil y foco luminoso One UI.
+  - **Gastos (`#expStrip`):** el contador de gastos fijos pendientes quedó alineado inline a un lado del texto `Gastos fijos` (ya no se encima sobre la palabra).
+  - **Todas las burbujas, modales, menús y formularios centrados:** cada ventana emergente (`.modal`, `.sh-sheet`, `.dr`) abre centrada vertical y horizontalmente con esquinas `28px` y efecto blur, igual que el Resumen del ticket.
