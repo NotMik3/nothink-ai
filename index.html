@@ -1505,27 +1505,6 @@ body:not(.pub) .st-card{border-radius:24px}
 .sh-sheet-btn b{display:block;font-size:12.5px;font-weight:800;line-height:1.2}
 .sh-sheet-btn small{display:block;font-size:10.5px;color:var(--m);margin-top:2px}
 
-/* Catálogo Público: Barra Modo Admin integrada (solo visible para el dueño) */
-.pub-adm-bar{
- display:none;flex-direction:column;gap:10px;
- padding:13px 16px;border-radius:22px;margin-bottom:20px;
- border:1px solid var(--gb);background:var(--gbg);
- backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
- box-shadow:0 12px 30px rgba(0,0,0,.14),inset 0 1px 0 var(--ghi);
-}
-[data-surface="solid"] .pub-adm-bar{background:var(--s);backdrop-filter:none}
-.pub-adm-bar.show{display:flex}
-.pub-adm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.pub-adm-tools{display:none;flex-wrap:wrap;gap:7px;padding-top:10px;border-top:1px solid var(--l)}
-.pub-adm-bar.editing .pub-adm-tools{display:flex;animation:panelIn .2s var(--e)}
-.pub-adm-pill{
- min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--gb);background:var(--sr);
- color:var(--t);font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
- transition:border-color .15s,background .15s,transform .14s;
-}
-.pub-adm-pill:hover{border-color:var(--gbh);transform:translateY(-1px)}
-.pub-adm-pill.pri{background:var(--a);color:var(--a-fg);border-color:var(--a-btn-bd)}
-.pub-adm-bdg{min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:var(--a);color:var(--a-fg);font-size:10px;font-weight:800;display:inline-grid;place-items:center}
 .pp.adm-hidden,.combo-card.adm-hidden{opacity:.62;outline:1.5px dashed var(--w)}
 .pp-adm-row{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--l)}
 .pp-adm-row button{flex:1;min-height:30px;padding:0 8px;border-radius:10px;border:1px solid var(--gb);background:var(--sr);color:var(--t);font-size:11px;font-weight:700;cursor:pointer}
@@ -3174,32 +3153,6 @@ body.dro .pub-wa-fab{display:none!important}
 }
 .pub-catalog-stage .pub-search-tray{margin:0 0 18px;max-width:none}
 
-/* Dock flotante minimalista de Modo Admin (reemplaza el cuadro grande de arriba) */
-.pub-adm-dock{
- position:fixed;left:16px;bottom:20px;z-index:56;display:none;align-items:center;gap:6px;
- padding:6px 8px;border-radius:999px;border:1px solid var(--a-btn-bd);
- background:rgba(14,17,24,.86);color:#fff;
- box-shadow:0 12px 30px rgba(0,0,0,.32);
- backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
-}
-body[data-mode="light"] .pub-adm-dock{
- background:rgba(255,255,255,.94);color:#0f172a;box-shadow:0 10px 26px rgba(15,23,42,.15);
-}
-body.pub .pub-adm-dock.on{display:inline-flex}
-body.dro .pub-adm-dock{display:none!important}
-.pub-adm-dock.cmp-up{bottom:78px}
-.pub-adm-dock button{
- border:0;background:transparent;color:inherit;font-size:12px;font-weight:800;
- padding:6px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
- transition:background .15s,transform .12s;
-}
-.pub-adm-dock button:hover{background:rgba(var(--a-ink-rgb),.18)}
-.pub-adm-dock button.act{background:var(--a-ink);color:#fff}
-.pub-adm-dock .pad-dot{
- min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;
- font-size:10px;font-weight:800;display:none;place-items:center;
-}
-.pub-adm-dock .pad-dot.on{display:inline-grid}
 .adm-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
 .adm-tool-btn{
  padding:12px 13px;border-radius:18px;border:1px solid var(--gb);background:var(--sr);
@@ -5095,18 +5048,42 @@ body.pub .faq-a{
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:12px">
             <div>
-              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.24</span></div>
-              <div class="ss">Tus datos nunca se borran al actualizar o limpiar caché.</div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.27</span></div>
+              <div class="ss">Fotos en IndexedDB (alta capacidad) + respaldo automático de seguridad.</div>
             </div>
             <button class="p2 sm" type="button" onclick="forceRefreshApp()">↻ Actualizar app</button>
+          </div>
+          <div id="backupRemBanner" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;border-radius:16px;border:1px solid rgba(245,158,11,.42);background:rgba(245,158,11,.12);margin-bottom:12px">
+            <div style="font-size:12px;color:var(--t)" id="backupRemTxt">Te recomendamos guardar una copia de respaldo JSON.</div>
+            <button class="p1 sm" type="button" onclick="exportData()">Respaldar ahora</button>
           </div>
           <div class="meter" id="storageMeter" style="border:0;margin-top:6px;padding-top:0"></div>
           <div class="set-actions">
             <button class="p1" onclick="exportData()">Exportar respaldo JSON</button>
             <label class="p2" style="display:inline-grid;place-items:center;cursor:pointer">Importar JSON<input type="file" accept=".json" hidden onchange="importData(event)"></label>
             <button class="gh" style="color:var(--b);margin-left:auto" onclick="resetAll()">Restaurar datos de ejemplo</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>
+          <div class="oui-acc-l">
+            <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3 5 6v6c0 4.5 3 8.2 7 9 4-.8 7-4.5 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8 3.5-3.6"/></svg></span>
+            <div><div class="acc-t">Estabilidad y diagnóstico</div><div class="acc-s" id="sysHealthSub">Escudo de errores activo · sin incidentes registrados.</div></div>
+          </div>
+          <span class="acc-r"><span class="bg ok" id="sysHealthBadge">Estable ✓</span><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="ss" style="margin-bottom:10px">Si ocurre un error inesperado, el escudo lo captura para evitar pantallas en blanco y lo registra aquí.</div>
+          <div id="sysErrWrap" style="display:none;margin-bottom:12px">
+            <div id="sysErrList" style="display:grid;gap:6px;max-height:160px;overflow:auto;font-size:11px"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="p2 sm" type="button" onclick="copyDiagReport()">Copiar diagnóstico</button>
+            <button class="gh sm" type="button" onclick="clearDiagLog()">Limpiar registro</button>
           </div>
         </div>
       </details>
@@ -6476,7 +6453,7 @@ body.pub .faq-a{
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.26";
+var KEY="nothink_ai_v4",APP_VERSION="v5.27";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -6598,7 +6575,7 @@ services:{
   {id:"ds5",name:"DTF UV Hoja A3 (30 × 42 cm)",price:130,fit:8}
  ]
 },
-requests:[],quotes:defaultQuotes(),expenses:defaultExpenses(),recurringExpenses:defaultRecurringExpenses(),segments:defaultSegments(),reviews:defaultReviews(),futurePlans:[],portfolio:[]};
+requests:[],quotes:defaultQuotes(),expenses:defaultExpenses(),recurringExpenses:defaultRecurringExpenses(),segments:defaultSegments(),reviews:defaultReviews(),futurePlans:[],portfolio:[],meta:{lastBackupIso:"",salesSinceBackup:0}};
 
 var MACHINE_ICONS={
  laser:{lbl:"Láser",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v6m0 4v2m-7 6h14M7 16l5-4 5 4M9 5l3 3 3-3"/></svg>'},
@@ -6795,31 +6772,219 @@ function migrateDb(d){
  });
  return d;
 }
+/* ESCUDO GLOBAL DE ERRORES + MOTOR DE FOTOS EN INDEXEDDB (v5.27 NIVEL 1 ESTABILIDAD) */
+var ntErrLog=[],ntMediaCache={},ntMediaStats={count:0,bytes:0,ready:false},ntMediaDbP=null;
+function logAppError(src,msg){
+ var entry={t:new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit",second:"2-digit"}),src:String(src||"app"),msg:String(msg||"Error desconocido").slice(0,220)};
+ ntErrLog.unshift(entry);
+ if(ntErrLog.length>15)ntErrLog.length=15;
+ renderSysHealth();
+}
+window.addEventListener("error",function(ev){
+ logAppError("JS",ev&&ev.message?ev.message:"Error de ejecución");
+});
+window.addEventListener("unhandledrejection",function(ev){
+ var r=ev&&ev.reason;
+ logAppError("Async",r&&r.message?r.message:String(r||"Promesa rechazada"));
+});
+function renderSysHealth(){
+ var b=$("sysHealthBadge"),sub=$("sysHealthSub"),wr=$("sysErrWrap"),ls=$("sysErrList");
+ if(!b)return;
+ if(!ntErrLog.length){
+  b.className="bg ok";b.textContent="Estable ✓";
+  if(sub)sub.textContent="Escudo de errores activo · sin incidentes registrados.";
+  if(wr)wr.style.display="none";
+ }else{
+  b.className="bg wn";b.textContent=ntErrLog.length+" aviso"+(ntErrLog.length>1?"s":"");
+  if(sub)sub.textContent="Se capturaron "+ntErrLog.length+" evento(s) sin detener la app.";
+  if(wr)wr.style.display="block";
+  if(ls)ls.innerHTML=ntErrLog.map(function(e){
+   return '<div style="padding:7px 10px;border-radius:10px;background:var(--sr);border:1px solid var(--gb)"><b>['+esc(e.t)+'] '+esc(e.src)+':</b> '+esc(e.msg)+'</div>';
+  }).join("");
+ }
+}
+function copyDiagReport(){
+ var rep="Nothink AI "+APP_VERSION+"\nUA: "+navigator.userAgent+"\nMedia IDB: "+ntMediaStats.count+" fotos ("+Math.round(ntMediaStats.bytes/1024)+" KB)\nErrores: "+(ntErrLog.length?JSON.stringify(ntErrLog):"Ninguno");
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(rep).then(function(){toast("Diagnóstico copiado")},function(){toast("No se pudo copiar")});
+ else toast("Diagnóstico listo");
+}
+function clearDiagLog(){ntErrLog=[];renderSysHealth();toast("Registro limpiado")}
+function ntHashStr(s){
+ var h=2166136261;
+ var step=Math.max(1,Math.floor(s.length/256));
+ for(var i=0;i<s.length;i+=step){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+ return ((h>>>0).toString(36))+"_"+s.length.toString(36);
+}
+function ntOpenMediaDb(){
+ if(ntMediaDbP)return ntMediaDbP;
+ if(typeof indexedDB==="undefined")return Promise.resolve(null);
+ ntMediaDbP=new Promise(function(resolve){
+  try{
+   var req=indexedDB.open("nothink_media_v1",1);
+   req.onupgradeneeded=function(ev){
+    var idb=ev.target.result;
+    if(!idb.objectStoreNames.contains("blobs"))idb.createObjectStore("blobs",{keyPath:"k"});
+   };
+   req.onsuccess=function(ev){ntMediaStats.ready=true;resolve(ev.target.result)};
+   req.onerror=function(){resolve(null)};
+  }catch(e){resolve(null)}
+ });
+ return ntMediaDbP;
+}
+function ntMediaPutBatch(items){
+ if(!items||!items.length)return Promise.resolve();
+ return ntOpenMediaDb().then(function(idb){
+  if(!idb)return;
+  return new Promise(function(resolve){
+   try{
+    var tx=idb.transaction("blobs","readwrite");
+    var st=tx.objectStore("blobs");
+    items.forEach(function(it){st.put({k:it.k,data:it.data,ts:Date.now()})});
+    tx.oncomplete=function(){resolve()};
+    tx.onerror=function(){resolve()};
+   }catch(e){resolve()}
+  });
+ });
+}
+function ntMediaGetAll(keys){
+ if(!keys||!keys.length)return Promise.resolve({});
+ return ntOpenMediaDb().then(function(idb){
+  if(!idb)return {};
+  return new Promise(function(resolve){
+   var out={};
+   try{
+    var tx=idb.transaction("blobs","readonly");
+    var st=tx.objectStore("blobs");
+    var left=keys.length;
+    keys.forEach(function(k){
+     var r=st.get(k);
+     r.onsuccess=function(){if(r.result&&r.result.data)out[k]=r.result.data;if(--left<=0)resolve(out)};
+     r.onerror=function(){if(--left<=0)resolve(out)};
+    });
+   }catch(e){resolve(out)}
+  });
+ });
+}
+function walkMediaFields(obj,fn){
+ if(!obj||typeof obj!=="object")return;
+ if(obj.settings&&typeof obj.settings.avatar==="string")obj.settings.avatar=fn(obj.settings.avatar);
+ (obj.products||[]).forEach(function(p){
+  if(typeof p.img==="string")p.img=fn(p.img);
+  if(Array.isArray(p.imgs))p.imgs=p.imgs.map(function(im){return typeof im==="string"?fn(im):im});
+ });
+ (obj.combos||[]).forEach(function(c){if(typeof c.img==="string")c.img=fn(c.img)});
+ (obj.portfolio||[]).forEach(function(it){if(typeof it.img==="string")it.img=fn(it.img)});
+ (obj.expenses||[]).forEach(function(ex){if(typeof ex.receipt==="string")ex.receipt=fn(ex.receipt)});
+ (obj.jobs||[]).forEach(function(j){if(typeof j.refImg==="string")j.refImg=fn(j.refImg)});
+}
+function extractMediaForStorage(srcDb){
+ var clone=JSON.parse(JSON.stringify(srcDb));
+ var toStore=[],seen={},cnt=0,bytes=0;
+ if(typeof indexedDB!=="undefined"){
+  walkMediaFields(clone,function(val){
+   if(typeof val==="string"&&val.indexOf("data:image/")===0&&val.length>4096){
+    var ref="idb://m_"+ntHashStr(val);
+    ntMediaCache[ref]=val;
+    if(!seen[ref]){seen[ref]=true;cnt++;bytes+=val.length;toStore.push({k:ref,data:val})}
+    return ref;
+   }
+   if(typeof val==="string"&&val.indexOf("idb://")===0){
+    if(!seen[val]){seen[val]=true;cnt++;if(ntMediaCache[val])bytes+=ntMediaCache[val].length}
+   }
+   return val;
+  });
+  ntMediaStats.count=cnt;
+  ntMediaStats.bytes=bytes;
+ }
+ return {slim:clone,toStore:toStore};
+}
+function hydrateMediaFromIdb(){
+ var refs=[],seen={};
+ walkMediaFields(db,function(val){
+  if(typeof val==="string"&&val.indexOf("idb://")===0){
+   if(ntMediaCache[val])return ntMediaCache[val];
+   if(!seen[val]){seen[val]=true;refs.push(val)}
+  }
+  return val;
+ });
+ if(!refs.length){renderStorageMeter();return Promise.resolve()}
+ return ntMediaGetAll(refs).then(function(map){
+  var restored=0,bytes=0;
+  walkMediaFields(db,function(val){
+   if(typeof val==="string"&&val.indexOf("idb://")===0&&map[val]){
+    ntMediaCache[val]=map[val];
+    restored++;bytes+=map[val].length;
+    return map[val];
+   }
+   return val;
+  });
+  ntMediaStats.count=Object.keys(map).length;
+  ntMediaStats.bytes=bytes;
+  if(restored>0){
+   renderProfileAndRating();renderStep1Products();renderProducts();renderExpenses();
+   if(document.body.classList.contains("pub"))renderPublicAll();
+  }
+  renderStorageMeter();
+ });
+}
 function load(){
- try{var r=localStorage.getItem(KEY);if(r)return migrateDb(JSON.parse(r))}catch(e){}
+ try{
+  var r=localStorage.getItem(KEY);
+  if(r)return migrateDb(JSON.parse(r));
+ }catch(e){
+  logAppError("load","Datos principales dañados, intentando respaldo automático");
+  try{
+   var bak=localStorage.getItem(KEY+"_bak");
+   if(bak){
+    var rec=migrateDb(JSON.parse(bak));
+    setTimeout(function(){toast("Datos recuperados desde respaldo automático ✓")},600);
+    return rec;
+   }
+  }catch(e2){}
+ }
  return JSON.parse(JSON.stringify(seed));
 }
 function save(){
  try{
-  localStorage.setItem(KEY,JSON.stringify(db));
+  var pack=extractMediaForStorage(db);
+  var json=JSON.stringify(pack.slim);
+  localStorage.setItem(KEY,json);
+  try{localStorage.setItem(KEY+"_bak",json)}catch(eBak){}
+  if(pack.toStore.length)ntMediaPutBatch(pack.toStore).then(renderStorageMeter);
   renderStorageMeter();
+  renderBackupReminder();
   return true;
  }catch(e){
-  toast("Almacenamiento lleno: exporta tu respaldo o reduce imágenes");
+  logAppError("save",e&&e.message?e.message:"QuotaExceeded");
+  toast("Almacenamiento casi lleno: exporta tu respaldo JSON");
   renderStorageMeter();
   return false;
+ }
+}
+function renderBackupReminder(){
+ var ban=$("backupRemBanner"),txt=$("backupRemTxt");
+ var meta=(db&&db.meta)||{};
+ var sales=+(meta.salesSinceBackup||0);
+ var daysAgo=meta.lastBackupIso?Math.floor((Date.now()-new Date(meta.lastBackupIso+"T12:00:00").getTime())/86400000):999;
+ var need=(sales>=8)||(daysAgo>=7&&((db.quotes&&db.quotes.length>7)||(db.products&&db.products.length>6)));
+ if(ban)ban.style.display=need?"flex":"none";
+ if(txt&&need){
+  txt.textContent=meta.lastBackupIso?("Llevas "+daysAgo+" días ("+sales+" ventas nuevas) sin guardar respaldo JSON."):("Aún no has descargado tu primera copia de seguridad JSON.");
  }
 }
 function renderStorageMeter(){
  var el=$("storageMeter");if(!el)return;
  var raw="";
- try{raw=localStorage.getItem(KEY)||JSON.stringify(db)}catch(e){raw=JSON.stringify(db)}
+ try{raw=localStorage.getItem(KEY)||""}catch(e){}
  var bytes=new Blob([raw]).size,kb=bytes/1024,limitKb=5120,pct=Math.min(100,Math.round(kb/limitKb*100));
  var cls=pct>=85?"bd":(pct>=65?"wn":"ok");
  var label=kb>=1024?(kb/1024).toFixed(2)+" MB":Math.round(kb)+" KB";
- el.innerHTML='<div class="mt" style="font-size:11px"><span>Espacio local usado</span><b class="mono">'+label+' / 5 MB ('+pct+'%)</b></div>'+
- '<div class="mbar"><i class="'+cls+'" style="width:'+Math.max(2,pct)+'%"></i></div>'+
- '<div style="color:var(--m);font-size:10px">'+(pct>=80?"Espacio casi lleno: considera optimizar imágenes o exportar respaldo.":"Espacio saludable en este navegador.")+'</div>';
+ var mKb=Math.round((ntMediaStats.bytes||0)/1024);
+ var mLbl=mKb>=1024?(mKb/1024).toFixed(2)+" MB":(mKb+" KB");
+ el.innerHTML='<div class="mt" style="font-size:11px"><span>Datos locales (texto)</span><b class="mono">'+label+' / 5 MB ('+pct+'%)</b></div>'+
+ '<div class="mbar"><i class="'+cls+'" style="width: '+Math.max(2,pct)+'%"></i></div>'+
+ '<div class="mt" style="font-size:11px;margin-top:8px"><span>Fotos en IndexedDB (alta capacidad)</span><b class="mono">'+ntMediaStats.count+' foto'+(ntMediaStats.count===1?'':'s')+' · '+mLbl+'</b></div>'+
+ '<div style="color:var(--m);font-size:10px;margin-top:4px">'+(pct>=80?"Espacio de texto alto: exporta respaldo JSON.":"Almacenamiento optimizado y saludable en este navegador.")+'</div>';
 }
 function confirmAction(title,desc,btnLabel,cb){
  confirmCb=cb;
@@ -9284,6 +9449,8 @@ function saveQuote(confirmSale){
  toast(confirmSale?"Venta confirmada · registrada en Historial y Cobros":"Cotización guardada en historial");
 }
 function applyConfirmedQuote(qObj,deduct){
+ if(!db.meta)db.meta={lastBackupIso:"",salesSinceBackup:0};
+ db.meta.salesSinceBackup=(+db.meta.salesSinceBackup||0)+1;
  var c=db.clients.filter(function(x){return x.name===qObj.client})[0];
  var minPod=podiumMinOrderVal();
  if(c){
@@ -13327,9 +13494,16 @@ function saveSet(){
  save();updateWorkshopSummaries();renderProfileAndRating();syncQuoteDefaults();calc();
 }
 function exportData(){
- var blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
- var a=document.createElement("a");a.href=URL.createObjectURL(blob);
- a.download="nothink-ai-respaldo.json";a.click();toast("Respaldo descargado");
+ if(!db.meta)db.meta={lastBackupIso:"",salesSinceBackup:0};
+ db.meta.lastBackupIso=new Date().toISOString().slice(0,10);
+ db.meta.salesSinceBackup=0;
+ save();
+ var url=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
+ var a=document.createElement("a");a.href=url;
+ a.download="nothink-ai-respaldo-"+db.meta.lastBackupIso+".json";a.click();
+ setTimeout(function(){try{URL.revokeObjectURL(url)}catch(e){}},4000);
+ renderBackupReminder();
+ toast("Respaldo completo descargado ✓");
 }
 function importData(ev){
  var f=ev.target.files[0];if(!f)return;
@@ -14334,12 +14508,15 @@ function boot(){
  if(Date.now()-((db.settings&&db.settings.fxLastTs)||0)>12*3600*1000)fetchAutoFxRates(true);applyQuoteCostDefaults(true);syncQuoteDefaults();syncWizardUI();initQuoteAccFocus();goStep(1);calc();renderQuotes();
  if($("sfText"))$("sfText").textContent=APP_VERSION+" · Datos locales · Auto-guardado";
  if($("appVerBadge"))$("appVerBadge").textContent=APP_VERSION;
+ renderSysHealth();renderBackupReminder();hydrateMediaFromIdb();
  if(!booted){
   booted=true;
   var wrap=$("lWrap");
-  wrap.addEventListener("mousemove",lineHover);
-  wrap.addEventListener("mouseleave",lineOut);
-  wrap.addEventListener("touchmove",function(e){if(e.touches[0])lineHover(e.touches[0])},{passive:true});
+  if(wrap){
+   wrap.addEventListener("mousemove",lineHover);
+   wrap.addEventListener("mouseleave",lineOut);
+   wrap.addEventListener("touchmove",function(e){if(e.touches[0])lineHover(e.touches[0])},{passive:true});
+  }
   var shAcc=$("shAnalyticsAcc");
   if(shAcc)shAcc.addEventListener("toggle",function(){
    if(shAcc.open){requestAnimationFrame(function(){drawLine(1,dashClock);drawDonut(dashClock);animBars();animPodium()})}
@@ -14357,7 +14534,7 @@ function boot(){
 }
 window.addEventListener("resize",function(){
  moveNavPill();
- if($("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock)}
+ if($("v-dashboard")&&$("v-dashboard").classList.contains("on")){try{drawLine(1,dashClock);drawDonut(dashClock)}catch(e){}}
 });
 document.addEventListener("keydown",function(e){
  if($("pinModal")&&$("pinModal").classList.contains("on")){

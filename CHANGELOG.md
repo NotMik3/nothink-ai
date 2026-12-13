@@ -711,3 +711,17 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cambios:**
   - **`sw.js` sin caché de HTML:** conserva la instalación PWA en celular/tablet/laptop, borra automáticamente cualquier caché vieja al activarse y siempre carga directo del servidor con `cache: "no-store"` para que cada versión nueva aparezca de inmediato al recargar.
   - **Encabezados `no-cache` en `index.html`:** refuerzan que el navegador no muestre copias antiguas.
+
+
+## v5.27 — Nivel 1 de Estabilidad: Motor de Fotos en IndexedDB + Escudo de Errores + Respaldo Automático de Recuperación
+- **Archivo de respaldo:** `versiones/v5.27-nivel1-estabilidad-indexeddb-escudo-errores-respaldo.html`
+- **Cambios:**
+  - **Almacenamiento de fotos en IndexedDB (`nothink_media_v1`):**
+    - Todas las fotos pesadas (productos, combos, portafolio, avatar y comprobantes de gastos) se guardan automáticamente en **IndexedDB** (cientos de MB disponibles) dejando `localStorage` ultra-ligero para evitar llenado del límite de 5 MB.
+    - Al exportar respaldo JSON (`nothink-ai-respaldo-YYYY-MM-DD.json`), se incluyen todas tus fotos intactas en un solo archivo portable.
+    - Medidor de espacio mejorado en `Configuración → Respaldo`: muestra por separado **Datos locales (texto)** y **Fotos en IndexedDB**.
+  - **Escudo global de errores y recuperación automática:**
+    - `save()` guarda una copia de respaldo automática (`_bak`) y `load()` recupera tus datos si alguna vez ocurre una escritura interrumpida.
+    - Captura global de errores (`error` y `unhandledrejection`) con panel **Estabilidad y diagnóstico** en `Configuración → Respaldo` (`Estable ✓` + botón *Copiar diagnóstico*).
+  - **Recordatorio inteligente de respaldo:** avisa discretamente en *Respaldo* después de 7 días o 8 ventas nuevas sin exportar copia JSON.
+  - **Limpieza de código obsoleto:** eliminados bloques CSS muertos de las barras de Modo Admin retiradas y blindadas las llamadas de `boot()` y `resize`.
