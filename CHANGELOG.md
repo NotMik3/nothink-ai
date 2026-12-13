@@ -645,3 +645,13 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Bambu Lab Multicolor AMS por gramos exactos de cada color:**
     - Al activar **Multicolor AMS (2–4 colores)** en el Cotizador de Bambu Lab, puedes agregar de 2 a 4 filamentos reales de tu inventario e ingresar los **gramos exactos que te marca Bambu Studio por cada color**.
     - Calcula el costo real con el `$/kg` de cada bobina, muestra cuánto quedará en cada carrete y al **Confirmar venta** descuenta los gramos usados de **cada color** automáticamente.
+
+
+## v5.20 — Proporción Perfecta Texto vs. Tarjetas en Catálogo Público + Claridad Insumo vs. Producto
+- **Archivo de respaldo:** `versiones/v5.20-catalogo-texto-tarjetas-perfecto-insumo-vs-producto.html`
+- **Cambios:**
+  - **Proporción y aire perfecto entre texto y cuadros en Catálogo Público:**
+    - Corregido el relleno interno de las tarjetas `.pp` (`16px` en laptop/tablet y `11px` en celular de 2 columnas), imagen sin doble redondeo pegada limpiamente al borde superior, títulos y descripciones nivelados a 2 líneas con separador sutil antes del precio y entrega, y todas las tarjetas de cada fila con altura uniforme.
+    - Botones de **Renta de Espejo** (`+ Pedido` / `Pedir`) acomodados en fila completa limpia para no amontonarse en celular.
+    - Encabezado de **Grabado Láser** perfectamente alineado con los iconos circulares de **Buscador** y **Favoritos**.
+  - **Claridad entre Inventario y Catálogo:** renombrado *Nuevo artículo* a **Nuevo insumo / stock** en Inventario para distinguirlo claramente de **Nuevo producto** (Catálogo de venta).

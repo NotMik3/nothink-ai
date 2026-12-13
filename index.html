@@ -3247,6 +3247,60 @@ body[data-mode="light"] .pub-clr-dot{border-color:rgba(15,23,42,.18)}
 .ams-meta{grid-column:2/-1;font-size:10.5px;color:var(--m);margin-top:-4px;display:flex;justify-content:space-between;gap:8px}
 .ams-meta.bad{color:#f87171;font-weight:700}
 
+/* =========================================================
+   v5.20 — PROPORCIÓN PERFECTA TEXTO VS TARJETAS EN CATÁLOGO PÚBLICO
+   ========================================================= */
+body.pub .pg2{align-items:stretch;gap:20px 18px}
+body.pub .pp{
+ display:flex;flex-direction:column;height:100%;
+ border-radius:24px;overflow:hidden;
+}
+body.pub .pp .pim{
+ border-radius:0!important;width:100%;aspect-ratio:4/3;flex-shrink:0;
+ border-bottom:1px solid var(--l);
+}
+body.pub .pp .pbd{
+ padding:16px 16px 15px!important;display:flex;flex-direction:column;flex:1;gap:6px;
+}
+body.pub .pp .pbd h3{
+ margin:0;font-size:15.5px;font-weight:800;line-height:1.28;letter-spacing:-.02em;color:var(--t);
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+body.pub .pp .pbd p{
+ height:auto;min-height:2.85em;margin:0;color:var(--m);font-size:12.5px;line-height:1.45;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+body.pub .pp .pm{
+ margin-top:auto;padding:11px 0 0;border-top:1px solid var(--l);
+ display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+body.pub .pp .ppr{font-size:16.5px;font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--t)}
+body.pub .pp .ptr{text-align:right;color:var(--m);font-size:10.5px;line-height:1.4;margin-left:auto}
+body.pub .pp .pp-adm-row{margin-top:10px;padding-top:9px;border-top:1px dashed var(--gb)}
+body.pub .pp .pp-mir-acts{display:flex;gap:6px;width:100%;margin-top:4px}
+body.pub .pp .pp-mir-acts button{flex:1;justify-content:center;padding:0 8px;min-height:32px;font-size:11.5px}
+body.pub .pub-sec-hd{padding:0 4px;margin-bottom:16px;align-items:flex-end}
+body.pub .pub-sec-hd h2{line-height:1.15}
+body.pub .pub-sec-hd p{margin-top:4px;font-size:12.5px;line-height:1.4}
+body.pub .pub-catalog-stage .pub-sec-grp:first-child .pub-sec-hd{
+ padding-right:92px;align-items:flex-start;min-height:44px;
+}
+body.pub .pub-catalog-stage .pub-sec-grp:first-child .pub-sec-cnt{display:none}
+@media(max-width:720px){
+ body.pub .pg2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ body.pub .pp{border-radius:20px}
+ body.pub .pp .pim{height:132px!important;aspect-ratio:auto}
+ body.pub .pp .pbd{padding:11px 11px 12px!important;gap:5px}
+ body.pub .pp .pbd h3{font-size:13.5px;line-height:1.24}
+ body.pub .pp .pbd p{font-size:11px;min-height:2.7em;line-height:1.38}
+ body.pub .pp .pm{padding-top:8px;gap:4px 6px}
+ body.pub .pp .ppr{font-size:14.5px}
+ body.pub .pp .ptr{font-size:9.5px;text-align:left;width:100%;margin-left:0}
+ body.pub .pub-sec-hd{margin-bottom:12px;padding:0 2px}
+ body.pub .pub-sec-hd h2{font-size:19px}
+ body.pub .pub-sec-hd p{font-size:11.5px}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -4041,7 +4095,7 @@ body[data-mode="light"] .pub-clr-dot{border-color:rgba(15,23,42,.18)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
           <span class="inv-st-dot" id="invStateDot"></span>
         </button>
-        <button class="inv-ico-btn pri" type="button" title="Nuevo artículo" onclick="openInv()">
+        <button class="inv-ico-btn pri" type="button" title="Nuevo insumo / stock" onclick="openInv()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
@@ -5165,7 +5219,7 @@ body[data-mode="light"] .pub-clr-dot{border-color:rgba(15,23,42,.18)}
 
 <aside class="dr" id="invDrawer">
   <button class="ic dcl" onclick="closeDrawers()">×</button>
-  <h2 id="invTitle">Nuevo artículo</h2><p class="dd">Asigna a qué máquina pertenece para filtrarlo y calcular su costo automático en el cotizador.</p>
+  <h2 id="invTitle">Nuevo insumo / stock</h2><p class="dd">Registra tu materia prima o consumible (filamento, vinil, hojas, termos sin grabar) para monitorear su salud y descontarlo al cotizar.</p>
   <div class="ds fg">
     <div><label class="lb">Máquina donde se usa</label><select id="iTech" class="fd" onchange="onInvTechChange()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios (Espejo / DTF)</option></select></div>
     <div><label class="lb">Nombre del insumo / producto</label><input id="iName" class="fd" placeholder="Ej. Termo 20oz Negro / PLA Rojo / Hojas Carta Brillante"></div>
@@ -5292,7 +5346,7 @@ body[data-mode="light"] .pub-clr-dot{border-color:rgba(15,23,42,.18)}
       </div>
     </div>
   </div>
-  <button class="p1" style="width:100%" onclick="saveInv()">Guardar artículo</button>
+  <button class="p1" style="width:100%" onclick="saveInv()">Guardar insumo</button>
 </aside>
 
 <aside class="dr" id="wearDrawer">
@@ -6276,7 +6330,7 @@ body[data-mode="light"] .pub-clr-dot{border-color:rgba(15,23,42,.18)}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.19";
+var KEY="nothink_ai_v4",APP_VERSION="v5.20";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -6854,7 +6908,7 @@ function openJobMenu(ev,id){
 }
 function openInvMenu(ev,id){
  openCtxMenu(ev,[
-  {lbl:"Editar artículo",fn:function(){openInv(id)}},
+  {lbl:"Editar insumo",fn:function(){openInv(id)}},
   {sep:true},
   {lbl:"Eliminar del inventario",bad:true,fn:function(){delInv(id)}}
  ]);
@@ -11345,7 +11399,7 @@ function openInv(id,preTech){
  editInv=id||null;
  var item=id?db.inv.filter(function(i){return i.id===id})[0]:null;
  var curFilterTech=$("invTechFilter")&&$("invTechFilter").value!=="all"?$("invTechFilter").value:"laser";
- $("invTitle").textContent=item?"Editar artículo":"Nuevo artículo";
+ $("invTitle").textContent=item?"Editar insumo / stock":"Nuevo insumo / stock";
  $("iName").value=item?item.name:"";
  $("iTech").value=item?((item.tech&&item.tech!=="general")?item.tech:"laser"):(preTech&&preTech!=="general"?preTech:curFilterTech);
  renderInvSupplyOptions(item?(item.supplyType||""):"");
@@ -13522,7 +13576,7 @@ function renderPublicMirrorCardHtml(isEd){
   '<div class="pim no-img"><span style="font-size:15px;font-weight:800;letter-spacing:-.02em">Espejo 1.85 m × 85 cm</span></div>'+
   '<div class="pbd"><h3>Renta de Espejo</h3><p>Ideal para eventos y fotos. Opcional con frase personalizada en vinil y luz LED.</p>'+
   '<div class="pm"><div><div class="ppr">Desde '+mx(base)+'</div><div style="color:var(--m);font-size:10px;margin-top:3px">Por evento</div></div>'+
-  '<div style="display:flex;gap:6px" onclick="event.stopPropagation()"><button class="p2 sm" type="button" onclick="addMirrorToCart()">+ Pedido</button><button class="p1 sm" type="button" onclick="waPubMirror()">Pedir</button></div></div>'+admRow+'</div></article>';
+  '<div class="pp-mir-acts" onclick="event.stopPropagation()"><button class="p2 sm" type="button" onclick="addMirrorToCart()">+ Pedido</button><button class="p1 sm" type="button" onclick="waPubMirror()">Pedir</button></div></div>'+admRow+'</div></article>';
 }
 function renderPublic(){
  var q=($("pubSearch")?$("pubSearch").value:"").toLowerCase().trim();
