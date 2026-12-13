@@ -688,3 +688,10 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Preguntas frecuentes perfectamente alineadas:** forzados `width: 100%`, `overflow: hidden`, `text-align: left`, `overflow-wrap: break-word` y relleno uniforme (`20px` laptop / `16px` móvil) con botón circular `+` fijo a la derecha.
   - **Cero barra inferior en Modo Editor del Catálogo:** bloqueados con `display: none !important` tanto los docks inferiores como los botones flotantes mientras estás editando; ahora solo aparecen los lápices `✎` y botones `+ Agregar` en cada sección (incluyendo `✎ + Agregar combo` en *Combo especial*).
   - **Service Worker `no-cache`:** `sw.js` ahora solicita siempre la versión más reciente a GitHub Pages sin quedarse atorado en caché vieja.
+
+
+## v5.24 — Auto-actualización PWA sin Caché Vieja + Versión Visible y Botón "Actualizar app"
+- **Archivo de respaldo:** `versiones/v5.24-auto-actualizacion-pwa-version-visible-limpiar-cache.html`
+- **Cambios:**
+  - **Auto-actualización PWA limpia (`sw.js` + `index.html`):** el Service Worker ahora se registra con `updateViaCache: "none"`, recarga activos con `cache: "reload"` y siempre consulta el servidor con `cache: "no-store"`, recargando automáticamente cuando detecta una versión nueva en GitHub Pages.
+  - **Versión visible + botón `↻ Actualizar app` en `Configuración → Respaldo`:** muestra la versión exacta activa (`v5.24`) y permite limpiar caché del navegador en 1 toque sin perder ninguno de tus datos locales.

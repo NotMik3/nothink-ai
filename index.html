@@ -5102,6 +5102,13 @@ body.pub .faq-a{
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:14px">
+            <div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.24</span></div>
+              <div class="ss">Tus datos nunca se borran al actualizar o limpiar caché.</div>
+            </div>
+            <button class="p2 sm" type="button" onclick="forceRefreshApp()">↻ Actualizar app</button>
+          </div>
           <div class="meter" id="storageMeter" style="border:0;margin-top:6px;padding-top:0"></div>
           <div class="set-actions">
             <button class="p1" onclick="exportData()">Exportar respaldo JSON</button>
@@ -6476,7 +6483,7 @@ body.pub .faq-a{
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.23";
+var KEY="nothink_ai_v4",APP_VERSION="v5.24";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -14272,8 +14279,34 @@ window.addEventListener("beforeinstallprompt",function(e){
  e.preventDefault();deferredPwaPrompt=e;
  if($("pwaInstallBtn"))$("pwaInstallBtn").style.display="inline-flex";
 });
+function forceRefreshApp(){
+ toast("Buscando versión más reciente...");
+ var reloadClean=function(){
+  var sep=location.search?(location.search.indexOf("_v=")>=0?location.search.replace(/([?&])_v=\d+/,"$1_v="+Date.now()):location.search+"&_v="+Date.now()):("?_v="+Date.now());
+  location.replace(location.pathname+sep+location.hash);
+ };
+ var tasks=[];
+ if("caches" in window){
+  tasks.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).catch(function(){}));
+ }
+ if("serviceWorker" in navigator){
+  tasks.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}).catch(function(){}));
+ }
+ Promise.all(tasks).then(reloadClean,reloadClean);
+}
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
- window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});
+ var swReloaded=false;
+ navigator.serviceWorker.addEventListener("controllerchange",function(){
+  if(swReloaded)return;
+  try{if(sessionStorage.getItem("nt_sw_reloaded")===APP_VERSION)return;sessionStorage.setItem("nt_sw_reloaded",APP_VERSION)}catch(e){}
+  swReloaded=true;
+  location.reload();
+ });
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(function(reg){
+   try{reg.update()}catch(e){}
+  }).catch(function(){});
+ });
 }
 
 /* BOOT */
@@ -14286,6 +14319,7 @@ function boot(){
  fillSettings();syncCurrencyUI();renderServicesOverview();
  if(Date.now()-((db.settings&&db.settings.fxLastTs)||0)>12*3600*1000)fetchAutoFxRates(true);applyQuoteCostDefaults(true);syncQuoteDefaults();syncWizardUI();initQuoteAccFocus();goStep(1);calc();renderQuotes();
  if($("sfText"))$("sfText").textContent=APP_VERSION+" · Datos locales · Auto-guardado";
+ if($("appVerBadge"))$("appVerBadge").textContent=APP_VERSION;
  if(!booted){
   booted=true;
   var wrap=$("lWrap");
