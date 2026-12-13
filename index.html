@@ -2945,6 +2945,146 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
 .pub-foot-meta button{border:0;background:none;padding:3px 6px;font-size:10.5px;font-weight:700;color:var(--f);opacity:.55;cursor:pointer;transition:opacity .18s,color .18s}
 .pub-foot-meta button:hover{opacity:1;color:var(--t)}
 
+/* =========================================================
+   v5.17 — CATÁLOGO PÚBLICO ONE UI PASTEL + EDICIÓN VISUAL + PORTAFOLIO + WA FAB
+   ========================================================= */
+body.pub .pp,body.pub .combo-card,body.pub .step3-i,body.pub .faq-item,body.pub .rev-card{
+ border-radius:24px;border:1px solid var(--gb);
+ background:var(--gbg);
+ backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+}
+[data-surface="solid"] body.pub .pp,[data-surface="solid"] body.pub .combo-card,
+[data-surface="solid"] body.pub .step3-i,[data-surface="solid"] body.pub .faq-item,
+[data-surface="solid"] body.pub .rev-card,
+body.pub[data-surface="solid"] .pp,body.pub[data-surface="solid"] .combo-card,
+body.pub[data-surface="solid"] .step3-i,body.pub[data-surface="solid"] .faq-item,
+body.pub[data-surface="solid"] .rev-card{background:var(--s);backdrop-filter:none}
+body.pub .pp{overflow:hidden;transition:transform .22s var(--e),border-color .22s,box-shadow .22s}
+body.pub .pp:hover{transform:translateY(-3px);border-color:rgba(var(--a-ink-rgb),.32)}
+body.pub .pp .pim{border-radius:0;border-bottom:1px solid var(--l)}
+body.pub .p1,body.pub .p2,body.pub .gh,body.pub .chip{border-radius:999px}
+body.pub .pub-promo{border-radius:999px;padding:9px 18px;border:1px solid var(--gb);background:var(--gbg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body.pub .pub-adm-bar{border-radius:26px;padding:16px 18px}
+
+/* Acentos pastel por sección (se adaptan automáticamente a Pasteles Nocturnos en modo oscuro) */
+.pub-ctrl-bar .chip[class*="st-pastel-"]{transition:background .18s,color .18s,border-color .18s,transform .15s}
+.pub-ctrl-bar .chip[class*="st-pastel-"].on{
+ background:var(--p-bg)!important;color:var(--p-ink)!important;border-color:var(--p-bd)!important;
+ box-shadow:0 4px 16px rgba(0,0,0,.14);
+}
+.pub-sec-dot{
+ width:11px;height:11px;border-radius:50%;display:inline-block;flex-shrink:0;
+ background:var(--p-bg);border:1.5px solid var(--p-bd);box-shadow:0 0 0 3px rgba(255,255,255,.04);
+}
+.pub-sec-hd-t{display:flex;align-items:center;gap:9px}
+.pub-sec-grp[class*="st-pastel-"] .pub-sec-cnt{
+ padding:4px 11px;border-radius:999px;background:var(--p-bg);color:var(--p-ink);
+ border:1px solid var(--p-bd);font-size:11px;font-weight:800;
+}
+.pub-sec-grp[class*="st-pastel-"] .pp .pim.no-img{
+ background:var(--p-bg)!important;color:var(--p-ink)!important;
+}
+.pub-sec-grp[class*="st-pastel-"] .pp-add-card{
+ border-color:var(--p-bd)!important;background:var(--p-bg)!important;color:var(--p-ink)!important;border-radius:24px;
+}
+.pub-sec-grp[class*="st-pastel-"] .pp-add-card b{color:var(--p-ink)}
+.pub-sec-grp[class*="st-pastel-"] .pp-add-card small{color:var(--p-sub)}
+.pub-sec-grp[class*="st-pastel-"] .pp-add-ico{background:var(--p-ico-bg);color:var(--p-ink)}
+
+/* Botón inline discreto de edición en Modo Admin */
+.pub-inline-edit{
+ display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;
+ border:1px solid var(--a-btn-bd);background:rgba(var(--a-ink-rgb),.14);color:var(--a-ink);
+ font-size:11.5px;font-weight:700;cursor:pointer;margin-top:10px;
+ transition:transform .15s var(--e),background .15s;
+}
+.pub-inline-edit:hover{background:rgba(var(--a-ink-rgb),.22);transform:translateY(-1px)}
+.pub-inline-edit:active{transform:scale(.96)}
+
+/* Galería horizontal One UI: Trabajos realizados (Portafolio) */
+.port-strip{
+ display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;
+ scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+.port-card{
+ position:relative;flex:0 0 228px;height:256px;border-radius:24px;overflow:hidden;
+ border:1px solid var(--gb);background:var(--s);cursor:pointer;scroll-snap-align:start;
+ transition:transform .22s var(--e),border-color .22s;
+}
+.port-card:hover{transform:translateY(-3px);border-color:rgba(var(--a-ink-rgb),.4)}
+.port-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s var(--e)}
+.port-card:hover img{transform:scale(1.04)}
+.port-cap{
+ position:absolute;inset:auto 0 0 0;padding:34px 14px 13px;
+ background:linear-gradient(180deg,transparent 0%,rgba(6,8,12,.86) 100%);
+ color:#fff;text-align:left;
+}
+.port-cap small{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);font-size:10px;font-weight:700;margin-bottom:5px;color:#fff}
+.port-cap b{display:block;font-size:13.5px;font-weight:800;line-height:1.25;color:#fff}
+.port-del{
+ position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.28);background:rgba(15,17,22,.72);color:#fff;
+ font-size:15px;font-weight:800;display:grid;place-items:center;cursor:pointer;z-index:2;
+ backdrop-filter:blur(8px);transition:background .15s,transform .15s;
+}
+.port-del:hover{background:#ef4444;transform:scale(1.08)}
+.port-add{
+ flex:0 0 200px;height:256px;border-radius:24px;border:1.5px dashed rgba(var(--a-ink-rgb),.42);
+ background:linear-gradient(155deg,rgba(var(--a-ink-rgb),.12),rgba(var(--a-ink-rgb),.02));
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+ padding:18px;text-align:center;cursor:pointer;scroll-snap-align:start;
+ transition:transform .16s var(--e),border-color .16s,background .16s;
+}
+.port-add:hover{transform:translateY(-2px);border-color:var(--a-ink);background:rgba(var(--a-ink-rgb),.16)}
+.port-add b{font-size:13.5px;color:var(--t)}
+.port-add small{font-size:11px;color:var(--m);line-height:1.35}
+
+/* Editor de FAQ y Perks dentro de modales de Catálogo */
+.faq-ed-row{
+ padding:12px;border-radius:18px;border:1px solid var(--gb);background:var(--sr);
+ display:grid;gap:8px;
+}
+.faq-ed-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.faq-ed-top span{font-size:11px;font-weight:800;color:var(--m)}
+.port-preview-box{
+ width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:1px dashed var(--gb);
+ background:var(--sr);display:grid;place-items:center;cursor:pointer;position:relative;
+}
+.port-preview-box img{width:100%;height:100%;object-fit:cover;display:block}
+.port-view-img{
+ width:100%;max-height:56vh;object-fit:contain;border-radius:20px;background:rgba(0,0,0,.22);display:block;margin-bottom:14px;
+}
+
+/* Botón flotante discreto de WhatsApp (solo en Catálogo Público) */
+.pub-wa-fab{
+ position:fixed;right:18px;bottom:20px;z-index:55;display:none;align-items:center;gap:8px;
+ padding:10px 16px 10px 12px;border-radius:999px;border:1px solid rgba(34,197,94,.38);
+ background:rgba(16,24,20,.82);color:#ecfdf5;font-size:12.5px;font-weight:800;cursor:pointer;
+ box-shadow:0 12px 30px rgba(0,0,0,.28);
+ backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ transition:transform .2s var(--e),bottom .22s var(--e),box-shadow .2s,background .2s;
+}
+body[data-mode="light"] .pub-wa-fab{
+ background:rgba(255,255,255,.92);color:#064e3b;border-color:rgba(16,185,129,.38);
+ box-shadow:0 10px 26px rgba(15,23,42,.14);
+}
+body.pub .pub-wa-fab.on{display:inline-flex}
+body.dro .pub-wa-fab{display:none!important}
+.pub-wa-fab.cmp-up{bottom:78px}
+.pub-wa-fab:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.32)}
+.pub-wa-fab:active{transform:scale(.95)}
+.pub-wa-dot{
+ width:28px;height:28px;border-radius:50%;background:#22c55e;color:#fff;
+ display:grid;place-items:center;flex-shrink:0;
+}
+.pub-wa-dot svg{width:16px;height:16px}
+@media(max-width:520px){
+ .pub-wa-fab{right:14px;bottom:16px;padding:9px 13px 9px 10px;font-size:12px}
+ .pub-wa-fab.cmp-up{bottom:76px}
+ .port-card{flex:0 0 198px;height:224px}
+ .port-add{flex:0 0 176px;height:224px}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -4508,17 +4648,21 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
       <div class="pub-adm-tools">
         <button class="pub-adm-pill pri" type="button" onclick="openProduct()">+ Producto</button>
         <button class="pub-adm-pill" type="button" onclick="openCombo()">+ Combo</button>
+        <button class="pub-adm-pill" type="button" onclick="openPortAddModal()">+ Trabajo</button>
         <button class="pub-adm-pill" type="button" onclick="openPubAdminDrawer('cats')">Categorías</button>
         <button class="pub-adm-pill" type="button" onclick="openPubAdminDrawer('reqs')">Solicitudes <span class="pub-adm-bdg" id="pubReqBdg" style="display:none">0</span></button>
         <button class="pub-adm-pill" type="button" onclick="openPubAdminDrawer('revs')">Reseñas <span class="pub-adm-bdg" id="pubRevBdg" style="display:none">0</span></button>
-        <button class="pub-adm-pill" type="button" onclick="goPublicCatalogSettings()">Ajustes escaparate</button>
+        <button class="pub-adm-pill" type="button" onclick="openPubLookModal()">Portada y avisos</button>
+        <button class="pub-adm-pill" type="button" onclick="openPubFaqModal()">Preguntas</button>
+        <button class="pub-adm-pill" type="button" onclick="openPubPodiumModal()">Top 3</button>
       </div>
     </div>
 
     <div class="zhead center" style="margin-bottom:22px">
-      <div class="zstep-num">Catálogo personalizado</div>
+      <div class="zstep-num" id="pubHeroKicker">Catálogo personalizado</div>
       <h1 class="ztitle pub-phrase" id="pubHeroPhrase" style="font-size:clamp(28px,4.2vw,44px)">Piezas hechas a tu medida</h1>
       <p class="zdesc" id="pubHeroSub">Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.</p>
+      <button class="pub-inline-edit" id="pubEditHeroBtn" type="button" onclick="openPubLookModal()" style="display:none">✎ Editar portada y frases</button>
     </div>
 
     <div class="pbn" id="pubBanner"></div>
@@ -4563,6 +4707,16 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
     <!-- Aviso promocional reubicado debajo del catálogo (nunca arriba del título) -->
     <div id="pubPromoWrap" style="display:none;text-align:center;margin:24px auto 8px"><div class="pub-promo" id="pubPromoTxt"></div></div>
 
+    <!-- GALERÍA DE TRABAJOS REALIZADOS (PORTAFOLIO REAL) -->
+    <div class="pub-sec" id="pubPortfolioWrap" style="display:none">
+      <div class="zhead center" style="margin-bottom:22px">
+        <div class="zstep-num">Portafolio real</div>
+        <h2 class="ztitle" style="font-size:clamp(21px,2.8vw,28px)">Trabajos realizados</h2>
+        <p class="zdesc">Pedidos reales entregados recientemente. Toca cualquiera para verlo en grande.</p>
+      </div>
+      <div class="port-strip" id="pubPortfolioStrip"></div>
+    </div>
+
     <!-- CÓMO FUNCIONA EN 3 PASOS -->
     <div class="pub-sec">
       <div class="zhead center" style="margin-bottom:26px">
@@ -4589,17 +4743,13 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
     </div>
 
     <!-- PREGUNTAS FRECUENTES -->
-    <div class="pub-sec">
+    <div class="pub-sec" id="pubFaqWrap">
       <div class="zhead center" style="margin-bottom:18px">
         <div class="zstep-num">Resolvemos tus dudas</div>
         <h2 class="ztitle" style="font-size:clamp(21px,2.8vw,28px)">Preguntas frecuentes</h2>
+        <button class="pub-inline-edit" id="pubEditFaqBtn" type="button" onclick="openPubFaqModal()" style="display:none">✎ Editar preguntas</button>
       </div>
-      <div class="faq-list" id="pubFaqList">
-        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)"><span>¿Cómo aparto o inicio mi pedido?</span><i>+</i></button><div class="faq-a">Elige los productos que te gusten, agrégalos a tu pedido y envíanos el mensaje por WhatsApp. Confirmamos diseño y con el anticipo programamos tu lugar en producción.</div></div>
-        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)"><span>¿Puedo personalizar con mi logotipo, frase o diseño propio?</span><i>+</i></button><div class="faq-a">¡Sí! Trabajamos desde 1 pieza personalizada con nombres, frases, ilustraciones o el logotipo de tu negocio o evento.</div></div>
-        <div class="faq-item" id="faqWholesaleItem"><button class="faq-q" type="button" onclick="toggleFaq(this)"><span>¿Manejan descuentos por mayoreo o eventos?</span><i>+</i></button><div class="faq-a">Sí, contamos con precios preferenciales por volumen a partir de 5, 10 y 25 piezas. Puedes ver el estimado automático al ajustar la cantidad dentro de cualquier producto.</div></div>
-        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)"><span>¿Cuánto tarda la entrega?</span><i>+</i></button><div class="faq-a">Cada producto indica su tiempo estimado de elaboración (por lo general de 2 a 5 días hábiles una vez aprobado tu diseño). Si lo necesitas urgente, escríbenos y revisamos disponibilidad.</div></div>
-      </div>
+      <div class="faq-list" id="pubFaqList"></div>
     </div>
 
     <div class="pub-sec" id="pubPodiumWrap">
@@ -4607,6 +4757,7 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
         <div class="zstep-num" id="pubPodSeason">Temporada</div>
         <h2 class="ztitle" style="font-size:clamp(22px,3vw,30px)">Top Clientes</h2>
         <p class="zdesc">¡Gracias por su preferencia y confianza!</p>
+        <button class="pub-inline-edit" id="pubEditPodBtn" type="button" onclick="openPubPodiumModal()" style="display:none">✎ Editar beneficios Top 3</button>
       </div>
       <div class="sp" style="align-items:center;gap:48px">
         <div class="pod" id="pubPodium"></div>
@@ -4655,6 +4806,14 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
 </div>
 </main>
 </div>
+
+<!-- BOTÓN FLOTANTE DISCRETO WHATSAPP (SOLO CATÁLOGO PÚBLICO) -->
+<button class="pub-wa-fab" id="pubWaFab" type="button" onclick="waPubCustomIdea()" aria-label="Cotizar idea personalizada por WhatsApp">
+  <span class="pub-wa-dot" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.2c.2-.4.5-.4.8-.3l.9.4c.3.1.4.4.3.7l-.3.7c.5.9 1.3 1.7 2.2 2.2l.7-.3c.3-.1.6 0 .7.3l.4.9c.1.3.1.6-.3.8-.7.5-1.7.5-2.8 0-1.6-.7-3.1-2.2-3.8-3.8-.5-1.1-.5-2.1 0-2.8Z"/></svg>
+  </span>
+  <span>¿Idea personalizada?</span>
+</button>
 
 <div class="ov" onclick="closeDrawers()"></div>
 
@@ -5464,6 +5623,141 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
   <div class="df" id="pubAdmDrFoot"><button class="p2" type="button" onclick="closeDrawers()">Cerrar</button></div>
 </aside>
 
+<!-- MODALES CENTRADOS ONE UI: EDICIÓN EN VIVO DEL CATÁLOGO PÚBLICO (MODO ADMIN) -->
+<div class="modal" id="pubLookModal" onclick="if(event.target===this)closePubLookModal()">
+  <div class="mbox">
+    <h3>Portada y avisos del catálogo</h3>
+    <p>Edita lo que ven tus clientes directamente aquí sin salir del catálogo.</p>
+    <div class="fg" style="gap:13px;margin-bottom:18px">
+      <div><label class="lb">Etiqueta superior</label><input id="plKicker" class="fd" placeholder="Catálogo personalizado"></div>
+      <div><label class="lb">Subtítulo de portada</label><textarea id="plSub" class="fd" style="min-height:62px" placeholder="Explora nuestros productos..."></textarea></div>
+      <div>
+        <label class="lb">Frases animadas del título</label>
+        <select id="plPhraseMode" class="fd">
+          <option value="auto">Automáticas según temporada</option>
+          <option value="mix">Combinar temporada + mis frases</option>
+          <option value="custom">Solo mis frases personales</option>
+        </select>
+      </div>
+      <div>
+        <label class="lb">Mis frases personales (una por línea)</label>
+        <textarea id="plPhrases" class="fd" style="min-height:76px" placeholder="Piezas hechas a tu medida&#10;Tu idea, fabricada con precisión"></textarea>
+      </div>
+      <div><label class="lb">Aviso promocional (debajo de productos · vacío = oculto)</label><input id="plPromo" class="fd" placeholder="✨ Envíos y entrega local · Personalizamos desde 1 pieza"></div>
+      <div class="oui-grp" style="margin:0;padding:4px 14px">
+        <div class="oui-row"><div class="oui-row-t"><b>Mostrar anticipos en tarjetas</b><span>Indica el monto o % de anticipo</span></div><button class="sw" id="swPlDep" type="button" onclick="toggleSwEl('swPlDep')"></button></div>
+        <div class="oui-row"><div class="oui-row-t"><b>Mostrar Top 3 Clientes</b><span>Podio y beneficios de temporada</span></div><button class="sw" id="swPlPod" type="button" onclick="toggleSwEl('swPlPod')"></button></div>
+        <div class="oui-row"><div class="oui-row-t"><b>Mostrar Trabajos realizados</b><span>Galería de pedidos reales entregados</span></div><button class="sw" id="swPlPort" type="button" onclick="toggleSwEl('swPlPort')"></button></div>
+        <div class="oui-row"><div class="oui-row-t"><b>Botón flotante "¿Idea personalizada?"</b><span>Acceso rápido discreto a WhatsApp</span></div><button class="sw" id="swPlWaFab" type="button" onclick="toggleSwEl('swPlWaFab')"></button></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+        <div><div style="font-size:12px;font-weight:700;color:var(--t)">Fecha de vigencia de precios</div><div class="ss" id="plPriceDateLbl">Actualizado hoy</div></div>
+        <button class="p2 sm" type="button" onclick="touchPricesTodayFromPub()">Marcar hoy</button>
+      </div>
+    </div>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closePubLookModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="savePubLookModal()">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="pubFaqModal" onclick="if(event.target===this)closePubFaqModal()">
+  <div class="mbox">
+    <h3>Preguntas frecuentes</h3>
+    <p>Agrega, edita o elimina las preguntas que resuelven dudas a tus clientes.</p>
+    <div id="pubFaqEdList" class="fg" style="gap:10px;margin-bottom:14px"></div>
+    <button class="p2 sm" type="button" onclick="addPubFaqDraft()" style="margin-bottom:18px">+ Agregar pregunta</button>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closePubFaqModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="savePubFaqModal()">Guardar preguntas</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="pubPodiumModal" onclick="if(event.target===this)closePubPodiumModal()">
+  <div class="mbox">
+    <h3>Beneficios Top 3 Clientes</h3>
+    <p>Define el requisito y los premios activos para tus clientes destacados esta temporada.</p>
+    <div class="fg" style="gap:13px;margin-bottom:18px">
+      <div class="fg two">
+        <div><label class="lb">Temporada</label><input id="pmSeason" class="fd" placeholder="Temporada Primavera"></div>
+        <div><label class="lb">Pedido mínimo ($ MXN)</label><input id="pmMinOrder" class="fd mono" type="number" min="0" step="10" placeholder="200"></div>
+      </div>
+      <div>
+        <label class="lb">Beneficios activos (toca para activar)</label>
+        <div class="perk-grid" id="pmPerkGrid"></div>
+      </div>
+      <div><label class="lb">Mensaje de beneficios</label><textarea id="pmBenefit" class="fd" style="min-height:70px" placeholder="Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp."></textarea></div>
+    </div>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closePubPodiumModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="savePubPodiumModal()">Guardar beneficios</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="pubMirrorModal" onclick="if(event.target===this)closePubMirrorModal()">
+  <div class="mbox">
+    <h3>Tarifas · Renta de Espejo</h3>
+    <p>Ajusta los precios de la renta de espejo (1.85 m × 85 cm) y su contrato de servicio.</p>
+    <div class="fg" style="gap:13px;margin-bottom:18px">
+      <div><label class="lb">Renta base del espejo ($ MXN)</label><input id="pmirBase" class="fd mono" type="number" min="0" step="10"></div>
+      <div class="fg two">
+        <div><label class="lb">Extra frase en vinil ($ MXN)</label><input id="pmirVinyl" class="fd mono" type="number" min="0" step="10"></div>
+        <div><label class="lb">Extra luz LED ($ MXN)</label><input id="pmirLed" class="fd mono" type="number" min="0" step="10"></div>
+      </div>
+      <button class="p2" type="button" onclick="closePubMirrorModal();openContractEditor('mirror','Renta de Espejo')">📄 Editar contrato de responsabilidad</button>
+    </div>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closePubMirrorModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="savePubMirrorModal()">Guardar tarifas</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="portAddModal" onclick="if(event.target===this)closePortAddModal()">
+  <div class="mbox">
+    <h3>Agregar trabajo realizado</h3>
+    <p>Sube una foto real de un pedido entregado para inspirar a tus clientes.</p>
+    <div class="fg" style="gap:13px;margin-bottom:18px">
+      <div class="port-preview-box" id="portPreviewBox" onclick="document.getElementById('portFileIn').click()">
+        <span style="font-size:12.5px;font-weight:700;color:var(--m)">+ Toca para elegir foto</span>
+      </div>
+      <input id="portFileIn" type="file" accept="image/*" style="display:none" onchange="handlePortImgUpload(event)">
+      <div><label class="lb">Título corto del trabajo</label><input id="paTitle" class="fd" placeholder="Ej. Termos 20 oz para boda · Grabado personalizado"></div>
+      <div>
+        <label class="lb">Sección del catálogo</label>
+        <select id="paSec" class="fd">
+          <option value="laser">Grabado Láser</option>
+          <option value="3d">Impresión 3D</option>
+          <option value="vinyl">Stickers</option>
+          <option value="service">Servicios</option>
+        </select>
+      </div>
+    </div>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closePortAddModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="savePortItem()">Publicar en portafolio</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="portViewModal" onclick="if(event.target===this)closePortViewModal()">
+  <div class="mbox">
+    <img id="pvImg" class="port-view-img" src="" alt="Trabajo realizado">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+      <span class="bg ac" id="pvSec">Grabado Láser</span>
+    </div>
+    <h3 id="pvTitle" style="margin-bottom:6px">Trabajo realizado</h3>
+    <p style="margin-bottom:16px">¿Te gustaría algo parecido personalizado con tu nombre, logotipo o frase?</p>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closePortViewModal()">Cerrar</button>
+      <button class="p1" type="button" onclick="waPortSimilar()">Quiero algo similar por WhatsApp</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL CENTRADO ONE UI: EDITOR DE CONTRATO POR SERVICIO -->
 <div class="modal" id="contractModal" onclick="if(event.target===this)closeContractModal()">
   <div class="mbox">
@@ -5660,7 +5954,7 @@ body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;whit
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.16";
+var KEY="nothink_ai_v4",APP_VERSION="v5.17";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -5730,9 +6024,17 @@ function defaultQuoteDefaults(){
   tdKgCost:420,tdWaste:6,tdExtra:0
  };
 }
+function defaultPublicFaqs(){
+ return [
+  {id:"fq1",q:"¿Cómo aparto o inicio mi pedido?",a:"Elige los productos que te gusten, agrégalos a tu pedido y envíanos el mensaje por WhatsApp. Confirmamos diseño y con el anticipo programamos tu lugar en producción."},
+  {id:"fq2",q:"¿Puedo personalizar con mi logotipo, frase o diseño propio?",a:"¡Sí! Trabajamos desde 1 pieza personalizada con nombres, frases, ilustraciones o el logotipo de tu negocio o evento."},
+  {id:"fq3",q:"¿Manejan descuentos por mayoreo o eventos?",a:"Sí, contamos con precios preferenciales por volumen a partir de 5, 10 y 25 piezas. Puedes ver el estimado automático al ajustar la cantidad dentro de cualquier producto.",wholesale:true},
+  {id:"fq4",q:"¿Cuánto tarda la entrega?",a:"Cada producto indica su tiempo estimado de elaboración (por lo general de 2 a 5 días hábiles una vez aprobado tu diseño). Si lo necesitas urgente, escríbenos y revisamos disponibilidad."}
+ ];
+}
 var seed={
 settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:4000,salesGoal:15000,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"5213310000000",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:"",quoteDefaults:defaultQuoteDefaults()},
-look:{theme:"midnight",mode:"dark",surface:"glass",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#60a5fa"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubPromo:"✨ Descuentos por mayoreo desde 5 piezas · Envíos y entrega local",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
+look:{theme:"midnight",mode:"dark",surface:"glass",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#60a5fa"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"✨ Descuentos por mayoreo desde 5 piezas · Envíos y entrega local",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
 clients:[{id:"cl1",name:"Carlos A.",phone:"8441000001",tier:"VIP / Revendedor",spent:6840,orders:8},
 {id:"cl2",name:"Mariana R.",phone:"8441000002",tier:"Frecuente",spent:4120,orders:5},
 {id:"cl3",name:"Lupita P.",phone:"8441000003",tier:"Empresa",spent:3760,orders:4}],
@@ -5774,7 +6076,7 @@ services:{
   {id:"ds5",name:"DTF UV Hoja A3 (30 × 42 cm)",price:130,fit:8}
  ]
 },
-requests:[],quotes:defaultQuotes(),expenses:defaultExpenses(),recurringExpenses:defaultRecurringExpenses(),segments:defaultSegments(),reviews:defaultReviews(),futurePlans:[]};
+requests:[],quotes:defaultQuotes(),expenses:defaultExpenses(),recurringExpenses:defaultRecurringExpenses(),segments:defaultSegments(),reviews:defaultReviews(),futurePlans:[],portfolio:[]};
 
 var MACHINE_ICONS={
  laser:{lbl:"Láser",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v6m0 4v2m-7 6h14M7 16l5-4 5 4M9 5l3 3 3-3"/></svg>'},
@@ -5841,6 +6143,8 @@ function migrateDb(d){
  d.settings=Object.assign({},base.settings,d.settings||{});
  d.settings.quoteDefaults=Object.assign(defaultQuoteDefaults(),d.settings.quoteDefaults||{});
  d.look=Object.assign({},base.look,d.look||{});
+ if(!Array.isArray(d.look.faqs)||!d.look.faqs.length)d.look.faqs=defaultPublicFaqs();
+ if(!Array.isArray(d.portfolio))d.portfolio=[];
  if(!d.look._v55Midnight){
   d.look._v55Midnight=true;
   d.look.theme="midnight";
@@ -6327,7 +6631,7 @@ function openPublic(startEdit){
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
  $("pubView").classList.add("on");sidebar(false);window.scrollTo(0,0);syncPublicAdminBtn();syncPubAdminBar();syncCurrencyUI();renderPublicAll();startPubPhraseCycle();
 }
-function closePublic(){pubAdminEditMode=false;pubAdminUnlockedSession=false;stopPubPhraseCycle();route("dashboard");syncCurrencyUI();refreshActiveCurrencyViews()}
+function closePublic(){pubAdminEditMode=false;pubAdminUnlockedSession=false;stopPubPhraseCycle();route("dashboard");syncPubWaFab();syncCurrencyUI();refreshActiveCurrencyViews()}
 function openPubAdminWithPin(){
  var activate=function(){
   pubAdminUnlockedSession=true;pubAdminEditMode=true;
@@ -11998,6 +12302,7 @@ function updateCompareBar(){
  var n=pubCompare.length;
  bar.classList.toggle("on",n>0);
  if($("cmpBarTxt"))$("cmpBarTxt").textContent=n===1?"1 producto · elige 1 más para comparar":(n+" productos seleccionados");
+ syncPubWaFab();
 }
 function clearCompare(){pubCompare=[];updateCompareBar();renderPublic()}
 function openCompareModal(){
@@ -12100,10 +12405,10 @@ function toggleFaq(btn){
  item.classList.toggle("open");
 }
 var PUB_SECTIONS=[
- {k:"laser",name:"Grabado Láser",sub:"Termos, tablas, llaveros y piezas personalizadas con grabado",addLbl:"Agregar en Grabado Láser",defTech:"laser"},
- {k:"3d",name:"Impresión 3D",sub:"Figuras, soportes y accesorios creados a medida",addLbl:"Agregar en Impresión 3D",defTech:"3d"},
- {k:"vinyl",name:"Stickers",sub:"Stickers personalizados, vinil adhesivo y DTF",addLbl:"Agregar en Stickers",defTech:"vinyl"},
- {k:"service",name:"Servicios",sub:"Renta de espejo y servicios especiales para eventos",addLbl:"Agregar servicio",defTech:"service"}
+ {k:"laser",name:"Grabado Láser",sub:"Termos, tablas, llaveros y piezas personalizadas con grabado",addLbl:"Agregar en Grabado Láser",defTech:"laser",pCls:"st-pastel-sky"},
+ {k:"3d",name:"Impresión 3D",sub:"Figuras, soportes y accesorios creados a medida",addLbl:"Agregar en Impresión 3D",defTech:"3d",pCls:"st-pastel-bone"},
+ {k:"vinyl",name:"Stickers",sub:"Stickers personalizados, vinil adhesivo y DTF",addLbl:"Agregar en Stickers",defTech:"vinyl",pCls:"st-pastel-mint"},
+ {k:"service",name:"Servicios",sub:"Renta de espejo y servicios especiales para eventos",addLbl:"Agregar servicio",defTech:"service",pCls:"st-pastel-yellow"}
 ];
 function pubSectionKeyFor(p){
  var tk=String((p&&p.tech)||"laser").toLowerCase();
@@ -12156,14 +12461,19 @@ function addMirrorToCart(){
 }
 function renderPublicAll(){
  var p=priceInfo();
+ var isEd=pubAdminEditMode&&canUsePubAdmin();
  if($("pubBrand"))$("pubBrand").innerHTML=esc(db.settings.name)+' <span>|</span> Catálogo';
+ if($("pubHeroKicker"))$("pubHeroKicker").textContent=db.look.pubKicker||"Catálogo personalizado";
+ if($("pubHeroSub"))$("pubHeroSub").textContent=db.look.pubSub||"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.";
+ if($("pubEditHeroBtn"))$("pubEditHeroBtn").style.display=isEd?"inline-flex":"none";
+ if($("pubEditFaqBtn"))$("pubEditFaqBtn").style.display=isEd?"inline-flex":"none";
+ if($("pubEditPodBtn"))$("pubEditPodBtn").style.display=isEd?"inline-flex":"none";
  var dateStr=parseLocalDate(db.look.date).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"});
  var isRetailOnly=(db.look.saleMode!=="wholesale");
  var promo=String(db.look.pubPromo||"").trim();
  if(isRetailOnly&&/mayoreo|volumen/i.test(promo))promo="";
  if($("pubPromoWrap"))$("pubPromoWrap").style.display=promo?"block":"none";
  if($("pubPromoTxt"))$("pubPromoTxt").textContent=promo;
- if($("faqWholesaleItem"))$("faqWholesaleItem").style.display=isRetailOnly?"none":"block";
  var ban=$("pubBanner");
  if(p.c==="ok"){ban.classList.remove("on");ban.textContent=""}
  else{ban.classList.add("on");ban.textContent=p.c==="wn"?"Los precios están próximos a revisión. Confirma el precio final por WhatsApp.":"Los precios pueden variar por actualización pendiente. Confirma el precio final por WhatsApp."}
@@ -12176,18 +12486,256 @@ function renderPublicAll(){
  if(validKeys.indexOf(pubCat)<0)pubCat="all";
  $("pubCats").innerHTML='<button class="chip'+(pubCat==="all"?" on":"")+'" onclick="setPubCat(\'all\')">Todo</button>'+
   PUB_SECTIONS.map(function(sec){
-   return '<button class="chip'+(pubCat===sec.k?" on":"")+'" onclick="setPubCat(\''+sec.k+'\')">'+esc(sec.name)+'</button>';
+   return '<button class="chip '+sec.pCls+(pubCat===sec.k?" on":"")+'" onclick="setPubCat(\''+sec.k+'\')">'+esc(sec.name)+'</button>';
   }).join("")+
   (visCombos.length?'<button class="chip" type="button" onclick="scrollToCombos()">🎁 Combos ('+visCombos.length+')</button>':'');
  $("pubFooter").innerHTML='<b>'+esc(db.settings.name)+'</b><br>Pedidos y dudas por WhatsApp. Todos los trabajos requieren anticipo para iniciar producción.'+
   '<div class="pub-foot-meta"><span>Actualizado el <b class="mono" id="pubDate">'+esc(dateStr)+'</b></span><span>·</span><span class="bg '+p.c+'" id="pubStatus">'+esc(p.t)+'</span><span>·</span><button type="button" onclick="openPubAdminWithPin()">Admin</button></div>';
  updateCartBadges();
  updateCompareBar();
+ syncPubWaFab();
  renderProfileAndRating();
  renderPublic();
  renderPublicCombos();
+ renderPublicPortfolio();
+ renderPublicFaqs();
  renderPublicPodium();
  renderPublicReviews();
+}
+function syncPubWaFab(){
+ var fab=$("pubWaFab");if(!fab)return;
+ var show=(db.look.showWaFab!==false)&&document.body.classList.contains("pub");
+ fab.classList.toggle("on",show);
+ fab.classList.toggle("cmp-up",pubCompare.length>0);
+}
+function waPubCustomIdea(){
+ var txt="Hola "+db.settings.name+", tengo una idea personalizada que me gustaría cotizar contigo. ¿Me puedes orientar?";
+ db.requests.unshift({id:uid(),date:new Date().toLocaleDateString("es-MX"),client:"Cliente catálogo",product:"Idea personalizada",phone:"Por WhatsApp",notes:"Botón flotante del catálogo",status:"Nueva"});
+ save();
+ window.open("https://wa.me/"+formatWa(db.settings.wa)+"?text="+encodeURIComponent(txt),"_blank");
+ toast("Abriendo WhatsApp");
+}
+function toggleSwEl(id){
+ var el=$(id);if(el)el.classList.toggle("on");
+}
+/* EDICIÓN EN VIVO EN MODO ADMIN (SIN SALIR DEL CATÁLOGO) */
+function openPubLookModal(){
+ if($("plKicker"))$("plKicker").value=db.look.pubKicker||"Catálogo personalizado";
+ if($("plSub"))$("plSub").value=db.look.pubSub||"";
+ if($("plPhraseMode"))$("plPhraseMode").value=db.look.pubPhraseMode||"auto";
+ if($("plPhrases"))$("plPhrases").value=db.look.pubPhrases||"";
+ if($("plPromo"))$("plPromo").value=db.look.pubPromo||"";
+ if($("swPlDep"))$("swPlDep").classList.toggle("on",db.look.dep!==false);
+ if($("swPlPod"))$("swPlPod").classList.toggle("on",db.look.showPodium!==false);
+ if($("swPlPort"))$("swPlPort").classList.toggle("on",db.look.showPortfolio!==false);
+ if($("swPlWaFab"))$("swPlWaFab").classList.toggle("on",db.look.showWaFab!==false);
+ var dateStr=parseLocalDate(db.look.date).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"});
+ if($("plPriceDateLbl"))$("plPriceDateLbl").textContent="Actualizado el "+dateStr;
+ if($("pubLookModal"))$("pubLookModal").classList.add("on");
+}
+function closePubLookModal(){if($("pubLookModal"))$("pubLookModal").classList.remove("on")}
+function touchPricesTodayFromPub(){
+ db.look.date=new Date().toISOString().slice(0,10);
+ save();
+ var dateStr=parseLocalDate(db.look.date).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"});
+ if($("plPriceDateLbl"))$("plPriceDateLbl").textContent="Actualizado el "+dateStr;
+ renderPublicAll();
+ toast("Fecha de precios actualizada a hoy");
+}
+function savePubLookModal(){
+ db.look.pubKicker=($("plKicker")?$("plKicker").value.trim():"")||"Catálogo personalizado";
+ db.look.pubSub=($("plSub")?$("plSub").value.trim():"")||"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.";
+ db.look.pubPhraseMode=$("plPhraseMode")?$("plPhraseMode").value:"auto";
+ db.look.pubPhrases=$("plPhrases")?$("plPhrases").value:"";
+ db.look.pubPromo=$("plPromo")?$("plPromo").value.trim():"";
+ db.look.dep=$("swPlDep")?$("swPlDep").classList.contains("on"):true;
+ db.look.showPodium=$("swPlPod")?$("swPlPod").classList.contains("on"):true;
+ db.look.showPortfolio=$("swPlPort")?$("swPlPort").classList.contains("on"):true;
+ db.look.showWaFab=$("swPlWaFab")?$("swPlWaFab").classList.contains("on"):true;
+ save();closePubLookModal();renderPublicAll();startPubPhraseCycle();
+ if(typeof renderAppearance==="function")renderAppearance();
+ toast("Portada del catálogo actualizada");
+}
+var faqDraft=[];
+function renderPublicFaqs(){
+ var listEl=$("pubFaqList"),wrap=$("pubFaqWrap");if(!listEl)return;
+ var isEd=pubAdminEditMode&&canUsePubAdmin();
+ var isRetailOnly=(db.look.saleMode!=="wholesale");
+ var list=(Array.isArray(db.look.faqs)&&db.look.faqs.length)?db.look.faqs:defaultPublicFaqs();
+ var vis=list.filter(function(f){
+  if(isRetailOnly&&(f.wholesale||/mayoreo|volumen/i.test((f.q||"")+" "+(f.a||""))))return false;
+  return true;
+ });
+ if(wrap)wrap.style.display=(vis.length||isEd)?"block":"none";
+ listEl.innerHTML=vis.length?vis.map(function(f){
+  return '<div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)"><span>'+esc(f.q)+'</span><i>+</i></button><div class="faq-a">'+esc(f.a)+'</div></div>';
+ }).join(""):'<div class="emp" style="background:none">No hay preguntas frecuentes publicadas.</div>';
+}
+function openPubFaqModal(){
+ var src=(Array.isArray(db.look.faqs)&&db.look.faqs.length)?db.look.faqs:defaultPublicFaqs();
+ faqDraft=src.map(function(f){return {id:f.id||uid(),q:f.q||"",a:f.a||"",wholesale:!!f.wholesale}});
+ renderPubFaqEdList();
+ if($("pubFaqModal"))$("pubFaqModal").classList.add("on");
+}
+function closePubFaqModal(){if($("pubFaqModal"))$("pubFaqModal").classList.remove("on")}
+function renderPubFaqEdList(){
+ var box=$("pubFaqEdList");if(!box)return;
+ box.innerHTML=faqDraft.map(function(f,idx){
+  return '<div class="faq-ed-row">'+
+   '<div class="faq-ed-top"><span>Pregunta '+(idx+1)+'</span><button class="alnk" style="color:#f87171" type="button" onclick="delPubFaqDraft('+idx+')">Eliminar</button></div>'+
+   '<input class="fd" value="'+esc(f.q)+'" placeholder="Escribe la pregunta..." oninput="faqDraft['+idx+'].q=this.value">'+
+   '<textarea class="fd" style="min-height:60px" placeholder="Escribe la respuesta..." oninput="faqDraft['+idx+'].a=this.value">'+esc(f.a)+'</textarea>'+
+  '</div>';
+ }).join("")||'<div class="ss">Aún no hay preguntas. Toca "+ Agregar pregunta".</div>';
+}
+function addPubFaqDraft(){
+ faqDraft.push({id:uid(),q:"",a:"",wholesale:false});
+ renderPubFaqEdList();
+}
+function delPubFaqDraft(idx){
+ faqDraft.splice(idx,1);
+ renderPubFaqEdList();
+}
+function savePubFaqModal(){
+ var cleaned=faqDraft.map(function(f){return {id:f.id||uid(),q:String(f.q||"").trim(),a:String(f.a||"").trim(),wholesale:!!f.wholesale}}).filter(function(f){return f.q&&f.a});
+ db.look.faqs=cleaned;
+ save();closePubFaqModal();renderPublicFaqs();
+ toast("Preguntas frecuentes guardadas");
+}
+var pmPerksDraft=[];
+function openPubPodiumModal(){
+ if($("pmSeason"))$("pmSeason").value=db.look.podiumSeason||"Temporada actual";
+ if($("pmMinOrder"))$("pmMinOrder").value=db.look.podiumMinOrder!=null?db.look.podiumMinOrder:200;
+ if($("pmBenefit"))$("pmBenefit").value=db.look.podiumBenefit||"";
+ pmPerksDraft=Array.isArray(db.look.podiumPerks)?db.look.podiumPerks.slice():[];
+ renderPmPerks();
+ if($("pubPodiumModal"))$("pubPodiumModal").classList.add("on");
+}
+function closePubPodiumModal(){if($("pubPodiumModal"))$("pubPodiumModal").classList.remove("on")}
+function renderPmPerks(){
+ var box=$("pmPerkGrid");if(!box)return;
+ box.innerHTML=PODIUM_PERK_OPTIONS.map(function(pk,idx){
+  var on=pmPerksDraft.indexOf(pk)>=0;
+  return '<button type="button" class="perk-pill'+(on?' on':'')+'" onclick="togglePmPerk('+idx+')">'+(on?'✓ ':'+ ')+esc(pk)+'</button>';
+ }).join("");
+}
+function togglePmPerk(idx){
+ var pk=PODIUM_PERK_OPTIONS[idx];if(!pk)return;
+ var pos=pmPerksDraft.indexOf(pk);
+ if(pos>=0)pmPerksDraft.splice(pos,1);else pmPerksDraft.push(pk);
+ renderPmPerks();
+}
+function savePubPodiumModal(){
+ db.look.podiumSeason=($("pmSeason")?$("pmSeason").value.trim():"")||"Temporada actual";
+ db.look.podiumMinOrder=Math.max(0,+$("pmMinOrder").value||0);
+ db.look.podiumPerks=pmPerksDraft.slice();
+ db.look.podiumBenefit=$("pmBenefit")?$("pmBenefit").value.trim():"";
+ save();closePubPodiumModal();renderPublicPodium();
+ if(typeof renderAppearance==="function")renderAppearance();
+ toast("Beneficios Top 3 guardados");
+}
+function openPubMirrorModal(){
+ var sv=db.services||seed.services;
+ if($("pmirBase"))$("pmirBase").value=sv.mirrorBase!=null?sv.mirrorBase:450;
+ if($("pmirVinyl"))$("pmirVinyl").value=sv.mirrorVinyl!=null?sv.mirrorVinyl:140;
+ if($("pmirLed"))$("pmirLed").value=sv.mirrorLed!=null?sv.mirrorLed:160;
+ if($("pubMirrorModal"))$("pubMirrorModal").classList.add("on");
+}
+function closePubMirrorModal(){if($("pubMirrorModal"))$("pubMirrorModal").classList.remove("on")}
+function savePubMirrorModal(){
+ if(!db.services)db.services=JSON.parse(JSON.stringify(seed.services));
+ db.services.mirrorBase=Math.max(0,+$("pmirBase").value||0);
+ db.services.mirrorVinyl=Math.max(0,+$("pmirVinyl").value||0);
+ db.services.mirrorLed=Math.max(0,+$("pmirLed").value||0);
+ save();closePubMirrorModal();renderPublic();
+ if(typeof fillSettings==="function")fillSettings();
+ toast("Tarifas de Renta de Espejo actualizadas");
+}
+/* PORTAFOLIO DE TRABAJOS REALIZADOS */
+var portDraftImg="",activePortItem=null;
+function renderPublicPortfolio(){
+ var wrap=$("pubPortfolioWrap"),strip=$("pubPortfolioStrip");if(!wrap||!strip)return;
+ var isEd=pubAdminEditMode&&canUsePubAdmin();
+ var list=Array.isArray(db.portfolio)?db.portfolio:[];
+ var enabled=db.look.showPortfolio!==false;
+ var show=(enabled&&list.length>0)||isEd;
+ wrap.style.display=show?"block":"none";
+ if(!show)return;
+ var secName=function(k){
+  var s=PUB_SECTIONS.filter(function(x){return x.k===k})[0];
+  return s?s.name:"Personalizado";
+ };
+ var html=list.map(function(it){
+  return '<article class="port-card" onclick="openPortView(\''+it.id+'\')">'+
+   (isEd?'<button class="port-del" type="button" title="Eliminar foto" onclick="event.stopPropagation();delPortItem(\''+it.id+'\')">×</button>':'')+
+   '<img src="'+it.img+'" alt="'+esc(it.title||"Trabajo realizado")+'">'+
+   '<div class="port-cap"><small>'+esc(secName(it.sec))+'</small><b>'+esc(it.title||"Pedido entregado")+'</b></div>'+
+  '</article>';
+ }).join("");
+ if(isEd){
+  html+='<button class="port-add" type="button" onclick="openPortAddModal()"><span class="pp-add-ico">+</span><b>Agregar foto</b><small>Sube un trabajo real entregado</small></button>';
+ }
+ strip.innerHTML=html;
+}
+function openPortAddModal(){
+ portDraftImg="";
+ if($("paTitle"))$("paTitle").value="";
+ if($("paSec"))$("paSec").value="laser";
+ if($("portFileIn"))$("portFileIn").value="";
+ if($("portPreviewBox"))$("portPreviewBox").innerHTML='<span style="font-size:12.5px;font-weight:700;color:var(--m)">+ Toca para elegir foto</span>';
+ if($("portAddModal"))$("portAddModal").classList.add("on");
+}
+function closePortAddModal(){if($("portAddModal"))$("portAddModal").classList.remove("on")}
+function handlePortImgUpload(e){
+ var f=e&&e.target&&e.target.files&&e.target.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(ev){
+  var img=new Image();
+  img.onload=function(){
+   var maxW=1000,w=img.width,h=img.height;
+   if(w>maxW){h=Math.round(h*(maxW/w));w=maxW}
+   var cv=document.createElement("canvas");cv.width=w;cv.height=h;
+   cv.getContext("2d").drawImage(img,0,0,w,h);
+   portDraftImg=cv.toDataURL("image/jpeg",.82);
+   if($("portPreviewBox"))$("portPreviewBox").innerHTML='<img src="'+portDraftImg+'" alt="Vista previa">';
+  };
+  img.src=ev.target.result;
+ };
+ r.readAsDataURL(f);
+}
+function savePortItem(){
+ if(!portDraftImg)return toast("Elige primero una foto del trabajo");
+ var title=($("paTitle")?$("paTitle").value.trim():"")||"Trabajo personalizado";
+ var sec=$("paSec")?$("paSec").value:"laser";
+ if(!Array.isArray(db.portfolio))db.portfolio=[];
+ db.portfolio.unshift({id:uid(),title:title,sec:sec,img:portDraftImg});
+ db.look.showPortfolio=true;
+ save();closePortAddModal();renderPublicPortfolio();
+ toast("Trabajo publicado en el portafolio");
+}
+function delPortItem(id){
+ openConfirm("Eliminar foto","¿Quitar este trabajo de la galería de trabajos realizados?",function(){
+  db.portfolio=(db.portfolio||[]).filter(function(x){return x.id!==id});
+  save();renderPublicPortfolio();toast("Foto eliminada");
+ });
+}
+function openPortView(id){
+ var it=(db.portfolio||[]).filter(function(x){return x.id===id})[0];if(!it)return;
+ activePortItem=it;
+ var s=PUB_SECTIONS.filter(function(x){return x.k===it.sec})[0];
+ if($("pvImg"))$("pvImg").src=it.img;
+ if($("pvSec"))$("pvSec").textContent=s?s.name:"Personalizado";
+ if($("pvTitle"))$("pvTitle").textContent=it.title||"Trabajo realizado";
+ if($("portViewModal"))$("portViewModal").classList.add("on");
+}
+function closePortViewModal(){activePortItem=null;if($("portViewModal"))$("portViewModal").classList.remove("on")}
+function waPortSimilar(){
+ var it=activePortItem;if(!it)return;
+ var txt="Hola "+db.settings.name+", vi en tu portafolio \""+(it.title||"un trabajo realizado")+"\" y me gustaría cotizar algo similar personalizado.";
+ db.requests.unshift({id:uid(),date:new Date().toLocaleDateString("es-MX"),client:"Cliente catálogo",product:"Similar a: "+(it.title||"Portafolio"),phone:"Por WhatsApp",notes:"Desde galería de trabajos realizados",status:"Nueva"});
+ save();closePortViewModal();
+ window.open("https://wa.me/"+formatWa(db.settings.wa)+"?text="+encodeURIComponent(txt),"_blank");
+ toast("Abriendo WhatsApp");
 }
 function scrollToCombos(){var el=$("pubCombosWrap");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function renderPublicCombos(){
@@ -12242,7 +12790,7 @@ function renderPublicCardHtml(p,i,isEd){
  var imgCount=Array.isArray(p.imgs)?p.imgs.length:(p.img?1:0);
  var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openProduct(\''+p.id+'\')">✎ Editar</button><button type="button" onclick="event.stopPropagation();togglePubProdVis(\''+p.id+'\')">'+(p.vis?'Ocultar':'Mostrar')+'</button><button class="del" type="button" onclick="event.stopPropagation();delProduct(\''+p.id+'\')">×</button></div>'):"";
  return '<article class="pp'+(isEd&&!p.vis?' adm-hidden':'')+'" style="animation-delay:'+(i*35)+'ms" onclick="'+(isEd?'openProduct(\''+p.id+'\')':'openDetail(\''+p.id+'\')')+'">'+
- '<div class="pim">'+(badgesHtml?'<div class="fb-stack">'+badgesHtml+'</div>':'')+
+ '<div class="pim'+(p.img?'':' no-img')+'">'+(badgesHtml?'<div class="fb-stack">'+badgesHtml+'</div>':'')+
  (isEd&&!p.vis?'<span class="pp-hid-tag">Oculto</span>':'')+
  (imgCount>1?'<span class="pim-cnt">1/'+imgCount+' fotos</span>':'')+
  '<div class="pacts">'+
@@ -12258,9 +12806,9 @@ function renderPublicCardHtml(p,i,isEd){
 function renderPublicMirrorCardHtml(isEd){
  var sv=db.services||seed.services;
  var base=sv.mirrorBase!=null?sv.mirrorBase:450;
- var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openContractEditor(\'mirror\',\'Renta de Espejo\')">📄 Contrato</button><button type="button" onclick="event.stopPropagation();goPublicCatalogSettings()">⚙ Tarifas</button></div>'):"";
+ var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openContractEditor(\'mirror\',\'Renta de Espejo\')">📄 Contrato</button><button type="button" onclick="event.stopPropagation();openPubMirrorModal()">⚙ Tarifas</button></div>'):"";
  return '<article class="pp" onclick="waPubMirror()">'+
-  '<div class="pim" style="background:linear-gradient(155deg,#feeea8 0%,#fff9db 100%);color:#3a2a04"><span style="font-size:15px;font-weight:800;letter-spacing:-.02em">Espejo 1.85 m × 85 cm</span></div>'+
+  '<div class="pim no-img"><span style="font-size:15px;font-weight:800;letter-spacing:-.02em">Espejo 1.85 m × 85 cm</span></div>'+
   '<div class="pbd"><h3>Renta de Espejo</h3><p>Ideal para eventos y fotos. Opcional con frase personalizada en vinil y luz LED.</p>'+
   '<div class="pm"><div><div class="ppr">Desde '+mx(base)+'</div><div style="color:var(--m);font-size:10px;margin-top:3px">Por evento</div></div>'+
   '<div style="display:flex;gap:6px" onclick="event.stopPropagation()"><button class="p2 sm" type="button" onclick="addMirrorToCart()">+ Pedido</button><button class="p1 sm" type="button" onclick="waPubMirror()">Pedir</button></div></div>'+admRow+'</div></article>';
@@ -12305,7 +12853,7 @@ function renderPublic(){
   if(isEd){
    cardsHtml.push('<button class="pp-add-card" type="button" onclick="openProduct(null,\''+sec.defTech+'\')"><span class="pp-add-ico">+</span><b>'+esc(sec.addLbl)+'</b><small>Se publicará directo en '+esc(sec.name)+'</small></button>');
   }
-  out.push('<div class="pub-sec-grp"><div class="pub-sec-hd"><div><h2>'+esc(sec.name)+'</h2><p>'+esc(sec.sub)+'</p></div><span class="pub-sec-cnt">'+totalInSec+(totalInSec===1?' opción':' opciones')+'</span></div><div class="pg2">'+cardsHtml.join("")+'</div></div>');
+  out.push('<div class="pub-sec-grp '+sec.pCls+'"><div class="pub-sec-hd"><div><div class="pub-sec-hd-t"><span class="pub-sec-dot"></span><h2>'+esc(sec.name)+'</h2></div><p>'+esc(sec.sub)+'</p></div><span class="pub-sec-cnt">'+totalInSec+(totalInSec===1?' opción':' opciones')+'</span></div><div class="pg2">'+cardsHtml.join("")+'</div></div>');
  });
  $("pubProducts").innerHTML=out.length?out.join(""):'<div class="emp" style="background:none">No encontramos productos con ese criterio.</div>';
 }
@@ -12653,7 +13201,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closePinModal();return}
  }
  if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();requestClosePublic();return}
- if(e.key==="Escape"){closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
 </script>

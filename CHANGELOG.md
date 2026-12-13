@@ -591,3 +591,19 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Aviso promocional de mayoreo retirado de la parte superior (reubicado debajo del catálogo y oculto si estás en modo `Menudeo`).
   - **Catálogo separado en 4 secciones limpias:** **1. Grabado Láser**, **2. Impresión 3D**, **3. Stickers** (incluye vinil y DTF) y **4. Servicios** (incluye tarjeta de *Renta de Espejo* + servicios extra).
   - **Modo Admin integrado con cuadros `+ Agregar` en cada sección:** al activar Modo Admin aparecen tarjetas directas `+ Agregar en Grabado Láser`, `+ Agregar en Impresión 3D`, `+ Agregar en Stickers` y `+ Agregar servicio` en su sección correspondiente, con edición en vivo invisible para clientes.
+
+
+## v5.17 — Catálogo Público One UI Pastel + Edición Visual 100% en Modo Admin + Portafolio Real + Botón Flotante WhatsApp
+- **Archivo de respaldo:** `versiones/v5.17-catalogo-oneui-pastel-edicion-total-portafolio-whatsapp.html`
+- **Cambios:**
+  - **Estética One UI + Pasteles adaptativos en Catálogo Público:**
+    - Tarjetas de producto, combos, pasos, preguntas frecuentes y reseñas actualizadas a burbujas One UI (`24px` redondeo, botones píldora `999px` y efecto glass/sólido).
+    - Las 4 secciones (**Grabado Láser** azul cielo, **Impresión 3D** blanco hueso, **Stickers** verde menta y **Servicios** amarillo) aplican acentos pastel en sus chips, contadores, placeholders sin foto, tarjeta de *Renta de Espejo* y cuadros `+ Agregar`, adaptándose automáticamente a **Pasteles Nocturnos Ahumados** en Modo Oscuro.
+  - **Edición visual 100% dentro del Catálogo Público (sin regresar a la App Admin):**
+    - Desde la barra de `Modo Admin` y los botones discretos `✎` en cada bloque ahora editas en burbujas centradas One UI: **Portada, frases animadas, subtítulo, aviso promo, visibilidad de módulos y fecha de precios** (`#pubLookModal`), **Preguntas frecuentes** (`#pubFaqModal`), **Beneficios y pedido mínimo del Top 3** (`#pubPodiumModal`) y **Tarifas + Contrato de Renta de Espejo** (`#pubMirrorModal`).
+    - Todos los cambios se guardan en tiempo real y permanecen sincronizados con tu panel principal.
+  - **Galería de "Trabajos realizados" (Portafolio real):**
+    - Tira horizontal One UI con fotos reales de pedidos entregados (oculta para clientes si está vacía; en `Modo Admin` incluye `+ Agregar foto` con compresión automática y `×` para eliminar).
+    - Al tocar cualquier foto se abre un visor centrado con el botón directo **`Quiero algo similar por WhatsApp`**.
+  - **Botón flotante discreto de WhatsApp (`¿Idea personalizada?`):**
+    - Píldora flotante en la esquina inferior derecha del Catálogo Público (se desplaza hacia arriba automáticamente si el comparador está activo y puede activarse/desactivarse desde `Portada y avisos`).
