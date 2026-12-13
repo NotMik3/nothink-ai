@@ -3301,6 +3301,92 @@ body.pub .pub-catalog-stage .pub-sec-grp:first-child .pub-sec-cnt{display:none}
  body.pub .pub-sec-hd p{font-size:11.5px}
 }
 
+/* =========================================================
+   v5.21 — REDISEÑO COMPLETO DE APARIENCIA (ONE UI STUDIO)
+   ========================================================= */
+/* Intensidad del fondo atmosférico */
+body[data-bg-int="subtle"] #bgFx{opacity:.42!important}
+body[data-bg-int="vivid"] #bgFx{opacity:1!important;filter:saturate(1.28)}
+body[data-bg="grid"]{background-image:linear-gradient(rgba(var(--ar),.06) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ar),.06) 1px,transparent 1px);background-size:28px 28px}
+body[data-bg="grid"] #bgFx{opacity:0!important}
+
+/* Mini tarjeta de Vista Previa en vivo */
+.ap-prev{
+ position:relative;overflow:hidden;border-radius:26px;padding:18px 20px;margin-bottom:14px;
+ border:1px solid var(--gb);background:var(--gbg);
+ backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);
+ display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+[data-surface="solid"] .ap-prev{background:var(--s);backdrop-filter:none}
+.ap-prev::before{
+ content:"";position:absolute;inset:-40% -10% auto -10%;height:140px;pointer-events:none;
+ background:radial-gradient(ellipse at 20% 20%,rgba(var(--ar),.26),transparent 65%),radial-gradient(ellipse at 85% 40%,color-mix(in srgb,var(--a2) 22%,transparent),transparent 65%);
+ opacity:.85;
+}
+.ap-prev>*{position:relative;z-index:1}
+.ap-prev-l{display:flex;flex-direction:column;gap:5px;min-width:190px}
+.ap-prev-k{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--a-ink);text-transform:uppercase;letter-spacing:.06em}
+.ap-prev-t{font-size:16.5px;font-weight:800;color:var(--t);letter-spacing:-.02em}
+.ap-prev-s{font-size:11.5px;color:var(--m)}
+.ap-prev-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* 8 Estilos Estudio limpios */
+.ap-style-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:640px){.ap-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ap-style-btn{
+ display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:16px;
+ border:1px solid var(--gb);background:var(--sr);color:var(--t);
+ font-size:12px;font-weight:700;cursor:pointer;text-align:left;
+ transition:transform .14s,border-color .15s,background .15s;
+}
+.ap-style-btn:hover{border-color:var(--a-btn-bd);transform:translateY(-1px)}
+.ap-style-btn.on{border-color:var(--a-ink);background:rgba(var(--a-ink-rgb),.16);box-shadow:0 0 0 1px var(--a-ink)}
+.ap-style-btn i{width:22px;height:22px;border-radius:50%;flex-shrink:0;border:1.5px solid rgba(255,255,255,.28)}
+
+/* 6 Tarjetas de Fondo con miniatura visual dibujada */
+.bg-vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:540px){.bg-vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bg-vcard{
+ padding:8px;border-radius:18px;border:1px solid var(--gb);background:var(--sr);
+ cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:7px;
+ transition:transform .15s,border-color .15s,background .15s;
+}
+.bg-vcard:hover{transform:translateY(-1px);border-color:var(--a-btn-bd)}
+.bg-vcard.on{border-color:var(--a-ink);background:rgba(var(--a-ink-rgb),.14);box-shadow:0 0 0 1px var(--a-ink)}
+.bg-vthumb{
+ height:54px;border-radius:12px;background:var(--bg);border:1px solid var(--l);overflow:hidden;position:relative;
+}
+.bg-vthumb.t-meshglow{background:radial-gradient(circle at 20% 25%,rgba(var(--ar),.48),transparent 62%),radial-gradient(circle at 82% 75%,color-mix(in srgb,var(--a2) 45%,transparent),transparent 60%),var(--bg)}
+.bg-vthumb.t-blur{background:radial-gradient(circle at 28% 50%,rgba(var(--ar),.55) 0%,transparent 48%),radial-gradient(circle at 75% 40%,color-mix(in srgb,var(--a2) 55%,transparent) 0%,transparent 48%),var(--bg)}
+.bg-vthumb.t-aurora{background:linear-gradient(125deg,rgba(var(--ar),.42) 0%,transparent 48%,color-mix(in srgb,var(--a2) 42%,transparent) 85%,transparent),var(--bg)}
+.bg-vthumb.t-spotlight{background:radial-gradient(ellipse 80% 58% at 50% 0%,rgba(var(--ar),.52),transparent 72%),var(--bg)}
+.bg-vthumb.t-grid{background:linear-gradient(rgba(var(--ar),.18) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ar),.18) 1px,transparent 1px),var(--bg);background-size:12px 12px}
+.bg-vthumb.t-clean{background:var(--bg)}
+.bg-vcard b{font-size:12px;color:var(--t);padding:0 2px}
+.bg-vcard span{font-size:10.5px;color:var(--m);padding:0 2px 2px;line-height:1.25}
+
+/* Tarjetas visuales de Festividades de México */
+.fest-vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+@media(min-width:680px){.fest-vgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fest-vcard{
+ padding:11px 12px;border-radius:18px;border:1px solid var(--gb);background:var(--sr);
+ cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;
+ transition:transform .14s,border-color .15s,background .15s;
+}
+.fest-vcard:hover{transform:translateY(-1px);border-color:var(--a-btn-bd)}
+.fest-vcard.on{border-color:var(--a-ink);background:rgba(var(--a-ink-rgb),.16);box-shadow:0 0 0 1px var(--a-ink)}
+.fest-vtop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fest-vdot{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);flex-shrink:0}
+.fest-vcard b{font-size:12px;color:var(--t);line-height:1.2}
+.fest-vcard small{font-size:10px;color:var(--m);line-height:1.25}
+
+/* Acceso rápido limpio al catálogo al fondo de Apariencia */
+.ap-cat-card{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+ padding:16px 18px;border-radius:24px;border:1px solid var(--gb);background:var(--gbg);
+}
+[data-surface="solid"] .ap-cat-card{background:var(--s)}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -4707,24 +4793,39 @@ body.pub .pub-catalog-stage .pub-sec-grp:first-child .pub-sec-cnt{display:none}
       </div>
     </div>
 
-    <!-- APARIENCIA COMPLETA EN ACORDEONES DESPLEGABLES -->
+    <!-- APARIENCIA ONE UI STUDIO (REDISEÑADA Y SIN DUPLICADOS) -->
     <div class="set-panel" id="set-theme">
+      <!-- Vista Previa en Vivo -->
+      <div class="ap-prev" id="apLivePreview">
+        <div class="ap-prev-l">
+          <span class="ap-prev-k" id="apPrevTag">Vista previa en vivo</span>
+          <div class="ap-prev-t" id="apPrevTitle">Nothink AI · Midnight Studio</div>
+          <div class="ap-prev-s" id="apPrevSub">Glass Blur · Mesh Glow · Partículas activas</div>
+        </div>
+        <div class="ap-prev-acts">
+          <span class="bg ok">Listo</span>
+          <button class="p2 sm" type="button" onclick="openPublic(true)">Ver catálogo</button>
+          <button class="p1 sm" type="button" onclick="toast('Así lucen tus botones principales')">Acción</button>
+        </div>
+      </div>
+
       <div class="q-acc-stack">
-      <details class="acc">
+      <!-- 1. MODO, SUPERFICIE Y MODO INDEPENDIENTE DEL CATÁLOGO -->
+      <details class="acc" open>
         <summary>
           <div class="oui-acc-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
-            <div><div class="acc-t">Modo visual y Glass</div><div class="acc-s">Elige Modo Claro u Oscuro y activa o desactiva el efecto Glass Blur.</div></div>
+            <div><div class="acc-t">Modo visual y Glass</div><div class="acc-s">Modo Claro/Oscuro, Glass Blur y modo independiente para tus clientes.</div></div>
           </div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
-          <div class="fg two" style="gap:18px 28px">
+          <div class="fg two" style="gap:18px 24px">
             <div>
-              <label class="lb">Modo visual</label>
+              <label class="lb">Modo visual (tu app)</label>
               <div class="pill-grp" id="modePills" style="margin:0">
-                <button class="pill-opt on" type="button" data-mode="light" onclick="setColorMode('light')">☀ Modo Claro</button>
-                <button class="pill-opt" type="button" data-mode="dark" onclick="setColorMode('dark')">☾ Modo Oscuro</button>
+                <button class="pill-opt" type="button" data-mode="light" onclick="setColorMode('light')">☀ Claro</button>
+                <button class="pill-opt on" type="button" data-mode="dark" onclick="setColorMode('dark')">☾ Oscuro</button>
               </div>
             </div>
             <div>
@@ -4735,210 +4836,173 @@ body.pub .pub-catalog-stage .pub-sec-grp:first-child .pub-sec-cnt{display:none}
               </div>
             </div>
           </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l)">
+            <label class="lb">Modo independiente para el Catálogo Público</label>
+            <div class="pill-grp" id="pubModePills" style="margin:0">
+              <button class="pill-opt sm on" type="button" data-pm="same" onclick="setPubColorMode('same')">Igual que mi app</button>
+              <button class="pill-opt sm" type="button" data-pm="light" onclick="setPubColorMode('light')">☀ Siempre Claro</button>
+              <button class="pill-opt sm" type="button" data-pm="dark" onclick="setPubColorMode('dark')">☾ Siempre Oscuro</button>
+            </div>
+          </div>
         </div>
       </details>
 
+      <!-- 2. PALETAS Y COLORES DE TU MARCA -->
       <details class="acc">
         <summary>
           <div class="oui-acc-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg></span>
-            <div><div class="acc-t">Colores de tu marca</div><div class="acc-s">Color principal, secundario, estilos oscuros elegantes y festividades.</div></div>
+            <div><div class="acc-t">Colores de tu marca</div><div class="acc-s">8 estilos estudio (claros y oscuros), colores propios o extraídos de tu logo.</div></div>
           </div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
-          <div class="fg two" style="gap:18px 28px">
-            <div><label class="lb">Color principal</label><div class="clr-row"><input id="cPickA" type="color" value="#0f6f66" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickALbl" style="font-size:12px;color:var(--m)">#0f6f66</span></div></div>
-            <div><label class="lb">Color secundario</label><div class="clr-row"><input id="cPickA2" type="color" value="#77c8ba" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickA2Lbl" style="font-size:12px;color:var(--m)">#77c8ba</span></div></div>
-          </div>
-          <div style="margin-top:18px">
-            <label class="lb" style="margin:0">Elegante oscuro</label>
-            <div class="cust-presets">
-              <button class="fest-pr" type="button" onclick="applyMidnightStudio()"><i style="background:linear-gradient(135deg,#0b0d10,#3b82f6)"></i>Midnight Studio</button>
-              <button class="fest-pr" type="button" onclick="applyDarkStudioPreset('#111318','#e2e8f0','Obsidiana')"><i style="background:linear-gradient(135deg,#111318,#e2e8f0)"></i>Obsidiana</button>
-              <button class="fest-pr" type="button" onclick="applyDarkStudioPreset('#1c1917','#d6b888','Champaña')"><i style="background:linear-gradient(135deg,#1c1917,#d6b888)"></i>Champaña</button>
-              <button class="fest-pr" type="button" onclick="applyDarkStudioPreset('#0f766e','#5eead4','Esmeralda Noche')"><i style="background:linear-gradient(135deg,#0f766e,#5eead4)"></i>Esmeralda</button>
-              <button class="fest-pr" type="button" onclick="applyDarkStudioPreset('#1e3a8a','#93c5fd','Cobalto')"><i style="background:linear-gradient(135deg,#1e3a8a,#93c5fd)"></i>Cobalto</button>
-              <button class="fest-pr" type="button" onclick="applyDarkStudioPreset('#881337','#fda4af','Vino Oscuro')"><i style="background:linear-gradient(135deg,#881337,#fda4af)"></i>Vino</button>
-              <button class="fest-pr" type="button" onclick="applyDarkStudioPreset('#334155','#cbd5e1','Pizarra')"><i style="background:linear-gradient(135deg,#334155,#cbd5e1)"></i>Pizarra</button>
-            </div>
-          </div>
+          <label class="lb">Estilos Estudio (funcionan en Claro y Oscuro)</label>
+          <div class="ap-style-grid" id="apStyleGrid"></div>
           <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--l)">
-            <label class="lb" style="margin:0">Combinaciones rápidas</label>
-            <div class="cust-presets">
-              <button class="cust-pr" type="button" title="Esmeralda Studio" style="background:linear-gradient(135deg,#0f6f66,#77c8ba)" onclick="applyCustomPreset('#0f6f66','#77c8ba')"></button>
-              <button class="cust-pr" type="button" title="Turquesa Neón" style="background:linear-gradient(135deg,#00a896,#64dfdf)" onclick="applyCustomPreset('#00a896','#64dfdf')"></button>
-              <button class="cust-pr" type="button" title="Índigo Pro" style="background:linear-gradient(135deg,#4f46e5,#818cf8)" onclick="applyCustomPreset('#4f46e5','#818cf8')"></button>
-              <button class="cust-pr" type="button" title="Lavanda Rosa" style="background:linear-gradient(135deg,#7c3aed,#ec4899)" onclick="applyCustomPreset('#7c3aed','#ec4899')"></button>
-              <button class="cust-pr" type="button" title="Coral Sunset" style="background:linear-gradient(135deg,#e63946,#ffb703)" onclick="applyCustomPreset('#e63946','#ffb703')"></button>
-              <button class="cust-pr" type="button" title="Cobre Studio" style="background:linear-gradient(135deg,#b45309,#f59e0b)" onclick="applyCustomPreset('#b45309','#f59e0b')"></button>
-              <button class="cust-pr" type="button" title="Cian Eléctrico" style="background:linear-gradient(135deg,#0284c7,#22d3ee)" onclick="applyCustomPreset('#0284c7','#22d3ee')"></button>
-              <button class="cust-pr" type="button" title="Oliva Zen" style="background:linear-gradient(135deg,#3f6212,#a3e635)" onclick="applyCustomPreset('#3f6212','#a3e635')"></button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <label class="lb" style="margin:0">Colores personalizados</label>
+              <button class="p2 sm" type="button" onclick="extractColorsFromAvatar()">🎨 Extraer de mi foto de perfil</button>
             </div>
-          </div>
-          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--l)">
-            <label class="lb" style="margin:0">Combinación festividades</label>
-            <div class="cust-presets">
-              <button class="fest-pr" type="button" onclick="applyFestPreset('#b91c1c','#15803d','christmas','Navidad')"><i style="background:linear-gradient(135deg,#b91c1c,#15803d)"></i>Navidad</button>
-              <button class="fest-pr" type="button" onclick="applyFestPreset('#9333ea','#f59e0b','muertos','Día de Muertos')"><i style="background:linear-gradient(135deg,#9333ea,#f59e0b)"></i>Día de Muertos</button>
-              <button class="fest-pr" type="button" onclick="applyFestPreset('#ea580c','#6d28d9','halloween','Halloween')"><i style="background:linear-gradient(135deg,#ea580c,#6d28d9)"></i>Halloween</button>
-              <button class="fest-pr" type="button" onclick="applyFestPreset('#db2777','#fb7185','valentine','San Valentín')"><i style="background:linear-gradient(135deg,#db2777,#fb7185)"></i>San Valentín</button>
-              <button class="fest-pr" type="button" onclick="applyFestPreset('#15803d','#dc2626','patrias','Fiestas Patrias')"><i style="background:linear-gradient(135deg,#15803d,#dc2626)"></i>Fiestas Patrias</button>
-              <button class="fest-pr" type="button" onclick="applyFestPreset('#059669','#f472b6','spring','Primavera')"><i style="background:linear-gradient(135deg,#059669,#f472b6)"></i>Primavera</button>
+            <div class="fg two" style="gap:14px 24px">
+              <div><label class="lb">Color principal</label><div class="clr-row"><input id="cPickA" type="color" value="#3b82f6" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickALbl" style="font-size:12px;color:var(--m)">#3b82f6</span></div></div>
+              <div><label class="lb">Color secundario</label><div class="clr-row"><input id="cPickA2" type="color" value="#60a5fa" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickA2Lbl" style="font-size:12px;color:var(--m)">#60a5fa</span></div></div>
             </div>
           </div>
         </div>
       </details>
 
+      <!-- 3. ESTILO DE FONDO (6 MINIATURAS VISUALES + INTENSIDAD) -->
       <details class="acc">
         <summary>
           <div class="oui-acc-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 15 5-5 4 4 3-3 6 6"/></svg></span>
-            <div><div class="acc-t">Estilo de fondo</div><div class="acc-s">Atmósfera suave y blur detrás de los cuadros de la app.</div></div>
+            <div><div class="acc-t">Efectos de fondo</div><div class="acc-s">6 atmósferas distintas con miniatura visual e intensidad ajustable.</div></div>
           </div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
-          <div class="og" id="bgOpts"></div>
+          <div class="bg-vgrid" id="bgOpts"></div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l)">
+            <label class="lb">Intensidad del fondo</label>
+            <div class="pill-grp" id="bgIntPills" style="margin:0">
+              <button class="pill-opt sm" type="button" data-bi="subtle" onclick="setBgIntensity('subtle')">Sutil</button>
+              <button class="pill-opt sm on" type="button" data-bi="normal" onclick="setBgIntensity('normal')">Normal</button>
+              <button class="pill-opt sm" type="button" data-bi="vivid" onclick="setBgIntensity('vivid')">Intenso</button>
+            </div>
+          </div>
         </div>
       </details>
 
+      <!-- 4. PARTÍCULAS ANIMADAS (5 PRESETS DE 1 TOQUE + AVANZADO OCULTO) -->
       <details class="acc">
         <summary>
           <div class="oui-acc-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Zm6 11 1 2.2L21 17l-2 1-1 2-1-2-2-1 2-.8 1-2.2Z"/></svg></span>
-            <div><div class="acc-t">Partículas animadas</div><div class="acc-s">Estilo, movimiento, cantidad, tamaño, velocidad, opacidad, blur y color.</div></div>
+            <div><div class="acc-t">Partículas animadas</div><div class="acc-s">5 modos listos de 1 toque + ajuste fino opcional.</div></div>
           </div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
-          <div class="set-row" style="padding:0 0 10px">
-            <span>Activar partículas animadas en pantalla</span>
-            <button class="sw" id="swPar" onclick="togglePar()"></button>
+          <label class="lb">Modo rápido (1 toque)</label>
+          <div class="pill-grp" id="parPresetPills" style="margin:0 0 14px">
+            <button class="pill-opt sm" type="button" data-pp="off" onclick="applyParPreset('off')">Apagado</button>
+            <button class="pill-opt sm" type="button" data-pp="bokeh" onclick="applyParPreset('bokeh')">Bokeh sutil</button>
+            <button class="pill-opt sm" type="button" data-pp="stars" onclick="applyParPreset('stars')">Estrellas zen</button>
+            <button class="pill-opt sm" type="button" data-pp="bubbles" onclick="applyParPreset('bubbles')">Burbujas</button>
+            <button class="pill-opt sm on" type="button" data-pp="fest" onclick="applyParPreset('fest')">Según festividad</button>
           </div>
-          <div class="par-studio" id="parStudio">
-            <div class="fg two" style="gap:18px 28px">
-              <div>
-                <label class="lb">Estilo de partícula</label>
-                <select id="parStyle" class="fd" onchange="saveParCfg()">
-                  <option value="auto">Automático (festividad o destellos)</option>
-                  <option value="dots">Puntos luminosos / Bokeh</option>
-                  <option value="stars">Estrellas y destellos (✦ ★ ✧)</option>
-                  <option value="bubbles">Burbujas suaves (○)</option>
-                  <option value="snow">Copos de nieve (❄ ❅)</option>
-                  <option value="hearts">Corazones (♥ ❥)</option>
-                  <option value="petals">Pétalos y flores (✿ ❀)</option>
-                  <option value="custom">Símbolos personalizados</option>
-                </select>
+          <details class="q-sub-acc" id="parAdvAcc">
+            <summary><span>Ajuste fino (avanzado)</span><span>Personalizar ▾</span></summary>
+            <div class="q-sub-body">
+              <div class="fg two" style="gap:14px 20px;margin-bottom:14px">
+                <div>
+                  <label class="lb">Estilo de partícula</label>
+                  <select id="parStyle" class="fd" onchange="saveParCfg()">
+                    <option value="auto">Automático (festividad o destellos)</option>
+                    <option value="dots">Puntos luminosos / Bokeh</option>
+                    <option value="stars">Estrellas y destellos (✦ ★ ✧)</option>
+                    <option value="bubbles">Burbujas suaves (○)</option>
+                    <option value="snow">Copos de nieve (❄ ❅)</option>
+                    <option value="hearts">Corazones (♥ ❥)</option>
+                    <option value="petals">Pétalos y flores (✿ ❀)</option>
+                    <option value="custom">Símbolos personalizados</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lb">Movimiento / dirección</label>
+                  <select id="parDir" class="fd" onchange="saveParCfg()">
+                    <option value="down">Caída suave (arriba → abajo)</option>
+                    <option value="up">Flotar hacia arriba (abajo → arriba)</option>
+                    <option value="float">Deriva zen (flotando en pantalla)</option>
+                  </select>
+                </div>
+                <div id="parCustomWrap" style="display:none;grid-column:1/-1">
+                  <label class="lb">Tus símbolos o emojis (separados por coma)</label>
+                  <input id="parChars" class="fd" placeholder="Ej. ✦, ★, •, ✨" oninput="saveParCfg()">
+                </div>
+                <div>
+                  <label class="lb">Color de las partículas</label>
+                  <select id="parColorMode" class="fd" onchange="saveParCfg()">
+                    <option value="accent">Color principal</option>
+                    <option value="dual">Mezcla (principal + secundario)</option>
+                    <option value="rainbow">Multicolor suave</option>
+                    <option value="custom">Color personalizado</option>
+                  </select>
+                </div>
+                <div id="parColorWrap" style="display:none">
+                  <label class="lb">Elegir color</label>
+                  <div class="clr-row"><input id="parColor" type="color" value="#60a5fa" oninput="saveParCfg()"><span class="mono" id="parColorLbl" style="font-size:12px;color:var(--m)">#60a5fa</span></div>
+                </div>
               </div>
-              <div>
-                <label class="lb">Movimiento / dirección</label>
-                <select id="parDir" class="fd" onchange="saveParCfg()">
-                  <option value="down">Caída suave (arriba → abajo)</option>
-                  <option value="up">Flotar hacia arriba (abajo → arriba)</option>
-                  <option value="float">Deriva zen (flotando en pantalla)</option>
-                </select>
-              </div>
-              <div id="parCustomWrap" style="display:none;grid-column:1/-1">
-                <label class="lb">Tus símbolos o emojis (separados por coma)</label>
-                <input id="parChars" class="fd" placeholder="Ej. ✦, ★, •, ✨" oninput="saveParCfg()">
-              </div>
-              <div>
-                <label class="lb">Color de las partículas</label>
-                <select id="parColorMode" class="fd" onchange="saveParCfg()">
-                  <option value="accent">Color principal del tema</option>
-                  <option value="dual">Mezcla (principal + secundario)</option>
-                  <option value="rainbow">Multicolor suave</option>
-                  <option value="custom">Color personalizado</option>
-                </select>
-              </div>
-              <div id="parColorWrap" style="display:none">
-                <label class="lb">Elegir color</label>
-                <div class="clr-row"><input id="parColor" type="color" value="#77c8ba" oninput="saveParCfg()"><span class="mono" id="parColorLbl" style="font-size:12px;color:var(--m)">#77c8ba</span></div>
+              <div class="fg two" style="gap:14px 20px">
+                <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Cantidad</label><span id="parCountVal">20</span></div><input id="parCount" class="rng" type="range" min="4" max="50" value="20" oninput="saveParCfg()"></div>
+                <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Tamaño</label><span id="parSizeVal">16 px</span></div><input id="parSize" class="rng" type="range" min="6" max="34" value="16" oninput="saveParCfg()"></div>
+                <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Velocidad</label><span id="parSpeedVal">Media</span></div><input id="parSpeed" class="rng" type="range" min="1" max="10" value="5" oninput="saveParCfg()"></div>
+                <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Opacidad</label><span id="parOpVal">22%</span></div><input id="parOp" class="rng" type="range" min="5" max="70" value="22" oninput="saveParCfg()"></div>
+                <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Blur bokeh</label><span id="parBlurVal">0 px</span></div><input id="parBlur" class="rng" type="range" min="0" max="8" step="0.5" value="0" oninput="saveParCfg()"></div>
+                <div style="display:flex;align-items:flex-end"><button class="gh sm" type="button" onclick="resetParCfg()">Restaurar</button></div>
               </div>
             </div>
-            <div class="fg two" style="gap:16px 28px">
-              <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Cantidad</label><span id="parCountVal">20</span></div><input id="parCount" class="rng" type="range" min="4" max="60" value="20" oninput="saveParCfg()"></div>
-              <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Tamaño</label><span id="parSizeVal">16 px</span></div><input id="parSize" class="rng" type="range" min="6" max="36" value="16" oninput="saveParCfg()"></div>
-              <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Velocidad</label><span id="parSpeedVal">Media</span></div><input id="parSpeed" class="rng" type="range" min="1" max="10" value="5" oninput="saveParCfg()"></div>
-              <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Opacidad</label><span id="parOpVal">22%</span></div><input id="parOp" class="rng" type="range" min="5" max="75" value="22" oninput="saveParCfg()"></div>
-              <div class="rng-row"><div class="rng-top"><label class="lb" style="margin:0">Desenfoque (Blur bokeh)</label><span id="parBlurVal">0 px</span></div><input id="parBlur" class="rng" type="range" min="0" max="8" step="0.5" value="0" oninput="saveParCfg()"></div>
-              <div style="display:flex;align-items:flex-end"><button class="gh sm" type="button" onclick="resetParCfg()">Restaurar partículas</button></div>
-            </div>
-          </div>
+          </details>
         </div>
       </details>
 
+      <!-- 5. FESTIVIDADES DE MÉXICO (UNIFICADO: TARJETAS + COLORES + ALCANCE) -->
       <details class="acc">
         <summary>
           <div class="oui-acc-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
-            <div><div class="acc-t">Festividades de México</div><div class="acc-s">Adapta automáticamente tu app a la fecha actual o elige una festividad manual.</div></div>
+            <div><div class="acc-t">Festividades de México</div><div class="acc-s" id="mxFestInfo">Adapta partículas, frases y colores opcionales a la temporada actual.</div></div>
           </div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
-          <div class="set-row">
-            <div><b style="font-size:13.5px">Adaptar a festividades actuales de México</b><div class="ss" id="mxFestInfo">Detectando fecha actual...</div></div>
-            <button class="sw" id="swAutoMx" onclick="toggleAutoMx()"></button>
-          </div>
-          <div style="margin-top:14px;max-width:360px"><label class="lb">Festividad manual</label><select id="festSel" class="fd" onchange="setFest(this.value)"></select></div>
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>
-          <div class="oui-acc-l">
-            <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
-            <div><div class="acc-t">Catálogo público</div><div class="acc-s">Banner promocional, frases animadas, anticipos y visibilidad del Top cliente.</div></div>
-          </div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body">
-          <div class="set-row"><span>Mostrar anticipos en catálogo público</span><button class="sw" id="swDep" onclick="toggleDep()"></button></div>
-          <div class="set-row"><div><span>Descuentos por mayoreo / menudeo</span><div class="ss" id="bulkSummaryLbl">Menudeo y Mayoreo activos</div></div><button class="gh sm" style="color:var(--a)" type="button" onclick="setTab('workshop')">Configurar en Emprendimiento →</button></div>
-          <div class="set-row"><span>Mostrar Top 3 clientes en catálogo público</span><button class="sw" id="swPod" onclick="togglePod()"></button></div>
-          <div style="margin-top:16px"><label class="lb">Banner promocional en catálogo público (déjalo vacío para ocultar)</label><input id="pubPromoInput" class="fd" placeholder="Ej. ✨ 10% en pedidos de 10+ piezas · Envío local disponible" oninput="savePubPromo()"></div>
-          <div class="fg two" style="gap:20px 28px;margin-top:20px">
-            <div>
-              <label class="lb">Frases animadas del título principal</label>
-              <select id="pubPhraseMode" class="fd" onchange="savePubPhrasesCfg()">
-                <option value="auto">Automáticas según festividad / temporada</option>
-                <option value="mix">Mezclar festividad + mis frases personales</option>
-                <option value="custom">Solo mis frases personales</option>
-              </select>
+          <div class="fest-vgrid" id="festCardsGrid"></div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l);display:grid;gap:12px">
+            <div class="set-row" style="padding:0">
+              <div><b style="font-size:13px">Cambiar también colores de marca en festividad</b><div class="ss">Apagado: mantiene tus colores de marca y solo cambia partículas y frases.</div></div>
+              <button class="sw" id="swFestColors" type="button" onclick="toggleFestColors()"></button>
             </div>
             <div>
-              <label class="lb">Tus frases personales (una por línea)</label>
-              <textarea id="pubPhrasesInput" class="fd" style="min-height:74px" placeholder="Piezas hechas a tu medida&#10;Tu idea, fabricada con precisión&#10;Detalles únicos para cada momento" oninput="savePubPhrasesCfg()"></textarea>
+              <label class="lb">¿Dónde aplicar el ambiente festivo?</label>
+              <div class="pill-grp" id="festScopePills" style="margin:0">
+                <button class="pill-opt sm on" type="button" data-fs="both" onclick="setFestScope('both')">App y Catálogo Público</button>
+                <button class="pill-opt sm" type="button" data-fs="pub" onclick="setFestScope('pub')">Solo Catálogo Público</button>
+              </div>
             </div>
           </div>
         </div>
       </details>
 
-      <details class="acc" id="accPodium">
-        <summary>
-          <div class="oui-acc-l">
-            <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9H4a2 2 0 0 1-2-2V5h4m12 4h2a2 2 0 0 0 2-2V5h-4M6 4h12v6a6 6 0 0 1-12 0V4Zm6 12v4m-4 0h8"/></svg></span>
-            <div><div class="acc-t">Top cliente</div><div class="acc-s">Elige qué beneficios disfrutan en el Top 3 y el pedido mínimo para entrar.</div></div>
-          </div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body" id="podConfigSec">
-          <div class="fg two" style="gap:20px 28px">
-            <div><label class="lb">Temporada del Top cliente</label><input id="podSeason" class="fd" placeholder="Ej. Temporada Invierno" oninput="savePodiumCfg()"></div>
-            <div><label class="lb">Pedido mínimo para contar en el Top ($ MXN)</label><input id="podMinOrder" class="fd" type="number" min="0" step="10" value="200" oninput="savePodiumCfg()"></div>
-          </div>
-          <div style="margin-top:18px">
-            <label class="lb">Elige de qué gozarán los clientes en el Top 3 (toca para activar)</label>
-            <div class="perk-pills" id="podPerkGrid"></div>
-          </div>
-          <div style="margin-top:12px">
-            <label class="lb">Mensaje adicional o condiciones del beneficio (opcional)</label>
-            <textarea id="podBenefit" class="fd" style="min-height:62px" placeholder="Ej. Válido en todos tus pedidos de esta temporada al mencionarlo por WhatsApp." oninput="savePodiumCfg()"></textarea>
-          </div>
+      <!-- ACCESO LIMPIO AL CATÁLOGO (SIN DUPLICAR AJUSTES AQUÍ) -->
+      <div class="ap-cat-card">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--t)">Escaparate, frases y Top 3 Clientes</div>
+          <div class="ss">Edítalos en vivo directamente dentro del Catálogo Público en Modo Admin.</div>
         </div>
-      </details>
+        <button class="p2 sm" type="button" onclick="openPublic(true)">Abrir y editar Catálogo →</button>
+      </div>
       </div>
     </div>
 
@@ -6330,7 +6394,7 @@ body.pub .pub-catalog-stage .pub-sec-grp:first-child .pub-sec-cnt{display:none}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.20";
+var KEY="nothink_ai_v4",APP_VERSION="v5.21";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -6410,7 +6474,7 @@ function defaultPublicFaqs(){
 }
 var seed={
 settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:4000,salesGoal:15000,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"5213310000000",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:"",quoteDefaults:defaultQuoteDefaults()},
-look:{theme:"midnight",mode:"dark",surface:"glass",bg:"meshglow",fest:"none",par:true,parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#60a5fa"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
+look:{theme:"midnight",styleName:"Midnight Studio",mode:"dark",pubMode:"same",surface:"glass",bg:"meshglow",bgIntensity:"normal",fest:"none",festColors:false,festScope:"both",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
 clients:[{id:"cl1",name:"Carlos A.",phone:"8441000001",tier:"VIP / Revendedor",spent:6840,orders:8},
 {id:"cl2",name:"Mariana R.",phone:"8441000002",tier:"Frecuente",spent:4120,orders:5},
 {id:"cl3",name:"Lupita P.",phone:"8441000003",tier:"Empresa",spent:3760,orders:4}],
@@ -7009,9 +7073,9 @@ function openPublic(startEdit){
  pubAdminUnlockedSession=!!(startEdit&&isAdminUnlocked());
  pubAdminEditMode=pubAdminUnlockedSession;
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
- $("pubView").classList.add("on");sidebar(false);window.scrollTo(0,0);syncPublicAdminBtn();syncPubAdminBar();syncCurrencyUI();renderPublicAll();startPubPhraseCycle();
+ $("pubView").classList.add("on");sidebar(false);window.scrollTo(0,0);applyThemeVisuals();syncPublicAdminBtn();syncPubAdminBar();syncCurrencyUI();renderPublicAll();startPubPhraseCycle();
 }
-function closePublic(){pubAdminEditMode=false;pubAdminUnlockedSession=false;stopPubPhraseCycle();route("dashboard");syncPubWaFab();syncCurrencyUI();refreshActiveCurrencyViews()}
+function closePublic(){pubAdminEditMode=false;pubAdminUnlockedSession=false;stopPubPhraseCycle();route("dashboard");applyThemeVisuals();syncPubWaFab();syncCurrencyUI();refreshActiveCurrencyViews()}
 function openPubAdminWithPin(){
  var activate=function(){
   pubAdminUnlockedSession=true;pubAdminEditMode=true;
@@ -12111,18 +12175,55 @@ var themes=[
  {k:"amber",n:"Ámbar",c:["#b45309","#eab354"],cd:["#eba034","#f7d488"]},
  {k:"custom",n:"Personalizado",c:["#0f6f66","#77c8ba"],cd:["#0f6f66","#77c8ba"]}
 ];
-var bgs=[
- {k:"meshglow",n:"Mesh Glow"},
- {k:"blur",n:"Blur Orbs"},
- {k:"aurora",n:"Aurora"},
- {k:"nebula",n:"Nebula"},
- {k:"spotlight",n:"Spotlight"},
- {k:"clean",n:"Limpio"}
+var STUDIO_STYLES=[
+ {k:"midnight",n:"Midnight Studio",a:"#3b82f6",a2:"#60a5fa",dot:"linear-gradient(135deg,#0b0d10,#3b82f6)"},
+ {k:"obsidian",n:"Obsidiana",a:"#64748b",a2:"#e2e8f0",dot:"linear-gradient(135deg,#111318,#e2e8f0)"},
+ {k:"champagne",n:"Champaña",a:"#b8935a",a2:"#e5cfa3",dot:"linear-gradient(135deg,#292524,#d6b888)"},
+ {k:"emerald",n:"Esmeralda",a:"#0f766e",a2:"#5eead4",dot:"linear-gradient(135deg,#0f766e,#5eead4)"},
+ {k:"cobalt",n:"Cobalto",a:"#1d4ed8",a2:"#93c5fd",dot:"linear-gradient(135deg,#1e3a8a,#93c5fd)"},
+ {k:"wine",n:"Vino",a:"#9f1239",a2:"#fda4af",dot:"linear-gradient(135deg,#881337,#fda4af)"},
+ {k:"slate",n:"Pizarra",a:"#475569",a2:"#cbd5e1",dot:"linear-gradient(135deg,#334155,#cbd5e1)"},
+ {k:"coral",n:"Coral",a:"#e11d48",a2:"#fb923c",dot:"linear-gradient(135deg,#e11d48,#fb923c)"}
 ];
-var fests=[{k:"none",n:"Ninguna"},{k:"christmas",n:"Navidad"},{k:"muertos",n:"Día de Muertos"},
-{k:"halloween",n:"Halloween"},{k:"valentine",n:"San Valentín"},{k:"patrias",n:"Fiestas Patrias"},{k:"spring",n:"Primavera"}];
+var bgs=[
+ {k:"meshglow",n:"Mesh Glow",d:"Degradado suave moderno"},
+ {k:"blur",n:"Blur Orbs",d:"Esferas desenfocadas"},
+ {k:"aurora",n:"Aurora",d:"Ondas de luz boreal"},
+ {k:"spotlight",n:"Spotlight",d:"Foco superior limpio"},
+ {k:"grid",n:"Grid sutil",d:"Cuadrícula de estudio"},
+ {k:"clean",n:"Minimal",d:"Fondo puro sin brillo"}
+];
+var FEST_CARDS=[
+ {k:"auto",n:"Automático MX",sub:"Detecta la temporada",a:"#3b82f6",a2:"#34d399"},
+ {k:"christmas",n:"Navidad / Posadas",sub:"Diciembre · Reyes",a:"#b91c1c",a2:"#15803d"},
+ {k:"valentine",n:"San Valentín",sub:"Febrero · Amor",a:"#db2777",a2:"#fb7185"},
+ {k:"spring",n:"Primavera / Madres",sub:"Marzo – Mayo",a:"#059669",a2:"#f472b6"},
+ {k:"patrias",n:"Fiestas Patrias",sub:"Septiembre MX",a:"#15803d",a2:"#dc2626"},
+ {k:"muertos",n:"Día de Muertos",sub:"Noviembre",a:"#9333ea",a2:"#f59e0b"},
+ {k:"halloween",n:"Halloween",sub:"Octubre",a:"#ea580c",a2:"#7c3aed"},
+ {k:"none",n:"Sin festividad",sub:"Estilo normal",a:"#64748b",a2:"#94a3b8"}
+];
 function isDarkMode(){return (db&&db.look&&db.look.mode)==="dark"}
-function isDarkThemeKey(){return isDarkMode()}
+function effectiveColorMode(){
+ var isPub=document.body&&document.body.classList.contains("pub");
+ var pm=(db&&db.look&&db.look.pubMode)||"same";
+ if(isPub&&(pm==="light"||pm==="dark"))return pm;
+ return isDarkMode()?"dark":"light";
+}
+function effectiveFestState(){
+ var isPub=document.body&&document.body.classList.contains("pub");
+ var scope=(db&&db.look&&db.look.festScope)||"both";
+ if(scope==="pub"&&!isPub)return {fest:"none",label:"Solo en Catálogo",a:null,a2:null};
+ var k=db.look.autoFestMx?"auto":(db.look.fest||"none");
+ var fk=k,lbl="";
+ if(k==="auto"){
+  var h=detectMexicoHoliday();
+  fk=h.fest||"none";lbl=h.label||"";
+ }
+ var card=FEST_CARDS.filter(function(f){return f.k===fk})[0];
+ return {fest:fk,label:lbl||(card?card.n:""),a:(card&&fk!=="none")?card.a:null,a2:(card&&fk!=="none")?card.a2:null};
+}
+function isDarkThemeKey(){return effectiveColorMode()==="dark"}
 function hexToRgbObj(hex){
  var h=String(hex||"#0f6f66").replace("#","").trim();
  if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
@@ -12176,24 +12277,80 @@ function clearCustomCssVars(){
  }
 }
 function applyMidnightStudio(){
- db.look.theme="midnight";db.look.mode="dark";db.look.surface="glass";db.look.bg="meshglow";
- db.look.custom={a:"#3b82f6",a2:"#60a5fa",base:"dark"};
- save();applyThemeVisuals();renderAppearance();toast("Tema Midnight Studio aplicado");
+ db.look.theme="midnight";db.look.styleName="Midnight Studio";db.look.surface="glass";db.look.bg="meshglow";
+ db.look.custom={a:"#3b82f6",a2:"#60a5fa"};
+ save();applyThemeVisuals();renderAppearance();toast("Estilo Midnight Studio aplicado");
+}
+function applyStudioStyle(idx){
+ var st=STUDIO_STYLES[idx];if(!st)return;
+ db.look.styleName=st.n;
+ db.look.custom={a:st.a,a2:st.a2};
+ db.look.theme=(st.k==="midnight")?"midnight":"custom";
+ save();applyThemeVisuals();renderAppearance();
+ toast("Estilo "+st.n+" aplicado");
+}
+function extractColorsFromAvatar(){
+ var src=db.settings&&db.settings.avatar;
+ if(!src)return toast("Primero sube tu foto de perfil en Emprendimiento → Perfil y contacto");
+ var img=new Image();
+ img.onload=function(){
+  var cv=document.createElement("canvas");cv.width=48;cv.height=48;
+  var ctx=cv.getContext("2d");ctx.drawImage(img,0,0,48,48);
+  var d=ctx.getImageData(0,0,48,48).data,buckets={};
+  for(var i=0;i<d.length;i+=4){
+   if(d[i+3]<140)continue;
+   var r=d[i],g=d[i+1],b=d[i+2];
+   var max=Math.max(r,g,b),min=Math.min(r,g,b),sat=max?((max-min)/max):0;
+   if(max<35||min>230)continue;
+   var kr=Math.round(r/32)*32,kg=Math.round(g/32)*32,kb=Math.round(b/32)*32;
+   var key=kr+","+kg+","+kb;
+   if(!buckets[key])buckets[key]={r:0,g:0,b:0,w:0};
+   var w=1+(sat*3);
+   buckets[key].r+=r*w;buckets[key].g+=g*w;buckets[key].b+=b*w;buckets[key].w+=w;
+  }
+  var list=Object.keys(buckets).map(function(k){
+   var o=buckets[k];
+   return {r:Math.round(o.r/o.w),g:Math.round(o.g/o.w),b:Math.round(o.b/o.w),w:o.w};
+  }).sort(function(x,y){return y.w-x.w});
+  var toHex=function(c){return "#"+[c.r,c.g,c.b].map(function(v){var s=Math.max(0,Math.min(255,v)).toString(16);return s.length<2?"0"+s:s}).join("")};
+  if(!list.length)return toast("No se detectaron colores vivos en tu foto");
+  var c1=list[0],c2=list[1]||c1;
+  for(var j=1;j<list.length;j++){
+   var dist=Math.abs(list[j].r-c1.r)+Math.abs(list[j].g-c1.g)+Math.abs(list[j].b-c1.b);
+   if(dist>110){c2=list[j];break}
+  }
+  var h1=toHex(c1),h2=toHex(c2);
+  db.look.custom={a:h1,a2:h2};db.look.theme="custom";db.look.styleName="De tu logo";
+  save();applyThemeVisuals();renderAppearance();
+  toast("Colores extraídos de tu foto de perfil 🎨");
+ };
+ img.src=src;
 }
 function applyThemeVisuals(){
  clearCustomCssVars();
- var k=db.look.theme||"aurora";
- var mode=isDarkMode()?"dark":"light";
+ var k=db.look.theme||"midnight";
+ var mode=effectiveColorMode();
  var surf=(db.look.surface==="solid")?"solid":"glass";
- var mxHol=db.look.autoFestMx?detectMexicoHoliday():null;
- var effTheme=(mxHol&&mxHol.theme&&k!=="custom")?mxHol.theme:k;
+ var bgInt=(db.look.bgIntensity==="subtle"||db.look.bgIntensity==="vivid")?db.look.bgIntensity:"normal";
+ var fSt=effectiveFestState();
+ var useFestCols=!!(db.look.festColors&&fSt.fest!=="none"&&fSt.a);
  document.body.setAttribute("data-mode",mode);
  document.body.setAttribute("data-surface",surf);
- document.body.setAttribute("data-theme",k==="custom"?"custom":effTheme);
+ document.body.setAttribute("data-bg",db.look.bg||"meshglow");
+ document.body.setAttribute("data-bg-int",bgInt);
+ document.body.setAttribute("data-theme",(k==="custom"||useFestCols)?"custom":k);
  var colA="",colA2="";
- if(k==="custom"){
-  var cu=db.look.custom||{a:"#0f6f66",a2:"#77c8ba"};
-  colA=cu.a||"#0f6f66";colA2=cu.a2||"#77c8ba";
+ if(useFestCols){
+  colA=fSt.a;colA2=fSt.a2||fSt.a;
+ }else if(k==="custom"){
+  var cu=db.look.custom||{a:"#3b82f6",a2:"#60a5fa"};
+  colA=cu.a||"#3b82f6";colA2=cu.a2||"#60a5fa";
+ }else{
+  var tDef=themes.filter(function(t){return t.k===k})[0]||themes[0];
+  var pair=mode==="dark"?tDef.cd:tDef.c;
+  colA=pair[0];colA2=pair[1];
+ }
+ if(k==="custom"||useFestCols){
   var rgbA=hexToRgbStr(colA);
   [document.documentElement.style,document.body.style].forEach(function(st){
    st.setProperty("--a",colA);
@@ -12207,10 +12364,6 @@ function applyThemeVisuals(){
     st.setProperty("--s",darkS);
    }
   });
- }else{
-  var tDef=themes.filter(function(t){return t.k===effTheme})[0]||themes[0];
-  var pair=mode==="dark"?tDef.cd:tDef.c;
-  colA=pair[0];colA2=pair[1];
  }
  var ct=resolveThemeContrast(colA,colA2,mode);
  [document.documentElement.style,document.body.style].forEach(function(st){
@@ -12219,16 +12372,26 @@ function applyThemeVisuals(){
   st.setProperty("--a-fg",ct.fg);
   st.setProperty("--a-btn-bd",ct.btnBd);
  });
- var n=themes.filter(function(t){return t.k===(k==="custom"?"custom":effTheme)})[0];
- var label=mxHol&&mxHol.fest!=="none"&&k!=="custom"?mxHol.label:("Edición "+(n?n.n:effTheme));
+ var styleLbl=db.look.styleName||(k==="midnight"?"Midnight Studio":"Personalizado");
+ var label=(fSt.fest!=="none"&&fSt.label)?fSt.label:("Edición "+styleLbl);
  if($("dashEd"))$("dashEd").textContent=label;
  if($("edSub"))$("edSub").textContent=label+" · Resumen financiero, cobros y catálogo en vivo.";
- syncDarkBtn();particles();
+ syncDarkBtn();particles();updateApLivePreview();
  var mt=$("metaThemeColor");
- if(mt)mt.setAttribute("content",ct.ink||colA||"#0f6f66");
+ if(mt)mt.setAttribute("content",ct.ink||colA||"#3b82f6");
+}
+function updateApLivePreview(){
+ var styleLbl=db.look.styleName||(db.look.theme==="midnight"?"Midnight Studio":"Personalizado");
+ var bgObj=bgs.filter(function(x){return x.k===(db.look.bg||"meshglow")})[0]||bgs[0];
+ var surfLbl=(db.look.surface==="solid")?"Sólido Mate":"Glass Blur";
+ var modeLbl=isDarkMode()?"Oscuro":"Claro";
+ var fSt=effectiveFestState();
+ if($("apPrevTag"))$("apPrevTag").textContent=(fSt.fest!=="none"&&fSt.label)?("Festividad: "+fSt.label):("Vista previa · "+modeLbl);
+ if($("apPrevTitle"))$("apPrevTitle").textContent=(db.settings.name||"Nothink")+" AI · "+styleLbl;
+ if($("apPrevSub"))$("apPrevSub").textContent=surfLbl+" · "+bgObj.n+" · "+(db.look.par?"Partículas activas":"Sin partículas");
 }
 function renderAppearance(){
- var cu=db.look.custom||{a:"#0f6f66",a2:"#77c8ba"};
+ var cu=db.look.custom||{a:"#3b82f6",a2:"#60a5fa"};
  var dark=isDarkMode();
  themes[themes.length-1].c=[cu.a,cu.a2];
  themes[themes.length-1].cd=[cu.a,cu.a2];
@@ -12237,23 +12400,37 @@ function renderAppearance(){
  var curSurf=(db.look.surface==="solid")?"solid":"glass";
  var sps=document.querySelectorAll("#surfacePills [data-surf]");
  for(var si=0;si<sps.length;si++)sps[si].classList.toggle("on",sps[si].getAttribute("data-surf")===curSurf);
- $("bgOpts").innerHTML=bgs.map(function(b){
-  return '<button class="op'+(db.look.bg===b.k?" on":"")+'" onclick="setBg(\''+b.k+'\')"><b style="font-size:11.5px">'+b.n+'</b></button>';
- }).join("");
- $("festSel").innerHTML=fests.map(function(f){
-  return '<option value="'+f.k+'"'+(db.look.fest===f.k?" selected":"")+'>'+f.n+'</option>';
- }).join("");
- $("swPar").classList.toggle("on",!!db.look.par);
- if($("parStudio"))$("parStudio").style.display=db.look.par?"grid":"none";
- var pc=Object.assign({style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#77c8ba"},db.look.parCfg||{});
+ var curPm=db.look.pubMode||"same";
+ var pmps=document.querySelectorAll("#pubModePills [data-pm]");
+ for(var pmi=0;pmi<pmps.length;pmi++)pmps[pmi].classList.toggle("on",pmps[pmi].getAttribute("data-pm")===curPm);
+ if($("apStyleGrid")){
+  $("apStyleGrid").innerHTML=STUDIO_STYLES.map(function(st,idx){
+   var on=(db.look.styleName===st.n)||(st.k==="midnight"&&db.look.theme==="midnight"&&!db.look.styleName);
+   return '<button class="ap-style-btn'+(on?' on':'')+'" type="button" onclick="applyStudioStyle('+idx+')"><i style="background:'+st.dot+'"></i><span>'+esc(st.n)+'</span></button>';
+  }).join("");
+ }
+ var curBg=db.look.bg||"meshglow";
+ if($("bgOpts")){
+  $("bgOpts").innerHTML=bgs.map(function(b){
+   return '<button class="bg-vcard'+(curBg===b.k?' on':'')+'" type="button" onclick="setBg(\''+b.k+'\')">'+
+    '<div class="bg-vthumb t-'+b.k+'"></div><b>'+esc(b.n)+'</b><span>'+esc(b.d)+'</span></button>';
+  }).join("");
+ }
+ var curBi=db.look.bgIntensity||"normal";
+ var bips=document.querySelectorAll("#bgIntPills [data-bi]");
+ for(var bi=0;bi<bips.length;bi++)bips[bi].classList.toggle("on",bips[bi].getAttribute("data-bi")===curBi);
+ var curPp=!db.look.par?"off":(db.look.parPreset||"fest");
+ var ppps=document.querySelectorAll("#parPresetPills [data-pp]");
+ for(var pi=0;pi<ppps.length;pi++)ppps[pi].classList.toggle("on",ppps[pi].getAttribute("data-pp")===curPp);
+ var pc=Object.assign({style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"},db.look.parCfg||{});
  if($("parStyle"))$("parStyle").value=pc.style;
  if($("parDir"))$("parDir").value=pc.dir;
  if($("parChars"))$("parChars").value=pc.customChars||"✦,★,•";
  if($("parCustomWrap"))$("parCustomWrap").style.display=pc.style==="custom"?"block":"none";
  if($("parColorMode"))$("parColorMode").value=pc.colorMode||"dual";
  if($("parColorWrap"))$("parColorWrap").style.display=pc.colorMode==="custom"?"block":"none";
- if($("parColor"))$("parColor").value=pc.color||"#77c8ba";
- if($("parColorLbl"))$("parColorLbl").textContent=pc.color||"#77c8ba";
+ if($("parColor"))$("parColor").value=pc.color||"#60a5fa";
+ if($("parColorLbl"))$("parColorLbl").textContent=pc.color||"#60a5fa";
  if($("parCount"))$("parCount").value=pc.count;
  if($("parCountVal"))$("parCountVal").textContent=pc.count;
  if($("parSize"))$("parSize").value=pc.size;
@@ -12264,55 +12441,86 @@ function renderAppearance(){
  if($("parOpVal"))$("parOpVal").textContent=pc.opacity+"%";
  if($("parBlur"))$("parBlur").value=pc.blur;
  if($("parBlurVal"))$("parBlurVal").textContent=pc.blur+" px";
- $("swDep").classList.toggle("on",!!db.look.dep);
- if($("pubPromoInput"))$("pubPromoInput").value=db.look.pubPromo||"";
- if($("pubPhraseMode"))$("pubPhraseMode").value=db.look.pubPhraseMode||"auto";
- if($("pubPhrasesInput"))$("pubPhrasesInput").value=db.look.pubPhrases||"";
+ var curFestKey=db.look.autoFestMx?"auto":(db.look.fest||"none");
+ if($("festCardsGrid")){
+  var mxNow=detectMexicoHoliday();
+  $("festCardsGrid").innerHTML=FEST_CARDS.map(function(fc){
+   var on=(curFestKey===fc.k);
+   var sub=fc.k==="auto"?("Hoy: "+mxNow.label):fc.sub;
+   return '<button class="fest-vcard'+(on?' on':'')+'" type="button" onclick="pickFestCard(\''+fc.k+'\')">'+
+    '<div class="fest-vtop"><b>'+esc(fc.n)+'</b><i class="fest-vdot" style="background:linear-gradient(135deg,'+fc.a+','+fc.a2+')"></i></div>'+
+    '<small>'+esc(sub)+'</small></button>';
+  }).join("");
+ }
+ if($("swFestColors"))$("swFestColors").classList.toggle("on",!!db.look.festColors);
+ var curFs=db.look.festScope||"both";
+ var fsps=document.querySelectorAll("#festScopePills [data-fs]");
+ for(var fi=0;fi<fsps.length;fi++)fsps[fi].classList.toggle("on",fsps[fi].getAttribute("data-fs")===curFs);
+ if($("mxFestInfo")){var h=detectMexicoHoliday();$("mxFestInfo").textContent=(curFestKey==="auto"?("Automático · Hoy: "+h.label):("Detectado hoy en MX: "+h.label))}
  syncWholesaleUI();
- if($("swPod"))$("swPod").classList.toggle("on",db.look.showPodium!==false);
- if($("podSeason"))$("podSeason").value=db.look.podiumSeason||"Temporada Invierno";
- if($("podMinOrder"))$("podMinOrder").value=podiumMinOrderVal();
- if($("podBenefit"))$("podBenefit").value=db.look.podiumBenefit||"";
- renderPodiumPerksPicker();
- if($("swAutoMx"))$("swAutoMx").classList.toggle("on",!!db.look.autoFestMx);
- if($("mxFestInfo")){var h=detectMexicoHoliday();$("mxFestInfo").textContent=(db.look.autoFestMx?"Activo · ":"Detectado hoy: ")+h.label}
- if($("cPickA"))$("cPickA").value=cu.a||"#0f6f66";
- if($("cPickA2"))$("cPickA2").value=cu.a2||"#77c8ba";
- if($("cPickALbl"))$("cPickALbl").textContent=cu.a||"#0f6f66";
- if($("cPickA2Lbl"))$("cPickA2Lbl").textContent=cu.a2||"#77c8ba";
+ if($("cPickA"))$("cPickA").value=cu.a||"#3b82f6";
+ if($("cPickA2"))$("cPickA2").value=cu.a2||"#60a5fa";
+ if($("cPickALbl"))$("cPickALbl").textContent=cu.a||"#3b82f6";
+ if($("cPickA2Lbl"))$("cPickA2Lbl").textContent=cu.a2||"#60a5fa";
+ updateApLivePreview();
 }
-function toggleAutoMx(){
- db.look.autoFestMx=!db.look.autoFestMx;save();applyThemeVisuals();renderAppearance();
- toast(db.look.autoFestMx?"Festividades de México activadas":"Festividades automáticas desactivadas");
+function setPubColorMode(pm){
+ db.look.pubMode=(pm==="light"||pm==="dark")?pm:"same";
+ save();renderAppearance();
+ toast(db.look.pubMode==="same"?"Catálogo igual que tu app":("Catálogo siempre en modo "+(db.look.pubMode==="light"?"Claro":"Oscuro")));
+}
+function setBgIntensity(bi){
+ db.look.bgIntensity=(bi==="subtle"||bi==="vivid")?bi:"normal";
+ save();applyThemeVisuals();renderAppearance();
+}
+function applyParPreset(p){
+ db.look.parPreset=p;
+ if(p==="off"){
+  db.look.par=false;
+ }else{
+  db.look.par=true;
+  var map={
+   bokeh:{style:"dots",dir:"float",count:16,size:14,speed:3,opacity:18,blur:3,colorMode:"dual"},
+   stars:{style:"stars",dir:"float",count:18,size:13,speed:3,opacity:22,blur:0,colorMode:"dual"},
+   bubbles:{style:"bubbles",dir:"up",count:16,size:18,speed:4,opacity:20,blur:0.5,colorMode:"dual"},
+   fest:{style:"auto",dir:"down",count:18,size:15,speed:4,opacity:22,blur:0,colorMode:"dual"}
+  };
+  db.look.parCfg=Object.assign({customChars:"✦,★,•",color:"#60a5fa"},db.look.parCfg||{},map[p]||map.fest);
+ }
+ save();renderAppearance();particles();updateApLivePreview();
+}
+function pickFestCard(k){
+ if(k==="auto"){
+  db.look.autoFestMx=true;
+  db.look.fest="none";
+ }else{
+  db.look.autoFestMx=false;
+  db.look.fest=k||"none";
+ }
+ save();applyThemeVisuals();renderAppearance();
+ toast(k==="none"?"Festividad desactivada":(k==="auto"?"Festividades automáticas de México activadas":"Festividad aplicada"));
+}
+function toggleFestColors(){
+ db.look.festColors=!db.look.festColors;
+ save();applyThemeVisuals();renderAppearance();
+ toast(db.look.festColors?"Colores festivos activados":"Tus colores de marca se conservan");
+}
+function setFestScope(sc){
+ db.look.festScope=(sc==="pub")?"pub":"both";
+ save();applyThemeVisuals();renderAppearance();
+ toast(db.look.festScope==="pub"?"Ambiente festivo solo en el Catálogo Público":"Ambiente festivo en App y Catálogo");
 }
 function previewCustomTheme(){
  var a=$("cPickA").value,a2=$("cPickA2").value;
  $("cPickALbl").textContent=a;$("cPickA2Lbl").textContent=a2;
  db.look.custom={a:a,a2:a2};
  db.look.theme="custom";
- applyThemeVisuals();save();
- if($("v-dashboard")&&$("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock);renderLegend()}
-}
-function applyCustomPreset(a,a2){
- if($("cPickA"))$("cPickA").value=a;
- if($("cPickA2"))$("cPickA2").value=a2;
- previewCustomTheme();
- toast("Colores aplicados");
-}
-function applyFestPreset(a,a2,festKey,label){
- if($("cPickA"))$("cPickA").value=a;
- if($("cPickA2"))$("cPickA2").value=a2;
- db.look.custom={a:a,a2:a2};
- db.look.theme="custom";
- if(festKey)db.look.fest=festKey;
+ db.look.styleName="Personalizado";
  applyThemeVisuals();save();renderAppearance();
- if($("v-dashboard")&&$("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock);renderLegend()}
- toast("Combinación "+label+" aplicada");
 }
 function setColorMode(m){
  db.look.mode=(m==="dark")?"dark":"light";
  save();applyThemeVisuals();renderAppearance();
- if($("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock);renderLegend()}
  toast(db.look.mode==="dark"?"Modo oscuro activado":"Modo claro activado");
 }
 function setSurfaceMode(s){
@@ -12320,47 +12528,9 @@ function setSurfaceMode(s){
  save();applyThemeVisuals();renderAppearance();
  toast(db.look.surface==="glass"?"Efecto Glass Blur activado":"Modo Sólido Mate activado");
 }
-function applyDarkStudioPreset(a,a2,label){
- db.look.mode="dark";
- db.look.custom={a:a,a2:a2};
- db.look.theme="custom";
- if($("cPickA"))$("cPickA").value=a;
- if($("cPickA2"))$("cPickA2").value=a2;
- if($("cPickALbl"))$("cPickALbl").textContent=a;
- if($("cPickA2Lbl"))$("cPickA2Lbl").textContent=a2;
- save();applyThemeVisuals();renderAppearance();
- if($("v-dashboard")&&$("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock);renderLegend()}
- toast("Estilo "+label+" aplicado");
-}
-function togglePod(){db.look.showPodium=!(db.look.showPodium!==false);save();renderAppearance()}
-function savePubPromo(){db.look.pubPromo=$("pubPromoInput").value;save()}
-function savePubPhrasesCfg(){
- db.look.pubPhraseMode=$("pubPhraseMode").value||"auto";
- db.look.pubPhrases=$("pubPhrasesInput").value;
- save();
-}
 var PODIUM_PERK_OPTIONS=["10% de descuento","15% de descuento","Envío local gratis","Regalo sorpresa","Grabado extra gratis","Prioridad entrega rápida","Diseño personalizado gratis","Stickers de cortesía"];
 function goPodiumSettings(){
- route("settings");
- setTab("theme");
- if($("accPodium"))$("accPodium").open=true;
- setTimeout(function(){var el=$("podConfigSec");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},120);
-}
-function renderPodiumPerksPicker(){
- var box=$("podPerkGrid");if(!box)return;
- var active=Array.isArray(db.look.podiumPerks)?db.look.podiumPerks:[];
- box.innerHTML=PODIUM_PERK_OPTIONS.map(function(pk,idx){
-  var on=active.indexOf(pk)>=0;
-  return '<button type="button" class="perk-pill'+(on?' on':'')+'" onclick="togglePodiumPerk('+idx+')">'+(on?'✓ ':'+ ')+esc(pk)+'</button>';
- }).join("");
-}
-function togglePodiumPerk(idx){
- var pk=PODIUM_PERK_OPTIONS[idx];if(!pk)return;
- if(!Array.isArray(db.look.podiumPerks))db.look.podiumPerks=[];
- var i=db.look.podiumPerks.indexOf(pk);
- if(i>=0)db.look.podiumPerks.splice(i,1);
- else db.look.podiumPerks.push(pk);
- save();renderPodiumPerksPicker();
+ openPubPodiumModal();
 }
 function setSaleMode(mode){
  db.look.saleMode=(mode==="wholesale")?"wholesale":"retail";
@@ -12379,9 +12549,6 @@ function syncWholesaleUI(){
  if($("bk1Qty"))$("bk1Qty").value=tiers[0].qty;if($("bk1Pct"))$("bk1Pct").value=tiers[0].pct;
  if($("bk2Qty"))$("bk2Qty").value=tiers[1].qty;if($("bk2Pct"))$("bk2Pct").value=tiers[1].pct;
  if($("bk3Qty"))$("bk3Qty").value=tiers[2].qty;if($("bk3Pct"))$("bk3Pct").value=tiers[2].pct;
- if($("bulkSummaryLbl")){
-  $("bulkSummaryLbl").textContent=mode==="retail"?"Menudeo (sin promociones de mayoreo)":("Mayoreo · mínimo "+(db.look.whMinQty||6)+" pzs ("+tiers[0].pct+"% / "+tiers[1].pct+"% / "+tiers[2].pct+"%)");
- }
 }
 function saveWholesaleCfg(){
  db.look.whMinQty=Math.max(2,+$("whMinQty").value||6);
@@ -12392,30 +12559,30 @@ function saveWholesaleCfg(){
  ];
  save();syncWholesaleUI();
 }
-function savePodiumCfg(){
- db.look.podiumSeason=$("podSeason").value;
- db.look.podiumMinOrder=Math.max(0,+$("podMinOrder").value||0);
- db.look.podiumBenefit=$("podBenefit").value;
- save();renderPodium();
-}
 function syncDarkBtn(){
- var isDark=isDarkMode();
+ var isDark=effectiveColorMode()==="dark";
  var icon=isDark?"☀":"☾";
  if($("darkBtn"))$("darkBtn").textContent=icon;
  if($("pubDarkBtn"))$("pubDarkBtn").textContent=icon;
 }
 function toggleDark(){
+ if(document.body.classList.contains("pub")&&db.look.pubMode!=="same"){
+  setPubColorMode(effectiveColorMode()==="dark"?"light":"dark");
+  applyThemeVisuals();
+  return;
+ }
  setColorMode(isDarkMode()?"light":"dark");
 }
 function setTheme(k){
  db.look.theme=k;save();applyThemeVisuals();renderAppearance();
- if($("v-dashboard").classList.contains("on")){drawLine(1,dashClock);drawDonut(dashClock);renderLegend()}
  toast("Paleta aplicada");
 }
-function setBg(k){db.look.bg=k;document.body.setAttribute("data-bg",k);save();renderAppearance()}
-function setFest(k){db.look.fest=k;save();particles();toast("Festividad actualizada")}
-function togglePar(){db.look.par=!db.look.par;save();renderAppearance();particles()}
+function setBg(k){db.look.bg=k;document.body.setAttribute("data-bg",k);save();renderAppearance();updateApLivePreview()}
+function setFest(k){pickFestCard(k)}
+function togglePar(){applyParPreset(db.look.par?"off":"fest")}
 function saveParCfg(){
+ db.look.par=true;
+ db.look.parPreset="custom";
  var pc={
   style:$("parStyle").value||"auto",
   customChars:$("parChars").value||"✦,★,•",
@@ -12449,8 +12616,8 @@ function particles(){
  box.innerHTML="";
  if(!db.look.par)return;
  var pc=Object.assign({style:"auto",customChars:"✦,★,•",dir:"down",count:20,size:16,speed:5,opacity:22,blur:0,colorMode:"dual",color:"#77c8ba"},db.look.parCfg||{});
- var fest=db.look.fest;
- if(db.look.autoFestMx){var h=detectMexicoHoliday();if(h.fest!=="none")fest=h.fest}
+ var fSt=effectiveFestState();
+ var fest=fSt.fest;
  var festMap={christmas:["❄","★","❅"],muertos:["✦","✺","✸"],halloween:["✦","✧","●"],
  valentine:["♥","✦","❥"],patrias:["★","✦","◆"],spring:["✿","❀","✾"]};
  var styleMap={
@@ -13094,8 +13261,8 @@ function openCompareModal(){
 function closeCompareModal(){$("cmpModal").classList.remove("on")}
 var pubPhraseTimer=null,pubPhraseIdx=0;
 function getPublicPhrases(){
- var fest=db.look.fest;
- if(db.look.autoFestMx){var h=detectMexicoHoliday();if(h.fest!=="none")fest=h.fest}
+ var fSt=effectiveFestState();
+ var fest=fSt.fest;
  var festPhrases={
   christmas:["Regalos navideños hechos a tu medida","Detalles únicos para esta Navidad","Sorprende con algo creado solo para ellos","Grabados y recuerdos que duran para siempre"],
   valentine:["Detalles únicos para tu persona favorita","Regalos personalizados llenos de cariño","Haz inolvidable este San Valentín","Piezas hechas a tu medida"],

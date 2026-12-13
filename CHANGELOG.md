@@ -655,3 +655,17 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Botones de **Renta de Espejo** (`+ Pedido` / `Pedir`) acomodados en fila completa limpia para no amontonarse en celular.
     - Encabezado de **Grabado Láser** perfectamente alineado con los iconos circulares de **Buscador** y **Favoritos**.
   - **Claridad entre Inventario y Catálogo:** renombrado *Nuevo artículo* a **Nuevo insumo / stock** en Inventario para distinguirlo claramente de **Nuevo producto** (Catálogo de venta).
+
+
+## v5.21 — Rediseño Completo de Apariencia (One UI Studio)
+- **Archivo de respaldo:** `versiones/v5.21-apariencia-oneui-studio-preview-logo-fondos-particulas-festividades.html`
+- **Cambios:**
+  - **Tarjeta de Vista Previa en vivo arriba de Apariencia:** muestra al instante el modo activo, superficie, fondo, festividad y botones mientras personalizas.
+  - **Modo visual independiente para el Catálogo Público:** elige si tus clientes ven el catálogo `Igual que mi app`, `☀ Siempre Claro` o `☾ Siempre Oscuro`.
+  - **Colores de tu marca unificados (sin duplicados):**
+    - **8 Estilos Estudio** (*Midnight Studio, Obsidiana, Champaña, Esmeralda, Cobalto, Vino, Pizarra, Coral*) compatibles tanto con Modo Claro como con Modo Oscuro.
+    - Botón de 1 toque **`🎨 Extraer de mi foto de perfil`** que analiza tu logotipo/avatar y arma automáticamente tu paleta principal y secundaria.
+  - **6 Efectos de fondo con miniatura visual + Intensidad:** *Mesh Glow*, *Blur Orbs*, *Aurora*, *Spotlight*, *Grid sutil* y *Minimal*, con selector **Sutil / Normal / Intenso**.
+  - **Partículas animadas en 1 toque + Ajuste fino plegable:** 5 modos calibrados (*Apagado, Bokeh sutil, Estrellas zen, Burbujas, Según festividad*) + acordeón **`Ajuste fino (avanzado) ▾`** cerrado por defecto.
+  - **Festividades de México unificadas en un solo lugar:** 8 tarjetas visuales con temporada, switch **`Cambiar también colores de marca`** y selector de alcance **`App y Catálogo Público`** vs. **`Solo Catálogo Público`**.
+  - **Sin bloques duplicados:** retirados *Catálogo público* y *Top cliente* de *Apariencia* y reemplazados por acceso directo **`Abrir y editar Catálogo →`** (y `Beneficios Top` desde *Clientes* ahora abre la burbuja centrada `#pubPodiumModal` directo).
