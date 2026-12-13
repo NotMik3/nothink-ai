@@ -2304,6 +2304,57 @@ body:not(.pub) .oui-grp .prow.inv-col-row{
  .inv-c-stk .ctx-btn{width:24px;height:24px;font-size:13px}
 }
 
+/* =========================================================================
+   v5.9 GASTOS LIMPIO + CLIENTES CON ICONOS Y COLUMNAS ALINEADAS
+   ========================================================================= */
+.exp-bottom-bar{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 22px;
+ margin-top:44px;padding-top:18px;border-top:1px solid var(--l);
+}
+.exp-bottom-bar button{
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ padding:4px 2px!important;min-height:28px!important;color:var(--m)!important;
+ font-size:12px!important;font-weight:700!important;cursor:pointer;
+}
+.exp-bottom-bar button:hover{color:var(--t)!important}
+.inv-st-dot.ac{display:block;background:var(--a-ink)}
+
+/* Clientes: columnas alineadas (Nombre | Estatus | Compras) */
+.cli-col-hd{
+ display:grid;grid-template-columns:minmax(0,1fr) 98px 154px;align-items:center;gap:10px;
+ padding:10px 16px 8px;border-bottom:1px solid var(--l);
+ font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--f);
+}
+.cli-col-hd span:nth-child(2){text-align:center}
+.cli-col-hd span:nth-child(3){text-align:right}
+body:not(.pub) .oui-grp .prow.cli-col-row{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 98px 154px!important;
+ align-items:center!important;gap:10px!important;padding:13px 16px!important;
+}
+.cli-c-name{display:flex;align-items:center;gap:10px;min-width:0}
+.cli-c-stat{display:flex;justify-content:center;align-items:center}
+.cli-c-stat .bg{margin:0!important;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cli-c-buy{display:flex;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap}
+.cli-c-tot{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+.cli-c-tot b{font-size:12.5px;color:var(--t)}
+.cli-c-tot small{font-size:10px;color:var(--m);font-weight:600}
+@media(max-width:600px){
+ .cli-col-hd{grid-template-columns:minmax(0,1fr) 74px 104px;gap:6px;padding:9px 12px 7px;font-size:9.5px}
+ body:not(.pub) .oui-grp .prow.cli-col-row{
+  grid-template-columns:minmax(0,1fr) 74px 104px!important;gap:6px!important;padding:12px 12px!important;
+ }
+ .cli-c-name{gap:8px}
+ .cli-c-name .av{width:28px;height:28px;font-size:11px}
+ .cli-c-name .prow-name{font-size:12.5px}
+ .cli-c-name .prow-sub{font-size:10.5px}
+ .cli-c-stat .bg{font-size:9.5px;padding:3px 7px}
+ .cli-c-buy{gap:3px}
+ .cli-c-tot b{font-size:11.5px}
+ .cli-c-tot small{font-size:9.5px}
+ .cli-c-buy .gh.sm{padding:0 5px!important;min-height:24px;font-size:10.5px}
+ .cli-c-buy .ctx-btn{width:24px;height:24px;font-size:13px}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -2325,7 +2376,7 @@ body:not(.pub) .oui-grp .prow.inv-col-row{
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
           <span class="sh-pbtn-cnt" id="catCount">0</span>
         </button>
-        <button class="sh-av-btn" id="shAvatar" type="button" title="Configuración y perfil" onclick="route('settings')">N</button>
+        <div class="sh-av-btn" id="shAvatar" style="cursor:default;pointer-events:none" aria-hidden="true">N</div>
         <button class="sh-more-btn" id="shMenuBtn" type="button" title="Acciones rápidas y opciones" onclick="openMobQuickMenu()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
           <span class="sh-alert-dot" id="shAlertDot"></span>
@@ -3037,28 +3088,39 @@ body:not(.pub) .oui-grp .prow.inv-col-row{
 </section>
 
 <section class="v" id="v-expenses">
-  <div class="ztop">
-    <div style="display:flex;align-items:center;gap:10px">
-      <select id="expPeriod" class="fd" style="width:auto;min-height:34px;padding:4px 2px;font-size:12.5px;font-weight:700" onchange="renderExpenses()">
-        <option value="month">Este mes</option>
-        <option value="prev">Mes pasado</option>
-        <option value="3m">Últimos 3 meses</option>
-        <option value="all" selected>Todo el historial</option>
-      </select>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <button class="gh sm" type="button" onclick="exportExpensesCsv()">Exportar CSV</button>
-      <button class="gh sm" type="button" onclick="printExpensesReport()">Reporte PDF</button>
-      <button class="p1 sm" type="button" onclick="openExpense()">+ Registrar gasto</button>
-    </div>
-  </div>
-
   <div class="zen-stage zen-wide">
-    <div class="zhead center">
-      <div class="zstep-num">Finanzas</div>
-      <h1 class="ztitle">Gastos del emprendimiento</h1>
-      <p class="zdesc">Controla presupuesto, gastos fijos, compras de inventario y su impacto en tu utilidad real.</p>
+    <div class="inv-head-bar">
+      <div class="inv-head-l">
+        <div class="zstep-num">Finanzas</div>
+        <h1 class="ztitle" style="margin:0 0 4px">Gastos del emprendimiento</h1>
+        <p class="zdesc">Controla presupuesto, gastos fijos, compras de inventario y su impacto en tu utilidad real.</p>
+      </div>
+      <div class="inv-head-acts">
+        <button class="inv-ico-btn" id="expPeriodBtn" type="button" title="Cambiar periodo / historial" onclick="toggleExpPeriodTray()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <span class="inv-st-dot" id="expPeriodDot"></span>
+        </button>
+        <button class="inv-ico-btn pri" type="button" title="Registrar gasto" onclick="openExpense()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
     </div>
+
+    <div class="inv-tray" id="expPeriodTray">
+      <div class="inv-st-pills" id="expPeriodPills">
+        <button class="inv-st-pill" data-ep="month" type="button" onclick="setExpPeriodVal('month')">Este mes</button>
+        <button class="inv-st-pill" data-ep="prev" type="button" onclick="setExpPeriodVal('prev')">Mes pasado</button>
+        <button class="inv-st-pill" data-ep="3m" type="button" onclick="setExpPeriodVal('3m')">3 meses</button>
+        <button class="inv-st-pill on" data-ep="all" type="button" onclick="setExpPeriodVal('all')">Todo</button>
+      </div>
+    </div>
+
+    <select id="expPeriod" style="display:none" onchange="renderExpenses()">
+      <option value="month">Este mes</option>
+      <option value="prev">Mes pasado</option>
+      <option value="3m">Últimos 3 meses</option>
+      <option value="all" selected>Todo el historial</option>
+    </select>
 
     <div class="mac-strip has-pick" id="expStrip">
       <button class="mac-btn on" data-exp="list" type="button" onclick="expTab('list',this)">
@@ -3162,16 +3224,52 @@ body:not(.pub) .oui-grp .prow.inv-col-row{
         </div>
       </div>
     </div>
+
+    <div class="exp-bottom-bar">
+      <button type="button" onclick="exportExpensesCsv()">Exportar CSV</button>
+      <button type="button" onclick="printExpensesReport()">Reporte PDF</button>
+    </div>
   </div>
 </section>
 
 <section class="v" id="v-clients">
   <div class="zen-stage zen-wide">
-    <div class="zhead center">
-      <div class="zstep-num">Relaciones</div>
-      <h1 class="ztitle">Clientes</h1>
-      <p class="zdesc">Directorio, segmentos con beneficios, compras acumuladas y Top 3.</p>
+    <div class="inv-head-bar">
+      <div class="inv-head-l">
+        <div class="zstep-num">Relaciones</div>
+        <h1 class="ztitle" style="margin:0 0 4px">Clientes</h1>
+        <p class="zdesc">Directorio, segmentos con beneficios, compras acumuladas y Top 3.</p>
+      </div>
+      <div class="inv-head-acts">
+        <button class="inv-ico-btn" id="cliSearchBtn" type="button" title="Buscar cliente" onclick="toggleCliTool('search')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="inv-ico-btn" id="cliFilterBtn" type="button" title="Filtrar por estatus / segmento" onclick="toggleCliTool('filter')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+          <span class="inv-st-dot" id="cliFilterDot"></span>
+        </button>
+        <button class="inv-ico-btn pri" type="button" title="Agregar nuevo cliente" onclick="openClient()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
     </div>
+
+    <div class="inv-tray" id="cliSearchTray">
+      <div class="inv-tray-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cliSearch" class="fd" placeholder="Buscar por nombre, teléfono o nota..." oninput="renderClients()">
+        <button class="gh sm" type="button" onclick="clearCliSearch()">✕</button>
+      </div>
+    </div>
+
+    <div class="inv-tray" id="cliFilterTray">
+      <div class="inv-st-pills" id="cliSegPills"></div>
+      <div style="margin-top:9px;padding-top:8px;border-top:1px solid var(--l);display:flex;justify-content:flex-end">
+        <button class="gh sm" type="button" style="color:var(--a-ink);padding:0;min-height:auto;font-size:11.5px" onclick="openSegments()">Administrar segmentos ⚙</button>
+      </div>
+    </div>
+
+    <select id="cliFilter" style="display:none" onchange="renderClients()"></select>
 
     <!-- TOP DE CLIENTES HASTA ARRIBA -->
     <div class="pn cli-top-card" id="cliTopCard">
@@ -3189,12 +3287,6 @@ body:not(.pub) .oui-grp .prow.inv-col-row{
       <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Clientes</div><div class="kv mono" id="cliKpiTot">0</div><div class="kn">Registrados en directorio</div></div>
       <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Volumen</div><div class="kv mono" id="cliKpiSpent">$0</div><div class="kn">Compras históricas</div></div>
       <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Líder Top 1</div><div class="kv" id="cliKpiTop" style="font-size:18px">—</div><div class="kn">Top 1 actual</div></div>
-    </div>
-    <div class="flt-bar">
-      <input id="cliSearch" class="fd" placeholder="Buscar por nombre, teléfono o nota..." oninput="renderClients()">
-      <select id="cliFilter" class="fd" onchange="renderClients()"></select>
-      <button class="gh sm" type="button" onclick="openSegments()">Segmentos</button>
-      <button class="p1 sm" type="button" onclick="openClient()">+ Nuevo cliente</button>
     </div>
     <div id="cliRows" class="plist"></div>
   </div>
@@ -4687,29 +4779,25 @@ body:not(.pub) .oui-grp .prow.inv-col-row{
       <button class="ic" id="darkBtn" type="button" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button>
     </div>
     <div class="sh-sheet-grid">
-      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('quote');quoteTab('calc')">
-        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
-        <span><b>Nueva cotización</b><small>Abrir estaciones</small></span>
-      </button>
       <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openPublic(true)">
         <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
         <span><b>Editar catálogo</b><small>Entrar en Modo Admin</small></span>
       </button>
-      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('expenses');openExpense()">
-        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Z"/></svg></span>
-        <span><b>Registrar gasto</b><small>Compra o fijo</small></span>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();copyPublicLink()">
+        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+        <span><b>Copiar enlace</b><small>Catálogo público</small></span>
+      </button>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openMachineDrawer()">
+        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3M9 11h6M12 8v6"/></svg></span>
+        <span><b>Nueva máquina</b><small>Agregar estación</small></span>
       </button>
       <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('inventory');openInv()">
         <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg></span>
         <span><b>Nuevo insumo</b><small>Agregar al stock</small></span>
       </button>
-      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('quote');quoteTab('cobros')">
-        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span>
-        <span><b>Ver cobros</b><small>Saldos pendientes</small></span>
-      </button>
-      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();copyPublicLink()">
-        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
-        <span><b>Copiar enlace</b><small>Catálogo público</small></span>
+      <button class="sh-sheet-btn" style="grid-column:1/-1" type="button" onclick="closeMobQuickMenu();route('settings')">
+        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l2-1.5-2-3.5-2.5 1A8 8 0 0 0 14 5l-.5-2h-3L10 5a8 8 0 0 0-2.5 1.5L5 5.5 3 9l2 1.5v3L3 15l2 3.5 2.5-1A8 8 0 0 0 10 19l.5 2h3l.5-2a8 8 0 0 0 2.5-1.5l2.5 1 2-3.5-2-1.5Z"/></svg></span>
+        <span><b>Configuración</b><small>Emprendimiento, negocio, apariencia y respaldo</small></span>
       </button>
     </div>
     <div class="sh-sheet-foot">
@@ -4859,7 +4947,7 @@ body:not(.pub) .oui-grp .prow.inv-col-row{
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.8";
+var KEY="nothink_ai_v4",APP_VERSION="v5.10";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -5451,7 +5539,6 @@ function route(n){
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
  var el=$("v-"+n);if(el){void el.offsetWidth;el.classList.add("on");}
  var sb=document.querySelectorAll("#shPillBar .sh-pbtn");for(var k=0;k<sb.length;k++)sb[k].classList.toggle("on",sb[k].getAttribute("data-sh")===n);
- if($("shAvatar"))$("shAvatar").classList.toggle("on",n==="settings");
  var labels={dashboard:"Inicio",quote:"Cotizador",inventory:"Inventario",expenses:"Gastos",clients:"Clientes",settings:"Configuración"};
  $("rLabel").textContent=labels[n]||"Inicio";
  closeMobQuickMenu();window.scrollTo(0,0);
@@ -8093,8 +8180,28 @@ function renderExpRowHtml(e){
  '<div class="prow-act"><button class="gh sm" type="button" onclick="event.stopPropagation();openExpense(\''+e.id+'\')">Editar</button>'+
  '<button class="gh sm" type="button" style="color:var(--b)" onclick="event.stopPropagation();delExpense(\''+e.id+'\')">×</button></div></div></div>';
 }
+function toggleExpPeriodTray(){
+ var t=$("expPeriodTray");if(!t)return;
+ t.classList.toggle("on");
+ syncExpPeriodUI();
+}
+function setExpPeriodVal(val){
+ if($("expPeriod"))$("expPeriod").value=val;
+ if($("expPeriodTray"))$("expPeriodTray").classList.remove("on");
+ renderExpenses();
+}
+function syncExpPeriodUI(){
+ var val=$("expPeriod")?$("expPeriod").value:"all";
+ var open=$("expPeriodTray")&&$("expPeriodTray").classList.contains("on");
+ if($("expPeriodBtn"))$("expPeriodBtn").classList.toggle("on",open||val!=="all");
+ var dot=$("expPeriodDot");
+ if(dot)dot.className="inv-st-dot"+(val!=="all"?" ac":"");
+ var ps=document.querySelectorAll("#expPeriodPills [data-ep]");
+ for(var i=0;i<ps.length;i++)ps[i].classList.toggle("on",ps[i].getAttribute("data-ep")===val);
+}
 function renderExpenses(){
  renderExpMacPills();
+ syncExpPeriodUI();
  var all=db.expenses||[];
  var pb=expPeriodBounds();
  var periodItems=all.filter(function(e){return matchesExpPeriod(e.dateIso,pb)});
@@ -9181,7 +9288,6 @@ function renderInvMacPills(){
   return '<button class="mac-fpill'+(cur===m.tech?" on":"")+'" type="button" onclick="setInvTechFilter(\''+esc(m.tech)+'\')">'+machineIconSvg(m.icon)+'<span>'+esc(m.name)+'</span></button>';
  }).join("");
  html+='<button class="mac-fpill'+(cur==="service"?" on":"")+'" type="button" onclick="setInvTechFilter(\'service\')">'+machineIconSvg("spark")+'<span>Servicios</span></button>';
- html+='<button class="mac-fpill'+(cur==="general"?" on":"")+'" type="button" onclick="setInvTechFilter(\'general\')"><span>General</span></button>';
  bar.innerHTML=html;
 }
 function setInvTechFilter(t){
@@ -9441,8 +9547,49 @@ function delSegment(idx){
   save();renderSegList();fillSegmentsUI();renderClients();toast("Segmento eliminado");
  });
 }
+function toggleCliTool(which){
+ var sTray=$("cliSearchTray"),fTray=$("cliFilterTray");
+ if(which==="search"){
+  var open=sTray&&!sTray.classList.contains("on");
+  if(sTray)sTray.classList.toggle("on",open);
+  if(fTray)fTray.classList.remove("on");
+  if(open&&$("cliSearch"))setTimeout(function(){$("cliSearch").focus()},40);
+ }else{
+  var openF=fTray&&!fTray.classList.contains("on");
+  if(fTray)fTray.classList.toggle("on",openF);
+  if(sTray)sTray.classList.remove("on");
+ }
+ syncCliToolIcons();
+}
+function clearCliSearch(){
+ if($("cliSearch"))$("cliSearch").value="";
+ if($("cliSearchTray"))$("cliSearchTray").classList.remove("on");
+ renderClients();
+}
+function setCliSegFilter(val){
+ if($("cliFilter"))$("cliFilter").value=val;
+ if($("cliFilterTray"))$("cliFilterTray").classList.remove("on");
+ renderClients();
+}
+function syncCliToolIcons(){
+ var q=($("cliSearch")?$("cliSearch").value:"").trim();
+ var fl=$("cliFilter")?$("cliFilter").value:"all";
+ if($("cliSearchBtn"))$("cliSearchBtn").classList.toggle("on",!!q||($("cliSearchTray")&&$("cliSearchTray").classList.contains("on")));
+ if($("cliFilterBtn"))$("cliFilterBtn").classList.toggle("on",fl!=="all"||($("cliFilterTray")&&$("cliFilterTray").classList.contains("on")));
+ var dot=$("cliFilterDot");
+ if(dot)dot.className="inv-st-dot"+(fl!=="all"?" ac":"");
+ var box=$("cliSegPills");
+ if(box){
+  var segs=db.segments||[];
+  box.innerHTML='<button class="inv-st-pill'+(fl==="all"?" on":"")+'" type="button" onclick="setCliSegFilter(\'all\')">Todos</button>'+
+   segs.map(function(s){
+    return '<button class="inv-st-pill'+(fl===s.name?" on":"")+'" type="button" onclick="setCliSegFilter(\''+esc(s.name)+'\')">'+esc(s.name)+'</button>';
+   }).join("");
+ }
+}
 function renderClients(){
  fillSegmentsUI();
+ syncCliToolIcons();
  var all=db.clients||[];
  var totSp=all.reduce(function(a,c){return a+(+c.spent||0)},0);
  var topList=podiumQualifiedClients();
@@ -9470,17 +9617,19 @@ function renderClients(){
   if(q&&(c.name+" "+(c.phone||"")+" "+(c.notes||"")+" "+(c.tier||"")).toLowerCase().indexOf(q)<0)return false;
   return true;
  });
- $("cliRows").innerHTML=list.length?('<div class="oui-grp">'+list.map(function(c){
+ var colHd='<div class="cli-col-hd"><span>Nombre</span><span>Estatus</span><span>Compras</span></div>';
+ $("cliRows").innerHTML=list.length?('<div class="oui-grp">'+colHd+list.map(function(c){
   var ben=segmentBenefit(c.tier);
   var sub=[c.phone?c.phone:"Sin teléfono",ben?ben:"",c.notes?c.notes:""].filter(Boolean).join(" · ");
-  return '<div class="prow" style="cursor:pointer" onclick="openClient(\''+c.id+'\')">'+
-  '<div class="prow-l"><div class="av" style="flex-shrink:0">'+esc(c.name.slice(0,1))+'</div>'+
-  '<div class="prow-info"><div class="prow-name">'+esc(c.name)+' <span class="bg ac" style="margin-left:6px">'+esc(c.tier)+'</span></div>'+
+  return '<div class="prow cli-col-row" style="cursor:pointer" onclick="openClient(\''+c.id+'\')">'+
+  '<div class="cli-c-name"><div class="av" style="flex-shrink:0">'+esc(c.name.slice(0,1))+'</div>'+
+  '<div class="prow-info"><div class="prow-name">'+esc(c.name)+'</div>'+
   '<div class="prow-sub">'+esc(sub||"Sin notas adicionales")+'</div></div></div>'+
-  '<div class="prow-r" onclick="event.stopPropagation()">'+
-  '<span class="prow-meta">'+c.orders+' ped.</span><span class="prow-price">'+mx(c.spent)+'</span>'+
-  '<div class="prow-act"><button class="gh sm" type="button" style="color:#1fa855" onclick="waClient(\''+c.id+'\')">WA</button>'+
-  '<button class="ctx-btn" type="button" title="Más acciones" onclick="openCliMenu(event,\''+c.id+'\')">···</button></div></div></div>';
+  '<div class="cli-c-stat"><span class="bg ac">'+esc(c.tier)+'</span></div>'+
+  '<div class="cli-c-buy" onclick="event.stopPropagation()">'+
+  '<div class="cli-c-tot"><b class="mono">'+mx(c.spent)+'</b><small>'+c.orders+' ped.</small></div>'+
+  '<button class="gh sm" type="button" style="color:#1fa855" onclick="waClient(\''+c.id+'\')">WA</button>'+
+  '<button class="ctx-btn" type="button" title="Más acciones" onclick="openCliMenu(event,\''+c.id+'\')">···</button></div></div>';
  }).join("")+'</div>'):'<div class="emp" style="background:none">'+(all.length?"No hay clientes que coincidan con el filtro.":"Sin clientes todavía.")+'</div>';
 }
 var clientFromQuote=false;

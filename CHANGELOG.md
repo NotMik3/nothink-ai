@@ -509,3 +509,21 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Inventario — Buscador y filtro de estatus solo en iconos junto al título:**
     - Al lado derecho de la palabra **Inventario** quedaron los botones circulares One UI de **Lupa** (despliega/limpia el buscador), **Filtro de estatus** (con punto verde/ámbar/rojo según estado seleccionado y selector rápido `Todos / Sano / Bajo / Crítico`) y **`+`** para nuevo insumo.
   - **Inventario por máquina ordenado en columnas alineadas:** cada isla de máquina ahora muestra encabezado y rejilla fija de 3 columnas (**Nombre | Estatus | Stock**), manteniendo alineados verticalmente el nombre, la píldora de estatus (`Sano`, `Bajo`, `Crítico`) y el stock en celular y escritorio.
+
+## v5.9 — Inventario sin "General", Gastos limpio con iconos y pie + Clientes en columnas alineadas
+- **Archivo de respaldo:** `versiones/v5.9-inventario-sin-general-gastos-limpio-clientes-columnas.html`
+- **Cambios:**
+  - **Inventario:** se quitó la píldora `General` de la barra de filtro por máquinas (dejando `Todas`, tus máquinas y `Servicios`).
+  - **Gastos:**
+    - Se eliminó la barra superior con el selector de historial y los botones de exportación; ahora **Finanzas / Gastos del emprendimiento** y su descripción aparecen directo arriba.
+    - A un lado del título quedaron solo iconos circulares One UI: **Calendario/Periodo** (despliega `Este mes / Mes pasado / 3 meses / Todo`) y **`+`** para registrar gasto.
+    - `Exportar CSV` y `Reporte PDF` quedaron reubicados al final de la página como enlaces de texto limpios.
+  - **Clientes:**
+    - Se colocaron los 3 iconos circulares One UI junto a la palabra **Clientes**: **Lupa** (buscador desplegable), **Filtro** (píldoras de segmentos/estatus + `Administrar segmentos`) y **`+`** (nuevo cliente).
+    - El directorio de clientes quedó ordenado en **3 columnas alineadas** dentro de su isla One UI: **Nombre** | **Estatus** | **Compras** (total, pedidos, WA y `···`).
+
+## v5.10 — Menú superior `⋮` simplificado y foto de perfil sin acceso directo
+- **Archivo de respaldo:** `versiones/v5.10-menu-tres-puntos-limpio.html`
+- **Cambios:**
+  - El menú de los **3 puntos (`⋮`)** arriba a la derecha ahora contiene únicamente las 5 acciones solicitadas: **Editar catálogo**, **Copiar enlace**, **Nueva máquina**, **Nuevo insumo** y **Configuración**.
+  - Se quitó el acceso directo a Configuración en la foto de perfil superior (`#shAvatar`), quedando solo como distintivo visual de marca.
