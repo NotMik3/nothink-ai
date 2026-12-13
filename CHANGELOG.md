@@ -559,3 +559,23 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - **Cotizador Paso 2:** la píldora superior de máquina y los placeholders sin foto de los productos adoptan suavemente el tono pastel de la estación elegida.
     - **Clientes:** tarjetas del **Top 3** en tonos pastel (amarillo crema `#1`, azul hielo `#2`, durazno `#3`).
     - **Gastos:** tarjeta de **Presupuesto de este mes** en durazno pastel suave (y coral pastel si excede el 100%).
+
+## v5.14 — Pasteles Nocturnos Ahumados (Modo Oscuro) + Compras/Inversiones Futuras + Telemetría Animada de Máquinas
+- **Archivo de respaldo:** `versiones/v5.14-pasteles-nocturnos-planes-inversion-telemetria.html`
+- **Cambios:**
+  - **Opción 1 aplicada — Pasteles Nocturnos Ahumados en Modo Oscuro:**
+    - Al activar Modo Oscuro, todas las tarjetas pastel (Dashboard, Paso 1 y 2 del Cotizador, píldoras/grupos de Inventario y Gastos, Top 3 Clientes y Presupuesto) se adaptan automáticamente a fondos oscuros aterciopelados teñidos de cada color con bordes, iconos y acentos pastel luminosos (sin encandilar), manteniendo los pasteles claros originales en Modo Claro.
+  - **Dashboard limpio y enfocado (se retiraron Gráficas 6M/12M, Meta Donut y Top Clientes de `Inicio`):**
+    - Conserva únicamente la **Tarjeta Hero** y los **4 cuadros pastel Bento 2×2**.
+    - **Compras e inversiones a futuro:** nueva sección interactiva (reemplaza a *Pendientes de hoy*) para anotar próximas máquinas, herramientas o compras de stock con categoría, prioridad, costo estimado, ahorro acumulado, barra de progreso y burbuja centrada `#planModal`.
+    - **Telemetría animada de salud de máquinas al fondo del Dashboard:** gráfico tipo monitor de pulso animado en tiempo real que muestra **1 máquina cada 10 segundos** con transición suave, barra de progreso y puntos tocables; cambia automáticamente su color y onda según las horas de uso: **Saludable** (onda serena verde menta), **Servicio próximo** (pulso moderado ámbar) o **Crítico** (pulso alerta marcado + halo pulsante coral y botón `Registrar mantenimiento`).
+
+## v5.15 — Contratos de Servicio Editables + Arreglo de Mis Máquinas + Orden One UI en Configuración
+- **Archivo de respaldo:** `versiones/v5.15-contratos-servicios-orden-config-flechita-maquinas.html`
+- **Cambios:**
+  - **Arreglo visual en `Configuración → Máquinas`:** se eliminó la flechita `→` que bajaba de renglón en móvil, reemplazándola por una fila alineada sin desborde con icono pastel de la máquina y chevron `›` fijo a la derecha.
+  - **Contratos de servicio editables por servicio (`Configuración → Servicios`):**
+    - Cada servicio (*Renta de Espejo* y cualquier servicio extra) incluye su botón **`Contrato`** que abre una burbuja centrada para modificar **Valor de reposición (`$ MXN`)**, **Depósito en garantía (`$ MXN`)**, **Horas límite de cancelación** y las **cláusulas completas** (con variables automáticas `{{REPOSICION}}`, `{{GARANTIA}}`, `{{HORAS_CANCEL}}`).
+    - En el **Resumen del Cotizador**, al cotizar cualquier servicio aparece automáticamente el botón **`📄 Contrato de servicio`** que genera el documento PDF formal e imprimible con todos los datos del cliente, servicio, montos y firmas de conformidad.
+  - **Orden lógico One UI en `Configuración → Emprendimiento`:**
+    1. Máquinas · 2. Servicios · 3. Reglas · 4. Perfil y contacto · 5. Envío cotización · 6. Divisa · 7. Seguridad / Acceso.

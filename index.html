@@ -2644,6 +2644,220 @@ body:not(.pub) .bud-wrap #budDetail{color:rgba(60,32,11,.74)!important}
 body:not(.pub) .bud-wrap.is-over #budDetail{color:rgba(76,16,29,.74)!important}
 body:not(.pub) .bud-wrap .bud-bar{background:rgba(60,32,11,.13)!important}
 
+/* =========================================================================
+   v5.14 PASTELES NOCTURNOS AHUMADOS (DARK) + PLANES DE INVERSIÓN + TELEMETRÍA 10S
+   ========================================================================= */
+/* Borde pastel por defecto en modo claro */
+.st-pastel-sky,.st-pastel-mint,.st-pastel-bone,.st-pastel-yellow,.st-pastel-lav,.st-pastel-peach,.st-pastel-coral{
+ --p-bd:rgba(255,255,255,.55);
+}
+/* OPCIÓN 1: PASTELES NOCTURNOS AHUMADOS AUTOMÁTICOS EN MODO OSCURO */
+body[data-mode=dark] .st-pastel-sky{
+ --p-bg:linear-gradient(155deg,#122436 0%,#1a334d 100%);
+ --p-ink:#eef7ff;--p-sub:#9ec4e6;--p-acc:#8fd0ff;
+ --p-chip:rgba(143,208,255,.16);--p-line:rgba(143,208,255,.16);--p-bd:rgba(143,208,255,.26);
+}
+body[data-mode=dark] .st-pastel-mint{
+ --p-bg:linear-gradient(155deg,#102920 0%,#173b2e 100%);
+ --p-ink:#ecfdf5;--p-sub:#96d4b7;--p-acc:#86ebbe;
+ --p-chip:rgba(134,235,190,.16);--p-line:rgba(134,235,190,.16);--p-bd:rgba(134,235,190,.26);
+}
+body[data-mode=dark] .st-pastel-bone{
+ --p-bg:linear-gradient(155deg,#221f19 0%,#2e2a21 100%);
+ --p-ink:#faf6ee;--p-sub:#c8beaa;--p-acc:#f2e6cb;
+ --p-chip:rgba(242,230,203,.14);--p-line:rgba(242,230,203,.15);--p-bd:rgba(242,230,203,.22);
+}
+body[data-mode=dark] .st-pastel-yellow{
+ --p-bg:linear-gradient(155deg,#2c230f 0%,#3b2f14 100%);
+ --p-ink:#fffbeb;--p-sub:#dfc883;--p-acc:#fde68a;
+ --p-chip:rgba(253,230,138,.16);--p-line:rgba(253,230,138,.16);--p-bd:rgba(253,230,138,.26);
+}
+body[data-mode=dark] .st-pastel-lav{
+ --p-bg:linear-gradient(155deg,#211938 0%,#2d224c 100%);
+ --p-ink:#f5f1ff;--p-sub:#beb0e6;--p-acc:#d4c2ff;
+ --p-chip:rgba(212,194,255,.16);--p-line:rgba(212,194,255,.16);--p-bd:rgba(212,194,255,.26);
+}
+body[data-mode=dark] .st-pastel-peach{
+ --p-bg:linear-gradient(155deg,#2d1d12 0%,#3c2718 100%);
+ --p-ink:#fff4eb;--p-sub:#e0b494;--p-acc:#fdba8c;
+ --p-chip:rgba(253,186,140,.16);--p-line:rgba(253,186,140,.16);--p-bd:rgba(253,186,140,.26);
+}
+body[data-mode=dark] .st-pastel-coral{
+ --p-bg:linear-gradient(155deg,#33141d 0%,#461b27 100%);
+ --p-ink:#fff1f3;--p-sub:#e6a3b0;--p-acc:#fda4af;
+ --p-chip:rgba(253,164,175,.18);--p-line:rgba(253,164,175,.18);--p-bd:rgba(253,164,175,.28);
+}
+
+/* Unificar Paso 1 Máquinas, Dashboard, Píldoras, Top 3 y Presupuesto a los tokens --p-* */
+body:not(.pub) .db-hero,body:not(.pub) .db-tile{border-color:var(--p-bd)!important}
+body[data-mode=dark]:not(.pub) .db-hero,body[data-mode=dark]:not(.pub) .db-tile{
+ box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+body:not(.pub) #macStrip .st-card[class*="st-pastel-"]{
+ background:var(--p-bg)!important;color:var(--p-ink)!important;border:1px solid var(--p-bd)!important;
+}
+body[data-mode=dark]:not(.pub) #macStrip .st-card[class*="st-pastel-"]{
+ box-shadow:0 12px 30px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+body:not(.pub) #macStrip .st-card[class*="st-pastel-"] .st-ico{background:var(--p-chip)!important;color:var(--p-acc)!important}
+body:not(.pub) #macStrip .st-card[class*="st-pastel-"] .st-tag,
+body:not(.pub) #macStrip .st-card[class*="st-pastel-"] .st-go{color:var(--p-acc)!important}
+body:not(.pub) #macStrip .st-card[class*="st-pastel-"] .st-name{color:var(--p-ink)!important}
+body:not(.pub) #macStrip .st-card[class*="st-pastel-"] .st-spec{color:var(--p-sub)!important}
+body:not(.pub) #macStrip .st-card[class*="st-pastel-"] .st-cnt{background:var(--p-chip)!important;color:var(--p-acc)!important}
+body:not(.pub) #macStrip .st-card[class*="st-pastel-"] .st-foot{border-top-color:var(--p-line)!important}
+
+body[data-mode=dark]:not(.pub) .mac-fpill[class*="st-pastel-"].on{border-color:var(--p-bd)!important}
+body[data-mode=dark]:not(.pub) .mac-grp-ico[class*="st-pastel-"]{border-color:var(--p-bd)!important}
+body[data-mode=dark]:not(.pub) #qProdStage[class*="st-pastel-"] .zstep-num{border-color:var(--p-bd)!important}
+
+/* Top 3 Clientes en Pasteles Nocturnos en Modo Oscuro */
+body[data-mode=dark]:not(.pub) #cliTopList .cli-top-it:nth-child(1){
+ background:linear-gradient(155deg,#2c230f 0%,#3b2f14 100%)!important;
+ border-color:rgba(253,230,138,.26)!important;color:#fffbeb!important;
+}
+body[data-mode=dark]:not(.pub) #cliTopList .cli-top-it:nth-child(2){
+ background:linear-gradient(155deg,#122436 0%,#1a334d 100%)!important;
+ border-color:rgba(143,208,255,.26)!important;color:#eef7ff!important;
+}
+body[data-mode=dark]:not(.pub) #cliTopList .cli-top-it:nth-child(3){
+ background:linear-gradient(155deg,#2d1d12 0%,#3c2718 100%)!important;
+ border-color:rgba(253,186,140,.26)!important;color:#fff4eb!important;
+}
+
+/* Presupuesto de Gastos en Pasteles Nocturnos en Modo Oscuro */
+body[data-mode=dark]:not(.pub) .bud-wrap{
+ background:linear-gradient(155deg,#2d1d12 0%,#3c2718 100%)!important;
+ color:#fff4eb!important;border-color:rgba(253,186,140,.26)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+body[data-mode=dark]:not(.pub) .bud-wrap.is-over{
+ background:linear-gradient(155deg,#33141d 0%,#461b27 100%)!important;
+ color:#fff1f3!important;border-color:rgba(253,164,175,.3)!important;
+}
+body[data-mode=dark]:not(.pub) .bud-wrap #budDetail{color:rgba(255,244,235,.74)!important}
+body[data-mode=dark]:not(.pub) .bud-wrap.is-over #budDetail{color:rgba(255,241,243,.76)!important}
+body[data-mode=dark]:not(.pub) .bud-wrap .bud-bar{background:rgba(255,255,255,.12)!important}
+
+/* ZONA 2 DASHBOARD: COMPRAS E INVERSIONES A FUTURO */
+.db-plans-card{
+ border-radius:26px;padding:16px 16px 14px;border:1px solid var(--gb);background:var(--gbg);
+ backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);
+ box-shadow:0 10px 28px rgba(0,0,0,.14),inset 0 1px 0 var(--ghi);
+}
+[data-surface="solid"] .db-plans-card{background:var(--s);backdrop-filter:none}
+.db-plans-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.db-plans-hd h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--t)}
+.db-plans-hd p{margin:2px 0 0;font-size:11.5px;color:var(--m)}
+.plan-list{display:flex;flex-direction:column;gap:8px}
+.plan-row{
+ padding:12px 13px;border-radius:18px;background:var(--sr);border:1px solid var(--l);
+ display:flex;flex-direction:column;gap:8px;transition:border-color .16s,opacity .18s;
+}
+.plan-row.done{opacity:.58}
+.plan-row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.plan-row-l{min-width:0;flex:1}
+.plan-row-t{font-size:13.5px;font-weight:800;color:var(--t);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.plan-row.done .plan-row-t span:first-child{text-decoration:line-through}
+.plan-row-sub{font-size:11px;color:var(--m);margin-top:2px}
+.plan-row-amt{text-align:right;flex-shrink:0}
+.plan-row-amt b{display:block;font-size:13.5px;color:var(--t)}
+.plan-row-amt small{display:block;font-size:10px;color:var(--m);margin-top:1px}
+.plan-bar{height:5px;border-radius:999px;background:rgba(var(--a-ink-rgb),.12);overflow:hidden}
+.plan-bar i{display:block;height:100%;border-radius:999px;background:var(--a-ink);transition:width .4s var(--e)}
+.plan-row.done .plan-bar i{background:var(--g)}
+.plan-acts{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.plan-acts-r{display:flex;align-items:center;gap:5px}
+.plan-acts-r button{
+ min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--gb);
+ background:var(--gbg);color:var(--t);font-size:10.5px;font-weight:700;cursor:pointer;
+}
+.plan-acts-r button:hover{border-color:var(--gbh)}
+
+/* ZONA 3 DASHBOARD (AL FONDO): TELEMETRÍA ANIMADA DE SALUD DE MÁQUINAS */
+.db-tel{
+ position:relative;border-radius:26px;padding:16px 18px 14px;overflow:hidden;
+ border:1px solid var(--gb);background:var(--gbg);
+ backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);
+ box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 1px 0 var(--ghi);
+ transition:border-color .45s var(--e),box-shadow .45s var(--e);
+}
+[data-surface="solid"] .db-tel{background:var(--s);backdrop-filter:none}
+.db-tel.st-ok{border-color:rgba(52,211,153,.24)}
+.db-tel.st-wn{border-color:rgba(245,158,11,.34)}
+.db-tel.st-bd{
+ border-color:rgba(251,113,133,.48);
+ box-shadow:0 12px 32px rgba(251,113,133,.18),inset 0 1px 0 rgba(251,113,133,.25);
+ animation:telAlertPulse 2.4s ease-in-out infinite;
+}
+@keyframes telAlertPulse{
+ 0%,100%{box-shadow:0 12px 28px rgba(251,113,133,.14),inset 0 0 0 1px rgba(251,113,133,.22)}
+ 50%{box-shadow:0 14px 36px rgba(251,113,133,.32),inset 0 0 0 1px rgba(251,113,133,.52)}
+}
+.db-tel-stage{transition:opacity .42s var(--e),transform .42s var(--e)}
+.db-tel-stage.is-swap{opacity:0;transform:translateY(6px)}
+.db-tel-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.db-tel-l{display:flex;align-items:center;gap:10px;min-width:0}
+.db-tel-ico{
+ width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;
+ background:var(--sr);color:var(--t);
+}
+.db-tel-ico svg{width:17px;height:17px}
+.db-tel-name{font-size:13.5px;font-weight:800;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-tel-sub{font-size:10.5px;color:var(--m);margin-top:1px}
+.db-tel-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.db-tel-badge{
+ display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+ font-size:10.5px;font-weight:800;white-space:nowrap;
+}
+.db-tel-badge i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.db-tel-badge.ok{background:rgba(52,211,153,.14);color:#34d399}
+.db-tel-badge.ok i{background:#34d399;box-shadow:0 0 8px #34d399}
+.db-tel-badge.wn{background:rgba(245,158,11,.16);color:#f59e0b}
+.db-tel-badge.wn i{background:#f59e0b;box-shadow:0 0 8px #f59e0b}
+.db-tel-badge.bd{background:rgba(251,113,133,.18);color:#fb7185}
+.db-tel-badge.bd i{background:#fb7185;box-shadow:0 0 10px #fb7185}
+.db-tel-cv-wrap{position:relative;height:78px;width:100%;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.14);border:1px solid var(--l)}
+[data-mode="light"] .db-tel-cv-wrap{background:rgba(15,23,42,.04)}
+#telCanvas{display:block;width:100%;height:100%}
+.db-tel-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.db-tel-meta{font-size:11px;color:var(--m);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.db-tel-meta b{color:var(--t)}
+.db-tel-dots{display:flex;align-items:center;gap:5px}
+.db-tel-dot{width:6px;height:6px;border-radius:99px;border:0;padding:0;background:color-mix(in srgb,var(--m) 40%,transparent);cursor:pointer;transition:width .24s var(--e),background .2s}
+.db-tel-dot.on{width:18px;background:var(--t)}
+.db-tel-prog{height:2px;width:100%;background:var(--l);border-radius:99px;overflow:hidden;margin-top:10px}
+.db-tel-prog i{display:block;height:100%;width:0;background:var(--a-ink);opacity:.65}
+
+/* =========================================================================
+   v5.15 ARREGLO FLECHITA MIS MÁQUINAS + CONTRATOS DE SERVICIO + ORDEN ONE UI
+   ========================================================================= */
+body:not(.pub) #machineSettings .prow.mac-set-row{
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;width:100%!important;
+ padding:13px 14px!important;margin-bottom:8px!important;border-radius:20px!important;
+ text-align:left;
+}
+body:not(.pub) #machineSettings .prow.mac-set-row .prow-l{min-width:0;flex:1}
+body:not(.pub) #machineSettings .prow.mac-set-row .prow-r{
+ flex-shrink:0!important;display:inline-flex!important;align-items:center!important;
+ gap:8px!important;margin-left:auto;width:auto!important;
+}
+body:not(.pub) #machineSettings .prow.mac-set-row .prow-meta{font-size:11px;white-space:nowrap}
+.mac-chev{
+ display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+ font-size:16px;font-weight:700;color:var(--m);line-height:1;flex-shrink:0;
+ transition:transform .2s var(--e),color .2s;
+}
+.mac-set-row.on .mac-chev{transform:rotate(90deg);color:var(--a-ink)}
+.svc-ov-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ct-doc{max-width:680px;margin:0 auto;color:#18191d;font:12.5px/1.6 Inter,sans-serif}
+.ct-doc-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:2px solid #18191d;margin-bottom:16px}
+.ct-doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;padding:12px 14px;border:1px solid #d4d7de;border-radius:10px;background:#f7f8fa;margin-bottom:16px;font-size:11.5px}
+.ct-doc-cl{white-space:pre-line;font-size:11.5px;line-height:1.65;color:#22242a;margin-bottom:26px}
+.ct-doc-sigs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:34px;padding-top:10px}
+.ct-doc-sig{border-top:1px solid #333;padding-top:8px;text-align:center;font-size:11px;color:#444}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -2769,19 +2983,55 @@ body:not(.pub) .bud-wrap .bud-bar{background:rgba(60,32,11,.13)!important}
       </button>
     </div>
 
-    <!-- ZONA 3: ISLA OSCURA CON RADAR DE HOY + ACORDEÓN DE GRÁFICAS -->
-    <div class="db-radar-island">
-      <div class="radar" id="dashRadar"></div>
+    <!-- ZONA 2: COMPRAS E INVERSIONES A FUTURO -->
+    <div class="db-plans-card" id="dbPlansCard">
+      <div class="db-plans-hd">
+        <div>
+          <h3>Compras e inversiones</h3>
+          <p id="dbPlansSummary">Planea tu próxima máquina, herramienta o compra de stock</p>
+        </div>
+        <button class="inv-ico-btn pri" type="button" title="Agregar compra o inversión futura" onclick="openPlanModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="plan-list" id="dbPlansList"></div>
     </div>
 
-    <details class="acc" id="shAnalyticsAcc">
-      <summary>
-        <div>
-          <div class="acc-t">Gráficas, meta y Top 3 Clientes</div>
-          <div class="acc-s" id="edSub">Tendencia 6M/12M, meta del mes, salud de máquinas y pódium.</div>
+    <!-- ZONA 3 (AL FONDO): TELEMETRÍA ANIMADA DE SALUD DE MÁQUINAS (1 CADA 10S) -->
+    <div class="db-tel st-ok" id="dbTelemetry">
+      <div class="db-tel-stage" id="dbTelStage">
+        <div class="db-tel-top">
+          <div class="db-tel-l">
+            <span class="db-tel-ico" id="telMacIco"></span>
+            <div style="min-width:0">
+              <div class="db-tel-name" id="telMacName">Atomstack A10 Pro</div>
+              <div class="db-tel-sub" id="telMacSub">Telemetría operativa en tiempo real</div>
+            </div>
+          </div>
+          <div class="db-tel-r">
+            <span class="db-tel-badge ok" id="telStateBadge"><i></i><span id="telStateTxt">Saludable</span></span>
+          </div>
         </div>
-        <span class="acc-r"><span class="acc-chev">›</span></span>
-      </summary>
+        <div class="db-tel-cv-wrap">
+          <canvas id="telCanvas"></canvas>
+        </div>
+        <div class="db-tel-foot">
+          <div class="db-tel-meta">
+            <span>Salud: <b class="mono" id="telHealthPct">98%</b></span>
+            <span>Uso: <b class="mono" id="telHoursTxt">0 / 500 h</b></span>
+            <button class="gh sm" id="telMaintBtn" style="display:none;color:#fb7185;padding:0;min-height:auto;font-size:11px" type="button" onclick="resetCurrentTelMachine()">Registrar mantenimiento</button>
+          </div>
+          <div class="db-tel-dots" id="telDots"></div>
+        </div>
+      </div>
+      <div class="db-tel-prog"><i id="telProgBar"></i></div>
+    </div>
+
+    <!-- Contenedor técnico oculto para compatibilidad de helpers compartidos -->
+    <div style="display:none" aria-hidden="true">
+      <div class="radar" id="dashRadar"></div>
+      <details class="acc" id="shAnalyticsAcc">
+        <summary><div><div class="acc-t">Analítica</div><div class="acc-s" id="edSub"></div></div></summary>
       <div class="acc-body">
         <div class="kp" style="padding-top:4px">
           <div class="k"><div class="kl">Ventas confirmadas</div><div class="kv mono" id="kSales">$0</div><div class="kn" id="kSalesNote"><b>0</b> ventas registradas</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rSales" data-p="82" cx="23" cy="23" r="18"/></svg></div>
@@ -2807,6 +3057,7 @@ body:not(.pub) .bud-wrap .bud-bar{background:rgba(60,32,11,.13)!important}
         </div>
       </div>
     </details>
+    </div>
   </div>
 </section>
 
@@ -3782,7 +4033,56 @@ body:not(.pub) .bud-wrap .bud-bar{background:rgba(60,32,11,.13)!important}
         </div>
       </details>
 
-      <!-- 4. DIVISA (INDEPENDIENTE + TIPOS DE CAMBIO EN AUTOMÁTICO) -->
+      <!-- 4. PERFIL Y CONTACTO -->
+      <details class="acc" id="accWsProfile">
+        <summary>
+          <div class="oui-acc-l">
+            <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg></span>
+            <div><div class="acc-t">Perfil y contacto</div><div class="acc-s">Tu logotipo, nombre visible, WhatsApp, redes y enlace del catálogo</div></div>
+          </div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div style="display:flex;align-items:center;gap:18px;margin-bottom:22px">
+            <div class="bm" id="setAvatarPrev" style="width:64px;height:64px;border-radius:18px;font-size:24px;cursor:default">N</div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:8px">Foto de perfil o logotipo</div>
+              <div class="ta">
+                <label class="p2 sm" style="display:inline-grid;place-items:center;cursor:pointer">Cambiar foto<input type="file" accept="image/*" hidden onchange="uploadProfileImg(event)"></label>
+                <button class="gh sm" style="color:var(--b)" onclick="removeProfileImg()">Quitar</button>
+              </div>
+            </div>
+          </div>
+          <div class="fg two" style="gap:18px 24px">
+            <div><label class="lb">Nombre público</label><input id="sName" class="fd" oninput="saveSet()"></div>
+            <div><label class="lb">WhatsApp con lada</label><input id="sWa" class="fd" oninput="saveSet()"></div>
+            <div><label class="lb">Instagram / TikTok</label><input id="sSocial" class="fd" placeholder="Ej. @nothink.studio" oninput="saveSet()"></div>
+            <div><label class="lb">Enlace de tu Catálogo Público (para el QR)</label><input id="sCatalogUrl" class="fd" placeholder="Automático desde tu URL actual" oninput="saveSet()"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5. ENVÍO COTIZACIÓN -->
+      <details class="acc" id="accWsTicket">
+        <summary>
+          <div class="oui-acc-l">
+            <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg></span>
+            <div><div class="acc-t">Envío cotización</div><div class="acc-s">Datos de transferencia (CLABE) para anticipo y código QR del catálogo</div></div>
+          </div>
+          <span class="acc-r"><span class="acc-chev">›</span></span>
+        </summary>
+        <div class="acc-body">
+          <div class="set-row"><span>Mostrar datos de transferencia / CLABE en cotización</span><button class="sw" id="swTicketBank" type="button" onclick="toggleTicketBank()"></button></div>
+          <div class="set-row"><span>Mostrar código QR del catálogo público en cotización</span><button class="sw" id="swTicketQr" type="button" onclick="toggleTicketQr()"></button></div>
+          <div class="fg two" style="gap:18px 24px;margin-top:14px">
+            <div><label class="lb">Banco / Institución</label><input id="sBank" class="fd" placeholder="Ej. BBVA / Nu / Mercado Pago" oninput="saveSet()"></div>
+            <div><label class="lb">Titular de la cuenta</label><input id="sHolder" class="fd" placeholder="Nombre del titular" oninput="saveSet()"></div>
+            <div style="grid-column:1/-1"><label class="lb">CLABE o número de tarjeta para anticipos</label><input id="sClabe" class="fd mono" placeholder="Ej. 0123 4567 8901 2345 67" oninput="saveSet()"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6. DIVISA (INDEPENDIENTE + TIPOS DE CAMBIO EN AUTOMÁTICO) -->
       <details class="acc" id="accWsCurrency">
         <summary>
           <div class="oui-acc-l">
@@ -3815,55 +4115,6 @@ body:not(.pub) .bud-wrap .bud-bar{background:rgba(60,32,11,.13)!important}
               </div>
               <div class="fx-auto-grid" id="fxRatesGrid"></div>
             </div>
-          </div>
-        </div>
-      </details>
-
-      <!-- 5. PERFIL E IDENTIDAD (FUSIONADO DESDE NEGOCIO) -->
-      <details class="acc" id="accWsProfile">
-        <summary>
-          <div class="oui-acc-l">
-            <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg></span>
-            <div><div class="acc-t">Perfil y contacto</div><div class="acc-s">Tu logotipo, nombre visible, WhatsApp, redes y enlace del catálogo</div></div>
-          </div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body">
-          <div style="display:flex;align-items:center;gap:18px;margin-bottom:22px">
-            <div class="bm" id="setAvatarPrev" style="width:64px;height:64px;border-radius:18px;font-size:24px;cursor:default">N</div>
-            <div>
-              <div style="font-weight:700;font-size:14px;margin-bottom:8px">Foto de perfil o logotipo</div>
-              <div class="ta">
-                <label class="p2 sm" style="display:inline-grid;place-items:center;cursor:pointer">Cambiar foto<input type="file" accept="image/*" hidden onchange="uploadProfileImg(event)"></label>
-                <button class="gh sm" style="color:var(--b)" onclick="removeProfileImg()">Quitar</button>
-              </div>
-            </div>
-          </div>
-          <div class="fg two" style="gap:18px 24px">
-            <div><label class="lb">Nombre público</label><input id="sName" class="fd" oninput="saveSet()"></div>
-            <div><label class="lb">WhatsApp con lada</label><input id="sWa" class="fd" oninput="saveSet()"></div>
-            <div><label class="lb">Instagram / TikTok</label><input id="sSocial" class="fd" placeholder="Ej. @nothink.studio" oninput="saveSet()"></div>
-            <div><label class="lb">Enlace de tu Catálogo Público (para el QR)</label><input id="sCatalogUrl" class="fd" placeholder="Automático desde tu URL actual" oninput="saveSet()"></div>
-          </div>
-        </div>
-      </details>
-
-      <!-- 6. ENVÍO COTIZACIÓN -->
-      <details class="acc" id="accWsTicket">
-        <summary>
-          <div class="oui-acc-l">
-            <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg></span>
-            <div><div class="acc-t">Envío cotización</div><div class="acc-s">Datos de transferencia (CLABE) para anticipo y código QR del catálogo</div></div>
-          </div>
-          <span class="acc-r"><span class="acc-chev">›</span></span>
-        </summary>
-        <div class="acc-body">
-          <div class="set-row"><span>Mostrar datos de transferencia / CLABE en cotización</span><button class="sw" id="swTicketBank" type="button" onclick="toggleTicketBank()"></button></div>
-          <div class="set-row"><span>Mostrar código QR del catálogo público en cotización</span><button class="sw" id="swTicketQr" type="button" onclick="toggleTicketQr()"></button></div>
-          <div class="fg two" style="gap:18px 24px;margin-top:14px">
-            <div><label class="lb">Banco / Institución</label><input id="sBank" class="fd" placeholder="Ej. BBVA / Nu / Mercado Pago" oninput="saveSet()"></div>
-            <div><label class="lb">Titular de la cuenta</label><input id="sHolder" class="fd" placeholder="Nombre del titular" oninput="saveSet()"></div>
-            <div style="grid-column:1/-1"><label class="lb">CLABE o número de tarjeta para anticipos</label><input id="sClabe" class="fd mono" placeholder="Ej. 0123 4567 8901 2345 67" oninput="saveSet()"></div>
           </div>
         </div>
       </details>
@@ -5111,6 +5362,74 @@ body:not(.pub) .bud-wrap .bud-bar{background:rgba(60,32,11,.13)!important}
   <div class="df" id="pubAdmDrFoot"><button class="p2" type="button" onclick="closeDrawers()">Cerrar</button></div>
 </aside>
 
+<!-- MODAL CENTRADO ONE UI: EDITOR DE CONTRATO POR SERVICIO -->
+<div class="modal" id="contractModal" onclick="if(event.target===this)closeContractModal()">
+  <div class="mbox">
+    <h3 id="ctModalHdr">Contrato de servicio</h3>
+    <p id="ctModalSub">Edita los montos de protección y las cláusulas para este servicio.</p>
+    <div class="fg" style="gap:13px;margin-bottom:18px">
+      <div><label class="lb">Título del contrato</label><input id="ctTitle" class="fd" placeholder="Contrato de Responsabilidad y Renta de Equipo"></div>
+      <div class="fg two">
+        <div><label class="lb">Valor de reposición ($ MXN)</label><input id="ctRepVal" class="fd mono" type="number" min="0" step="50" placeholder="2800"></div>
+        <div><label class="lb">Depósito en garantía ($ MXN · 0 = sin depósito)</label><input id="ctGuarVal" class="fd mono" type="number" min="0" step="50" placeholder="500"></div>
+      </div>
+      <div><label class="lb">Cancelación sin reembolso si avisa con menos de (horas)</label><input id="ctCancelHrs" class="fd mono" type="number" min="0" step="12" placeholder="72"></div>
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
+          <label class="lb" style="margin:0">Cláusulas del contrato</label>
+          <button class="alnk" type="button" onclick="resetContractDraft()">Restaurar plantilla</button>
+        </div>
+        <textarea id="ctClauses" class="fd" style="min-height:170px;font-size:12px;line-height:1.5"></textarea>
+        <div class="ss" style="margin-top:5px">Variables automáticas: <code style="font-size:10.5px">{{REPOSICION}}</code>, <code style="font-size:10.5px">{{GARANTIA}}</code> y <code style="font-size:10.5px">{{HORAS_CANCEL}}</code> se llenan con tus montos de arriba.</div>
+      </div>
+    </div>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closeContractModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="saveContractEditor()">Guardar contrato</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CENTRADO ONE UI: PLAN DE COMPRA / INVERSIÓN FUTURA -->
+<div class="modal" id="planModal" onclick="if(event.target===this)closePlanModal()">
+  <div class="mbox">
+    <h3 id="planModalTitle">Nueva compra o inversión</h3>
+    <p>Planea equipo, insumos o mejoras futuras y lleva el avance de tu ahorro.</p>
+    <div class="fg" style="gap:14px;margin-bottom:18px">
+      <div><label class="lb">¿Qué planeas comprar o invertir?</label><input id="plName" class="fd" placeholder="Ej. Láser CO2, rollos de vinil, stock de termos 40 oz"></div>
+      <div class="fg two">
+        <div>
+          <label class="lb">Categoría</label>
+          <select id="plCat" class="fd">
+            <option value="Máquina / Equipo">Máquina / Equipo</option>
+            <option value="Insumos / Stock">Insumos / Stock</option>
+            <option value="Herramienta">Herramienta</option>
+            <option value="Software / Mejora">Software / Mejora</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div>
+          <label class="lb">Prioridad</label>
+          <select id="plPrio" class="fd">
+            <option value="Alta">Alta</option>
+            <option value="Media" selected>Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg two">
+        <div><label class="lb">Costo estimado ($ MXN)</label><input id="plCost" class="fd mono" type="number" min="0" step="10" placeholder="0"></div>
+        <div><label class="lb">Ahorrado / apartado ($ MXN)</label><input id="plSaved" class="fd mono" type="number" min="0" step="10" placeholder="0"></div>
+      </div>
+      <div><label class="lb">Proveedor o nota (opcional)</label><input id="plNote" class="fd" placeholder="Ej. En Mercado Libre / proveedor local"></div>
+    </div>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closePlanModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="saveFuturePlan()">Guardar plan</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="payModal" onclick="if(event.target===this)closePayModal()">
   <div class="mbox">
     <h3>Registrar abono</h3>
@@ -5207,6 +5526,7 @@ body:not(.pub) .bud-wrap .bud-bar{background:rgba(60,32,11,.13)!important}
         <button class="p2" type="button" style="color:#169447;background:rgba(31,168,85,.12)" onclick="waQuote()">Enviar por WhatsApp</button>
         <button class="p2" type="button" onclick="downloadCurrentJpeg()">Ticket Digital</button>
         <button class="p2" type="button" onclick="printCurrentQuote()">Cotización Formal</button>
+        <button class="p2" id="btnQuoteContract" style="display:none;grid-column:1/-1;color:var(--a-ink);border-color:rgba(var(--a-ink-rgb),.32)" type="button" onclick="printCurrentServiceContract()">📄 Contrato de servicio</button>
       </div>
 
       <details class="acc" style="margin-top:16px">
@@ -5238,7 +5558,7 @@ body:not(.pub) .bud-wrap .bud-bar{background:rgba(60,32,11,.13)!important}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.13";
+var KEY="nothink_ai_v4",APP_VERSION="v5.15";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -5352,7 +5672,7 @@ services:{
   {id:"ds5",name:"DTF UV Hoja A3 (30 × 42 cm)",price:130,fit:8}
  ]
 },
-requests:[],quotes:defaultQuotes(),expenses:defaultExpenses(),recurringExpenses:defaultRecurringExpenses(),segments:defaultSegments(),reviews:defaultReviews()};
+requests:[],quotes:defaultQuotes(),expenses:defaultExpenses(),recurringExpenses:defaultRecurringExpenses(),segments:defaultSegments(),reviews:defaultReviews(),futurePlans:[]};
 
 var MACHINE_ICONS={
  laser:{lbl:"Láser",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v6m0 4v2m-7 6h14M7 16l5-4 5 4M9 5l3 3 3-3"/></svg>'},
@@ -6084,6 +6404,249 @@ function renderMobileDash(){
  if($("shExpPct"))$("shExpPct").textContent=g.budPct+"%";
  if($("shExpSub"))$("shExpSub").textContent="Presupuesto "+mx(g.budget);
  if($("shCobDot"))$("shCobDot").classList.toggle("on",cobJobs.length>0);
+ renderFuturePlans();
+}
+/* PLANES DE COMPRA E INVERSIÓN FUTURA */
+var editPlanId=null;
+function renderFuturePlans(){
+ var box=$("dbPlansList"),sumEl=$("dbPlansSummary");
+ if(!box)return;
+ var list=Array.isArray(db.futurePlans)?db.futurePlans:[];
+ var active=list.filter(function(p){return !p.done});
+ var totCost=active.reduce(function(a,p){return a+(+p.cost||0)},0);
+ var totSaved=active.reduce(function(a,p){return a+Math.min(+p.cost||0,+p.saved||0)},0);
+ if(sumEl){
+  sumEl.textContent=active.length?(active.length+(active.length===1?" meta pendiente":" metas pendientes")+" · Ahorrado "+mx(totSaved)+" de "+mx(totCost)):"Planea tu próxima máquina, herramienta o compra de stock";
+ }
+ if(!list.length){
+  box.innerHTML='<div style="text-align:center;padding:14px 8px"><div style="font-size:12.5px;color:var(--m);margin-bottom:10px">Aún no has anotado compras o inversiones futuras.</div><button class="p2 sm" type="button" onclick="openPlanModal()">+ Agregar primer plan</button></div>';
+  return;
+ }
+ var sorted=list.slice().sort(function(a,b){
+  if(!!a.done!==!!b.done)return a.done?1:-1;
+  var pr={Alta:0,Media:1,Baja:2};
+  return (pr[a.prio]!=null?pr[a.prio]:1)-(pr[b.prio]!=null?pr[b.prio]:1);
+ });
+ box.innerHTML=sorted.map(function(p){
+  var cost=Math.max(0,+p.cost||0),saved=Math.max(0,+p.saved||0);
+  var pct=cost>0?Math.min(100,Math.round((saved/cost)*100)):(p.done?100:0);
+  var prCls=p.prio==="Alta"?"bd":(p.prio==="Media"?"wn":"ok");
+  return '<div class="plan-row'+(p.done?' done':'')+'">'+
+   '<div class="plan-row-top">'+
+    '<div class="plan-row-l"><div class="plan-row-t"><span>'+esc(p.name)+'</span><span class="bg '+prCls+'" style="font-size:9.5px;padding:2px 7px">'+esc(p.prio||"Media")+'</span></div>'+
+    '<div class="plan-row-sub">'+esc(p.cat||"Inversión")+(p.note?' · '+esc(p.note):'')+'</div></div>'+
+    '<div class="plan-row-amt"><b class="mono">'+(cost>0?mx(cost):"Sin monto")+'</b><small class="mono">'+(cost>0?(mx(saved)+' ('+pct+'%)'):'')+'</small></div>'+
+   '</div>'+
+   (cost>0?'<div class="plan-bar"><i style="width:'+pct+'%"></i></div>':'')+
+   '<div class="plan-acts"><span style="font-size:10.5px;color:var(--m)">'+(p.done?'Comprado ✓':(cost>0&&cost>saved?('Faltan '+mx(cost-saved)):(cost>0?'Listo para comprar ✓':'')))+'</span>'+
+   '<div class="plan-acts-r">'+
+    (!p.done&&cost>0?'<button type="button" onclick="quickFundPlan(\''+p.id+'\')">+ Abonar</button>':'')+
+    '<button type="button" onclick="togglePlanDone(\''+p.id+'\')">'+(p.done?'Reabrir':'✓ Listo')+'</button>'+
+    '<button type="button" onclick="openPlanModal(\''+p.id+'\')">✎</button>'+
+    '<button type="button" style="color:var(--b)" onclick="delFuturePlan(\''+p.id+'\')">×</button>'+
+   '</div></div></div>';
+ }).join("");
+}
+function openPlanModal(id){
+ editPlanId=id||null;
+ var p=id?(db.futurePlans||[]).filter(function(x){return x.id===id})[0]:null;
+ if($("planModalTitle"))$("planModalTitle").textContent=p?"Editar compra / inversión":"Nueva compra o inversión";
+ if($("plName"))$("plName").value=p?p.name:"";
+ if($("plCat"))$("plCat").value=p?(p.cat||"Máquina / Equipo"):"Máquina / Equipo";
+ if($("plPrio"))$("plPrio").value=p?(p.prio||"Media"):"Media";
+ if($("plCost"))$("plCost").value=p?(p.cost||""):"";
+ if($("plSaved"))$("plSaved").value=p?(p.saved||""):"";
+ if($("plNote"))$("plNote").value=p?(p.note||""):"";
+ if($("planModal"))$("planModal").classList.add("on");
+}
+function closePlanModal(){editPlanId=null;if($("planModal"))$("planModal").classList.remove("on")}
+function saveFuturePlan(){
+ var nm=($("plName")?$("plName").value:"").trim();
+ if(!nm)return toast("Escribe qué planeas comprar o invertir");
+ if(!Array.isArray(db.futurePlans))db.futurePlans=[];
+ var obj={
+  name:nm,cat:$("plCat")?$("plCat").value:"Máquina / Equipo",
+  prio:$("plPrio")?$("plPrio").value:"Media",
+  cost:Math.max(0,+($("plCost")?$("plCost").value:0)||0),
+  saved:Math.max(0,+($("plSaved")?$("plSaved").value:0)||0),
+  note:($("plNote")?$("plNote").value:"").trim(),
+  done:false
+ };
+ if(editPlanId){
+  for(var i=0;i<db.futurePlans.length;i++)if(db.futurePlans[i].id===editPlanId){obj.id=editPlanId;obj.done=!!db.futurePlans[i].done;db.futurePlans[i]=obj}
+ }else{obj.id=uid();db.futurePlans.unshift(obj)}
+ save();closePlanModal();renderFuturePlans();toast("Plan guardado");
+}
+function quickFundPlan(id){
+ var p=(db.futurePlans||[]).filter(function(x){return x.id===id})[0];if(!p)return;
+ var rem=Math.max(0,(+p.cost||0)-(+p.saved||0));
+ var raw=prompt("¿Cuánto deseas apartar/abonar para \""+p.name+"\"? (MXN)",rem>0?Math.min(500,rem):200);
+ if(raw===null)return;
+ var add=Math.max(0,+raw||0);if(!add)return;
+ p.saved=(+p.saved||0)+add;
+ save();renderFuturePlans();toast("Abonado "+mx(add)+" a "+p.name);
+}
+function togglePlanDone(id){
+ var p=(db.futurePlans||[]).filter(function(x){return x.id===id})[0];if(!p)return;
+ p.done=!p.done;
+ save();renderFuturePlans();toast(p.done?"¡Compra completada!":"Plan reactivado");
+}
+function delFuturePlan(id){
+ var p=(db.futurePlans||[]).filter(function(x){return x.id===id})[0];
+ confirmAction("Eliminar plan","¿Eliminar \""+(p?p.name:"este plan")+"\" de tus compras futuras?","Eliminar",function(){
+  db.futurePlans=(db.futurePlans||[]).filter(function(x){return x.id!==id});
+  save();renderFuturePlans();toast("Plan eliminado");
+ });
+}
+
+/* TELEMETRÍA ANIMADA DE SALUD DE MÁQUINAS (1 CADA 10 SEGUNDOS) */
+var telIdx=0,telTimer=null,telSwitchTs=0,TEL_INTERVAL=10000;
+function telMachineHealth(m){
+ var used=Math.max(0,+(m&&m.used)||0),svc=Math.max(1,+(m&&m.service)||500);
+ var usePct=Math.min(100,Math.round((used/svc)*100));
+ var health=Math.max(0,100-usePct);
+ var status=usePct>=90?"bd":(usePct>=70?"wn":"ok");
+ var label=status==="bd"?"Crítico · Mantenimiento":(status==="wn"?"Servicio próximo":"Saludable");
+ var color=status==="bd"?"#fb7185":(status==="wn"?"#f59e0b":"#34d399");
+ return {used:used,svc:svc,usePct:usePct,health:health,status:status,label:label,color:color,rem:Math.max(0,+(svc-used).toFixed(1))};
+}
+function renderTelemetryMeta(animate){
+ var macs=db.machines||[];
+ var card=$("dbTelemetry");if(!card)return;
+ if(!macs.length){card.style.display="none";return}
+ card.style.display="block";
+ telIdx=telIdx%macs.length;
+ var apply=function(){
+  var m=macs[telIdx]||macs[0];
+  var h=telMachineHealth(m);
+  card.className="db-tel st-"+h.status;
+  var icoEl=$("telMacIco");
+  if(icoEl){icoEl.className="db-tel-ico "+stationPastelClass(m);icoEl.style.background="var(--p-bg)";icoEl.style.color="var(--p-acc)";icoEl.innerHTML=machineIconSvg(m.icon)}
+  if($("telMacName"))$("telMacName").textContent=m.name;
+  if($("telMacSub"))$("telMacSub").textContent=h.status==="bd"?"Requiere mantenimiento preventivo inmediato":(h.status==="wn"?("Faltan ~"+h.rem+" h para mantenimiento"):("Operación óptima · "+h.rem+" h restantes de ciclo"));
+  var bdg=$("telStateBadge");if(bdg)bdg.className="db-tel-badge "+h.status;
+  if($("telStateTxt"))$("telStateTxt").textContent=h.label;
+  if($("telHealthPct")){$("telHealthPct").textContent=h.health+"%";$("telHealthPct").style.color=h.color}
+  if($("telHoursTxt"))$("telHoursTxt").textContent=Number(h.used).toFixed(1).replace(/\.0$/,"")+" / "+h.svc+" h";
+  if($("telMaintBtn"))$("telMaintBtn").style.display=(h.status!=="ok")?"inline-flex":"none";
+  var dots=$("telDots");
+  if(dots){
+   dots.innerHTML=macs.map(function(x,idx){
+    return '<button class="db-tel-dot'+(idx===telIdx?' on':'')+'" type="button" title="'+esc(x.name)+'" onclick="pickTelMachine('+idx+')"></button>';
+   }).join("");
+  }
+ };
+ var stg=$("dbTelStage");
+ if(animate&&stg){
+  stg.classList.add("is-swap");
+  setTimeout(function(){apply();stg.classList.remove("is-swap")},210);
+ }else apply();
+ telSwitchTs=performance.now();
+}
+function pickTelMachine(idx){
+ telIdx=idx;
+ renderTelemetryMeta(true);
+ restartTelTimer();
+}
+function resetCurrentTelMachine(){
+ resetMachineService(telIdx);
+}
+function restartTelTimer(){
+ if(telTimer){clearInterval(telTimer);telTimer=null}
+ var macs=db.machines||[];
+ if(macs.length<=1)return;
+ telTimer=setInterval(function(){
+  if(!$("v-dashboard")||!$("v-dashboard").classList.contains("on")){clearInterval(telTimer);telTimer=null;return}
+  telIdx=(telIdx+1)%((db.machines||[]).length||1);
+  renderTelemetryMeta(true);
+ },TEL_INTERVAL);
+}
+function drawTelemetryWave(clockSec){
+ var cv=$("telCanvas");if(!cv)return;
+ var rect=cv.getBoundingClientRect();
+ if(rect.width<10||rect.height<10)return;
+ var dpr=Math.min(2,window.devicePixelRatio||1);
+ var w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ var ctx=cv.getContext("2d");
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ var W=rect.width,H=rect.height;
+ ctx.clearRect(0,0,W,H);
+ var macs=db.machines||[];if(!macs.length)return;
+ var m=macs[telIdx%macs.length]||macs[0];
+ var st=telMachineHealth(m);
+ var col=st.color;
+ var isDark=isDarkMode();
+
+ // Rejilla sutil de fondo
+ ctx.strokeStyle=isDark?"rgba(255,255,255,0.045)":"rgba(15,23,42,0.055)";
+ ctx.lineWidth=1;
+ for(var gy=1;gy<4;gy++){var y=Math.round((H/4)*gy)+0.5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ for(var gx=1;gx<8;gx++){var x=Math.round((W/8)*gx)+0.5;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+
+ // Forma de onda según salud: saludable (suave/estable), atención (pulso medio), crítico (pulso alerta)
+ var speed=st.status==="bd"?2.6:(st.status==="wn"?1.75:1.1);
+ var baseY=H*0.56;
+ var pts=[];
+ var steps=84;
+ for(var i=0;i<=steps;i++){
+  var u=i/steps;
+  var px=u*W;
+  var phase=(u*5.5)-(clockSec*speed);
+  var py=baseY;
+  if(st.status==="ok"){
+   py=baseY+Math.sin(phase*2.1)*10+Math.sin(phase*4.3)*3.5;
+  }else if(st.status==="wn"){
+   var beatW=Math.exp(-Math.pow(((phase%1+1)%1-0.5)*9,2));
+   py=baseY+Math.sin(phase*2.6)*8-(beatW*19);
+  }else{
+   var cyc=((phase%1)+1)%1;
+   var spike=Math.exp(-Math.pow((cyc-0.46)*22,2))*(-28)+Math.exp(-Math.pow((cyc-0.54)*24,2))*16;
+   py=baseY+Math.sin(phase*5.2)*4.5+spike;
+  }
+  py=Math.max(10,Math.min(H-10,py));
+  pts.push({x:px,y:py});
+ }
+
+ // Relleno degradado sutil bajo la curva
+ var grad=ctx.createLinearGradient(0,0,0,H);
+ grad.addColorStop(0,col+(isDark?"44":"38"));
+ grad.addColorStop(1,col+"00");
+ ctx.beginPath();
+ ctx.moveTo(pts[0].x,H);
+ for(var j=0;j<pts.length;j++)ctx.lineTo(pts[j].x,pts[j].y);
+ ctx.lineTo(pts[pts.length-1].x,H);
+ ctx.closePath();
+ ctx.fillStyle=grad;
+ ctx.fill();
+
+ // Línea principal luminosa
+ ctx.beginPath();
+ for(var k=0;k<pts.length;k++){
+  if(k===0)ctx.moveTo(pts[k].x,pts[k].y);
+  else ctx.lineTo(pts[k].x,pts[k].y);
+ }
+ ctx.strokeStyle=col;
+ ctx.lineWidth=2.1;
+ ctx.lineJoin="round";
+ ctx.lineCap="round";
+ ctx.shadowColor=col;
+ ctx.shadowBlur=st.status==="bd"?12:7;
+ ctx.stroke();
+ ctx.shadowBlur=0;
+
+ // Punto de pulso al extremo derecho
+ var last=pts[pts.length-1];
+ ctx.beginPath();ctx.arc(last.x-2,last.y,6.5,0,Math.PI*2);ctx.fillStyle=col+"33";ctx.fill();
+ ctx.beginPath();ctx.arc(last.x-2,last.y,3.2,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();
+
+ // Barra de progreso de 10 segundos
+ var pb=$("telProgBar");
+ if(pb&&macs.length>1){
+  var p=Math.min(100,Math.max(0,((performance.now()-telSwitchTs)/TEL_INTERVAL)*100));
+  pb.style.width=p.toFixed(1)+"%";
+  pb.style.background=col;
+ }else if(pb){pb.style.width="100%";pb.style.background=col}
 }
 function startDash(){
  var m=metrics();
@@ -6181,22 +6744,20 @@ function startMixCycle(){
 }
 function stopDashAnim(){
  stopMixCycle();
+ if(telTimer){clearInterval(telTimer);telTimer=null}
  if(dashRaf){cancelAnimationFrame(dashRaf);dashRaf=null}
 }
 function startDashLoop(){
  stopDashAnim();
  dashStart=performance.now();
+ renderTelemetryMeta(false);
+ restartTelTimer();
  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(reduced){lineIntro=1;donutT=1;drawLine(1,0);drawDonut(0);return}
+ if(reduced){drawTelemetryWave(0);return}
  function loop(t){
   if(!$("v-dashboard")||!$("v-dashboard").classList.contains("on")){dashRaf=null;return}
-  var elapsed=t-dashStart;
-  var lp=Math.min(1,elapsed/900),dp=Math.min(1,elapsed/1050);
-  lineIntro=1-Math.pow(1-lp,3);
-  donutT=1-Math.pow(1-dp,3);
-  dashClock=elapsed/1000;
-  drawLine(lineIntro,dashClock);
-  drawDonut(dashClock);
+  dashClock=(t-dashStart)/1000;
+  drawTelemetryWave(dashClock);
   dashRaf=requestAnimationFrame(loop);
  }
  dashRaf=requestAnimationFrame(loop);
@@ -6488,6 +7049,7 @@ function openQuoteSummaryModal(){
  var prod=($("qProd")?$("qProd").value.trim():"")||"Pedido personalizado";
  var lbl=prod+" · "+qty+(isMirrorMode()?" evento(s)":" pz")+(selectedColor?" · "+selectedColor:"");
  if($("qSumProdLbl"))$("qSumProdLbl").textContent=lbl;
+ if($("btnQuoteContract"))$("btnQuoteContract").style.display=(tech==="service"||isMirrorMode())?"inline-flex":"none";
  if($("qSummaryModal"))$("qSummaryModal").classList.add("on");
 }
 function closeQuoteSummaryModal(){
@@ -10956,13 +11518,114 @@ function updateServiceDefault(key,val){
  save();fillDtfSelect();updateWorkshopSummaries();calc();
 }
 var openSetMacId=null;
+/* CONTRATOS EDITABLES POR SERVICIO (v5.15) */
+var editContractKey=null;
+function defaultServiceContract(key,svcName){
+ var isMir=(key==="mirror");
+ return {
+  title:isMir?"Contrato de Responsabilidad y Renta de Espejo":("Contrato de Servicio · "+(svcName||"Servicio")),
+  replacementVal:isMir?2800:1000,
+  guaranteeDep:isMir?500:0,
+  cancelHours:72,
+  clauses:isMir
+   ? "1. RECEPCIÓN Y ESTADO DEL EQUIPO: El cliente declara recibir el espejo (1.85 m × 85 cm), marco y accesorios acordados completos, limpios y en óptimas condiciones físicas y de funcionamiento, comprometiéndose a devolverlos en el mismo estado.\n\n2. USO CORRECTO Y CUIDADOS OBLIGATORIOS: Queda estrictamente prohibido trasladar el equipo a un domicilio distinto sin autorización previa, exponerlo a lluvia, humedad excesiva o calor directo, apoyar peso sobre el marco, raspar el cristal o manipular el sistema de iluminación LED.\n\n3. RESPONSABILIDAD POR DAÑOS O PÉRDIDA: En caso de fractura del espejo, golpe estructural, daño al sistema LED, manchas permanentes o extravío parcial o total, el cliente se obliga a cubrir el costo de reparación o reposición equivalente a {{REPOSICION}} en un plazo máximo de 3 días hábiles.\n\n4. ANTICIPO, CANCELACIONES Y GARANTÍA: El anticipo aparta la fecha del evento y no es reembolsable en cancelaciones realizadas con menos de {{HORAS_CANCEL}} horas de anticipación. En caso de aplicar depósito en garantía ({{GARANTIA}}), este se devolverá íntegro al confirmar que el equipo regresó sin daños.\n\n5. ENTREGA Y RECOLECCIÓN: El cliente se compromete a respetar los horarios acordados de entrega y recolección. Retrasos imputables al cliente o falta de acceso podrán generar cargo adicional por día extra."
+   : "1. OBJETO DEL SERVICIO: El emprendimiento se compromete a brindar el servicio acordado en la fecha y condiciones establecidas, entregando el material o equipo en óptimas condiciones.\n\n2. CUIDADO DEL MATERIAL: El cliente se responsabiliza del resguardo y buen uso de cualquier material o equipo entregado durante el servicio, evitando exposición a humedad, golpes o manipulación indebida.\n\n3. DAÑOS O REPOSICIÓN: En caso de daño, deterioro grave o extravío imputable al cliente o asistentes del evento, el cliente cubrirá la reparación o reposición hasta por {{REPOSICION}} en un plazo máximo de 3 días hábiles.\n\n4. ANTICIPO Y CANCELACIONES: El anticipo aparta la fecha acordada y no es reembolsable si se cancela con menos de {{HORAS_CANCEL}} horas de anticipación. Si aplica depósito en garantía ({{GARANTIA}}), será devuelto al finalizar sin daños."
+ };
+}
+function getServiceContract(key,svcName){
+ if(!db.services)db.services=JSON.parse(JSON.stringify(seed.services));
+ if(!db.services.contracts||typeof db.services.contracts!=="object")db.services.contracts={};
+ var def=defaultServiceContract(key,svcName);
+ return Object.assign({},def,db.services.contracts[key]||{});
+}
+function openContractEditor(key,svcName){
+ editContractKey=key||"mirror";
+ var c=getServiceContract(editContractKey,svcName);
+ if($("ctModalHdr"))$("ctModalHdr").textContent="Contrato · "+(svcName||(editContractKey==="mirror"?"Renta de Espejo":"Servicio"));
+ if($("ctTitle"))$("ctTitle").value=c.title||"";
+ if($("ctRepVal"))$("ctRepVal").value=c.replacementVal!=null?c.replacementVal:0;
+ if($("ctGuarVal"))$("ctGuarVal").value=c.guaranteeDep!=null?c.guaranteeDep:0;
+ if($("ctCancelHrs"))$("ctCancelHrs").value=c.cancelHours!=null?c.cancelHours:72;
+ if($("ctClauses"))$("ctClauses").value=c.clauses||"";
+ if($("contractModal"))$("contractModal").classList.add("on");
+}
+function closeContractModal(){editContractKey=null;if($("contractModal"))$("contractModal").classList.remove("on")}
+function resetContractDraft(){
+ var p=(editContractKey&&editContractKey!=="mirror")?(db.products||[]).filter(function(x){return x.id===editContractKey})[0]:null;
+ var def=defaultServiceContract(editContractKey||"mirror",p?p.name:"");
+ if($("ctTitle"))$("ctTitle").value=def.title;
+ if($("ctRepVal"))$("ctRepVal").value=def.replacementVal;
+ if($("ctGuarVal"))$("ctGuarVal").value=def.guaranteeDep;
+ if($("ctCancelHrs"))$("ctCancelHrs").value=def.cancelHours;
+ if($("ctClauses"))$("ctClauses").value=def.clauses;
+ toast("Plantilla restaurada");
+}
+function saveContractEditor(){
+ if(!editContractKey)return;
+ if(!db.services)db.services=JSON.parse(JSON.stringify(seed.services));
+ if(!db.services.contracts)db.services.contracts={};
+ db.services.contracts[editContractKey]={
+  title:($("ctTitle")?$("ctTitle").value:"").trim()||"Contrato de Servicio",
+  replacementVal:Math.max(0,+($("ctRepVal")?$("ctRepVal").value:0)||0),
+  guaranteeDep:Math.max(0,+($("ctGuarVal")?$("ctGuarVal").value:0)||0),
+  cancelHours:Math.max(0,+($("ctCancelHrs")?$("ctCancelHrs").value:72)||0),
+  clauses:($("ctClauses")?$("ctClauses").value:"").trim()
+ };
+ save();closeContractModal();renderServicesOverview();toast("Contrato guardado");
+}
+function printCurrentServiceContract(){
+ var q=currentQuoteSnapshot();
+ var key=(isMirrorMode()||selectedProdId==="mirror"||!selectedProdId||selectedProdId==="custom")?"mirror":selectedProdId;
+ var c=getServiceContract(key,q.product);
+ var repTxt=c.replacementVal>0?(mx(c.replacementVal)+" MXN"):"el valor comercial del material dañado";
+ var guarTxt=c.guaranteeDep>0?(mx(c.guaranteeDep)+" MXN"):"$0 (sin depósito en garantía)";
+ var hrsTxt=String(c.cancelHours!=null?c.cancelHours:72);
+ var bodyTxt=String(c.clauses||"").replace(/\{\{REPOSICION\}\}/g,repTxt).replace(/\{\{GARANTIA\}\}/g,guarTxt).replace(/\{\{HORAS_CANCEL\}\}/g,hrsTxt);
+ var extras=[];
+ if(isMirrorMode()){
+  if($("qMirVinyl")&&$("qMirVinyl").checked)extras.push("Personalizado con vinil");
+  if($("qMirLed")&&$("qMirLed").checked)extras.push("Accesorio luz LED");
+  extras.push(supplyMode==="provider"?"Entrega y recolección a domicilio":"Recogen y devuelven en domicilio");
+ }
+ var cliObj=(db.clients||[]).filter(function(x){return x.name===q.client})[0];
+ var cliPhone=cliObj&&cliObj.phone?cliObj.phone:"______________________";
+ var logoHtml=db.settings.avatar?'<img src="'+db.settings.avatar+'" style="width:48px;height:48px;border-radius:12px;object-fit:cover">':'<div style="width:44px;height:44px;border-radius:12px;background:#18191d;color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center">'+esc((db.settings.name||"N").slice(0,1))+'</div>';
+ var html='<div class="ct-doc">'+
+  '<div class="ct-doc-hd">'+
+   '<div style="display:flex;align-items:center;gap:12px">'+logoHtml+'<div><div style="font-size:17px;font-weight:800">'+esc(db.settings.name)+'</div><div style="font-size:11px;color:#555">'+(db.settings.wa?('WhatsApp: '+esc(db.settings.wa)):'')+(db.settings.social?(' · '+esc(db.settings.social)):'')+'</div></div></div>'+
+   '<div style="text-align:right"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#666;font-weight:700">Contrato de servicio</div><div style="font-size:13px;font-weight:800">Folio '+esc(q.folio)+'</div><div style="font-size:10.5px;color:#555">'+esc(q.date)+'</div></div>'+
+  '</div>'+
+  '<h2 style="margin:0 0 12px;font-size:15px;text-align:center;letter-spacing:-.01em">'+esc(c.title)+'</h2>'+
+  '<div class="ct-doc-grid">'+
+   '<div><b>Cliente:</b> '+esc(q.client||"________________________")+'</div>'+
+   '<div><b>Teléfono:</b> '+esc(cliPhone)+'</div>'+
+   '<div><b>Servicio:</b> '+esc(q.product)+(extras.length?(' ('+esc(extras.join(" · "))+')'):'')+'</div>'+
+   '<div><b>Fecha evento / entrega:</b> '+esc(q.due||"Por confirmar")+'</div>'+
+   '<div><b>Total del servicio:</b> '+mx(q.total)+'</div>'+
+   '<div><b>Anticipo ('+q.depPct+'%):</b> '+mx(q.dep)+' · <b>Saldo:</b> '+mx(q.bal)+'</div>'+
+   (c.guaranteeDep>0?'<div><b>Depósito en garantía (reembolsable):</b> '+mx(c.guaranteeDep)+'</div>':'<div><b>Depósito en garantía:</b> No aplica</div>')+
+   (c.replacementVal>0?'<div><b>Valor de reposición por daño total:</b> '+mx(c.replacementVal)+'</div>':'<div><b>Reposición:</b> Según avalúo de daño</div>')+
+  '</div>'+
+  '<div class="ct-doc-cl">'+esc(bodyTxt)+'</div>'+
+  '<div style="font-size:11px;color:#444;margin-bottom:8px">Leído el presente acuerdo y enteradas ambas partes de su alcance y responsabilidad sobre el cuidado del material, firman de conformidad:</div>'+
+  '<div class="ct-doc-sigs">'+
+   '<div class="ct-doc-sig"><b>Firma del Cliente</b><br>'+esc(q.client||"Nombre y firma")+'</div>'+
+   '<div class="ct-doc-sig"><b>'+esc(db.settings.name)+'</b><br>Responsable de entrega</div>'+
+  '</div></div>';
+ $("printSheet").innerHTML=html;
+ window.print();
+}
 function renderServicesOverview(){
  var box=$("svcOverviewList");if(!box)return;
  var sv=db.services||seed.services;
- var rows='<div class="svc-ov-row"><div><b>Renta de Espejo (1.85 m × 85 cm)</b><small>Base '+mx(sv.mirrorBase!=null?sv.mirrorBase:450)+' · Vinil '+mx(sv.mirrorVinyl!=null?sv.mirrorVinyl:140)+' · Luz LED '+mx(sv.mirrorLed!=null?sv.mirrorLed:160)+'</small></div><span class="bg ok">Activo</span></div>';
+ var mirCt=getServiceContract("mirror","Renta de Espejo");
+ var mirMeta="Base "+mx(sv.mirrorBase!=null?sv.mirrorBase:450)+" · Reposición "+mx(mirCt.replacementVal)+(mirCt.guaranteeDep>0?(" · Garantía "+mx(mirCt.guaranteeDep)):"");
+ var rows='<div class="svc-ov-row"><div><b>Renta de Espejo (1.85 m × 85 cm)</b><small>'+mirMeta+'</small></div><div class="svc-ov-acts"><button class="p2 sm" type="button" onclick="openContractEditor(\'mirror\',\'Renta de Espejo\')">Contrato</button></div></div>';
  var extra=(db.products||[]).filter(function(p){return (p.tech||"")==="service"});
  rows+=extra.map(function(p){
-  return '<div class="svc-ov-row" style="cursor:pointer" onclick="openProduct(\''+p.id+'\')"><div><b>'+esc(p.name)+'</b><small>'+esc(p.desc||"Servicio personalizado")+(p.price?(' · '+mx(p.price)):'')+'</small></div><button class="gh sm" type="button" onclick="event.stopPropagation();openProduct(\''+p.id+'\')">Editar</button></div>';
+  var ct=getServiceContract(p.id,p.name);
+  var meta=(p.price?(mx(p.price)+' · '):'')+'Reposición '+mx(ct.replacementVal)+(ct.guaranteeDep>0?(' · Garantía '+mx(ct.guaranteeDep)):'');
+  return '<div class="svc-ov-row" style="cursor:pointer" onclick="openProduct(\''+p.id+'\')"><div><b>'+esc(p.name)+'</b><small>'+esc(meta)+'</small></div><div class="svc-ov-acts" onclick="event.stopPropagation()"><button class="p2 sm" type="button" onclick="openContractEditor(\''+p.id+'\',\''+esc(p.name)+'\')">Contrato</button><button class="gh sm" type="button" onclick="openProduct(\''+p.id+'\')">Editar</button></div></div>';
  }).join("");
  box.innerHTML=rows;
 }
@@ -11045,10 +11708,11 @@ function renderMachineSettings(){
   var isOpen=openSetMacId===m.id;
   var rate=(m.rateMin!=null?m.rateMin:1.5),wear=(m.wearHr!=null?m.wearHr:10);
   var sub=stationTagLabel(m)+' · $'+rate+'/min · '+m.kw+' kW · $'+wear+'/h desgaste';
-  var row='<button class="prow'+(isOpen?' on':'')+'" type="button" onclick="toggleSetMac(\''+m.id+'\')">'+
-   '<div class="prow-l"><span class="prow-mark" style="width:32px;height:32px">'+machineIconSvg(m.icon)+'</span>'+
+  var pCls=stationPastelClass(m);
+  var row='<button class="prow mac-set-row'+(isOpen?' on':'')+'" type="button" onclick="toggleSetMac(\''+m.id+'\')">'+
+   '<div class="prow-l"><span class="prow-mark '+pCls+'" style="width:34px;height:34px;background:var(--p-bg);color:var(--p-acc);border:1px solid var(--p-bd)">'+machineIconSvg(m.icon)+'</span>'+
    '<div class="prow-info"><div class="prow-name" data-smn="'+m.id+'">'+esc(m.name)+'</div><div class="prow-sub" data-sms="'+m.id+'">'+sub+'</div></div></div>'+
-   '<div class="prow-r"><span class="prow-meta">'+Number(m.used).toFixed(1)+' / '+m.service+' h</span><span class="prow-arr" style="'+(isOpen?'transform:rotate(90deg);color:var(--a);opacity:1':'')+'">→</span></div></button>';
+   '<div class="prow-r"><span class="prow-meta">'+Number(m.used).toFixed(1)+' / '+m.service+' h</span><span class="mac-chev">›</span></div></button>';
   if(!isOpen)return row;
   return row+'<div class="mac-ed">'+
    '<div class="fg two" style="gap:16px 24px">'+
@@ -11176,7 +11840,7 @@ function updateMachine(idx,key,val){
 function resetMachineService(idx){
  var m=db.machines&&db.machines[idx];if(!m)return;
  confirmAction("Registrar mantenimiento","¿Reiniciar las horas acumuladas de \""+m.name+"\" a 0 h?","Sí, reiniciar",function(){
-  m.used=0;save();renderMachineSettings();toast("Mantenimiento registrado");
+  m.used=0;save();renderMachineSettings();renderTelemetryMeta(false);toast("Mantenimiento registrado");
  });
 }
 function saveSet(){
@@ -11801,7 +12465,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closePinModal();return}
  }
  if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();requestClosePublic();return}
- if(e.key==="Escape"){closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
 </script>
