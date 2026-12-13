@@ -746,3 +746,15 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Configuración → Emprendimiento en burbujas centradas (`#empModal`):** cada apartado (*Máquinas*, *Servicios*, *Reglas*, *Perfil y contacto*, *Envío cotización*, *Divisa*, *Seguridad / Acceso*) abre su propia burbuja One UI limpia y sin scroll amontonado.
   - **Rediseño de "Mis máquinas":** tarjetas One UI estructuradas con encabezado (ícono pastel, nombre, estación, píldora de horas) y 3 columnas alineadas (`Tarifa`, `Luz`, `Desgaste`) que se actualizan en vivo al editar.
   - **Contraseña fuerte o PIN largo (4 a 32 caracteres):** admite letras, números y símbolos con botón ver/ocultar (`👁`) e indicador de fortaleza, reemplazando el teclado numérico de 4 dígitos en `#pinModal` por un campo moderno de contraseña/PIN.
+
+
+## v5.30 — Inicio 100% en Cero (Sin Datos Ficticios) + Acceso Secreto a Modo Admin (Logo 5s + Ctrl+Shift+E)
+- **Archivo de respaldo:** `versiones/v5.30-inicio-en-cero-acceso-secreto-logo-5s-ctrl-shift-e.html`
+- **Cambios:**
+  - **Inicio limpio en cero (`seed` + depuración automática de datos demo):** toda instalación nueva inicia con 0 cotizaciones, 0 gastos, 0 clientes, 0 inventario, 0 productos, 0 combos, 0 reseñas y 0 h de uso en máquinas (conservando únicamente la estructura base de tus 3 máquinas, categorías y plantillas). Además, la migración `_v530PurgeDemo` limpia automáticamente los registros ficticios de ejemplo sin borrar ningún producto, cliente, foto, tema o contraseña que tú hayas guardado.
+  - **Botones de limpieza en `Configuración → Respaldo`:** *"Limpiar registros (conservar perfil)"* y *"Empezar todo en cero"*.
+  - **Estrellas ocultas cuando hay 0 reseñas:** en la cabecera del Catálogo Público ya no aparece un falso `★ 5.0 (0 opiniones)` hasta que recibas y apruebes tu primera reseña real.
+  - **Acceso 100% invisible al Modo Admin:**
+    - Se eliminó por completo la palabra **`Admin`** del pie del Catálogo Público (y tocar *"Precios vigentes"* ya no muestra contraseña a clientes).
+    - **En celular/tablet:** mantén presionado tu **logotipo durante 5 segundos** (muestra un aro de progreso sutil solo después del primer segundo para no delatarse ante toques accidentales) y solicita tu contraseña/PIN.
+    - **En laptop/PC:** atajo rápido **`Ctrl + Shift + E`** (o `Cmd + Shift + E` en Mac) para entrar o abrir las herramientas de Modo Admin al instante.

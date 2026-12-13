@@ -3557,6 +3557,18 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
 
 /* Pestañas limpias dentro de la burbuja de Apariencia del Catálogo */
 .pub-vis-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
+/* v5.30 Gesto secreto 5s en el logotipo del Catálogo Público */
+.pbr-av{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.pbr-av-ring{
+ position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);
+ pointer-events:none;opacity:0;transform:rotate(-90deg);transition:opacity .25s ease;
+}
+.pbr-av.holding .pbr-av-ring{opacity:1;transition-delay:1s}
+.pbr-av-ring circle{
+ fill:none;stroke:var(--a-ink);stroke-width:2.5;stroke-linecap:round;
+ stroke-dasharray:151;stroke-dashoffset:151;
+}
+.pbr-av.holding .pbr-av-ring circle{stroke-dashoffset:0;transition:stroke-dashoffset 5s linear}
 .pub-vis-tabs button{
  padding:9px 8px;border-radius:999px;border:1px solid var(--gb);background:var(--sr);
  color:var(--m);font-size:12px;font-weight:800;cursor:pointer;transition:background .15s,color .15s;
@@ -3598,7 +3610,7 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
 </header>
 <header class="tb ptb">
   <div class="pbr-wrap">
-    <div class="pbr-av" id="pubAvatar" onclick="tapPubAvatar()" title="Nothink">N</div>
+    <div class="pbr-av" id="pubAvatar" title="Nothink">N</div>
     <div style="min-width:0">
       <div class="pbr" id="pubBrand">Nothink <span>|</span> Catálogo</div>
       <div class="rat-line" id="pubRating" style="margin-top:0">★ 5.0 <span>(0 opiniones)</span></div>
@@ -5037,7 +5049,8 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
           <div class="set-actions">
             <button class="p1" onclick="exportData()">Exportar respaldo JSON</button>
             <label class="p2" style="display:inline-grid;place-items:center;cursor:pointer">Importar JSON<input type="file" accept=".json" hidden onchange="importData(event)"></label>
-            <button class="gh" style="color:var(--b);margin-left:auto" onclick="resetAll()">Restaurar datos de ejemplo</button>
+            <button class="p2" type="button" onclick="clearRecordsKeepConfig()">Limpiar registros (conservar perfil)</button>
+            <button class="gh" style="color:var(--b);margin-left:auto" onclick="resetAll()">Empezar todo en cero</button>
           </div>
         </div>
       </details>
@@ -6720,7 +6733,7 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.29";
+var KEY="nothink_ai_v4",APP_VERSION="v5.30";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -6799,38 +6812,21 @@ function defaultPublicFaqs(){
  ];
 }
 var seed={
-settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:4000,salesGoal:15000,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"5213310000000",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:"",quoteDefaults:defaultQuoteDefaults()},
-look:{theme:"midnight",styleName:"Midnight Studio",mode:"dark",pubMode:"same",surface:"glass",bg:"meshglow",bgIntensity:"normal",fest:"none",festColors:false,festScope:"both",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"},pubVisual:{useOwn:false,theme:"midnight",styleName:"Midnight Studio",custom:{a:"#3b82f6",a2:"#60a5fa"},bg:"meshglow",bgIntensity:"normal",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"}},dep:true,pubCurrency:"MXN",saleMode:"both",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada Invierno",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
-clients:[{id:"cl1",name:"Carlos A.",phone:"8441000001",tier:"VIP / Revendedor",spent:6840,orders:8},
-{id:"cl2",name:"Mariana R.",phone:"8441000002",tier:"Frecuente",spent:4120,orders:5},
-{id:"cl3",name:"Lupita P.",phone:"8441000003",tier:"Empresa",spent:3760,orders:4}],
-inv:[{id:"i1",name:"Termo 20oz Negro",tech:"laser",stock:14,min:5,unit:"pz",cost:115},
-{id:"i2",name:"Termo 30oz Acero",tech:"laser",stock:4,min:5,unit:"pz",cost:145},
-{id:"i3",name:"Filamento PLA Negro",tech:"3d",matType:"filament",filUnit:"g",spoolType:"1000",filMat:"PLA",color:"Negro",colorHex:"#18181b",pricePerKg:420,stock:850,min:300,unit:"g",cost:.42},
-{id:"i4",name:"Vinil negro mate",tech:"vinyl",matType:"vinyl",vinUnit:"cm",vinWidth:30,pricePerM:95,color:"Negro Mate",colorHex:"#18181b",stock:200,min:100,unit:"cm",cost:.95,scraps:[{id:"sc1",w:22,h:15,note:"Sobrante termo"}]},
-{id:"i5",name:"Hojas vinil imprimible EPSON",tech:"vinyl",stock:20,min:10,unit:"hojas",cost:9}],
-jobs:[{id:"j1",folio:"NT-1041",client:"Carlos A.",product:"10 termos grabados",stage:"queue",hours:3.2,tech:"laser",due:"",prio:"normal",notes:""},
-{id:"j2",folio:"NT-1042",client:"Mariana R.",product:"Tabla de parota",stage:"production",hours:2.5,tech:"laser",due:"",prio:"urgent",notes:"Confirmar tipografía antes de grabar"},
-{id:"j3",folio:"NT-1043",client:"Lupita P.",product:"50 stickers",stage:"production",hours:2,tech:"vinyl",due:"",prio:"normal",notes:"Acabado mate"},
-{id:"j4",folio:"NT-1044",client:"Carlos A.",product:"Pieza 3D",stage:"review",hours:5.3,tech:"3d",due:"",prio:"normal",notes:"PLA negro 20% relleno"},
-{id:"j5",folio:"NT-1045",client:"Mariana R.",product:"Termo 30 oz",stage:"ready",hours:1.5,tech:"laser",due:"",prio:"normal",notes:""}],
+settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:0,salesGoal:0,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:"",quoteDefaults:defaultQuoteDefaults()},
+look:{theme:"midnight",styleName:"Midnight Studio",mode:"dark",pubMode:"same",surface:"glass",bg:"meshglow",bgIntensity:"normal",fest:"none",festColors:false,festScope:"both",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"},pubVisual:{useOwn:false,theme:"midnight",styleName:"Midnight Studio",custom:{a:"#3b82f6",a2:"#60a5fa"},bg:"meshglow",bgIntensity:"normal",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"}},dep:true,pubCurrency:"MXN",saleMode:"retail",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada actual",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
+clients:[],
+inv:[],
+jobs:[],
 cats:[{id:"c1",name:"Termos y botellas",desc:"Recipientes personalizados"},
 {id:"c2",name:"Grabado láser",desc:"Madera, metal y artículos grabados"},
 {id:"c3",name:"Stickers y vinil",desc:"Etiquetas y corte de vinil"},
 {id:"c4",name:"Impresión 3D",desc:"Piezas y prototipos"}],
-products:[
-{id:"p1",name:"Termo 20 oz grabado",cat:"c1",tech:"laser",invId:"i1",desc:"Acero inoxidable con grabado permanente.",price:260,mode:"exact",dep:50,days:3,var:"Negro, Blanco, Acero",feat:true,vis:true,img:""},
-{id:"p2",name:"Termo 30 oz con nombre",cat:"c1",tech:"laser",invId:"i2",desc:"Tapa con popote y nombre personalizado.",price:320,mode:"exact",dep:50,days:3,var:"Negro, Vino, Azul",feat:false,vis:true,img:""},
-{id:"p3",name:"Tabla de parota grabada",cat:"c2",tech:"laser",invId:"",desc:"Grabado de logotipo, frase o receta.",price:480,mode:"from",dep:50,days:5,var:"Chica, Mediana, Grande",feat:true,vis:true,img:""},
-{id:"p4",name:"Llavero metálico",cat:"c2",tech:"laser",invId:"",desc:"Grabado por ambas caras.",price:65,mode:"exact",dep:50,days:2,var:"Plata, Negro",feat:false,vis:true,img:""},
-{id:"p5",name:"Stickers de vinil",cat:"c3",tech:"vinyl",invId:"i5",desc:"Corte de precisión, resistentes al agua.",price:180,mode:"from",dep:50,days:4,var:"Brillante, Mate",feat:false,vis:true,img:""},
-{id:"p6",name:"Pieza 3D personalizada",cat:"c4",tech:"3d",invId:"i3",desc:"Diseño bajo medida en PLA.",price:0,mode:"quote",dep:50,days:7,var:"PLA, PETG",feat:false,vis:true,img:""}],
-combos:[
-{id:"cb1",name:"Kit Regalo Personalizado",desc:"Termo 20 oz grabado + Llavero metálico con el mismo nombre o logotipo. Ideal para regalo.",prodIds:["p1","p4"],price:285,days:3,dep:50,vis:true,img:""}],
+products:[],
+combos:[],
 machines:[
-{id:"m1",tech:"laser",calcType:"piece",icon:"laser",name:"Atomstack A10 Pro",rateMin:1.8,used:42.5,service:2500,kw:0.08,wearHr:12},
-{id:"m2",tech:"vinyl",calcType:"vinyl",icon:"vinyl",name:"Cricut Explore Air 2",rateMin:1.4,used:380,service:500,kw:0.05,wearHr:8},
-{id:"m3",tech:"3d",calcType:"3d",icon:"3d",name:"Bambu Lab A1",rateMin:2.1,used:115,service:4000,kw:0.35,wearHr:15}],
+{id:"m1",tech:"laser",calcType:"piece",icon:"laser",name:"Atomstack A10 Pro",rateMin:1.8,used:0,service:2500,kw:0.08,wearHr:12},
+{id:"m2",tech:"vinyl",calcType:"vinyl",icon:"vinyl",name:"Cricut Explore Air 2",rateMin:1.4,used:0,service:500,kw:0.05,wearHr:8},
+{id:"m3",tech:"3d",calcType:"3d",icon:"3d",name:"Bambu Lab A1",rateMin:2.1,used:0,service:4000,kw:0.35,wearHr:15}],
 services:{
  mirrorBase:450,mirrorVinyl:140,mirrorLed:160,mirrorKm:14,
  dtfKm:16,dtfMin:40,
@@ -6842,7 +6838,7 @@ services:{
   {id:"ds5",name:"DTF UV Hoja A3 (30 × 42 cm)",price:130,fit:8}
  ]
 },
-requests:[],quotes:defaultQuotes(),expenses:defaultExpenses(),recurringExpenses:defaultRecurringExpenses(),segments:defaultSegments(),reviews:defaultReviews(),futurePlans:[],portfolio:[],meta:{lastBackupIso:"",salesSinceBackup:0}};
+requests:[],quotes:[],expenses:[],recurringExpenses:[],segments:defaultSegments(),reviews:[],futurePlans:[],portfolio:[],meta:{lastBackupIso:"",salesSinceBackup:0},_v530PurgeDemo:true};
 
 var MACHINE_ICONS={
  laser:{lbl:"Láser",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v6m0 4v2m-7 6h14M7 16l5-4 5 4M9 5l3 3 3-3"/></svg>'},
@@ -6954,29 +6950,40 @@ function migrateDb(d){
    supplyTypes:sup
   },m,{supplyTypes:sup});
  });
- if(!d._v15){
-  if(!Array.isArray(d.quotes)||!d.quotes.length)d.quotes=defaultQuotes();
-  d._v15=true;
- }
- if(!d._v17){
-  if(!Array.isArray(d.expenses)||!d.expenses.length)d.expenses=defaultExpenses();
-  d._v17=true;
- }
+ if(!Array.isArray(d.quotes))d.quotes=[];
  if(!Array.isArray(d.expenses))d.expenses=[];
  d.expenses=d.expenses.map(function(e){
   return Object.assign({tech:guessInvTech(e.concept+" "+(e.notes||"")),provider:"",payMethod:"Transferencia",receipt:"",invId:"",invQty:0,recId:""},e);
  });
- if(!d._v30){
-  if(!Array.isArray(d.recurringExpenses)||!d.recurringExpenses.length)d.recurringExpenses=defaultRecurringExpenses();
-  d._v30=true;
- }
  if(!Array.isArray(d.recurringExpenses))d.recurringExpenses=[];
  if(!Array.isArray(d.segments)||!d.segments.length)d.segments=defaultSegments();
- if(!d._v22){
-  if(!Array.isArray(d.reviews)||!d.reviews.length)d.reviews=defaultReviews();
-  d._v22=true;
- }
  if(!Array.isArray(d.reviews))d.reviews=[];
+ if(!d._v530PurgeDemo){
+  d._v530PurgeDemo=true;
+  var dmQ={q1:1,q2:1,q3:1,q4:1,q5:1,q6:1,q7:1};
+  var dmE={e1:1,e2:1,e3:1};
+  var dmR={rc1:1,rc2:1,rc3:1};
+  var dmC={cl1:1,cl2:1,cl3:1};
+  var dmJ={j1:1,j2:1,j3:1,j4:1,j5:1};
+  var dmRv={rv1:1,rv2:1};
+  var dmI={i1:"Termo 20oz Negro",i2:"Termo 30oz Acero",i3:"Filamento PLA Negro",i4:"Vinil negro mate",i5:"Hojas vinil imprimible EPSON"};
+  var dmP={p1:"Termo 20 oz grabado",p2:"Termo 30 oz con nombre",p3:"Tabla de parota grabada",p4:"Llavero metálico",p5:"Stickers de vinil",p6:"Pieza 3D personalizada"};
+  d.quotes=d.quotes.filter(function(x){return !(dmQ[x.id]&&/^(Carlos A\.|Mariana R\.|Lupita P\.)$/.test(x.client||""))});
+  d.expenses=d.expenses.filter(function(x){return !dmE[x.id]});
+  d.recurringExpenses=d.recurringExpenses.filter(function(x){return !dmR[x.id]});
+  d.clients=(d.clients||[]).filter(function(x){return !(dmC[x.id]&&/^(Carlos A\.|Mariana R\.|Lupita P\.)$/.test(x.name||""))});
+  d.jobs=(d.jobs||[]).filter(function(x){return !dmJ[x.id]});
+  d.reviews=d.reviews.filter(function(x){return !dmRv[x.id]});
+  d.inv=(d.inv||[]).filter(function(x){return !(dmI[x.id]&&x.name===dmI[x.id])});
+  d.products=(d.products||[]).filter(function(x){return !(dmP[x.id]&&x.name===dmP[x.id])});
+  d.combos=(d.combos||[]).filter(function(x){return !(x.id==="cb1"&&x.name==="Kit Regalo Personalizado")});
+  (d.machines||[]).forEach(function(m){
+   if((m.id==="m1"&&+m.used===42.5)||(m.id==="m2"&&+m.used===380)||(m.id==="m3"&&+m.used===115))m.used=0;
+  });
+  if(d.settings.wa==="5213310000000")d.settings.wa="";
+  if(+d.settings.salesGoal===15000)d.settings.salesGoal=0;
+  if(+d.settings.expBudget===4000)d.settings.expBudget=0;
+ }
  if(!d.look.custom)d.look.custom={a:"#0f6f66",a2:"#77c8ba"};
  if(!d.look.mode){
   var legDark=["obsidian","midnight","ocean","velvet","amber","nord"];
@@ -13273,12 +13280,16 @@ function renderProfileAndRating(){
  var av=db.settings.avatar||"";
  var init=esc((db.settings.name||"N").slice(0,1).toUpperCase());
  var html=av?'<img src="'+av+'" alt="Perfil">':init;
+ var ring='<svg class="pbr-av-ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/></svg>';
  if($("shAvatar"))$("shAvatar").innerHTML=html;
- if($("pubAvatar"))$("pubAvatar").innerHTML=html;
+ if($("pubAvatar"))$("pubAvatar").innerHTML=html+ring;
  if($("setAvatarPrev"))$("setAvatarPrev").innerHTML=html;
  var st=reviewStats();
  var rHtml="★ "+st.avg+" <span>("+st.count+(st.count===1?" opinión":" opiniones")+")</span>";
- if($("pubRating"))$("pubRating").innerHTML=rHtml;
+ if($("pubRating")){
+  $("pubRating").innerHTML=rHtml;
+  $("pubRating").style.display=st.count>0?"":"none";
+ }
  if($("revPendCount")){$("revPendCount").textContent=st.pend;$("revPendCount").style.display=st.pend>0?"grid":"none"}
  if($("revAvgBadge"))$("revAvgBadge").textContent="★ "+st.avg+" ("+st.count+")";
 }
@@ -13859,9 +13870,18 @@ function importData(ev){
  r.readAsText(f);
  ev.target.value="";
 }
+function clearRecordsKeepConfig(){
+ confirmAction("Limpiar registros y números","Se borrarán clientes, cotizaciones, gastos, inventario, productos, combos y reseñas (dejando todo en 0), pero se conservará tu logotipo, colores, máquinas, tarifas y contraseña.","Sí, dejar registros en 0",function(){
+  db.clients=[];db.inv=[];db.jobs=[];db.products=[];db.combos=[];
+  db.quotes=[];db.expenses=[];db.recurringExpenses=[];db.reviews=[];
+  db.requests=[];db.futurePlans=[];db.portfolio=[];
+  (db.machines||[]).forEach(function(m){m.used=0});
+  save();boot();toast("Registros limpiados · Todo en cero ✓");
+ });
+}
 function resetAll(){
- confirmAction("Restaurar datos de ejemplo","Se reemplazarán todos tus clientes, pedidos, inventario y catálogo actuales por los datos iniciales. Exporta un respaldo JSON primero si deseas conservarlos.","Sí, restaurar todo",function(){
-  db=JSON.parse(JSON.stringify(seed));save();boot();toast("Datos de ejemplo restaurados");
+ confirmAction("Empezar todo en cero","Se borrarán todos tus datos, clientes, inventario, catálogo y configuración para iniciar desde cero. Exporta un respaldo JSON primero si deseas conservar algo.","Sí, iniciar en cero",function(){
+  db=JSON.parse(JSON.stringify(seed));save();boot();toast("App reiniciada en cero ✓");
  });
 }
 
@@ -14056,8 +14076,7 @@ function defaultPublicTerms(){
  return "1. ANTICIPOS Y APARTADO\nTodo trabajo personalizado requiere un anticipo (generalmente del 50%) para agendar fecha e iniciar producción. El saldo restante se liquida contra entrega o previo al envío.\n\n2. DISEÑO PREVIO Y APROBACIÓN\nAntes de producir compartimos una muestra digital. Una vez aprobada por el cliente, no nos hacemos responsables por errores de ortografía, fechas o detalles ya autorizados.\n\n3. TIEMPOS DE ELABORACIÓN Y VIGENCIA\nLos precios del catálogo tienen una vigencia estimada de "+days+" días y pueden variar según disponibilidad de insumos. Los tiempos de entrega corren a partir de la confirmación del anticipo y aprobación del diseño.\n\n4. CAMBIOS Y CANCELACIONES\nAl tratarse de piezas personalizadas hechas a la medida, no hay devoluciones ni cancelaciones una vez iniciada la producción.\n\n5. ENTREGAS Y ENVÍOS\nEntregas locales en punto acordado o domicilio. En envíos foráneos, el costo de paquetería corre por cuenta del cliente y proporcionamos número de guía.\n\n6. CUIDADOS Y GARANTÍA\nSi alguna pieza presenta defecto de fabricación atribuible a "+nm+", se repone sin costo reportándolo dentro de las primeras 48 horas tras recibir tu pedido.";
 }
 function openPubPricesToSettings(){
- if(isAdminUnlocked()||pubAdminUnlockedSession)openPubPricesModal();
- else openPinModal(function(){pubAdminUnlockedSession=true;syncPublicAdminBtn();openPubPricesModal()});
+ if(canUsePubAdmin())openPubPricesModal();
 }
 function openPubPricesModal(){
  if($("ppDate"))$("ppDate").value=db.look.date||new Date().toISOString().slice(0,10);
@@ -14259,9 +14278,8 @@ function renderPublicAll(){
  if(pubCat!=="favs")pubCat="all";
  if($("pubFooterMain"))$("pubFooterMain").innerHTML='<b>'+esc(db.settings.name)+'</b><br>Pedidos y dudas por WhatsApp. Todos los trabajos requieren anticipo para iniciar producción.';
  if($("pubFooterMeta"))$("pubFooterMeta").innerHTML=
-  '<button class="pub-price-lnk" type="button" title="Ir a Configuración" onclick="openPubPricesToSettings()"><span>Actualizado el <b class="mono" id="pubDate">'+esc(dateStr)+'</b></span><span class="bg '+p.c+'" id="pubStatus">'+esc(p.t)+'</span></button>'+
-  '<span>·</span><button type="button" onclick="openPubTermsModal(false)">Términos y condiciones</button>'+
-  '<span>·</span><button type="button" onclick="openPubAdminWithPin()">Admin</button>';
+  '<button class="pub-price-lnk" type="button" '+(isEd?'title="Editar vigencia de precios" ':'')+'style="'+(isEd?'cursor:pointer':'cursor:default')+'" onclick="openPubPricesToSettings()"><span>Actualizado el <b class="mono" id="pubDate">'+esc(dateStr)+'</b></span><span class="bg '+p.c+'" id="pubStatus">'+esc(p.t)+'</span></button>'+
+  '<span>·</span><button type="button" onclick="openPubTermsModal(false)">Términos y condiciones</button>';
  updateCartBadges();
  updateCompareBar();
  syncPubAdminBar();
@@ -14954,20 +14972,47 @@ function saveAdminPin(val){
  }
  save();syncSecurityUI();
 }
-function tapPubAvatar(){
- pubTapCount++;
- clearTimeout(pubTapTimer);
- pubTapTimer=setTimeout(function(){pubTapCount=0},1500);
- if(pubTapCount>=3){
-  pubTapCount=0;
-  var unlockAndEdit=function(){
-   pubAdminUnlockedSession=true;pubAdminEditMode=true;
-   syncPublicAdminBtn();syncPubAdminBar();renderPublicAll();
-   toast("Modo Admin desbloqueado en el catálogo");
-  };
-  if(isAdminUnlocked())unlockAndEdit();
-  else openPinModal(unlockAndEdit);
+var pubLogoHoldTimer=null;
+function triggerSecretPubAdmin(){
+ if(!document.body.classList.contains("pub")){
+  openPublic(true);
+  return;
  }
+ if(canUsePubAdmin()){
+  openPubAdminToolsModal();
+  return;
+ }
+ openPubAdminWithPin();
+}
+function startPubLogoHold(e){
+ if(e&&e.button&&e.button!==0)return;
+ cancelPubLogoHold();
+ var av=$("pubAvatar");
+ if(av){
+  av.classList.remove("holding");
+  void av.offsetWidth;
+  av.classList.add("holding");
+ }
+ pubLogoHoldTimer=setTimeout(function(){
+  cancelPubLogoHold();
+  try{if(navigator.vibrate)navigator.vibrate(45)}catch(err){}
+  triggerSecretPubAdmin();
+ },5000);
+}
+function cancelPubLogoHold(){
+ if(pubLogoHoldTimer){clearTimeout(pubLogoHoldTimer);pubLogoHoldTimer=null}
+ var av=$("pubAvatar");
+ if(av)av.classList.remove("holding");
+}
+function initPubLogoHold(){
+ var av=$("pubAvatar");
+ if(!av||av.dataset.holdBound)return;
+ av.dataset.holdBound="1";
+ av.addEventListener("pointerdown",startPubLogoHold);
+ av.addEventListener("pointerup",cancelPubLogoHold);
+ av.addEventListener("pointercancel",cancelPubLogoHold);
+ av.addEventListener("pointerleave",cancelPubLogoHold);
+ av.addEventListener("contextmenu",function(e){e.preventDefault()});
 }
 function requestClosePublic(){
  if(isAdminUnlocked()){closePublic();return}
@@ -15069,6 +15114,7 @@ function boot(){
  renderSysHealth();renderBackupReminder();hydrateMediaFromIdb();
  if(!booted){
   booted=true;
+  initPubLogoHold();
   var wrap=$("lWrap");
   if(wrap){
    wrap.addEventListener("mousemove",lineHover);
@@ -15099,7 +15145,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closePinModal();return}
   return;
  }
- if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();requestClosePublic();return}
+ if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==="E"||e.key==="e")){e.preventDefault();triggerSecretPubAdmin();return}
  if(e.key==="Escape"){closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
