@@ -806,3 +806,10 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Tarjeta Open Graph / WhatsApp (`og-preview.png`, 1200×630):** banner oficial Midnight Studio One UI con metadatos completos `og:title`, `og:description`, `og:image` y `twitter:card` para que al compartir tu enlace en WhatsApp, Instagram Bio o Facebook aparezca una tarjeta visual llamativa.
   - **Encuadre y recorte interactivo de fotos (`#imgCropModal`):** al subir cualquier foto (**Productos**, **Foto rápida en Cotizador**, **Combos**, **Trabajos realizados / Portafolio** y **Logotipo / Perfil**) se abre una burbuja One UI para elegir formato (**`1:1 Cuadrada`**, **`4:5 Vertical`**, **`16:9 Panorámica`**), arrastrar con el dedo o mouse, hacer zoom (100%–300%), centrar o girar 90°, logrando fotos 100% uniformes y ligeras en todo tu catálogo.
   - **Seguimiento ligero de pedidos en el Cotizador (`#qOrdersDock`):** debajo de tus máquinas del Paso 1 (y en el Historial) aparecen tus cotizaciones confirmadas para avanzarlas en **1 toque** (`Esperando anticipo` → **`✓ Anticipo pagado`** → **`✓ Entregado / Liquidado`**), con filtro *Activos / Entregados / Todos* y botón directo de **WhatsApp** con mensaje automático según el estado del pedido.
+
+
+## v5.35 — Dominio Personalizado `nothink.cc` (CNAME + Open Graph + QR)
+- **Archivo de respaldo:** `versiones/v5.35-dominio-personalizado-nothink-cc.html`
+- **Cambios:**
+  - Agregado archivo `CNAME` oficial apuntando a `nothink.cc` (Opción 2: `https://nothink.cc` abre tu panel Admin y `https://nothink.cc/?catalogo=1` abre tu Catálogo Público).
+  - Regenerado el banner `og-preview.png` (`1200×630`) con tu marca **`nothink.cc`** y actualizadas las etiquetas `og:url`, `og:image`, `twitter:image` y el respaldo de `getCatalogQrUrl()` a `https://nothink.cc/?catalogo=1`.
