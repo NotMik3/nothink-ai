@@ -704,3 +704,10 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - En **`Mi marca`**: eliges entre los 8 Estilos Estudio, colores personalizados o extraer colores de tu foto de perfil.
     - En **`Festividad MX`**: eliges Automático MX o cualquier temporada, si deseas usar los colores festivos (o conservar tu marca y cambiar solo partículas/frases) y si aplica en *App y Catálogo* o *Solo Catálogo Público*.
   - **Eliminado el bloque de Escaparate / Frases / Top de Configuración:** todo lo del escaparate ahora vive y se edita exclusivamente dentro del Catálogo Público.
+
+
+## v5.26 — PWA Siempre en Vivo (Sin Caché Vieja de Página)
+- **Archivo de respaldo:** `versiones/v5.26-pwa-siempre-en-vivo-sin-cache-vieja.html`
+- **Cambios:**
+  - **`sw.js` sin caché de HTML:** conserva la instalación PWA en celular/tablet/laptop, borra automáticamente cualquier caché vieja al activarse y siempre carga directo del servidor con `cache: "no-store"` para que cada versión nueva aparezca de inmediato al recargar.
+  - **Encabezados `no-cache` en `index.html`:** refuerzan que el navegador no muestre copias antiguas.
