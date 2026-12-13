@@ -6507,68 +6507,102 @@ body[data-bg="horizon"] #bgFx::before{
   </div>
 </div>
 
-<!-- MODAL CENTRADO ONE UI: PUBLICACIÓN EN GITHUB (catalogo.json) + NUBE EN VIVO (SUPABASE) -->
+<!-- MODAL CENTRADO ONE UI: PUBLICACIÓN EN GITHUB (catalogo.json) + SUPABASE AUTH Y NUBE EN VIVO -->
 <div class="modal" id="cloudModal" onclick="if(event.target===this)closeCloudModal()">
   <div class="mbox emp-modal-box">
     <div class="emp-modal-hd">
       <div>
         <h3>Publicar Catálogo y Nube</h3>
-        <div class="ss">Haz visible tu catálogo a todos tus clientes y sincroniza celular, tablet y laptop.</div>
+        <div class="ss">Sincronización en tiempo real con Supabase Auth + respaldo estático para GitHub.</div>
       </div>
       <button class="ic" type="button" onclick="closeCloudModal()">✕</button>
     </div>
 
     <div class="cloud-tabs" id="cloudTabs">
-      <button class="on" type="button" data-ct="supabase" onclick="setCloudTab('supabase')">⚡ Nube en vivo (Supabase)</button>
+      <button class="on" type="button" data-ct="supabase" onclick="setCloudTab('supabase')">⚡ Nube Supabase</button>
       <button type="button" data-ct="github" onclick="setCloudTab('github')">📦 GitHub (catalogo.json)</button>
     </div>
 
-    <!-- OPCIÓN 2: NUBE EN TIEMPO REAL SUPABASE -->
+    <!-- OPCIÓN B: SUPABASE AUTH REAL + RLS + NUBE EN VIVO -->
     <div id="clPane-supabase">
-      <div class="fg" style="gap:12px;margin-bottom:14px">
-        <div>
-          <label class="lb">Project URL (Supabase → Settings → API)</label>
-          <input id="clUrl" class="fd mono" placeholder="https://tuproyecto.supabase.co" oninput="saveCloudCfg()">
+      <div class="cloud-card" style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--t)">Proyecto Supabase: <span class="mono">nothink-ai</span></div>
+            <div class="ss" id="sbConnSub">Conectado y listo con seguridad RLS por usuario.</div>
+          </div>
+          <span class="bg ok" id="sbSessionPill">Listo</span>
         </div>
-        <div>
-          <label class="lb">Anon / Public Key</label>
-          <input id="clAnon" class="fd mono" placeholder="eyJhbGciOi..." oninput="saveCloudCfg()">
-        </div>
-        <div>
-          <label class="lb">Clave secreta de sincronización (la inventas tú · protege tus datos privados)</label>
-          <div class="pwd-wrap">
-            <input id="clSecret" class="fd mono" type="password" placeholder="Ej. NothinkCloud#2026" oninput="saveCloudCfg()">
-            <button class="pwd-eye" type="button" onclick="togglePwdVis('clSecret')" title="Mostrar / ocultar">👁</button>
+      </div>
+
+      <!-- SIN SESIÓN: INICIAR SESIÓN / CREAR CUENTA DE DUEÑO -->
+      <div id="sbAuthLoggedOut">
+        <div class="fg" style="gap:12px;margin-bottom:12px">
+          <div>
+            <label class="lb">Tu correo de administrador</label>
+            <input id="sbEmail" class="fd" type="email" autocomplete="email" placeholder="tu@correo.com">
+          </div>
+          <div>
+            <label class="lb">Contraseña (mínimo 6 caracteres)</label>
+            <div class="pwd-wrap">
+              <input id="sbPass" class="fd mono" type="password" autocomplete="current-password" placeholder="Tu contraseña segura" onkeydown="if(event.key==='Enter')sbSignIn()">
+              <button class="pwd-eye" type="button" onclick="togglePwdVis('sbPass')" title="Mostrar / ocultar">👁</button>
+            </div>
           </div>
         </div>
-        <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
-          <div><b style="font-size:13px">Sincronizar automáticamente al editar</b><div class="ss">Cada cambio que hagas sube a la nube en 2 segundos.</div></div>
-          <button class="sw" id="swCloudAuto" type="button" onclick="toggleCloudAutoSync()"></button>
+        <div id="clTestMsg" class="info-pill" style="margin:0 0 12px">Inicia sesión (o crea tu cuenta de dueño la primera vez) para activar la nube en celular, tablet y laptop.</div>
+        <div class="respaldo-grid2" style="margin-top:0;margin-bottom:12px">
+          <button class="p1" type="button" onclick="sbSignIn()">Iniciar sesión</button>
+          <button class="p2" type="button" onclick="sbSignUp()">Crear mi cuenta</button>
         </div>
       </div>
 
-      <div id="clTestMsg" class="info-pill" style="margin:0 0 12px">Configura tu proyecto gratis en supabase.com y pega los datos arriba.</div>
+      <!-- CON SESIÓN ACTIVA -->
+      <div id="sbAuthLoggedIn" style="display:none">
+        <div class="cloud-card" style="margin-bottom:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div>
+              <div style="font-size:12px;color:var(--m)">Sesión iniciada como</div>
+              <div style="font-size:14px;font-weight:800;color:var(--t)" id="sbUserEmail">-</div>
+            </div>
+            <button class="gh sm" type="button" style="color:var(--b)" onclick="sbSignOut()">Cerrar sesión</button>
+          </div>
+        </div>
 
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-        <button class="p2 sm" type="button" onclick="copySupabaseSql()">📋 1. Copiar SQL de tablas</button>
-        <button class="p2 sm" type="button" onclick="testSupabaseConn()">🔌 2. Probar conexión</button>
-        <button class="p1 sm" type="button" onclick="cloudPushAll(false)">☁ Subir a la nube</button>
-        <button class="p2 sm" type="button" onclick="cloudPullPrivate(false)">⬇ Traer de la nube</button>
+        <div class="fg" style="gap:10px;margin-bottom:14px">
+          <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+            <div><b style="font-size:13px">Sincronizar automáticamente al editar</b><div class="ss">Cada cambio que hagas sube a la nube y actualiza tu Catálogo Público en 2 segundos.</div></div>
+            <button class="sw" id="swCloudAuto" type="button" onclick="toggleCloudAutoSync()"></button>
+          </div>
+          <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+            <div><b style="font-size:13px">Proteger rutas Admin con Supabase Auth</b><div class="ss">Pide tu correo y contraseña de Supabase antes de abrir tu panel privado (el catálogo público sigue abierto para clientes).</div></div>
+            <button class="sw" id="swSbProtectAdmin" type="button" onclick="toggleSbProtectAdmin()"></button>
+          </div>
+        </div>
+
+        <div id="clSyncMsg" class="info-pill" style="margin:0 0 12px">Tu nube y catálogo en vivo están listos.</div>
+
+        <div class="respaldo-grid2" style="margin-top:0">
+          <button class="p1" type="button" onclick="cloudPushAll(false)">☁ Subir a la nube</button>
+          <button class="p2" type="button" onclick="cloudPullPrivate(false)">⬇ Traer de la nube</button>
+        </div>
       </div>
 
-      <div class="cloud-card" style="margin-bottom:0">
-        <div style="font-size:12.5px;font-weight:800;color:var(--t)">¿Cómo ven tus clientes los cambios en vivo?</div>
-        <div class="cloud-step"><span class="cloud-num">1</span><div>Pega el <b>SQL de tablas</b> en tu proyecto de <b>Supabase → SQL Editor → Run</b> (solo se hace 1 vez).</div></div>
-        <div class="cloud-step"><span class="cloud-num">2</span><div>Descarga <b>cloud-config.json</b> (solo lleva tu URL y llave pública, nunca tu clave secreta), pégalo en tu carpeta de GitHub Desktop y haz Push una sola vez.</div></div>
-        <div class="cloud-step"><span class="cloud-num">3</span><div>¡Listo! Desde ese día, cada producto, precio o foto que edites en tu celular o laptop aparece <b>al instante</b> en el catálogo de tus clientes.</div></div>
-        <div><button class="p2 sm" type="button" onclick="downloadCloudConfigJson()">📄 Descargar cloud-config.json</button></div>
-      </div>
+      <details class="q-sub-acc" style="margin-top:12px">
+        <summary><span>Conexión avanzada del proyecto</span><span>Ver URL ▾</span></summary>
+        <div class="q-sub-body">
+          <div class="fg" style="gap:10px">
+            <div><label class="lb">Project URL</label><input id="clUrl" class="fd mono" placeholder="https://algktlkhcmgwffjfmqwb.supabase.co" oninput="saveCloudCfg()"></div>
+            <div><label class="lb">Publishable Key</label><input id="clAnon" class="fd mono" placeholder="sb_publishable_..." oninput="saveCloudCfg()"></div>
+          </div>
+        </div>
+      </details>
     </div>
 
-    <!-- OPCIÓN 1: PUBLICAR CATÁLOGO ESTÁTICO EN GITHUB -->
+    <!-- OPCIÓN A: PUBLICAR CATÁLOGO ESTÁTICO EN GITHUB -->
     <div id="clPane-github" style="display:none">
       <div class="cloud-card">
-        <div style="font-size:13.5px;font-weight:800;color:var(--t)">Publicación rápida y 100% gratis en GitHub</div>
+        <div style="font-size:13.5px;font-weight:800;color:var(--t)">Respaldo estático en GitHub (opcional)</div>
         <div class="ss" id="clPubStats">Calculando resumen de tu catálogo visible...</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
           <button class="p1" type="button" onclick="exportPublicCatalogJson()">📤 Descargar catalogo.json</button>
@@ -6577,12 +6611,33 @@ body[data-bg="horizon"] #bgFx::before{
       <div style="display:grid;gap:8px">
         <div class="cloud-step"><span class="cloud-num">1</span><div>Solo se exportan tus <b>productos visibles, fotos, colores, combos, portafolio, reseñas aprobadas y diseño del catálogo</b>. Tus costos, gastos, clientes y contraseñas <b>nunca salen de tu equipo</b>.</div></div>
         <div class="cloud-step"><span class="cloud-num">2</span><div>Copia el archivo descargado <b>catalogo.json</b> dentro de tu carpeta del repositorio <b>nothink-ai</b> (reemplazando el anterior).</div></div>
-        <div class="cloud-step"><span class="cloud-num">3</span><div>Abre <b>GitHub Desktop → Commit → Push</b> y en 1 minuto cualquier cliente que abra tu enlace verá tu catálogo actualizado.</div></div>
+        <div class="cloud-step"><span class="cloud-num">3</span><div>Abre <b>GitHub Desktop → Commit → Push</b> para tener un respaldo estático adicional además de tu nube en vivo.</div></div>
       </div>
     </div>
 
     <div class="mact" style="margin-top:18px">
       <button class="p1" type="button" onclick="closeCloudModal()">Listo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CENTRADO ONE UI: ACCESO PROTEGIDO CON SUPABASE AUTH -->
+<div class="modal" id="sbLoginModal" style="z-index:96" onclick="if(event.target===this)closeSbLoginModal()">
+  <div class="mbox pin-box">
+    <div style="font-size:26px;margin-bottom:6px">🔐</div>
+    <h3 style="margin:0 0 6px">Iniciar sesión · Admin</h3>
+    <p style="margin:0 0 14px">Rutas privadas protegidas con Supabase Auth.</p>
+    <div class="fg" style="gap:10px;margin-bottom:8px;text-align:left">
+      <input id="sbGateEmail" class="fd" type="email" autocomplete="email" placeholder="Tu correo de administrador">
+      <div class="pwd-wrap">
+        <input id="sbGatePass" class="fd mono" type="password" autocomplete="current-password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')submitSbGateLogin()">
+        <button class="pwd-eye" type="button" onclick="togglePwdVis('sbGatePass')" title="Mostrar / ocultar">👁</button>
+      </div>
+    </div>
+    <div class="pin-err" id="sbGateErr" style="min-height:18px;margin-bottom:10px"></div>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closeSbLoginModal()">Ver catálogo</button>
+      <button class="p1" type="button" onclick="submitSbGateLogin()">Entrar</button>
     </div>
   </div>
 </div>
@@ -6884,7 +6939,7 @@ body[data-bg="horizon"] #bgFx::before{
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.32";
+var KEY="nothink_ai_v4",APP_VERSION="v5.33";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -7717,6 +7772,11 @@ function closeMobQuickMenu(){
  var el=$("mobQuickSheet");if(el)el.classList.remove("on");
 }
 function route(n){
+ if(n!=="catalog"&&typeof sbRequiresAdminAuth==="function"&&sbRequiresAdminAuth()){
+  openPublic(false);
+  openSbLoginModal(function(){route(n)});
+  return;
+ }
  var openCobrosAfter=false;
  if(n==="services")n="quote";
  if(n==="production"){n="quote";openCobrosAfter=true}
@@ -7760,9 +7820,11 @@ function openPubAdminWithPin(){
   pubAdminUnlockedSession=true;pubAdminEditMode=true;
   syncPublicAdminBtn();syncPubAdminBar();renderPublicAll();
   window.scrollTo({top:0,behavior:"smooth"});
-  toast(hasAdminPin()?"Modo Admin desbloqueado":"Modo Admin abierto · Configura tu contraseña en Configuración → Emprendimiento → Seguridad");
+  toast(hasAdminPin()||sbHasActiveSession()?"Modo Admin desbloqueado":"Modo Admin abierto · Inicia sesión en Supabase o configura contraseña en Seguridad");
  };
- if(hasAdminPin()){
+ if(typeof sbRequiresAdminAuth==="function"&&sbRequiresAdminAuth()){
+  openSbLoginModal(activate);
+ }else if(hasAdminPin()){
   openPinModal(activate);
  }else{
   activate();
@@ -15289,15 +15351,22 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
 }
 
 /* =========================================================================
-   v5.31 PUBLICACIÓN GITHUB (catalogo.json) + NUBE EN TIEMPO REAL (SUPABASE)
+   v5.33 SUPABASE AUTH REAL (JWT + RLS + RUTAS PROTEGIDAS) + GITHUB catalogo.json
    ========================================================================= */
-var CLOUD_CFG_KEY="nothink_cloud_cfg_v1",cloudPublicCfg=null,cloudAutoTimer=null,cloudSyncBusy=false,cloudBootDone=false;
+var DEFAULT_SB_URL="https://algktlkhcmgwffjfmqwb.supabase.co";
+var DEFAULT_SB_KEY="sb_publishable_EqoN7A44IO0ma3BVCRKqog_0zWmUPwA";
+var CLOUD_CFG_KEY="nothink_cloud_cfg_v1",SB_SESS_KEY="nothink_sb_session_v1";
+var cloudPublicCfg={url:DEFAULT_SB_URL,publishableKey:DEFAULT_SB_KEY};
+var cloudAutoTimer=null,cloudSyncBusy=false,cloudBootDone=false,sbGateCallback=null;
+
 function loadCloudCfg(){
  try{
   var raw=localStorage.getItem(CLOUD_CFG_KEY);
   var o=raw?JSON.parse(raw):{};
-  return {url:String(o.url||"").trim().replace(/\/+$/,""),anonKey:String(o.anonKey||"").trim(),secret:String(o.secret||"").trim(),autoSync:o.autoSync!==false,lastSyncIso:o.lastSyncIso||""};
- }catch(e){return {url:"",anonKey:"",secret:"",autoSync:true,lastSyncIso:""}}
+  var url=String(o.url||DEFAULT_SB_URL).trim().replace(/\/+$/,"");
+  var key=String(o.publishableKey||o.anonKey||DEFAULT_SB_KEY).trim();
+  return {url:url,publishableKey:key,autoSync:o.autoSync!==false,protectAdmin:!!o.protectAdmin,lastSyncIso:o.lastSyncIso||""};
+ }catch(e){return {url:DEFAULT_SB_URL,publishableKey:DEFAULT_SB_KEY,autoSync:true,protectAdmin:false,lastSyncIso:""}}
 }
 function saveCloudCfgObj(o){
  try{localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify(o))}catch(e){}
@@ -15305,10 +15374,42 @@ function saveCloudCfgObj(o){
 }
 function saveCloudCfg(){
  var cur=loadCloudCfg();
- cur.url=($("clUrl")?$("clUrl").value:"").trim().replace(/\/+$/,"");
- cur.anonKey=($("clAnon")?$("clAnon").value:"").trim();
- cur.secret=($("clSecret")?$("clSecret").value:"").trim();
+ cur.url=(($("clUrl")?$("clUrl").value:"")||DEFAULT_SB_URL).trim().replace(/\/+$/,"");
+ cur.publishableKey=(($("clAnon")?$("clAnon").value:"")||DEFAULT_SB_KEY).trim();
  saveCloudCfgObj(cur);
+}
+function loadSbSession(){
+ try{
+  var raw=localStorage.getItem(SB_SESS_KEY);
+  var s=raw?JSON.parse(raw):null;
+  if(!s||!s.access_token||!s.user||!s.user.id)return null;
+  return s;
+ }catch(e){return null}
+}
+function saveSbSession(data){
+ if(!data||!data.access_token||!data.user){
+  try{localStorage.removeItem(SB_SESS_KEY)}catch(e){}
+  syncCloudUI();
+  return null;
+ }
+ var exp=data.expires_at?+data.expires_at:(Math.floor(Date.now()/1000)+(+data.expires_in||3600));
+ var s={
+  access_token:data.access_token,
+  refresh_token:data.refresh_token||"",
+  expires_at:exp,
+  user:{id:data.user.id,email:data.user.email||""}
+ };
+ try{localStorage.setItem(SB_SESS_KEY,JSON.stringify(s))}catch(e){}
+ syncCloudUI();
+ return s;
+}
+function sbHasActiveSession(){
+ var s=loadSbSession();
+ return !!(s&&s.access_token&&s.user&&s.user.id);
+}
+function sbRequiresAdminAuth(){
+ var c=loadCloudCfg();
+ return !!(c.protectAdmin&&!sbHasActiveSession());
 }
 function toggleCloudAutoSync(){
  var cur=loadCloudCfg();
@@ -15316,31 +15417,168 @@ function toggleCloudAutoSync(){
  saveCloudCfgObj(cur);
  toast(cur.autoSync?"Sincronización automática activada":"Sincronización manual");
 }
-function hasCloudAdmin(){
- var c=loadCloudCfg();
- return !!(c.url&&c.anonKey&&c.secret);
+function toggleSbProtectAdmin(){
+ var cur=loadCloudCfg();
+ cur.protectAdmin=!cur.protectAdmin;
+ saveCloudCfgObj(cur);
+ toast(cur.protectAdmin?"Rutas Admin protegidas con tu cuenta Supabase 🔒":"Protección por cuenta Supabase desactivada");
 }
 function effectivePublicCloud(){
  var c=loadCloudCfg();
- if(c.url&&c.anonKey)return {url:c.url,anonKey:c.anonKey};
- if(cloudPublicCfg&&cloudPublicCfg.url&&cloudPublicCfg.anonKey)return cloudPublicCfg;
- return null;
+ if(c.url&&c.publishableKey)return {url:c.url,publishableKey:c.publishableKey};
+ return cloudPublicCfg;
+}
+function sbHeaders(key,jwt){
+ var h={"Content-Type":"application/json","apikey":key};
+ if(jwt)h["Authorization"]="Bearer "+jwt;
+ return h;
+}
+function sbEnsureFreshSession(){
+ var s=loadSbSession();
+ if(!s)return Promise.resolve(null);
+ var now=Math.floor(Date.now()/1000);
+ if(s.expires_at&&s.expires_at-now>90)return Promise.resolve(s);
+ if(!s.refresh_token)return Promise.resolve(s);
+ var c=loadCloudCfg();
+ return fetch(c.url+"/auth/v1/token?grant_type=refresh_token",{
+  method:"POST",headers:sbHeaders(c.publishableKey),body:JSON.stringify({refresh_token:s.refresh_token})
+ }).then(function(r){
+  if(!r.ok)throw new Error("refresh_failed");
+  return r.json();
+ }).then(function(data){
+  return saveSbSession(data);
+ }).catch(function(){
+  saveSbSession(null);
+  return null;
+ });
+}
+function sbSignInWith(email,pass){
+ var c=loadCloudCfg();
+ return fetch(c.url+"/auth/v1/token?grant_type=password",{
+  method:"POST",headers:sbHeaders(c.publishableKey),body:JSON.stringify({email:email,password:pass})
+ }).then(function(r){
+  return r.json().then(function(j){
+   if(!r.ok)throw new Error(j.error_description||j.msg||j.message||("HTTP "+r.status));
+   return j;
+  });
+ }).then(function(data){
+  return saveSbSession(data);
+ });
+}
+function sbSignIn(){
+ var em=($("sbEmail")?$("sbEmail").value:"").trim();
+ var pw=($("sbPass")?$("sbPass").value:"");
+ if(!em||!pw)return toast("Escribe tu correo y contraseña");
+ if($("clTestMsg"))$("clTestMsg").textContent="Iniciando sesión en Supabase...";
+ sbSignInWith(em,pw).then(function(){
+  if($("sbPass"))$("sbPass").value="";
+  toast("Sesión iniciada en Supabase ✓");
+  cloudPullPrivate(true).then(function(pulled){
+   if(!pulled)cloudPushAll(true);
+  });
+ }).catch(function(err){
+  var m=String(err&&err.message||err);
+  if(/Invalid login/i.test(m))m="Correo o contraseña incorrectos";
+  else if(/Email not confirmed/i.test(m))m="Confirma primero tu correo electrónico desde el mensaje que envió Supabase";
+  if($("clTestMsg"))$("clTestMsg").textContent="Error: "+m;
+  toast(m);
+ });
+}
+function sbSignUp(){
+ var em=($("sbEmail")?$("sbEmail").value:"").trim();
+ var pw=($("sbPass")?$("sbPass").value:"");
+ if(!em||em.indexOf("@")<1)return toast("Escribe un correo electrónico válido");
+ if(pw.length<6)return toast("La contraseña debe tener al menos 6 caracteres");
+ var c=loadCloudCfg();
+ if($("clTestMsg"))$("clTestMsg").textContent="Creando tu cuenta segura en Supabase...";
+ fetch(c.url+"/auth/v1/signup",{
+  method:"POST",
+  headers:sbHeaders(c.publishableKey),
+  body:JSON.stringify({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}})
+ }).then(function(r){
+  return r.json().then(function(j){
+   if(!r.ok)throw new Error(j.error_description||j.msg||j.message||("HTTP "+r.status));
+   return j;
+  });
+ }).then(function(data){
+  if(data&&data.access_token&&data.user){
+   saveSbSession(data);
+   if($("sbPass"))$("sbPass").value="";
+   toast("¡Cuenta creada y conectada! Subiendo tu catálogo...");
+   cloudPushAll(false);
+  }else{
+   if($("clTestMsg"))$("clTestMsg").textContent="✓ Cuenta creada. Revisa tu correo ("+em+"), abre el enlace de confirmación de Supabase y luego toca 'Iniciar sesión'.";
+   toast("Cuenta creada · revisa tu correo para confirmar ✓");
+  }
+ }).catch(function(err){
+  var m=String(err&&err.message||err);
+  if(/already registered/i.test(m))m="Ese correo ya está registrado · toca 'Iniciar sesión'";
+  if($("clTestMsg"))$("clTestMsg").textContent="Error: "+m;
+  toast(m);
+ });
+}
+function sbSignOut(){
+ var c=loadCloudCfg(),s=loadSbSession();
+ if(s&&s.access_token){
+  fetch(c.url+"/auth/v1/logout",{method:"POST",headers:sbHeaders(c.publishableKey,s.access_token)}).catch(function(){});
+ }
+ saveSbSession(null);
+ toast("Sesión de Supabase cerrada");
+ if(c.protectAdmin){
+  pubAdminUnlockedSession=false;pubAdminEditMode=false;
+  openPublic(false);
+ }
+}
+function openSbLoginModal(onOk){
+ sbGateCallback=onOk||null;
+ if($("sbGatePass"))$("sbGatePass").value="";
+ if($("sbGateErr"))$("sbGateErr").textContent="";
+ if($("sbLoginModal"))$("sbLoginModal").classList.add("on");
+ setTimeout(function(){if($("sbGateEmail"))$("sbGateEmail").focus()},80);
+}
+function closeSbLoginModal(){
+ sbGateCallback=null;
+ if($("sbLoginModal"))$("sbLoginModal").classList.remove("on");
+}
+function submitSbGateLogin(){
+ var em=($("sbGateEmail")?$("sbGateEmail").value:"").trim();
+ var pw=($("sbGatePass")?$("sbGatePass").value:"");
+ if(!em||!pw){if($("sbGateErr"))$("sbGateErr").textContent="Escribe tu correo y contraseña";return}
+ if($("sbGateErr"))$("sbGateErr").textContent="Verificando...";
+ sbSignInWith(em,pw).then(function(){
+  var cb=sbGateCallback;closeSbLoginModal();
+  toast("Bienvenido · Sesión verificada ✓");
+  cloudPullPrivate(true);
+  if(cb)cb();
+ }).catch(function(err){
+  var m=String(err&&err.message||err);
+  if(/Invalid login/i.test(m))m="Correo o contraseña incorrectos";
+  else if(/Email not confirmed/i.test(m))m="Confirma primero tu correo de Supabase";
+  if($("sbGateErr"))$("sbGateErr").textContent=m;
+ });
 }
 function syncCloudUI(){
- var c=loadCloudCfg();
- var on=!!(c.url&&c.anonKey&&c.secret);
+ var c=loadCloudCfg(),s=loadSbSession(),on=!!(s&&s.user);
  if($("swCloudAuto"))$("swCloudAuto").classList.toggle("on",c.autoSync!==false);
+ if($("swSbProtectAdmin"))$("swSbProtectAdmin").classList.toggle("on",!!c.protectAdmin);
+ if($("sbAuthLoggedOut"))$("sbAuthLoggedOut").style.display=on?"none":"block";
+ if($("sbAuthLoggedIn"))$("sbAuthLoggedIn").style.display=on?"block":"none";
+ if($("sbUserEmail"))$("sbUserEmail").textContent=on?(s.user.email||s.user.id):"-";
+ if($("sbSessionPill")){
+  $("sbSessionPill").className="bg "+(on?"ok":"ac");
+  $("sbSessionPill").textContent=on?"Conectado ✓":"Sin sesión";
+ }
  if($("btnQuickCloudSync"))$("btnQuickCloudSync").style.display=on?"inline-flex":"none";
  if($("cloudStatusBadge")){
   $("cloudStatusBadge").className="bg "+(on?"ok":"ac");
-  $("cloudStatusBadge").textContent=on?"Nube lista ✓":"Solo local";
+  $("cloudStatusBadge").textContent=on?"Nube activa ✓":"Inicia sesión";
  }
  if($("cloudStatusSub")){
   if(on){
-   var ts=c.lastSyncIso?(" · Última sync: "+new Date(c.lastSyncIso).toLocaleString("es-MX",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})):"";
-   $("cloudStatusSub").textContent="Conectado a Supabase ("+(c.autoSync?"auto-sync activo":"manual")+")"+ts;
+   var ts=c.lastSyncIso?(" · Sync: "+new Date(c.lastSyncIso).toLocaleString("es-MX",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})):"";
+   $("cloudStatusSub").textContent="Supabase ("+(s.user.email||"cuenta activa")+") · "+(c.autoSync?"auto-sync activo":"manual")+ts;
   }else{
-   $("cloudStatusSub").textContent="Comparte tu catálogo real con tus clientes por GitHub (catalogo.json) o en tiempo real con Supabase.";
+   $("cloudStatusSub").textContent="Proyecto Supabase nothink-ai listo · inicia sesión con tu correo para sincronizar celular, tablet y catálogo en vivo.";
   }
  }
  var visProds=(db.products||[]).filter(function(p){return p.vis!==false}).length;
@@ -15359,9 +15597,8 @@ function setCloudTab(t){
 }
 function openCloudModal(tab){
  var c=loadCloudCfg();
- if($("clUrl"))$("clUrl").value=c.url||"";
- if($("clAnon"))$("clAnon").value=c.anonKey||"";
- if($("clSecret"))$("clSecret").value=c.secret||"";
+ if($("clUrl"))$("clUrl").value=c.url||DEFAULT_SB_URL;
+ if($("clAnon"))$("clAnon").value=c.publishableKey||DEFAULT_SB_KEY;
  setCloudTab(tab||"supabase");
  if($("cloudModal"))$("cloudModal").classList.add("on");
 }
@@ -15441,197 +15678,138 @@ function exportPublicCatalogJson(){
  a.click();
  toast("catalogo.json descargado · súbelo en GitHub Desktop ✓");
 }
-function downloadCloudConfigJson(){
- var c=loadCloudCfg();
- if(!c.url||!c.anonKey)return toast("Primero escribe tu Project URL y Anon Key de Supabase");
- var safe={url:c.url,anonKey:c.anonKey};
- var b=new Blob([JSON.stringify(safe,null,2)],{type:"application/json"});
- var a=document.createElement("a");
- a.href=URL.createObjectURL(b);
- a.download="cloud-config.json";
- a.click();
- toast("cloud-config.json descargado (sin clave secreta) ✓");
-}
-function buildSupabaseSql(sec){
- var safeSec=String(sec||"CAMBIA_ESTA_CLAVE_SECRETA").replace(/'/g,"''");
- return [
-  "-- Nothink AI · Tablas y funciones seguras (pega en Supabase -> SQL Editor -> Run)",
-  "create table if not exists nothink_secrets (id text primary key, secret text not null);",
-  "alter table nothink_secrets enable row level security;",
-  "insert into nothink_secrets (id, secret) values ('main', '"+safeSec+"') on conflict (id) do update set secret = excluded.secret;",
-  "",
-  "create table if not exists nothink_public_catalog (id text primary key default 'main', payload jsonb not null, updated_at timestamptz default now());",
-  "alter table nothink_public_catalog enable row level security;",
-  "drop policy if exists nt_pub_read on nothink_public_catalog;",
-  "create policy nt_pub_read on nothink_public_catalog for select to anon, authenticated using (true);",
-  "",
-  "create table if not exists nothink_private_workspace (id text primary key default 'main', payload jsonb not null, updated_at timestamptz default now());",
-  "alter table nothink_private_workspace enable row level security;",
-  "",
-  "create table if not exists nothink_public_inbox (id bigserial primary key, kind text not null, payload jsonb not null, created_at timestamptz default now());",
-  "alter table nothink_public_inbox enable row level security;",
-  "",
-  "create or replace function nt_check_secret(p_secret text) returns boolean language sql security definer as $$ select exists(select 1 from nothink_secrets where id='main' and secret = p_secret); $$;",
-  "",
-  "create or replace function nt_save_public(p_secret text, p_payload jsonb) returns jsonb language plpgsql security definer as $$",
-  "begin if not nt_check_secret(p_secret) then raise exception 'Unauthorized'; end if;",
-  "  insert into nothink_public_catalog(id, payload, updated_at) values ('main', p_payload, now()) on conflict (id) do update set payload = excluded.payload, updated_at = now();",
-  "  return jsonb_build_object('ok', true, 'updated_at', now()); end; $$;",
-  "",
-  "create or replace function nt_save_private(p_secret text, p_payload jsonb) returns jsonb language plpgsql security definer as $$",
-  "begin if not nt_check_secret(p_secret) then raise exception 'Unauthorized'; end if;",
-  "  insert into nothink_private_workspace(id, payload, updated_at) values ('main', p_payload, now()) on conflict (id) do update set payload = excluded.payload, updated_at = now();",
-  "  return jsonb_build_object('ok', true, 'updated_at', now()); end; $$;",
-  "",
-  "create or replace function nt_load_private(p_secret text) returns jsonb language plpgsql security definer as $$",
-  "declare res jsonb; begin if not nt_check_secret(p_secret) then raise exception 'Unauthorized'; end if;",
-  "  select jsonb_build_object('payload', payload, 'updated_at', updated_at) into res from nothink_private_workspace where id='main';",
-  "  return coalesce(res, '{}'::jsonb); end; $$;",
-  "",
-  "create or replace function nt_submit_inbox(p_kind text, p_payload jsonb) returns jsonb language plpgsql security definer as $$",
-  "begin if p_kind not in ('review','request') then raise exception 'Invalid kind'; end if;",
-  "  insert into nothink_public_inbox(kind, payload) values (p_kind, p_payload);",
-  "  return jsonb_build_object('ok', true); end; $$;",
-  "",
-  "create or replace function nt_get_inbox(p_secret text) returns jsonb language plpgsql security definer as $$",
-  "declare res jsonb; begin if not nt_check_secret(p_secret) then raise exception 'Unauthorized'; end if;",
-  "  select coalesce(jsonb_agg(jsonb_build_object('id', id, 'kind', kind, 'payload', payload)), '[]'::jsonb) into res from nothink_public_inbox;",
-  "  return res; end; $$;",
-  "",
-  "create or replace function nt_clear_inbox(p_secret text, p_ids bigint[]) returns jsonb language plpgsql security definer as $$",
-  "begin if not nt_check_secret(p_secret) then raise exception 'Unauthorized'; end if;",
-  "  delete from nothink_public_inbox where id = any(p_ids);",
-  "  return jsonb_build_object('ok', true); end; $$;",
-  "",
-  "grant execute on function nt_save_public(text, jsonb) to anon, authenticated;",
-  "grant execute on function nt_save_private(text, jsonb) to anon, authenticated;",
-  "grant execute on function nt_load_private(text) to anon, authenticated;",
-  "grant execute on function nt_submit_inbox(text, jsonb) to anon, authenticated;",
-  "grant execute on function nt_get_inbox(text) to anon, authenticated;",
-  "grant execute on function nt_clear_inbox(text, bigint[]) to anon, authenticated;"
- ].join("\n");
-}
-function copySupabaseSql(){
- var c=loadCloudCfg();
- if(!c.secret)return toast("Primero inventa y escribe tu Clave secreta de sincronización arriba");
- var sql=buildSupabaseSql(c.secret);
- copyTxt(sql,"SQL copiado · Pégalo en Supabase → SQL Editor → Run ✓");
-}
-function sbHeaders(anon){
- return {"Content-Type":"application/json","apikey":anon,"Authorization":"Bearer "+anon};
-}
-function sbRpc(cfg,fn,body){
- return fetch(cfg.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:sbHeaders(cfg.anonKey),body:JSON.stringify(body||{})}).then(function(r){
-  if(!r.ok)return r.text().then(function(t){throw new Error(t||("HTTP "+r.status))});
-  return r.json();
- });
-}
 function sbFetchPublicCatalog(cfg){
- return fetch(cfg.url+"/rest/v1/nothink_public_catalog?id=eq.main&select=payload,updated_at",{headers:sbHeaders(cfg.anonKey),cache:"no-store"}).then(function(r){
+ return fetch(cfg.url+"/rest/v1/nothink_public_catalog?id=eq.main&select=payload,updated_at",{headers:sbHeaders(cfg.publishableKey),cache:"no-store"}).then(function(r){
   if(!r.ok)throw new Error("HTTP "+r.status);
   return r.json();
  }).then(function(rows){
   return (Array.isArray(rows)&&rows[0]&&rows[0].payload)?rows[0].payload:null;
  });
 }
-function testSupabaseConn(){
- var c=loadCloudCfg();
- if(!c.url||!c.anonKey||!c.secret)return toast("Completa Project URL, Anon Key y Clave secreta");
- if($("clTestMsg"))$("clTestMsg").textContent="Probando conexión con Supabase...";
- sbRpc(c,"nt_load_private",{p_secret:c.secret}).then(function(){
-  if($("clTestMsg"))$("clTestMsg").textContent="✓ Conexión exitosa con Supabase · Tu nube y catálogo en vivo están listos.";
-  toast("Conexión con Supabase verificada ✓");
- }).catch(function(err){
-  var msg=String(err&&err.message||err);
-  if($("clTestMsg"))$("clTestMsg").textContent="Error: "+(msg.indexOf("Unauthorized")>=0?"Clave secreta incorrecta (revisa el SQL)":msg.slice(0,110));
-  toast("No se pudo conectar · revisa URL, Key y SQL");
- });
-}
 function cloudPushAll(silent){
- var c=loadCloudCfg();
- if(!c.url||!c.anonKey||!c.secret){if(!silent)toast("Configura primero Supabase");return Promise.resolve(false)}
  if(cloudSyncBusy)return Promise.resolve(false);
- cloudSyncBusy=true;
- if($("cloudStatusBadge"))$("cloudStatusBadge").textContent="Subiendo...";
- var pubPayload=buildPublicCatalogPayload();
- return Promise.all([
-  sbRpc(c,"nt_save_private",{p_secret:c.secret,p_payload:db}),
-  sbRpc(c,"nt_save_public",{p_secret:c.secret,p_payload:pubPayload})
- ]).then(function(){
-  cloudSyncBusy=false;
-  c.lastSyncIso=new Date().toISOString();
-  saveCloudCfgObj(c);
-  if($("clTestMsg"))$("clTestMsg").textContent="✓ Datos y catálogo público actualizados en la nube.";
-  if(!silent)toast("Nube y catálogo público actualizados ✓");
-  return true;
- }).catch(function(err){
-  cloudSyncBusy=false;
-  syncCloudUI();
-  logAppError("cloudPush",err&&err.message?err.message:String(err));
-  if(!silent)toast("Error al subir a la nube · revisa tu conexión");
-  return false;
+ return sbEnsureFreshSession().then(function(sess){
+  if(!sess){if(!silent)toast("Inicia sesión en Supabase primero");return false}
+  var c=loadCloudCfg();
+  cloudSyncBusy=true;
+  if($("cloudStatusBadge"))$("cloudStatusBadge").textContent="Subiendo...";
+  var nowIso=new Date().toISOString();
+  var pubPayload=buildPublicCatalogPayload();
+  var h=Object.assign({"Prefer":"resolution=merge-duplicates,return=minimal"},sbHeaders(c.publishableKey,sess.access_token));
+  return Promise.all([
+   fetch(c.url+"/rest/v1/nothink_workspaces?on_conflict=user_id",{method:"POST",headers:h,body:JSON.stringify({user_id:sess.user.id,payload:db,updated_at:nowIso})}),
+   fetch(c.url+"/rest/v1/nothink_public_catalog?on_conflict=id",{method:"POST",headers:h,body:JSON.stringify({id:"main",owner_id:sess.user.id,payload:pubPayload,updated_at:nowIso})})
+  ]).then(function(res){
+   if(!res[0].ok||!res[1].ok)throw new Error("HTTP "+res[0].status+"/"+res[1].status);
+   cloudSyncBusy=false;
+   c.lastSyncIso=nowIso;
+   saveCloudCfgObj(c);
+   if($("clSyncMsg"))$("clSyncMsg").textContent="✓ Datos privados y Catálogo Público actualizados en vivo.";
+   if(!silent)toast("Nube y Catálogo Público actualizados en vivo ✓");
+   return true;
+  }).catch(function(err){
+   cloudSyncBusy=false;
+   syncCloudUI();
+   logAppError("cloudPush",err&&err.message?err.message:String(err));
+   if($("clSyncMsg"))$("clSyncMsg").textContent="Error al sincronizar: "+(err&&err.message||"revisa tu conexión");
+   if(!silent)toast("Error al subir a la nube");
+   return false;
+  });
  });
 }
 function cloudPullInbox(silent){
- var c=loadCloudCfg();
- if(!c.url||!c.anonKey||!c.secret)return Promise.resolve(0);
- return sbRpc(c,"nt_get_inbox",{p_secret:c.secret}).then(function(items){
-  if(!Array.isArray(items)||!items.length)return 0;
-  var ids=[],added=0;
-  items.forEach(function(it){
-   ids.push(it.id);
-   var p=it.payload||{};
-   if(it.kind==="review"&&p.name){
-    if(!db.reviews.some(function(r){return r.id===p.id})){db.reviews.unshift(p);added++}
-   }else if(it.kind==="request"&&p.product){
-    if(!db.requests.some(function(r){return r.id===p.id})){db.requests.unshift(p);added++}
-   }
-  });
-  if(added){save();renderProfileAndRating();renderRequests();renderReviewsAdmin();refreshCounts();if(!silent)toast(added+" nuevo(s) mensaje(s) de clientes recibidos")}
-  return sbRpc(c,"nt_clear_inbox",{p_secret:c.secret,p_ids:ids}).then(function(){return added});
- }).catch(function(){return 0});
+ return sbEnsureFreshSession().then(function(sess){
+  if(!sess)return 0;
+  var c=loadCloudCfg(),h=sbHeaders(c.publishableKey,sess.access_token);
+  return fetch(c.url+"/rest/v1/nothink_public_inbox?select=id,kind,payload&order=created_at.desc",{headers:h,cache:"no-store"}).then(function(r){
+   if(!r.ok)return [];
+   return r.json();
+  }).then(function(items){
+   if(!Array.isArray(items)||!items.length)return 0;
+   var ids=[],added=0;
+   items.forEach(function(it){
+    ids.push(it.id);
+    var p=it.payload||{};
+    if(it.kind==="review"&&p.name){
+     if(!db.reviews.some(function(r){return r.id===p.id})){db.reviews.unshift(p);added++}
+    }else if(it.kind==="request"&&p.product){
+     if(!db.requests.some(function(r){return r.id===p.id})){db.requests.unshift(p);added++}
+    }
+   });
+   if(added){save();renderProfileAndRating();renderRequests();renderReviewsAdmin();refreshCounts();if(!silent)toast(added+" nuevo(s) mensaje(s) de clientes recibidos")}
+   return fetch(c.url+"/rest/v1/nothink_public_inbox?id=in.("+ids.join(",")+")",{method:"DELETE",headers:h}).then(function(){return added});
+  }).catch(function(){return 0});
+ });
 }
 function cloudPullPrivate(silent){
- var c=loadCloudCfg();
- if(!c.url||!c.anonKey||!c.secret){if(!silent)toast("Configura primero Supabase");return Promise.resolve(false)}
- return sbRpc(c,"nt_load_private",{p_secret:c.secret}).then(function(res){
-  if(!res||!res.payload){
-   if(!silent)toast("La nube aún está vacía · usa 'Subir a la nube' primero");
+ return sbEnsureFreshSession().then(function(sess){
+  if(!sess){if(!silent)toast("Inicia sesión en Supabase primero");return false}
+  var c=loadCloudCfg();
+  return fetch(c.url+"/rest/v1/nothink_workspaces?user_id=eq."+encodeURIComponent(sess.user.id)+"&select=payload,updated_at",{headers:sbHeaders(c.publishableKey,sess.access_token),cache:"no-store"}).then(function(r){
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   return r.json();
+  }).then(function(rows){
+   var row=Array.isArray(rows)&&rows[0]?rows[0]:null;
+   if(!row||!row.payload||!Object.keys(row.payload).length){
+    if(!silent)toast("Tu nube aún está vacía · toca 'Subir a la nube'");
+    return false;
+   }
+   var remTs=row.updated_at?Date.parse(row.updated_at):0;
+   var locTs=(db.meta&&db.meta.localUpdatedAt)?Date.parse(db.meta.localUpdatedAt):0;
+   if(silent&&locTs&&remTs&&locTs>=remTs){
+    return cloudPullInbox(true).then(function(){return false});
+   }
+   db=migrateDb(row.payload);
+   if(!db.meta)db.meta={};
+   db.meta.localUpdatedAt=row.updated_at||new Date().toISOString();
+   var pack=extractMediaForStorage(db);
+   try{localStorage.setItem(KEY,JSON.stringify(pack.slim))}catch(e){}
+   if(pack.toStore.length)ntMediaPutBatch(pack.toStore);
+   c.lastSyncIso=new Date().toISOString();
+   saveCloudCfgObj(c);
+   boot();
+   cloudPullInbox(false);
+   if(!silent)toast("Datos traídos desde la nube ✓");
+   return true;
+  }).catch(function(err){
+   logAppError("cloudPull",err&&err.message?err.message:String(err));
+   if(!silent)toast("Error al traer datos de la nube");
    return false;
-  }
-  var remTs=res.updated_at?Date.parse(res.updated_at):0;
-  var locTs=(db.meta&&db.meta.localUpdatedAt)?Date.parse(db.meta.localUpdatedAt):0;
-  if(silent&&locTs&&remTs&&locTs>=remTs){
-   return cloudPullInbox(true).then(function(){return false});
-  }
-  db=migrateDb(res.payload);
-  if(!db.meta)db.meta={};
-  db.meta.localUpdatedAt=res.updated_at||new Date().toISOString();
-  var pack=extractMediaForStorage(db);
-  try{localStorage.setItem(KEY,JSON.stringify(pack.slim))}catch(e){}
-  if(pack.toStore.length)ntMediaPutBatch(pack.toStore);
-  c.lastSyncIso=new Date().toISOString();
-  saveCloudCfgObj(c);
-  boot();
-  cloudPullInbox(false);
-  if(!silent)toast("Datos traídos desde la nube ✓");
-  return true;
- }).catch(function(err){
-  logAppError("cloudPull",err&&err.message?err.message:String(err));
-  if(!silent)toast("Error al traer datos de la nube");
-  return false;
+  });
  });
 }
 function cloudSubmitInbox(kind,payload){
  var pub=effectivePublicCloud();
  if(!pub||!isPublicUrlMode)return;
- sbRpc(pub,"nt_submit_inbox",{p_kind:kind,p_payload:payload}).catch(function(){});
+ fetch(pub.url+"/rest/v1/nothink_public_inbox",{
+  method:"POST",
+  headers:Object.assign({"Prefer":"return=minimal"},sbHeaders(pub.publishableKey)),
+  body:JSON.stringify({kind:kind,payload:payload})
+ }).catch(function(){});
 }
 function scheduleCloudAutoPush(){
  var c=loadCloudCfg();
- if(!c.url||!c.anonKey||!c.secret||!c.autoSync)return;
+ if(!c.autoSync||!sbHasActiveSession())return;
  clearTimeout(cloudAutoTimer);
  cloudAutoTimer=setTimeout(function(){cloudPushAll(true)},2500);
+}
+function consumeAuthHashIfPresent(){
+ try{
+  if(!location.hash||location.hash.indexOf("access_token=")<0)return Promise.resolve(false);
+  var params=new URLSearchParams(location.hash.slice(1));
+  var at=params.get("access_token"),rt=params.get("refresh_token");
+  if(!at)return Promise.resolve(false);
+  var c=loadCloudCfg();
+  history.replaceState(null,"",location.pathname+location.search);
+  return fetch(c.url+"/auth/v1/user",{headers:sbHeaders(c.publishableKey,at)}).then(function(r){return r.ok?r.json():null}).then(function(u){
+   if(u&&u.id){
+    saveSbSession({access_token:at,refresh_token:rt||"",expires_in:+(params.get("expires_in")||3600),user:u});
+    toast("Correo confirmado y sesión iniciada ✓");
+    return true;
+   }
+   return false;
+  }).catch(function(){return false});
+ }catch(e){return Promise.resolve(false)}
 }
 function initRemoteCatalogOrCloud(){
  if(cloudBootDone)return;
@@ -15641,9 +15819,11 @@ function initRemoteCatalogOrCloud(){
  var loadPubCfg=fetch("./cloud-config.json?t="+Date.now(),{cache:"no-store"}).then(function(r){
   return r.ok?r.json():null;
  }).then(function(cfg){
-  if(cfg&&cfg.url&&cfg.anonKey)cloudPublicCfg={url:String(cfg.url).replace(/\/+$/,""),anonKey:String(cfg.anonKey)};
+  if(cfg&&cfg.url&&(cfg.publishableKey||cfg.anonKey)){
+   cloudPublicCfg={url:String(cfg.url).replace(/\/+$/,""),publishableKey:String(cfg.publishableKey||cfg.anonKey)};
+  }
  }).catch(function(){});
- loadPubCfg.then(function(){
+ Promise.all([loadPubCfg,consumeAuthHashIfPresent()]).then(function(){
   if(isPublicUrlMode){
    var pub=effectivePublicCloud();
    if(pub){
@@ -15656,7 +15836,7 @@ function initRemoteCatalogOrCloud(){
    }else{
     fetch("./catalogo.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)applyPublicCatalogPayload(d)}).catch(function(){});
    }
-  }else if(hasCloudAdmin()){
+  }else if(sbHasActiveSession()){
    var c=loadCloudCfg();
    if(c.autoSync)cloudPullPrivate(true);
    else cloudPullInbox(true);
@@ -15692,6 +15872,9 @@ function boot(){
  }
  if(isPublicUrlMode){
   openPublic();
+ }else if(sbRequiresAdminAuth()){
+  openPublic(false);
+  openSbLoginModal(function(){route("dashboard")});
  }else if(hasAdminPin()&&!isAdminUnlocked()){
   openPublic();
   openPinModal(function(){route("dashboard")});
@@ -15710,7 +15893,7 @@ document.addEventListener("keydown",function(e){
   return;
  }
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==="E"||e.key==="e")){e.preventDefault();triggerSecretPubAdmin();return}
- if(e.key==="Escape"){closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
 </script>

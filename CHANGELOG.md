@@ -784,3 +784,17 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Renombrado el bloque principal simplemente a **`Respaldo`**.
     - Botones organizados en **2 columnas × 2 filas**: Fila 1 (`Exportar JSON` · `Importar JSON`) y Fila 2 (`Limpiar registros` en estilo normal · **`Empezar de cero`** en botón rojo llamativo).
     - Ambos botones de borrado muestran una **burbuja centrada de alerta** explicando con claridad qué se borra y qué se conserva antes de confirmar.
+
+
+## v5.33 — Supabase Auth Real + Rutas Protegidas + Base de Datos RLS en Producción (`nothink-ai`)
+- **Archivo de respaldo:** `versiones/v5.33-supabase-auth-rls-rutas-protegidas-nube-viva.html`
+- **Cambios:**
+  - **Proyecto Supabase en vivo creado y conectado (`nothink-ai`):**
+    - Tablas desplegadas con migración oficial `init_nothink_auth_and_catalog_rls` y **Row Level Security (RLS) forzado** (0 advertencias en `get_advisors` de seguridad):
+      - `public.nothink_workspaces` (privado por dueño con `(select auth.uid()) = user_id`).
+      - `public.nothink_public_catalog` (lectura pública `anon` para clientes en `?catalogo=1`, escritura exclusiva del dueño `owner_id`).
+      - `public.nothink_public_inbox` (buzón validado para reseñas y solicitudes enviadas por clientes).
+  - **Supabase Auth real (Correo + Contraseña + JWT con refresco automático):**
+    - Preconfigurado con tu proyecto `https://algktlkhcmgwffjfmqwb.supabase.co` y llave moderna `sb_publishable_...` en `cloud-config.json` (cero llaves privadas ni secretos expuestos).
+    - **Rutas protegidas (`#sbLoginModal`):** opción activable *"Proteger rutas Admin con Supabase Auth"* que bloquea `Inicio`, `Cotizador`, `Inventario`, `Gastos`, `Clientes`, `Configuración` y el `Modo Admin` del catálogo si no hay sesión verificada, dejando `?catalogo=1` 100% abierto para clientes.
+    - Auto-sincronización a los 2.5 s al editar + importación automática del buzón de reseñas/solicitudes de clientes.
