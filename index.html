@@ -13,22 +13,27 @@
 <meta name="theme-color" id="metaThemeColor" content="#0f6f66">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="https://nothink.cc/icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>Nothink AI</title>
+<link rel="canonical" href="https://nothink.cc/">
+<title>Nothink AI · Catálogo Personalizado</title>
 <meta name="description" content="Catálogo personalizado: grabado láser, impresión 3D, stickers y servicios para eventos. Cotiza al instante por WhatsApp.">
 <meta property="og:site_name" content="Nothink AI">
 <meta property="og:locale" content="es_MX">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nothink.cc/?catalogo=1">
+<meta property="og:url" content="https://nothink.cc/">
 <meta property="og:title" content="Nothink AI · Catálogo Personalizado">
 <meta property="og:description" content="Piezas hechas a tu medida: grabado láser, impresión 3D, stickers y servicios para eventos. Explora colores disponibles y cotiza por WhatsApp.">
-<meta property="og:image" content="https://nothink.cc/og-preview.png">
+<meta property="og:image" content="https://nothink.cc/og-preview.png?v=2">
+<meta property="og:image:secure_url" content="https://nothink.cc/og-preview.png?v=2">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nothink AI · Catálogo Personalizado">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nothink AI · Catálogo Personalizado">
 <meta name="twitter:description" content="Piezas hechas a tu medida: grabado láser, impresión 3D, stickers y servicios para eventos.">
-<meta name="twitter:image" content="https://nothink.cc/og-preview.png">
+<meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--a:#0f6f66;--ar:15,111,102;--a2:#77c8ba;--bg:#f6f6f4;--s:#fff;--soft:#ecece8;--sr:rgba(24,25,29,.055);--as:rgba(var(--ar),.11);--t:#18191d;--i:#18191d;--m:#70737b;--f:#a2a5ad;--l:rgba(24,25,29,.07);--g:#14805b;--w:#a96310;--b:#bd3e4d;--e:cubic-bezier(.16,1,.3,1);--sh:0 8px 28px rgba(18,20,28,.045)}
@@ -7106,7 +7111,7 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.36";
+var KEY="nothink_ai_v4",APP_VERSION="v5.37";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -7916,7 +7921,8 @@ function parseLocalDate(iso){
  return new Date();
 }
 function copyPublicLink(){
- var url=location.href.split("?")[0].split("#")[0]+"?catalogo=1";
+ var custom=(db.settings&&db.settings.catalogUrl||"").trim();
+ var url=custom||(isHostedWeb()?location.origin:(location.href.split("?")[0].split("#")[0]+"?catalogo=1"));
  if(navigator.clipboard&&navigator.clipboard.writeText){
   navigator.clipboard.writeText(url).then(function(){toast("Enlace público copiado")},function(){toast(url)});
  }else{
@@ -10812,8 +10818,9 @@ function makeQrMatrix(text){
 function getCatalogQrUrl(){
  var custom=(db.settings&&db.settings.catalogUrl||"").trim();
  if(custom)return custom;
+ if(isHostedWeb())return location.origin;
  if(location.protocol.indexOf("http")===0)return location.origin+location.pathname+"?catalogo=1";
- return "https://nothink.cc/?catalogo=1";
+ return "https://nothink.cc";
 }
 function drawQrOnCtx(ctx,text,x,y,size,fg){
  var mat=makeQrMatrix(text);if(!mat)return false;

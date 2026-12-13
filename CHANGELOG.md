@@ -826,3 +826,10 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Se reemplazó `filter: blur(80px/92px)` de los orbes `#bgFx` por degradados radiales puros en GPU (0 ms de blur en tiempo real).
     - Se eliminó todo **`backdrop-filter` anidado** en overlays (`.modal`, `.ov`, `.sh-sheet-bg`, `.qsum-ov`) y se retiró el `backdrop-filter` pesado de todas las tarjetas desplazables (conservando el aspecto translúcido *Glass* con `color-mix` + borde especular, y dejando blur ligero `10px–12px` únicamente en barras flotantes y burbujas).
     - Se limitó el redibujado de la onda de telemetría a 24 FPS suaves (pausándose en pestañas ocultas), se retiraron animaciones decorativas pesadas en reposo y se aligeraron las partículas en móvil (máx. 10 sin `filter: blur`).
+
+
+## v5.37 — Vista Previa Completa de Enlace para WhatsApp / Instagram (`https://nothink.cc`)
+- **Archivo de respaldo:** `versiones/v5.37-vista-previa-whatsapp-open-graph-nothink-cc.html`
+- **Cambios:**
+  - Etiquetas completas para WhatsApp, Facebook, Instagram, Telegram e iMessage en `https://nothink.cc/`: `og:url`, `canonical`, `og:image:secure_url`, `og:image:type="image/png"`, `og:image:alt` y `?v=2` para refrescar la caché de vista previa al instante.
+  - *"Copiar enlace"* y los **códigos QR** de tus tickets ahora usan tu enlace corto y limpio **`https://nothink.cc`** (sin `?catalogo=1`).
