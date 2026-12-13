@@ -734,3 +734,15 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Etiqueta dinámica con el mes en curso:** reemplaza *"Catálogo personalizado"* automáticamente por **`Catálogo · [Mes actual]`** (ej. *Catálogo · Diciembre*), actualizándose sola cada mes (si prefieres un texto fijo, lo puedes personalizar en *Portada y frases*).
   - **Acceso a Configuración desde *"Actualizado el ... / Precios vigentes"*:** al tocar la fecha/estado de precios en el pie del catálogo te lleva directo a **Configuración** (protegido con tu PIN si tienes PIN activo para que clientes no puedan entrar).
   - **Términos y condiciones en burbuja centrada One UI (`#pubTermsModal`):** enlace discreto en el pie del catálogo con plantilla completa personalizada con tu negocio (anticipos, aprobación de diseño, tiempos, cancelaciones, envíos y garantía), **100% editable en vivo desde Modo Admin** sin salir del catálogo.
+
+
+## v5.29 — Burbuja de Precios Vigentes + Apariencia Independiente (App vs Catálogo) + Emprendimiento en Burbujas + Mis Máquinas One UI + Contraseña Fuerte
+- **Archivo de respaldo:** `versiones/v5.29-precios-burbuja-apariencia-independiente-emprendimiento-burbujas-password.html`
+- **Cambios:**
+  - **Burbuja centrada para "Precios vigentes" (`#pubPricesModal`):** al tocar *"Actualizado el ... / Precios vigentes"* en el pie del Catálogo Público (o desde `⚙ → Precios vigentes` en Modo Admin) se abre una burbuja One UI para cambiar la fecha, marcar *"actualizados hoy"* y elegir los meses de vigencia con vista previa en vivo.
+  - **Configuración → Apariencia en 4 bloques limpios e independientes:**
+    - **1. Modo visual:** botones solo con íconos (`☀` / `☾`), **5 estilos de cuadros** (`Glass Blur`, `Sólido Mate`, `Cristal Ultra`, `Contorno Fino`, `Elevado Suave`) y modo independiente del catálogo en una sola fila (`Igual · ☀ Claro · ☾ Oscuro`).
+    - **2. Tema personalizado · 3. Efecto de fondo (9 atmósferas: `Mesh Glow`, `Blur Orbs`, `Aurora`, `Nebula`, `Spotlight`, `Prisma`, `Horizonte`, `Grid sutil`, `Minimal`) · 4. Partículas:** configuran tu App desde Configuración, mientras el **Catálogo Público** tiene su propia burbuja independiente **`⚙ → Apariencia catálogo` (`#pubVisualModal`)** para elegir tema, fondo (los mismos 9) y partículas solo para tus clientes.
+  - **Configuración → Emprendimiento en burbujas centradas (`#empModal`):** cada apartado (*Máquinas*, *Servicios*, *Reglas*, *Perfil y contacto*, *Envío cotización*, *Divisa*, *Seguridad / Acceso*) abre su propia burbuja One UI limpia y sin scroll amontonado.
+  - **Rediseño de "Mis máquinas":** tarjetas One UI estructuradas con encabezado (ícono pastel, nombre, estación, píldora de horas) y 3 columnas alineadas (`Tarifa`, `Luz`, `Desgaste`) que se actualizan en vivo al editar.
+  - **Contraseña fuerte o PIN largo (4 a 32 caracteres):** admite letras, números y símbolos con botón ver/ocultar (`👁`) e indicador de fortaleza, reemplazando el teclado numérico de 4 dígitos en `#pinModal` por un campo moderno de contraseña/PIN.
