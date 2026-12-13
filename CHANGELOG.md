@@ -833,3 +833,12 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cambios:**
   - Etiquetas completas para WhatsApp, Facebook, Instagram, Telegram e iMessage en `https://nothink.cc/`: `og:url`, `canonical`, `og:image:secure_url`, `og:image:type="image/png"`, `og:image:alt` y `?v=2` para refrescar la caché de vista previa al instante.
   - *"Copiar enlace"* y los **códigos QR** de tus tickets ahora usan tu enlace corto y limpio **`https://nothink.cc`** (sin `?catalogo=1`).
+
+
+## v5.38 — Lápiz de Edición Superior (`✎`) en Catálogo + Términos Dinámicos (Anticipo/Vigencia) + Edición Inline en Pie + Seguridad 100% Supabase Auth
+- **Archivo de respaldo:** `versiones/v5.38-lapiz-superior-terminos-dinamicos-sin-pin-local.html`
+- **Cambios:**
+  - **Botón lápiz (`✎`, `#pubAdmEditBtn`) en la cabecera del Catálogo Público:** visible únicamente cuando eres tú (sesión Supabase activa / Modo Admin). Un toque prende o apaga todos los lápices `✎` del catálogo sin salir ni abrir menús extra.
+  - **Edición directa de *Precios vigentes* y *Términos y condiciones* en el Catálogo:** al activar el lápiz `✎` superior, aparecen los distintivos `✎` en el pie junto a *Actualizado el ... / Precios vigentes* (abre la burbuja de vigencia) y *Términos y condiciones* (abre directo el editor).
+  - **Términos y condiciones 100% dinámicos:** soportan variables automáticas `{{ANTICIPO}}`, `{{VIGENCIA}}`, `{{MESES_PRECIOS}}` y `{{NEGOCIO}}` para que al cambiar tu anticipo habitual o vigencia de cotización en Configuración, los Términos del Catálogo se actualicen solos en vivo (también sincronizados al Catálogo Público de Supabase).
+  - **Eliminado el PIN local obsoleto:** la seguridad queda unificada 100% con tu cuenta de **Supabase Auth** (se limpia automáticamente cualquier PIN viejo y `Emprendimiento → Seguridad / Acceso` ahora muestra directamente tu estado de Supabase Auth).

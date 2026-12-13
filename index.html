@@ -3736,6 +3736,11 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
 }
 /* Quitar animaciones decorativas pesadas en reposo */
 .kr .pg,.bar i:after,.pbk:after,.bud-bar i:after{animation:none!important}
+/* v5.38 Botón lápiz de edición en barra superior del Catálogo Público */
+.pub-adm-edit-ico{display:none!important;position:relative}
+.pub-adm-edit-ico.on{display:inline-grid!important}
+.pub-adm-edit-ico.editing{background:var(--a-ink)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 18px rgba(var(--a-ink-rgb),.34)}
+.pub-foot-ed-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(var(--a-ink-rgb),.14);color:var(--a-ink);font-size:10.5px;font-weight:800;margin-left:4px}
 
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -3780,6 +3785,9 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
   </div>
   <div class="ta">
     <button class="ic" id="pubDarkBtn" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button>
+    <button class="ic pub-adm-edit-ico" id="pubAdmEditBtn" type="button" title="Activar / pausar edición del catálogo" onclick="togglePubAdminEdit()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </button>
     <button class="ic pub-adm-gear" id="pubAdmGearBtn" type="button" title="Opciones de Modo Admin" onclick="openPubAdminToolsModal()">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
       <span class="pub-gear-dot" id="pubAdmNotifDot">0</span>
@@ -4986,7 +4994,7 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
         <button class="emp-row" type="button" onclick="openEmpModal('security')">
           <div class="emp-row-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-            <div class="emp-row-t"><b>Seguridad / Acceso</b><span>Contraseña o PIN largo para proteger tu panel y el Modo Admin</span></div>
+            <div class="emp-row-t"><b>Seguridad / Acceso</b><span>Protegido con tu cuenta de Supabase Auth</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
@@ -6445,21 +6453,24 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
       </div>
     </div>
 
-    <!-- 7. SEGURIDAD / ACCESO (CONTRASEÑA FUERTE O PIN LARGO) -->
+    <!-- 7. SEGURIDAD / ACCESO (SUPABASE AUTH · SIN PIN LOCAL OBSOLETO) -->
     <div class="emp-sec" id="empSec-security" style="display:none">
-      <div class="set-row"><div><span>Proteger acceso Admin en el enlace público (?catalogo=1)</span><div class="ss">Pedirá tu contraseña o PIN antes de abrir el editor del catálogo.</div></div><button class="sw" id="swHidePubAdmin" type="button" onclick="toggleHidePubAdmin()"></button></div>
-      <div class="fg" style="gap:14px;margin-top:16px">
-        <div>
-          <label class="lb">Contraseña o PIN de administrador (4 a 32 caracteres: letras, números y símbolos)</label>
-          <div class="pwd-wrap">
-            <input id="sAdminPin" class="fd mono" type="password" maxlength="32" autocomplete="new-password" placeholder="Ej. Nothink#2026 o PIN largo (vacío = sin bloqueo)" oninput="saveAdminPin(this.value)">
-            <button class="pwd-eye" type="button" onclick="togglePwdVis('sAdminPin')" title="Mostrar / ocultar">👁</button>
+      <div class="cloud-card" style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--t)">Seguridad activa con Supabase Auth</div>
+            <div class="ss" id="empSecSbStatus">Tu acceso privado y catálogo en vivo se protegen con tu correo y contraseña de Supabase.</div>
           </div>
-          <div class="pwd-str" id="pwdStrengthLbl" style="color:var(--m)">Sin contraseña configurada</div>
+          <span class="bg ok" id="empSecSbBadge">Activo ✓</span>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <button class="p2 sm" id="btnLockNow" type="button" style="display:none" onclick="closeEmpModal();lockAdminNow()">🔒 Probar bloqueo ahora</button>
-        </div>
+      </div>
+      <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:14px">
+        <div><b style="font-size:13px">Proteger rutas Admin con Supabase Auth</b><div class="ss">En nothink.cc tus clientes siempre ven el Catálogo Público; solo tu cuenta entra al panel privado.</div></div>
+        <button class="sw" id="swEmpSbProtect" type="button" onclick="toggleSbProtectAdmin()"></button>
+      </div>
+      <div class="respaldo-grid2" style="margin-top:0">
+        <button class="p1" type="button" onclick="closeEmpModal();openCloudModal('supabase')">Gestionar cuenta Supabase</button>
+        <button class="p2" type="button" onclick="closeEmpModal();sbSignOut()">Cerrar sesión</button>
       </div>
     </div>
 
@@ -6916,6 +6927,7 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
         <button class="alnk" type="button" onclick="resetPubTermsDraft()">Restaurar plantilla</button>
       </div>
       <textarea id="ptTextarea" class="fd" style="min-height:220px;font-size:12.5px;line-height:1.55"></textarea>
+      <div class="ss" style="margin-top:6px">Variables automáticas: <code style="font-size:10.5px">{{ANTICIPO}}</code>, <code style="font-size:10.5px">{{VIGENCIA}}</code>, <code style="font-size:10.5px">{{MESES_PRECIOS}}</code> y <code style="font-size:10.5px">{{NEGOCIO}}</code> se actualizan solas al cambiar tu configuración.</div>
     </div>
     <div class="mact">
       <button class="p2" type="button" onclick="closePubTermsModal()">Cerrar</button>
@@ -7111,7 +7123,7 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.37";
+var KEY="nothink_ai_v4",APP_VERSION="v5.38";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -7336,6 +7348,11 @@ function migrateDb(d){
  if(!Array.isArray(d.recurringExpenses))d.recurringExpenses=[];
  if(!Array.isArray(d.segments)||!d.segments.length)d.segments=defaultSegments();
  if(!Array.isArray(d.reviews))d.reviews=[];
+ if(!d._v538RemoveLocalPin){
+  d._v538RemoveLocalPin=true;
+  if(d.settings)d.settings.adminPin="";
+  try{sessionStorage.removeItem("nothink_pin_ok")}catch(e){}
+ }
  if(!d._v530PurgeDemo){
   d._v530PurgeDemo=true;
   var dmQ={q1:1,q2:1,q3:1,q4:1,q5:1,q6:1,q7:1};
@@ -7936,7 +7953,7 @@ function copyPublicLink(){
 function moveNavPill(){}
 var pubAdminEditMode=false,pubAdminUnlockedSession=false,pubAdminDrawerTab="cats",shCarIdx=0,shAnalyticsInit=false;
 function canUsePubAdmin(){
- return !!pubAdminUnlockedSession&&isAdminUnlocked();
+ return (!!pubAdminUnlockedSession||(sbHasActiveSession()&&!isPublicUrlMode))&&isAdminUnlocked();
 }
 function openMobQuickMenu(){
  var el=$("mobQuickSheet");if(el)el.classList.add("on");
@@ -7982,8 +7999,9 @@ function openPublic(startEdit){
  document.body.classList.remove("on-dash");
  document.body.classList.remove("on-quote");
  document.body.classList.add("pub");
- pubAdminUnlockedSession=!!(startEdit&&isAdminUnlocked());
- pubAdminEditMode=pubAdminUnlockedSession;
+ var ownerHere=(!isPublicUrlMode&&sbHasActiveSession())||!isHostedWeb();
+ pubAdminUnlockedSession=!!((startEdit||ownerHere)&&isAdminUnlocked());
+ pubAdminEditMode=!!(startEdit&&pubAdminUnlockedSession);
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
  $("pubView").classList.add("on");sidebar(false);window.scrollTo(0,0);applyThemeVisuals();syncPublicAdminBtn();syncPubAdminBar();syncCurrencyUI();renderPublicAll();startPubPhraseCycle();
 }
@@ -7993,34 +8011,39 @@ function openPubAdminWithPin(){
   pubAdminUnlockedSession=true;pubAdminEditMode=true;
   syncPublicAdminBtn();syncPubAdminBar();renderPublicAll();
   window.scrollTo({top:0,behavior:"smooth"});
-  toast(hasAdminPin()||sbHasActiveSession()?"Modo Admin desbloqueado":"Modo Admin abierto · Inicia sesión en Supabase o configura contraseña en Seguridad");
+  toast("Modo Admin activado · toca el lápiz ✎ o el engrane ⚙ para editar");
  };
  if(typeof sbRequiresAdminAuth==="function"&&sbRequiresAdminAuth()){
   openSbLoginModal(activate);
- }else if(hasAdminPin()){
-  openPinModal(activate);
  }else{
   activate();
  }
 }
 function togglePubAdminEdit(){
- if(!pubAdminUnlockedSession){
+ if(!canUsePubAdmin()){
   openPubAdminWithPin();
   return;
  }
+ pubAdminUnlockedSession=true;
  pubAdminEditMode=!pubAdminEditMode;
  syncPubAdminBar();
  renderPublicAll();
- toast(pubAdminEditMode?"Modo Admin activado: edita directamente tus productos":"Vista previa de cliente activada");
+ toast(pubAdminEditMode?"Modo edición activado: toca los lápices ✎ para editar":"Vista previa de cliente activada");
 }
 function syncPubAdminBar(){
- var gear=$("pubAdmGearBtn");
- var allowed=!!pubAdminUnlockedSession&&isAdminUnlocked();
- var editingNow=allowed&&pubAdminEditMode&&document.body.classList.contains("pub");
+ var gear=$("pubAdmGearBtn"),edBtn=$("pubAdmEditBtn");
+ var allowed=canUsePubAdmin();
+ var inPub=document.body.classList.contains("pub");
+ var editingNow=allowed&&pubAdminEditMode&&inPub;
  document.body.classList.toggle("pub-editing",editingNow);
  if(gear){
-  gear.classList.toggle("on",allowed&&document.body.classList.contains("pub"));
+  gear.classList.toggle("on",allowed&&inPub);
   gear.classList.toggle("editing",editingNow);
+ }
+ if(edBtn){
+  edBtn.classList.toggle("on",allowed&&inPub);
+  edBtn.classList.toggle("editing",editingNow);
+  edBtn.title=editingNow?"Salir de edición (ver como cliente)":"Editar catálogo en vivo";
  }
  if($("swPubEditModal"))$("swPubEditModal").classList.toggle("on",allowed&&pubAdminEditMode);
  var newReqs=(db.requests||[]).filter(function(r){return r.status==="Nueva"}).length;
@@ -14047,7 +14070,6 @@ function fillSettings(){
  if($("sClabe"))$("sClabe").value=s.clabe||"";
  if($("sHolder"))$("sHolder").value=s.holder||"";
  if($("sCatalogUrl"))$("sCatalogUrl").value=s.catalogUrl||"";
- if($("sAdminPin"))$("sAdminPin").value=s.adminPin||"";
  syncSecurityUI();
  renderProfileAndRating();
  renderAppearance();
@@ -14306,7 +14328,7 @@ function openEmpModal(key){
  else if(key==="profile"){renderProfileAndRating()}
  else if(key==="ticket"){syncSecurityUI()}
  else if(key==="currency"){syncCurrencyUI()}
- else if(key==="security"){if($("sAdminPin"))$("sAdminPin").value=db.settings.adminPin||"";syncSecurityUI()}
+ else if(key==="security"){syncSecurityUI();syncCloudUI()}
  var m=$("empModal");
  if(m){
   m.classList.add("on");
@@ -14714,9 +14736,19 @@ function pubCurrentMonthKicker(){
  return "Catálogo · "+m.charAt(0).toUpperCase()+m.slice(1);
 }
 function defaultPublicTerms(){
+ return "1. ANTICIPOS Y APARTADO\nTodo trabajo personalizado requiere un anticipo del {{ANTICIPO}} para agendar fecha e iniciar producción. El saldo restante se liquida contra entrega o previo al envío.\n\n2. DISEÑO PREVIO Y APROBACIÓN\nAntes de producir compartimos una muestra digital. Una vez aprobada por el cliente, no nos hacemos responsables por errores de ortografía, fechas o detalles ya autorizados.\n\n3. TIEMPOS DE ELABORACIÓN Y VIGENCIA\nLas cotizaciones tienen una vigencia de {{VIGENCIA}} y los precios del catálogo se revisan cada {{MESES_PRECIOS}}, pudiendo variar según disponibilidad de insumos. Los tiempos de entrega corren a partir de la confirmación del anticipo y aprobación del diseño.\n\n4. CAMBIOS Y CANCELACIONES\nAl tratarse de piezas personalizadas hechas a la medida, no hay devoluciones ni cancelaciones una vez iniciada la producción.\n\n5. ENTREGAS Y ENVÍOS\nEntregas locales en punto acordado o domicilio. En envíos foráneos, el costo de paquetería corre por cuenta del cliente y proporcionamos número de guía.\n\n6. CUIDADOS Y GARANTÍA\nSi alguna pieza presenta defecto de fabricación atribuible a {{NEGOCIO}}, se repone sin costo reportándolo dentro de las primeras 48 horas tras recibir tu pedido.";
+}
+function resolvePublicTermsText(raw){
  var nm=(db&&db.settings&&db.settings.name)||"Nothink";
  var days=(db&&db.settings&&db.settings.days)||7;
- return "1. ANTICIPOS Y APARTADO\nTodo trabajo personalizado requiere un anticipo (generalmente del 50%) para agendar fecha e iniciar producción. El saldo restante se liquida contra entrega o previo al envío.\n\n2. DISEÑO PREVIO Y APROBACIÓN\nAntes de producir compartimos una muestra digital. Una vez aprobada por el cliente, no nos hacemos responsables por errores de ortografía, fechas o detalles ya autorizados.\n\n3. TIEMPOS DE ELABORACIÓN Y VIGENCIA\nLos precios del catálogo tienen una vigencia estimada de "+days+" días y pueden variar según disponibilidad de insumos. Los tiempos de entrega corren a partir de la confirmación del anticipo y aprobación del diseño.\n\n4. CAMBIOS Y CANCELACIONES\nAl tratarse de piezas personalizadas hechas a la medida, no hay devoluciones ni cancelaciones una vez iniciada la producción.\n\n5. ENTREGAS Y ENVÍOS\nEntregas locales en punto acordado o domicilio. En envíos foráneos, el costo de paquetería corre por cuenta del cliente y proporcionamos número de guía.\n\n6. CUIDADOS Y GARANTÍA\nSi alguna pieza presenta defecto de fabricación atribuible a "+nm+", se repone sin costo reportándolo dentro de las primeras 48 horas tras recibir tu pedido.";
+ var qd=(typeof getQuoteDefaults==="function")?getQuoteDefaults():{dep:50};
+ var dep=(qd&&qd.dep!=null)?qd.dep:50;
+ var months=(db&&db.look&&db.look.months)||6;
+ return String(raw||defaultPublicTerms())
+  .replace(/\{\{ANTICIPO\}\}/g,dep+"%")
+  .replace(/\{\{VIGENCIA\}\}/g,days+(+days===1?" día":" días"))
+  .replace(/\{\{MESES_PRECIOS\}\}/g,months+(+months===1?" mes":" meses"))
+  .replace(/\{\{NEGOCIO\}\}/g,nm);
 }
 function openPubPricesToSettings(){
  if(canUsePubAdmin())openPubPricesModal();
@@ -14858,10 +14890,10 @@ var pubTermsEditing=false;
 function openPubTermsModal(startEdit){
  var isEd=canUsePubAdmin();
  pubTermsEditing=!!(startEdit&&isEd);
- var txt=(db.look&&db.look.terms&&String(db.look.terms).trim())?db.look.terms:defaultPublicTerms();
+ var rawTxt=(db.look&&db.look.terms&&String(db.look.terms).trim())?db.look.terms:defaultPublicTerms();
  if($("pubTermsSub"))$("pubTermsSub").textContent="Condiciones de compra y personalización de "+(db.settings.name||"Nothink")+".";
- if($("pubTermsView"))$("pubTermsView").textContent=txt;
- if($("ptTextarea"))$("ptTextarea").value=txt;
+ if($("pubTermsView"))$("pubTermsView").textContent=resolvePublicTermsText(rawTxt);
+ if($("ptTextarea"))$("ptTextarea").value=rawTxt;
  if($("pubTermsEditToggleBtn"))$("pubTermsEditToggleBtn").style.display=isEd?"inline-flex":"none";
  syncPubTermsModalMode();
  if($("pubTermsModal"))$("pubTermsModal").classList.add("on");
@@ -14871,6 +14903,7 @@ function syncPubTermsModalMode(){
  if($("pubTermsEditBox"))$("pubTermsEditBox").style.display=pubTermsEditing?"block":"none";
  if($("pubTermsSaveBtn"))$("pubTermsSaveBtn").style.display=pubTermsEditing?"inline-flex":"none";
  if($("pubTermsEditToggleBtn"))$("pubTermsEditToggleBtn").textContent=pubTermsEditing?"Ver vista previa":"✎ Editar";
+ if(!pubTermsEditing&&$("pubTermsView")&&$("ptTextarea"))$("pubTermsView").textContent=resolvePublicTermsText($("ptTextarea").value.trim()||defaultPublicTerms());
 }
 function togglePubTermsEdit(){
  pubTermsEditing=!pubTermsEditing;
@@ -14879,15 +14912,15 @@ function togglePubTermsEdit(){
 }
 function resetPubTermsDraft(){
  if($("ptTextarea"))$("ptTextarea").value=defaultPublicTerms();
- toast("Plantilla restaurada");
+ toast("Plantilla restaurada con variables automáticas");
 }
 function savePubTerms(){
  db.look.terms=$("ptTextarea")?$("ptTextarea").value.trim():"";
  save();
  pubTermsEditing=false;
- if($("pubTermsView"))$("pubTermsView").textContent=db.look.terms||defaultPublicTerms();
+ if($("pubTermsView"))$("pubTermsView").textContent=resolvePublicTermsText(db.look.terms||defaultPublicTerms());
  syncPubTermsModalMode();
- toast("Términos y condiciones guardados");
+ toast("Términos y condiciones guardados ✓");
 }
 function closePubTermsModal(){
  pubTermsEditing=false;
@@ -14921,8 +14954,8 @@ function renderPublicAll(){
  if(pubCat!=="favs")pubCat="all";
  if($("pubFooterMain"))$("pubFooterMain").innerHTML='<b>'+esc(db.settings.name)+'</b><br>Pedidos y dudas por WhatsApp. Todos los trabajos requieren anticipo para iniciar producción.';
  if($("pubFooterMeta"))$("pubFooterMeta").innerHTML=
-  '<button class="pub-price-lnk" type="button" '+(isEd?'title="Editar vigencia de precios" ':'')+'style="'+(isEd?'cursor:pointer':'cursor:default')+'" onclick="openPubPricesToSettings()"><span>Actualizado el <b class="mono" id="pubDate">'+esc(dateStr)+'</b></span><span class="bg '+p.c+'" id="pubStatus">'+esc(p.t)+'</span></button>'+
-  '<span>·</span><button type="button" onclick="openPubTermsModal(false)">Términos y condiciones</button>';
+  '<button class="pub-price-lnk" type="button" '+(isEd?'title="Editar vigencia de precios" ':'')+'style="'+(isEd?'cursor:pointer':'cursor:default')+'" onclick="openPubPricesToSettings()"><span>Actualizado el <b class="mono" id="pubDate">'+esc(dateStr)+'</b></span><span class="bg '+p.c+'" id="pubStatus">'+esc(p.t)+'</span>'+(isEd?'<span class="pub-foot-ed-badge">✎</span>':'')+'</button>'+
+  '<span>·</span><button type="button" onclick="openPubTermsModal('+(isEd?'true':'false')+')">Términos y condiciones'+(isEd?' <span class="pub-foot-ed-badge">✎</span>':'')+'</button>';
  updateCartBadges();
  updateCompareBar();
  syncPubAdminBar();
@@ -15556,31 +15589,8 @@ function isHostedWeb(){
 function isGuestPublicVisit(){
  return isPublicUrlMode||(isHostedWeb()&&!sbHasActiveSession());
 }
-function hasAdminPin(){return !!(db.settings&&String(db.settings.adminPin||"").trim().length>=4)}
-function isAdminUnlocked(){
- if(!hasAdminPin())return true;
- try{return sessionStorage.getItem("nothink_pin_ok")===String(db.settings.adminPin).trim()}catch(e){return false}
-}
-function pwdStrengthInfo(val){
- var s=String(val||"").trim();
- if(!s.length)return {t:"Sin contraseña configurada (acceso libre)",c:"var(--m)"};
- if(s.length<4)return {t:"Mínimo 4 caracteres para activar el bloqueo ("+s.length+"/4)",c:"var(--w)"};
- var score=0;
- if(s.length>=6)score++;
- if(s.length>=10)score++;
- if(/[a-z]/.test(s)&&/[A-Z]/.test(s))score++;
- if(/\d/.test(s))score++;
- if(/[^a-zA-Z0-9]/.test(s))score++;
- if(score>=4)return {t:"Contraseña fuerte ✓ ("+s.length+" caracteres)",c:"var(--g)"};
- if(score>=2)return {t:"Seguridad media · activa ("+s.length+" caracteres)",c:"var(--a-ink)"};
- return {t:"PIN básico activo ("+s.length+" caracteres · puedes hacerlo más largo)",c:"var(--w)"};
-}
-function updatePwdStrengthUI(val){
- var el=$("pwdStrengthLbl");if(!el)return;
- var info=pwdStrengthInfo(val);
- el.textContent=info.t;
- el.style.color=info.c;
-}
+function hasAdminPin(){return false}
+function isAdminUnlocked(){return true}
 function togglePwdVis(id){
  var inp=$(id);if(!inp)return;
  inp.type=(inp.type==="password")?"text":"password";
@@ -15588,11 +15598,7 @@ function togglePwdVis(id){
 function syncSecurityUI(){
  if($("swTicketBank"))$("swTicketBank").classList.toggle("on",db.settings.ticketBank!==false);
  if($("swTicketQr"))$("swTicketQr").classList.toggle("on",db.settings.ticketQr!==false);
- if($("swHidePubAdmin"))$("swHidePubAdmin").classList.toggle("on",db.settings.hideAdminInPublic!==false);
- var onPin=hasAdminPin();
- if($("btnLockNow"))$("btnLockNow").style.display=onPin?"inline-flex":"none";
- if($("sbLockBtn"))$("sbLockBtn").style.display=onPin?"inline-flex":"none";
- updatePwdStrengthUI(db.settings&&db.settings.adminPin||"");
+ if($("sbLockBtn"))$("sbLockBtn").style.display="none";
  syncPublicAdminBtn();
 }
 function syncPublicAdminBtn(){
@@ -15954,6 +15960,9 @@ function syncCloudUI(){
  var c=loadCloudCfg(),s=loadSbSession(),on=!!(s&&s.user);
  if($("swCloudAuto"))$("swCloudAuto").classList.toggle("on",c.autoSync!==false);
  if($("swSbProtectAdmin"))$("swSbProtectAdmin").classList.toggle("on",!!c.protectAdmin);
+ if($("swEmpSbProtect"))$("swEmpSbProtect").classList.toggle("on",!!c.protectAdmin);
+ if($("empSecSbStatus"))$("empSecSbStatus").textContent=on?("Sesión verificada: "+(s.user.email||s.user.id)+" · Solo tú puedes entrar al Panel Admin."):"Inicia sesión con tu cuenta de Supabase para activar la protección y sincronización.";
+ if($("empSecSbBadge")){$("empSecSbBadge").className="bg "+(on?"ok":"wn");$("empSecSbBadge").textContent=on?"Conectado ✓":"Sin sesión"}
  if($("sbAuthLoggedOut"))$("sbAuthLoggedOut").style.display=on?"none":"block";
  if($("sbAuthLoggedIn"))$("sbAuthLoggedIn").style.display=on?"block":"none";
  if($("sbUserEmail"))$("sbUserEmail").textContent=on?(s.user.email||s.user.id):"-";
@@ -16019,7 +16028,8 @@ function buildPublicCatalogPayload(){
   appVersion:APP_VERSION,
   publicSettings:{
    name:s.name||"Nothink",wa:s.wa||"",social:s.social||"",avatar:s.avatar||"",
-   days:s.days||7,currency:s.currency||"MXN",
+   days:s.days||7,depPct:((typeof getQuoteDefaults==="function"?getQuoteDefaults().dep:50)),
+   currency:s.currency||"MXN",
    enabledCurrencies:s.enabledCurrencies||["MXN"],fxRates:s.fxRates||{MXN:1}
   },
   publicLook:JSON.parse(JSON.stringify(lk)),
@@ -16047,6 +16057,7 @@ function applyPublicCatalogPayload(data){
   db.settings.social=ps.social||"";
   if(ps.avatar)db.settings.avatar=ps.avatar;
   if(ps.days)db.settings.days=ps.days;
+  if(ps.depPct!=null){if(!db.settings.quoteDefaults)db.settings.quoteDefaults=defaultQuoteDefaults();db.settings.quoteDefaults.dep=ps.depPct}
   if(ps.currency)db.settings.currency=ps.currency;
   if(Array.isArray(ps.enabledCurrencies))db.settings.enabledCurrencies=ps.enabledCurrencies;
   if(ps.fxRates)db.settings.fxRates=Object.assign({},db.settings.fxRates,ps.fxRates);
