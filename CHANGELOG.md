@@ -501,3 +501,11 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Los 4 bloques (**Inventario / Margen**, **Material e insumo**, **Uso de máquina** y **Cliente / Anticipo**) inician todos **minimizados** dentro de una isla agrupada One UI, cada uno con título claro y descripción corta.
   - **Burbuja de resumen centrada en pantalla:** `#qSummaryModal` ahora se centra vertical y horizontalmente en celular y escritorio, con filas y botones ajustados para que ningún texto se corte ni se salga.
   - **Botones de utilidad hasta abajo:** `Reiniciar`, `Costos fijos`, `Historial`, `Cobros` y `+ Máquina` quedaron reunidos al pie de la página del Cotizador.
+
+## v5.8 — Cotizador: Pie de texto limpio + Inventario con iconos y columnas alineadas
+- **Archivo de respaldo:** `versiones/v5.8-cotizador-pie-texto-inventario-iconos-columnas.html`
+- **Cambios:**
+  - **Cotizador — Acciones al fondo solo en palabra:** `Reiniciar`, `Costos fijos`, `Historial`, `Cobros` y `+ Máquina` regresaron a su formato limpio de solo texto (sin recuadros ni cápsulas), bien separados hasta el final de la página debajo de las tarjetas.
+  - **Inventario — Buscador y filtro de estatus solo en iconos junto al título:**
+    - Al lado derecho de la palabra **Inventario** quedaron los botones circulares One UI de **Lupa** (despliega/limpia el buscador), **Filtro de estatus** (con punto verde/ámbar/rojo según estado seleccionado y selector rápido `Todos / Sano / Bajo / Crítico`) y **`+`** para nuevo insumo.
+  - **Inventario por máquina ordenado en columnas alineadas:** cada isla de máquina ahora muestra encabezado y rejilla fija de 3 columnas (**Nombre | Estatus | Stock**), manteniendo alineados verticalmente el nombre, la píldora de estatus (`Sano`, `Bajo`, `Crítico`) y el stock en celular y escritorio.

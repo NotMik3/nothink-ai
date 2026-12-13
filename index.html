@@ -2212,6 +2212,98 @@ body:not(.pub) #qCompose .q-acc-stack > details.acc .acc-s{font-size:11.5px;colo
 }
 .q-bottom-bar button:hover{color:var(--t)!important;border-color:var(--gbh)!important}
 
+/* =========================================================================
+   v5.8 PIE DE TEXTO LIMPIO EN COTIZADOR + INVENTARIO CON ICONOS Y COLUMNAS
+   ========================================================================= */
+/* Cotizador: acciones al fondo solo en palabra, bien separadas de las tarjetas */
+body:not(.pub) .q-bottom-bar{
+ margin-top:48px!important;padding-top:18px!important;border-top:1px solid var(--l)!important;
+ gap:14px 22px!important;justify-content:center;
+}
+body:not(.pub) .q-bottom-bar button{
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ border-radius:0!important;padding:4px 2px!important;min-height:28px!important;
+ color:var(--m)!important;font-size:12px!important;font-weight:700!important;
+}
+body:not(.pub) .q-bottom-bar button:hover{color:var(--t)!important}
+
+/* Inventario: encabezado con iconos de lupa + estado al lado de la palabra Inventario */
+.inv-head-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.inv-head-l{min-width:0}
+.inv-head-acts{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.inv-ico-btn{
+ position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--gb);
+ background:var(--gbg);color:var(--t);display:grid;place-items:center;cursor:pointer;
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ transition:transform .15s var(--e),border-color .15s,background .15s,color .15s;
+}
+[data-surface="solid"] .inv-ico-btn{background:var(--s);backdrop-filter:none}
+.inv-ico-btn svg{width:18px;height:18px}
+.inv-ico-btn:active{transform:scale(.93)}
+.inv-ico-btn.on{border-color:var(--a-btn-bd);background:rgba(var(--a-ink-rgb),.18);color:var(--a-ink)}
+.inv-ico-btn.pri{background:var(--a);color:var(--a-fg);border-color:var(--a-btn-bd)}
+.inv-st-dot{
+ position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;
+ box-shadow:0 0 0 2px var(--s);display:none;
+}
+.inv-st-dot.ok{display:block;background:var(--g)}
+.inv-st-dot.wn{display:block;background:var(--w)}
+.inv-st-dot.bd{display:block;background:var(--b)}
+
+.inv-tray{
+ display:none;margin-bottom:14px;padding:10px 12px;border-radius:20px;
+ border:1px solid var(--gb);background:var(--gbg);
+ backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%);
+ animation:panelIn .2s var(--e);
+}
+[data-surface="solid"] .inv-tray{background:var(--s);backdrop-filter:none}
+.inv-tray.on{display:block}
+.inv-tray-search{display:flex;align-items:center;gap:8px}
+.inv-tray-search .fd{flex:1;border:0!important;background:transparent!important;padding:6px 4px!important;min-height:34px}
+.inv-st-pills{display:flex;flex-wrap:wrap;gap:7px}
+.inv-st-pill{
+ flex:1;min-width:68px;min-height:34px;padding:0 10px;border-radius:999px;
+ border:1px solid var(--gb);background:var(--sr);color:var(--m);
+ font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+ transition:all .15s var(--e);
+}
+.inv-st-pill i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.inv-st-pill.on{background:var(--a);color:var(--a-fg);border-color:var(--a-btn-bd)}
+
+/* Inventario por máquina: columnas perfectamente alineadas (Nombre | Estatus | Stock) */
+.inv-col-hd{
+ display:grid;grid-template-columns:minmax(0,1fr) 92px 158px;align-items:center;gap:10px;
+ padding:10px 16px 8px;border-bottom:1px solid var(--l);
+ font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--f);
+}
+.inv-col-hd span:nth-child(2){text-align:center}
+.inv-col-hd span:nth-child(3){text-align:right}
+body:not(.pub) .oui-grp .prow.inv-col-row{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 92px 158px!important;
+ align-items:center!important;gap:10px!important;padding:13px 16px!important;
+}
+.inv-c-name{display:flex;align-items:center;gap:10px;min-width:0}
+.inv-c-stat{display:flex;justify-content:center;align-items:center}
+.inv-c-stat .bg{margin:0!important;white-space:nowrap}
+.inv-c-stk{display:flex;align-items:center;justify-content:flex-end;gap:4px;white-space:nowrap}
+.inv-c-stk .gh.sm{min-width:26px;height:26px;padding:0 6px!important;font-size:13px}
+.inv-c-stk b{font-size:12px;min-width:44px;text-align:center}
+@media(max-width:600px){
+ .inv-col-hd{grid-template-columns:minmax(0,1fr) 68px 108px;gap:6px;padding:9px 12px 7px;font-size:9.5px}
+ body:not(.pub) .oui-grp .prow.inv-col-row{
+  grid-template-columns:minmax(0,1fr) 68px 108px!important;gap:6px!important;padding:12px 12px!important;
+ }
+ .inv-c-name{gap:8px}
+ .inv-c-name .prow-mark{width:24px;height:24px}
+ .inv-c-name .prow-name{font-size:12.5px}
+ .inv-c-name .prow-sub{font-size:10.5px}
+ .inv-c-stat .bg{font-size:9.5px;padding:3px 7px}
+ .inv-c-stk .gh.sm{min-width:22px;height:24px;padding:0 4px!important;font-size:12px}
+ .inv-c-stk b{font-size:11px;min-width:34px}
+ .inv-c-stk .ctx-btn{width:24px;height:24px;font-size:13px}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -2883,35 +2975,63 @@ body:not(.pub) #qCompose .q-acc-stack > details.acc .acc-s{font-size:11.5px;colo
 
 <section class="v" id="v-inventory">
   <div class="zen-stage zen-wide">
-    <div class="zhead center">
-      <div class="zstep-num">Existencias</div>
-      <h1 class="ztitle">Inventario</h1>
-      <p class="zdesc">Insumos, filamentos y viniles con retazos reciclables conectados directo al cotizador.</p>
+    <div class="inv-head-bar">
+      <div class="inv-head-l">
+        <div class="zstep-num">Existencias</div>
+        <h1 class="ztitle" style="margin:0">Inventario</h1>
+      </div>
+      <div class="inv-head-acts">
+        <button class="inv-ico-btn" id="invSearchBtn" type="button" title="Buscar en inventario" onclick="toggleInvTool('search')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="inv-ico-btn" id="invStateBtn" type="button" title="Filtrar por estado (Sano / Bajo / Crítico)" onclick="toggleInvTool('state')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+          <span class="inv-st-dot" id="invStateDot"></span>
+        </button>
+        <button class="inv-ico-btn pri" type="button" title="Nuevo artículo" onclick="openInv()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
     </div>
+
+    <div class="inv-tray" id="invSearchTray">
+      <div class="inv-tray-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="invSearch" class="fd" placeholder="Buscar insumo, color o material..." oninput="renderInv()">
+        <button class="gh sm" type="button" onclick="clearInvSearch()">✕</button>
+      </div>
+    </div>
+
+    <div class="inv-tray" id="invStateTray">
+      <div class="inv-st-pills" id="invStatePills">
+        <button class="inv-st-pill on" data-isf="all" type="button" onclick="setInvStateFilter('all')">Todos</button>
+        <button class="inv-st-pill" data-isf="ok" type="button" onclick="setInvStateFilter('ok')"><i style="background:var(--g)"></i>Sano</button>
+        <button class="inv-st-pill" data-isf="wn" type="button" onclick="setInvStateFilter('wn')"><i style="background:var(--w)"></i>Bajo</button>
+        <button class="inv-st-pill" data-isf="bd" type="button" onclick="setInvStateFilter('bd')"><i style="background:var(--b)"></i>Crítico</button>
+      </div>
+    </div>
+
+    <select id="invFilter" style="display:none" onchange="renderInv()">
+      <option value="all">Todos los estados</option>
+      <option value="ok">Sano</option>
+      <option value="wn">Bajo</option>
+      <option value="bd">Crítico</option>
+    </select>
+    <select id="invTechFilter" style="display:none" onchange="renderInv()">
+      <option value="all">Todas las máquinas</option>
+      <option value="laser">Grabado láser</option>
+      <option value="vinyl">Stickers y Vinil</option>
+      <option value="3d">Impresión 3D</option>
+      <option value="service">Servicios</option>
+      <option value="general">General</option>
+    </select>
+
     <div class="kp kp-row3" style="padding:12px 0 18px;grid-template-columns:repeat(3,1fr)">
       <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Artículos activos</div><div class="kv mono" id="invKpiTot">0</div><div class="kn">Insumos registrados</div></div>
       <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Bajo / crítico</div><div class="kv mono" id="invKpiLow" style="color:var(--w)">0</div><div class="kn">Requieren resurtir</div></div>
       <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Capital en stock</div><div class="kv mono" id="invKpiCap">$0</div><div class="kn">Valor actual en inventario</div></div>
     </div>
     <div class="mac-pills-bar" id="invMacPills"></div>
-    <div class="flt-bar">
-      <input id="invSearch" class="fd" placeholder="Buscar artículo, color o material..." oninput="renderInv()">
-      <select id="invFilter" class="fd" onchange="renderInv()">
-        <option value="all">Todos los estados</option>
-        <option value="ok">Sano</option>
-        <option value="wn">Bajo</option>
-        <option value="bd">Crítico</option>
-      </select>
-      <select id="invTechFilter" class="fd" style="display:none" onchange="renderInv()">
-        <option value="all">Todas las máquinas</option>
-        <option value="laser">Grabado láser</option>
-        <option value="vinyl">Stickers y Vinil</option>
-        <option value="3d">Impresión 3D</option>
-        <option value="service">Servicios</option>
-        <option value="general">General</option>
-      </select>
-      <button class="p1 sm" type="button" onclick="openInv()">+ Nuevo artículo</button>
-    </div>
     <div id="invRows" class="plist"></div>
   </div>
 </section>
@@ -4739,7 +4859,7 @@ body:not(.pub) #qCompose .q-acc-stack > details.acc .acc-s{font-size:11.5px;colo
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.7";
+var KEY="nothink_ai_v4",APP_VERSION="v5.8";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -9068,29 +9188,65 @@ function setInvTechFilter(t){
  if($("invTechFilter"))$("invTechFilter").value=t||"all";
  renderInv();
 }
+function toggleInvTool(which){
+ var sTray=$("invSearchTray"),fTray=$("invStateTray");
+ if(which==="search"){
+  var open=sTray&&!sTray.classList.contains("on");
+  if(sTray)sTray.classList.toggle("on",open);
+  if(fTray)fTray.classList.remove("on");
+  if(open&&$("invSearch"))setTimeout(function(){$("invSearch").focus()},40);
+ }else{
+  var openF=fTray&&!fTray.classList.contains("on");
+  if(fTray)fTray.classList.toggle("on",openF);
+  if(sTray)sTray.classList.remove("on");
+ }
+ syncInvToolIcons();
+}
+function clearInvSearch(){
+ if($("invSearch"))$("invSearch").value="";
+ if($("invSearchTray"))$("invSearchTray").classList.remove("on");
+ renderInv();
+}
+function setInvStateFilter(val){
+ if($("invFilter"))$("invFilter").value=val;
+ if($("invStateTray"))$("invStateTray").classList.remove("on");
+ renderInv();
+}
+function syncInvToolIcons(){
+ var q=($("invSearch")?$("invSearch").value:"").trim();
+ var fl=$("invFilter")?$("invFilter").value:"all";
+ if($("invSearchBtn"))$("invSearchBtn").classList.toggle("on",!!q||($("invSearchTray")&&$("invSearchTray").classList.contains("on")));
+ if($("invStateBtn"))$("invStateBtn").classList.toggle("on",fl!=="all"||($("invStateTray")&&$("invStateTray").classList.contains("on")));
+ var dot=$("invStateDot");
+ if(dot){dot.className="inv-st-dot"+(fl!=="all"?(" "+fl):"");}
+ var ps=document.querySelectorAll("#invStatePills [data-isf]");
+ for(var i=0;i<ps.length;i++)ps[i].classList.toggle("on",ps[i].getAttribute("data-isf")===fl);
+}
 function renderInvRowHtml(i){
  var s=invState(i);
  var step=i.matType==="filament"?50:(i.matType==="vinyl"?10:1);
  var costStr=i.matType==="filament"?("$"+Number(i.cost).toFixed(3)+"/g · "+mx(i.pricePerKg||Math.round(i.cost*1000))+"/kg"):(i.matType==="vinyl"?("$"+Number(i.cost).toFixed(2)+"/cm · "+mx(i.pricePerM||Math.round(i.cost*100))+"/m"):(i.cost<10?"$"+Number(i.cost).toFixed(2):mx(i.cost))+"/"+i.unit);
- var stockDisp=i.matType==="filament"?(i.stock+' g ('+(i.stock/1000).toFixed(2)+' kg)'):(i.matType==="vinyl"?(i.stock+' cm ('+(i.stock/100).toFixed(2)+' m)'):(i.stock+' '+esc(i.unit)));
- var subParts=[costStr,"Capital "+mx(i.stock*i.cost)];
+ var stockDisp=i.matType==="filament"?(i.stock+' g'):(i.matType==="vinyl"?(i.stock+' cm'):(i.stock+' '+esc(i.unit)));
+ var subParts=[costStr];
  if(i.supplyType)subParts.unshift(esc(i.supplyType));
  if(i.matType==="filament"&&i.filMat)subParts.unshift(esc(i.filMat)+(i.color?" "+esc(i.color):""));
- if(i.matType==="vinyl"&&Array.isArray(i.scraps)&&i.scraps.length)subParts.push('<span style="color:var(--a-ink);font-weight:700">♻️ '+i.scraps.length+' retazo'+(i.scraps.length>1?'s':'')+'</span>');
+ if(i.matType==="vinyl"&&Array.isArray(i.scraps)&&i.scraps.length)subParts.push('<span style="color:var(--a-ink);font-weight:700">♻️ '+i.scraps.length+'</span>');
  var dotStyle=i.colorHex?('background:'+esc(i.colorHex)+';box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 15%,transparent)'):(s.c==="bd"?'background:var(--b)':(s.c==="wn"?'background:var(--w)':'background:var(--a-ink)'));
  var minRef=Math.max(1,(+i.min||1)*2);
  var barPct=Math.max(6,Math.min(100,Math.round(((+i.stock||0)/minRef)*100)));
- return '<div class="prow" style="cursor:pointer" onclick="openInv(\''+i.id+'\')">'+
- '<div class="prow-l"><span class="prow-mark"><i class="prow-dot" style="'+dotStyle+'"></i></span>'+
- '<div class="prow-info"><div class="prow-name">'+esc(i.name)+' <span class="bg '+s.c+'" style="margin-left:6px">'+s.t+'</span></div>'+
+ return '<div class="prow inv-col-row" style="cursor:pointer" onclick="openInv(\''+i.id+'\')">'+
+ '<div class="inv-c-name"><span class="prow-mark"><i class="prow-dot" style="'+dotStyle+'"></i></span>'+
+ '<div class="prow-info"><div class="prow-name">'+esc(i.name)+'</div>'+
  '<div class="prow-sub">'+subParts.join(" · ")+'</div>'+
  '<div class="oui-stk-bar"><i class="'+s.c+'" style="width:'+barPct+'%"></i></div></div></div>'+
- '<div class="prow-r" onclick="event.stopPropagation()">'+
- '<span style="display:inline-flex;align-items:center;gap:6px"><button class="gh sm" type="button" onclick="adj(\''+i.id+'\',-'+step+')">−</button><b class="mono" style="font-size:12.5px">'+stockDisp+'</b><button class="gh sm" type="button" onclick="adj(\''+i.id+'\','+step+')">+</button></span>'+
+ '<div class="inv-c-stat"><span class="bg '+s.c+'">'+s.t+'</span></div>'+
+ '<div class="inv-c-stk" onclick="event.stopPropagation()">'+
+ '<button class="gh sm" type="button" onclick="adj(\''+i.id+'\',-'+step+')">−</button><b class="mono">'+stockDisp+'</b><button class="gh sm" type="button" onclick="adj(\''+i.id+'\','+step+')">+</button>'+
  '<button class="ctx-btn" type="button" title="Más acciones" onclick="openInvMenu(event,\''+i.id+'\')">···</button></div></div>';
 }
 function renderInv(){
  renderInvMacPills();
+ syncInvToolIcons();
  var q=($("invSearch")?$("invSearch").value:"").toLowerCase().trim();
  var fl=$("invFilter")?$("invFilter").value:"all";
  var tf=$("invTechFilter")?$("invTechFilter").value:"all";
@@ -9111,6 +9267,7 @@ function renderInv(){
   $("invRows").innerHTML='<div class="emp" style="background:none">'+(all.length?"No hay artículos que coincidan con la búsqueda.":"Sin artículos todavía.")+'</div>';
   return;
  }
+ var colHd='<div class="inv-col-hd"><span>Nombre</span><span>Estatus</span><span>Stock</span></div>';
  if(tf==="all"){
   var order=(db.machines||[]).map(function(m){return {k:m.tech,n:m.name,ico:m.icon}}).concat([{k:"service",n:"Servicios",ico:"spark"},{k:"general",n:"General",ico:"spark"}]);
   var out=[],usedKeys={};
@@ -9118,13 +9275,13 @@ function renderInv(){
    var items=list.filter(function(i){return (i.tech||"general")===g.k});
    if(!items.length)return;
    usedKeys[g.k]=true;
-   out.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv(null,\''+esc(g.k)+'\')">+ Agregar</button></div><div class="oui-grp">'+items.map(renderInvRowHtml).join("")+'</div>');
+   out.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv(null,\''+esc(g.k)+'\')">+ Agregar</button></div><div class="oui-grp">'+colHd+items.map(renderInvRowHtml).join("")+'</div>');
   });
   var rest=list.filter(function(i){return !usedKeys[i.tech||"general"]});
-  if(rest.length)out.push('<div class="oui-grp">'+rest.map(renderInvRowHtml).join("")+'</div>');
+  if(rest.length)out.push('<div class="oui-grp">'+colHd+rest.map(renderInvRowHtml).join("")+'</div>');
   $("invRows").innerHTML=out.join("");
  }else{
-  $("invRows").innerHTML='<div class="oui-grp">'+list.map(renderInvRowHtml).join("")+'</div>';
+  $("invRows").innerHTML='<div class="oui-grp">'+colHd+list.map(renderInvRowHtml).join("")+'</div>';
  }
 }
 function openInv(id,preTech){
