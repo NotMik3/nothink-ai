@@ -37,8 +37,9 @@ body[data-theme=rose]{--a:#be185d;--ar:190,24,93;--a2:#f29cb9}
 body[data-mode=dark][data-theme=rose]{--a:#f06299;--ar:240,98,153;--a2:#f5b88a;--bg:#140c11;--s:#1f141b}
 body[data-theme=amber]{--a:#b45309;--ar:180,83,9;--a2:#eab354}
 body[data-mode=dark][data-theme=amber]{--a:#eba034;--ar:235,160,52;--a2:#f7d488;--bg:#12100c;--s:#1c1812}
+html{background-color:#0b0d10}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--t);background:var(--bg);font:14px/1.45 Inter,sans-serif;letter-spacing:-.012em;transition:background .3s,color .3s}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--t);background:var(--bg);font:14px/1.45 Inter,sans-serif;letter-spacing:-.012em}
 body[data-bg=mesh]{background-image:radial-gradient(circle at 7% 0,rgba(var(--ar),.16),transparent 30%),radial-gradient(circle at 94% 15%,rgba(var(--ar),.09),transparent 26%);background-attachment:fixed}
 body[data-bg=glow]{background-image:radial-gradient(circle at 50% -10%,rgba(var(--ar),.24),transparent 46%);background-attachment:fixed}
 body[data-bg=meshglow]{background-image:radial-gradient(circle at 50% -12%,rgba(var(--ar),.24),transparent 44%),radial-gradient(circle at 8% 12%,rgba(var(--ar),.15),transparent 34%),radial-gradient(circle at 92% 78%,color-mix(in srgb,var(--a2) 18%,transparent),transparent 36%);background-attachment:fixed}
@@ -1533,13 +1534,8 @@ body:not(.pub) .st-card{border-radius:24px}
 #sidebar,#sbEdge,.mo,.mob-dock-wrap,.mob-nav{display:none!important}
 body:not(.pub) .mn{padding-left:0!important}
 body:not(.pub){overflow-x:hidden}
-body:not(.pub)::before{
- content:"";position:fixed;left:50%;top:-130px;transform:translateX(-50%);
- width:min(860px,135vw);height:350px;
- background:radial-gradient(ellipse at 50% 28%,rgba(var(--ar),.22) 0%,rgba(218,154,54,.13) 42%,transparent 72%);
- pointer-events:none;z-index:0;opacity:.85;filter:blur(28px);
-}
-[data-mode="light"]:not(.pub)::before{opacity:.42}
+body:not(.pub)::before{display:none!important}
+[data-mode="light"]:not(.pub)::before{display:none!important}
 .sh-dash::before{display:none}
 
 /* Cabecera superior global One UI (única barra de navegación de toda la app) */
@@ -3439,10 +3435,42 @@ body.pub .pub-adm-gear.on{display:grid!important}
 }
 .pub-gear-dot.on{display:grid}
 
+/* =========================================================
+   v5.23 — CERO PARPADEO + FAQ/PASOS PERFECTOS + CERO BARRA INFERIOR EN EDITOR CATÁLOGO
+   ========================================================= */
+/* Ocultar absolutamente cualquier barra inferior dentro del Catálogo Público / Modo Editor */
+body.pub #oneuiBottomDock,body.pub #qStepDock{display:none!important}
+body.pub-editing #pubWaFab,body.pub-editing #cartFab,body.pub-editing #cmpBar{display:none!important}
+
+/* Preguntas frecuentes y pasos con texto perfectamente contenido dentro de cada burbuja */
+body.pub .faq-list{width:100%;max-width:740px;margin:18px auto 0;display:flex;flex-direction:column;gap:10px}
+body.pub .faq-item{width:100%;max-width:100%;min-width:0;overflow:hidden;text-align:left;padding:0!important}
+body.pub .faq-q{
+ width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:17px 20px!important;border:0;border-radius:0!important;background:transparent;
+ text-align:left!important;color:var(--t);font-size:14.5px;font-weight:700;line-height:1.4;white-space:normal;
+}
+body.pub .faq-q span{flex:1;min-width:0;text-align:left;overflow-wrap:break-word;word-break:normal}
+body.pub .faq-q i{
+ flex-shrink:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+ background:rgba(var(--a-ink-rgb),.12);color:var(--a-ink);font-size:16px;font-weight:700;
+}
+body.pub .faq-a{
+ padding:0 20px 18px!important;text-align:left!important;color:var(--m);
+ font-size:13.5px;line-height:1.62;overflow-wrap:break-word;word-break:normal;
+}
+@media(max-width:720px){
+ body.pub .faq-q{padding:15px 16px!important;font-size:13.5px}
+ body.pub .faq-a{padding:0 16px 16px!important;font-size:12.5px}
+}
+/* Eliminar transición asíncrona de #bgFx que causaba fondo fantasma al cambiar modo */
+#bgFx{transition:none!important}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
+<script id="prePaint">(function(){try{var r=localStorage.getItem("nothink_ai_v4");if(!r)return;var d=JSON.parse(r),lk=d&&d.look||{};var isP=location.search.indexOf("catalogo=1")>=0;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=lk.theme||"midnight";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",lk.surface==="solid"?"solid":"glass");document.body.setAttribute("data-bg",lk.bg||"meshglow");document.body.setAttribute("data-bg-int",lk.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
 <div id="bgFx" aria-hidden="true"><span></span><span></span><span></span></div>
 <div id="par"></div>
 <div class="shell">
@@ -5139,6 +5167,7 @@ body.pub .pub-adm-gear.on{display:grid!important}
         <div class="zstep-num">Ahorra en paquete</div>
         <h2 class="ztitle" style="font-size:clamp(21px,2.8vw,30px)">Combo especial</h2>
         <p class="zdesc">Combinaciones pensadas para regalo o evento con precio preferencial.</p>
+        <button class="pub-inline-edit" id="pubEditComboBtn" type="button" onclick="openCombo()" style="display:none">✎ + Agregar combo</button>
       </div>
       <div class="combo-grid" id="pubCombosGrid"></div>
     </div>
@@ -6447,7 +6476,7 @@ body.pub .pub-adm-gear.on{display:grid!important}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.22";
+var KEY="nothink_ai_v4",APP_VERSION="v5.23";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -7155,9 +7184,11 @@ function togglePubAdminEdit(){
 function syncPubAdminBar(){
  var gear=$("pubAdmGearBtn");
  var allowed=!!pubAdminUnlockedSession&&isAdminUnlocked();
+ var editingNow=allowed&&pubAdminEditMode&&document.body.classList.contains("pub");
+ document.body.classList.toggle("pub-editing",editingNow);
  if(gear){
   gear.classList.toggle("on",allowed&&document.body.classList.contains("pub"));
-  gear.classList.toggle("editing",allowed&&pubAdminEditMode);
+  gear.classList.toggle("editing",editingNow);
  }
  if($("swPubEditModal"))$("swPubEditModal").classList.toggle("on",allowed&&pubAdminEditMode);
  var newReqs=(db.requests||[]).filter(function(r){return r.status==="Nueva"}).length;
@@ -12379,17 +12410,14 @@ function extractColorsFromAvatar(){
  img.src=src;
 }
 function runSmoothThemeSwap(fn){
- var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- var apply=function(){
-  document.documentElement.classList.add("theme-snap");
-  fn();
-  void document.documentElement.offsetHeight;
-  requestAnimationFrame(function(){document.documentElement.classList.remove("theme-snap")});
- };
- if(document.startViewTransition&&!reduced){
-  try{document.startViewTransition(apply);return}catch(e){}
- }
- apply();
+ document.documentElement.classList.add("theme-snap");
+ fn();
+ try{
+  var bgCol=getComputedStyle(document.body).backgroundColor;
+  if(bgCol)document.documentElement.style.backgroundColor=bgCol;
+ }catch(e){}
+ void document.documentElement.offsetHeight;
+ requestAnimationFrame(function(){document.documentElement.classList.remove("theme-snap")});
 }
 function applyThemeVisuals(skipParticles){
  var k=db.look.theme||"midnight";
@@ -12450,6 +12478,10 @@ function applyThemeVisuals(skipParticles){
  updateApLivePreview();
  var mt=$("metaThemeColor");
  if(mt)mt.setAttribute("content",ct.ink||colA||"#3b82f6");
+ try{
+  var bgCol=getComputedStyle(document.body).backgroundColor;
+  if(bgCol)document.documentElement.style.backgroundColor=bgCol;
+ }catch(e){}
 }
 function updateApLivePreview(){
  var styleLbl=db.look.styleName||(db.look.theme==="midnight"?"Midnight Studio":"Personalizado");
@@ -13482,6 +13514,7 @@ function renderPublicAll(){
  if($("pubHeroKicker"))$("pubHeroKicker").textContent=db.look.pubKicker||"Catálogo personalizado";
  if($("pubHeroSub"))$("pubHeroSub").textContent=db.look.pubSub||"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.";
  if($("pubEditHeroBtn"))$("pubEditHeroBtn").style.display=isEd?"inline-flex":"none";
+ if($("pubEditComboBtn"))$("pubEditComboBtn").style.display=isEd?"inline-flex":"none";
  if($("pubEditFaqBtn"))$("pubEditFaqBtn").style.display=isEd?"inline-flex":"none";
  if($("pubEditPodBtn"))$("pubEditPodBtn").style.display=isEd?"inline-flex":"none";
  var dateStr=parseLocalDate(db.look.date).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"});
@@ -13756,8 +13789,8 @@ function renderPublicCombos(){
  var wrap=$("pubCombosWrap"),grid=$("pubCombosGrid");if(!wrap||!grid)return;
  var isEd=pubAdminEditMode&&canUsePubAdmin();
  var list=(db.combos||[]).filter(function(cb){return isEd||cb.vis});
- wrap.style.display=list.length?"block":"none";
- if(!list.length)return;
+ wrap.style.display=(list.length||isEd)?"block":"none";
+ if(!list.length){grid.innerHTML='<div class="emp" style="grid-column:1/-1;background:none">Aún no hay combos publicados. Toca "✎ + Agregar combo" arriba.</div>';return}
  var cur=getPubCurrency(),codeTag=cur!=="MXN"?(" "+cur):"";
  grid.innerHTML=list.map(function(cb){
   var reg=comboRegularPrice(cb.prodIds),saveAmt=Math.max(0,reg-(+cb.price||0)),pct=reg>0?Math.round((saveAmt/reg)*100):0;

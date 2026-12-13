@@ -677,3 +677,14 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Texto perfectamente acomodado en `¿Cómo funciona tu pedido?`, FAQ y Reseñas:** agregado relleno interno generoso (`22px 20px`), `min-width: 0` para cero desbordes, etiqueta píldora limpia en cada paso (`01`, `02`, `03`) y altura uniforme en los 3 cuadros.
   - **Cambio Modo Claro ↔ Modo Oscuro 100% fluido (sin parpadeo):** implementado cross-fade nativo (`View Transitions API` + `theme-snap` atómico de respaldo), eliminado el borrado prematuro de variables CSS y evitado el reinicio brusco de partículas al alternar Claro/Oscuro.
   - **Eliminada la barra inferior de Modo Admin en el Catálogo:** ahora no aparece ninguna barra ni arriba ni abajo; solo un **icono circular discreto `⚙`** en la barra superior del catálogo (visible únicamente al entrar como Admin) que abre la burbuja centrada con todas las herramientas y el switch de edición en vivo.
+
+
+## v5.23 — Cero Parpadeo al Recargar/Cambiar Modo + FAQ Perfecto + Cero Barra Inferior en Editor Catálogo
+- **Archivo de respaldo:** `versiones/v5.23-cero-parpadeo-faq-perfecto-solo-lapices-editor.html`
+- **Cambios:**
+  - **Cero parpadeo y adiós al "fondo fantasma":**
+    - Agregado script instantáneo antes del primer pintado que aplica el modo y el color de fondo en `<html>` desde el milisegundo 0 al recargar la página.
+    - Eliminada la transición rota de degradados en `body`, el brillo fantasma duplicado (`body:not(.pub)::before`) y `startViewTransition` sobre capas blur; ahora el cambio Claro ↔ Oscuro es atómico, limpio y con `<html>` siempre sincronizado con `<body>`.
+  - **Preguntas frecuentes perfectamente alineadas:** forzados `width: 100%`, `overflow: hidden`, `text-align: left`, `overflow-wrap: break-word` y relleno uniforme (`20px` laptop / `16px` móvil) con botón circular `+` fijo a la derecha.
+  - **Cero barra inferior en Modo Editor del Catálogo:** bloqueados con `display: none !important` tanto los docks inferiores como los botones flotantes mientras estás editando; ahora solo aparecen los lápices `✎` y botones `+ Agregar` en cada sección (incluyendo `✎ + Agregar combo` en *Combo especial*).
+  - **Service Worker `no-cache`:** `sw.js` ahora solicita siempre la versión más reciente a GitHub Pages sin quedarse atorado en caché vieja.
