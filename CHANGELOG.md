@@ -725,3 +725,12 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Captura global de errores (`error` y `unhandledrejection`) con panel **Estabilidad y diagnóstico** en `Configuración → Respaldo` (`Estable ✓` + botón *Copiar diagnóstico*).
   - **Recordatorio inteligente de respaldo:** avisa discretamente en *Respaldo* después de 7 días o 8 ventas nuevas sin exportar copia JSON.
   - **Limpieza de código obsoleto:** eliminados bloques CSS muertos de las barras de Modo Admin retiradas y blindadas las llamadas de `boot()` y `resize`.
+
+
+## v5.28 — Cabecera Ultra-Limpia del Catálogo + Mes en Curso + Precios a Configuración + Términos y Condiciones
+- **Archivo de respaldo:** `versiones/v5.28-catalogo-moneda-pie-mes-actual-precios-config-terminos.html`
+- **Cambios:**
+  - **Selector de moneda reubicado al pie del Catálogo Público:** se quitó de la barra superior para dejar la cabecera súper limpia; ahora aparece como una píldora discreta **`Moneda [MXN ▾]`** al final de la página (solo cuando hay más de 1 divisa activa).
+  - **Etiqueta dinámica con el mes en curso:** reemplaza *"Catálogo personalizado"* automáticamente por **`Catálogo · [Mes actual]`** (ej. *Catálogo · Diciembre*), actualizándose sola cada mes (si prefieres un texto fijo, lo puedes personalizar en *Portada y frases*).
+  - **Acceso a Configuración desde *"Actualizado el ... / Precios vigentes"*:** al tocar la fecha/estado de precios en el pie del catálogo te lleva directo a **Configuración** (protegido con tu PIN si tienes PIN activo para que clientes no puedan entrar).
+  - **Términos y condiciones en burbuja centrada One UI (`#pubTermsModal`):** enlace discreto en el pie del catálogo con plantilla completa personalizada con tu negocio (anticipos, aprobación de diseño, tiempos, cancelaciones, envíos y garantía), **100% editable en vivo desde Modo Admin** sin salir del catálogo.

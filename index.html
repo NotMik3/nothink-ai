@@ -3422,6 +3422,30 @@ body.pub .faq-a{
 /* Eliminar transición asíncrona de #bgFx que causaba fondo fantasma al cambiar modo */
 #bgFx{transition:none!important}
 
+/* v5.28 — Pie limpio con selector de moneda, precios clicables y Términos y Condiciones */
+.pub-foot-bar{
+ margin-top:14px;padding-top:14px;border-top:1px solid var(--l);
+ display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.pub-foot-cur{
+ display:inline-flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;
+ border-radius:999px;border:1px solid var(--gb);background:var(--sr);
+ font-size:11px;font-weight:700;color:var(--m);
+}
+.pub-foot-cur .cur-sel{height:28px;padding:0 8px;font-size:11px;background:var(--s);border:1px solid var(--l)}
+.pub-foot-bar .pub-foot-meta{margin-top:0;padding-top:0;border-top:0}
+.pub-price-lnk{
+ display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 6px;
+ border-radius:999px;color:var(--m);font-size:10.5px;font-weight:600;cursor:pointer;
+ transition:background .15s,color .15s;
+}
+.pub-price-lnk:hover{background:var(--sr);color:var(--t)}
+.pub-terms-body{
+ max-height:54vh;overflow:auto;padding:14px 16px;border-radius:18px;
+ border:1px solid var(--gb);background:var(--sr);color:var(--t);
+ font-size:12.5px;line-height:1.68;white-space:pre-line;text-align:left;margin-bottom:16px;
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -3464,7 +3488,6 @@ body.pub .faq-a{
     </div>
   </div>
   <div class="ta">
-    <select id="pubCurSel" class="cur-sel" title="Cambiar moneda del catálogo" onchange="setPubCurrency(this.value)"></select>
     <button class="ic" id="pubDarkBtn" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button>
     <button class="ic pub-adm-gear" id="pubAdmGearBtn" type="button" title="Opciones de Modo Admin" onclick="openPubAdminToolsModal()">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
@@ -5095,7 +5118,7 @@ body.pub .faq-a{
 <section class="v" id="pubView">
   <div class="zen-stage" style="max-width:1080px;padding-top:6px">
     <div class="zhead center" style="margin-bottom:16px">
-      <div class="zstep-num" id="pubHeroKicker">Catálogo personalizado</div>
+      <div class="zstep-num" id="pubHeroKicker">Catálogo</div>
       <h1 class="ztitle pub-phrase" id="pubHeroPhrase" style="font-size:clamp(28px,4.2vw,44px)">Piezas hechas a tu medida</h1>
       <p class="zdesc" id="pubHeroSub">Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.</p>
       <button class="pub-inline-edit" id="pubEditHeroBtn" type="button" onclick="openPubLookModal()" style="display:none">✎ Editar portada y frases</button>
@@ -5235,7 +5258,16 @@ body.pub .faq-a{
       </div>
     </div>
 
-    <footer class="pf" id="pubFooter"></footer>
+    <footer class="pf" id="pubFooter">
+      <div id="pubFooterMain"></div>
+      <div class="pub-foot-bar">
+        <div class="pub-foot-cur" id="pubCurWrap" style="display:none">
+          <span>Moneda</span>
+          <select id="pubCurSel" class="cur-sel" title="Cambiar moneda del catálogo" onchange="setPubCurrency(this.value)"></select>
+        </div>
+        <div class="pub-foot-meta" id="pubFooterMeta"></div>
+      </div>
+    </footer>
   </div>
 </section>
 </div>
@@ -5265,6 +5297,7 @@ body.pub .faq-a{
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPortAddModal()"><span>+ Trabajo (carrusel)</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubLookModal()"><span>Portada y frases</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubFaqModal()"><span>Preguntas frecuentes</span><span>›</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubTermsModal(true)"><span>Términos y condiciones</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubPodiumModal()"><span>Beneficios Top 3</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('cats')"><span>Categorías</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('reqs')"><span>Solicitudes</span><span class="bg ac" id="pubReqBdg" style="display:none">0</span></button>
@@ -6257,6 +6290,29 @@ body.pub .faq-a{
   </div>
 </div>
 
+<!-- MODAL CENTRADO ONE UI: TÉRMINOS Y CONDICIONES (CON EDICIÓN EN MODO ADMIN) -->
+<div class="modal" id="pubTermsModal" onclick="if(event.target===this)closePubTermsModal()">
+  <div class="mbox">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px">
+      <h3 style="margin:0">Términos y condiciones</h3>
+      <button class="pub-inline-edit" id="pubTermsEditToggleBtn" type="button" onclick="togglePubTermsEdit()" style="display:none;margin:0">✎ Editar</button>
+    </div>
+    <p id="pubTermsSub">Condiciones claras para tus pedidos personalizados.</p>
+    <div id="pubTermsView" class="pub-terms-body"></div>
+    <div id="pubTermsEditBox" style="display:none;margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+        <label class="lb" style="margin:0">Texto de términos y condiciones</label>
+        <button class="alnk" type="button" onclick="resetPubTermsDraft()">Restaurar plantilla</button>
+      </div>
+      <textarea id="ptTextarea" class="fd" style="min-height:220px;font-size:12.5px;line-height:1.55"></textarea>
+    </div>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closePubTermsModal()">Cerrar</button>
+      <button class="p1" id="pubTermsSaveBtn" type="button" onclick="savePubTerms()" style="display:none">Guardar términos</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL CENTRADO ONE UI: EDITOR DE CONTRATO POR SERVICIO -->
 <div class="modal" id="contractModal" onclick="if(event.target===this)closeContractModal()">
   <div class="mbox">
@@ -6453,7 +6509,7 @@ body.pub .faq-a{
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.27";
+var KEY="nothink_ai_v4",APP_VERSION="v5.28";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -7039,6 +7095,7 @@ function syncCurrencyUI(){
   $("pubCurSel").value=pubCur;
   $("pubCurSel").style.display=en.length>1?"inline-block":"none";
  }
+ if($("pubCurWrap"))$("pubCurWrap").style.display=en.length>1?"inline-flex":"none";
  renderCurrencySettings();
 }
 function renderCurrencySettings(){
@@ -13702,11 +13759,70 @@ function addMirrorToCart(){
  else cart.push({id:uid(),prodId:"svc_mirror",name:"Renta de Espejo (1.85 m × 85 cm)",vr:"Personalizable con vinil y luz LED",qty:1,price:+base||450,mode:"from",dep:50,days:1,notes:""});
  updateCartBadges();toast("Renta de Espejo agregada a tu pedido");
 }
+function pubCurrentMonthKicker(){
+ var m=new Date().toLocaleDateString("es-MX",{month:"long"});
+ return "Catálogo · "+m.charAt(0).toUpperCase()+m.slice(1);
+}
+function defaultPublicTerms(){
+ var nm=(db&&db.settings&&db.settings.name)||"Nothink";
+ var days=(db&&db.settings&&db.settings.days)||7;
+ return "1. ANTICIPOS Y APARTADO\nTodo trabajo personalizado requiere un anticipo (generalmente del 50%) para agendar fecha e iniciar producción. El saldo restante se liquida contra entrega o previo al envío.\n\n2. DISEÑO PREVIO Y APROBACIÓN\nAntes de producir compartimos una muestra digital. Una vez aprobada por el cliente, no nos hacemos responsables por errores de ortografía, fechas o detalles ya autorizados.\n\n3. TIEMPOS DE ELABORACIÓN Y VIGENCIA\nLos precios del catálogo tienen una vigencia estimada de "+days+" días y pueden variar según disponibilidad de insumos. Los tiempos de entrega corren a partir de la confirmación del anticipo y aprobación del diseño.\n\n4. CAMBIOS Y CANCELACIONES\nAl tratarse de piezas personalizadas hechas a la medida, no hay devoluciones ni cancelaciones una vez iniciada la producción.\n\n5. ENTREGAS Y ENVÍOS\nEntregas locales en punto acordado o domicilio. En envíos foráneos, el costo de paquetería corre por cuenta del cliente y proporcionamos número de guía.\n\n6. CUIDADOS Y GARANTÍA\nSi alguna pieza presenta defecto de fabricación atribuible a "+nm+", se repone sin costo reportándolo dentro de las primeras 48 horas tras recibir tu pedido.";
+}
+function openPubPricesToSettings(){
+ var go=function(){
+  closePublic();
+  route("settings");
+  if(typeof setTab==="function")setTab("workshop");
+ };
+ if(isAdminUnlocked())go();
+ else openPinModal(go);
+}
+var pubTermsEditing=false;
+function openPubTermsModal(startEdit){
+ var isEd=canUsePubAdmin();
+ pubTermsEditing=!!(startEdit&&isEd);
+ var txt=(db.look&&db.look.terms&&String(db.look.terms).trim())?db.look.terms:defaultPublicTerms();
+ if($("pubTermsSub"))$("pubTermsSub").textContent="Condiciones de compra y personalización de "+(db.settings.name||"Nothink")+".";
+ if($("pubTermsView"))$("pubTermsView").textContent=txt;
+ if($("ptTextarea"))$("ptTextarea").value=txt;
+ if($("pubTermsEditToggleBtn"))$("pubTermsEditToggleBtn").style.display=isEd?"inline-flex":"none";
+ syncPubTermsModalMode();
+ if($("pubTermsModal"))$("pubTermsModal").classList.add("on");
+}
+function syncPubTermsModalMode(){
+ if($("pubTermsView"))$("pubTermsView").style.display=pubTermsEditing?"none":"block";
+ if($("pubTermsEditBox"))$("pubTermsEditBox").style.display=pubTermsEditing?"block":"none";
+ if($("pubTermsSaveBtn"))$("pubTermsSaveBtn").style.display=pubTermsEditing?"inline-flex":"none";
+ if($("pubTermsEditToggleBtn"))$("pubTermsEditToggleBtn").textContent=pubTermsEditing?"Ver vista previa":"✎ Editar";
+}
+function togglePubTermsEdit(){
+ pubTermsEditing=!pubTermsEditing;
+ if(pubTermsEditing&&$("ptTextarea")&&!$("ptTextarea").value.trim())$("ptTextarea").value=defaultPublicTerms();
+ syncPubTermsModalMode();
+}
+function resetPubTermsDraft(){
+ if($("ptTextarea"))$("ptTextarea").value=defaultPublicTerms();
+ toast("Plantilla restaurada");
+}
+function savePubTerms(){
+ db.look.terms=$("ptTextarea")?$("ptTextarea").value.trim():"";
+ save();
+ pubTermsEditing=false;
+ if($("pubTermsView"))$("pubTermsView").textContent=db.look.terms||defaultPublicTerms();
+ syncPubTermsModalMode();
+ toast("Términos y condiciones guardados");
+}
+function closePubTermsModal(){
+ pubTermsEditing=false;
+ if($("pubTermsModal"))$("pubTermsModal").classList.remove("on");
+}
 function renderPublicAll(){
  var p=priceInfo();
  var isEd=pubAdminEditMode&&canUsePubAdmin();
  if($("pubBrand"))$("pubBrand").innerHTML=esc(db.settings.name)+' <span>|</span> Catálogo';
- if($("pubHeroKicker"))$("pubHeroKicker").textContent=db.look.pubKicker||"Catálogo personalizado";
+ var rawK=String(db.look.pubKicker||"").trim();
+ var effK=(!rawK||rawK==="Catálogo personalizado")?pubCurrentMonthKicker():rawK;
+ if($("pubHeroKicker"))$("pubHeroKicker").textContent=effK;
  if($("pubHeroSub"))$("pubHeroSub").textContent=db.look.pubSub||"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.";
  if($("pubEditHeroBtn"))$("pubEditHeroBtn").style.display=isEd?"inline-flex":"none";
  if($("pubEditComboBtn"))$("pubEditComboBtn").style.display=isEd?"inline-flex":"none";
@@ -13726,8 +13842,11 @@ function renderPublicAll(){
  if($("pubFavBtn"))$("pubFavBtn").classList.toggle("fav-act",pubCat==="favs");
  if($("pubFavCnt")){$("pubFavCnt").textContent=validFavs.length;$("pubFavCnt").classList.toggle("on",validFavs.length>0)}
  if(pubCat!=="favs")pubCat="all";
- $("pubFooter").innerHTML='<b>'+esc(db.settings.name)+'</b><br>Pedidos y dudas por WhatsApp. Todos los trabajos requieren anticipo para iniciar producción.'+
-  '<div class="pub-foot-meta"><span>Actualizado el <b class="mono" id="pubDate">'+esc(dateStr)+'</b></span><span>·</span><span class="bg '+p.c+'" id="pubStatus">'+esc(p.t)+'</span><span>·</span><button type="button" onclick="openPubAdminWithPin()">Admin</button></div>';
+ if($("pubFooterMain"))$("pubFooterMain").innerHTML='<b>'+esc(db.settings.name)+'</b><br>Pedidos y dudas por WhatsApp. Todos los trabajos requieren anticipo para iniciar producción.';
+ if($("pubFooterMeta"))$("pubFooterMeta").innerHTML=
+  '<button class="pub-price-lnk" type="button" title="Ir a Configuración" onclick="openPubPricesToSettings()"><span>Actualizado el <b class="mono" id="pubDate">'+esc(dateStr)+'</b></span><span class="bg '+p.c+'" id="pubStatus">'+esc(p.t)+'</span></button>'+
+  '<span>·</span><button type="button" onclick="openPubTermsModal(false)">Términos y condiciones</button>'+
+  '<span>·</span><button type="button" onclick="openPubAdminWithPin()">Admin</button>';
  updateCartBadges();
  updateCompareBar();
  syncPubAdminBar();
@@ -13759,7 +13878,8 @@ function toggleSwEl(id){
 }
 /* EDICIÓN EN VIVO EN MODO ADMIN (SIN SALIR DEL CATÁLOGO) */
 function openPubLookModal(){
- if($("plKicker"))$("plKicker").value=db.look.pubKicker||"Catálogo personalizado";
+ var rawK=String(db.look.pubKicker||"").trim();
+ if($("plKicker")){$("plKicker").value=(rawK==="Catálogo personalizado")?"":rawK;$("plKicker").placeholder="Automático ("+pubCurrentMonthKicker()+")"}
  if($("plSub"))$("plSub").value=db.look.pubSub||"";
  if($("plPhraseMode"))$("plPhraseMode").value=db.look.pubPhraseMode||"auto";
  if($("plPhrases"))$("plPhrases").value=db.look.pubPhrases||"";
@@ -13782,7 +13902,7 @@ function touchPricesTodayFromPub(){
  toast("Fecha de precios actualizada a hoy");
 }
 function savePubLookModal(){
- db.look.pubKicker=($("plKicker")?$("plKicker").value.trim():"")||"Catálogo personalizado";
+ db.look.pubKicker=$("plKicker")?$("plKicker").value.trim():"";
  db.look.pubSub=($("plSub")?$("plSub").value.trim():"")||"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.";
  db.look.pubPhraseMode=$("plPhraseMode")?$("plPhraseMode").value:"auto";
  db.look.pubPhrases=$("plPhrases")?$("plPhrases").value:"";
@@ -14543,7 +14663,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closePinModal();return}
  }
  if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();requestClosePublic();return}
- if(e.key==="Escape"){closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
 </script>
