@@ -772,3 +772,15 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Motor REST + RPC seguro (`nothink_secrets`, `nothink_public_catalog`, `nothink_private_workspace`, `nothink_public_inbox` con RLS y `SECURITY DEFINER`), con generador de **SQL listo en 1 clic**, prueba de conexión, subida/bajada manual, sincronización automática a los 2.5 s y exportación de `cloud-config.json` (solo llave pública, sin tu clave secreta).
     - Las reseñas enviadas por clientes en `?catalogo=1` se guardan en el buzón en la nube y llegan automáticamente a tu panel Admin.
   - **Metadatos Open Graph (`og:title`, `og:description`, `og:type`):** mejor vista previa al compartir tu enlace por WhatsApp y redes sociales.
+
+
+## v5.32 — Anti-Parpadeo GPU al Deslizar + Sección Respaldo en Cuadrícula 2×2 y Botón Rojo "Empezar de cero"
+- **Archivo de respaldo:** `versiones/v5.32-anti-parpadeo-scroll-respaldo-2x2-empezar-de-cero.html`
+- **Cambios:**
+  - **Corrección de raíz del parpadeo al deslizar (móvil y escritorio):**
+    - Se eliminó por completo `background-attachment: fixed` de todos los fondos en `body` (causante principal de repintado y parpadeo en Android/iOS al hacer scroll) y se migraron los degradados a una capa fija aislada en GPU (`#bgFx::before` con `contain: strict` y `translate3d(0,0,0)`).
+    - Se aisló `#par` en su propia capa GPU, se cambió `overflow-x: hidden` a `overflow-x: clip` para no romper el compositor táctil y en pantallas móviles se optimizó el blur de fondo y tarjetas para lograr deslizamiento fluido a 60/120 FPS sin destellos.
+  - **Sección `Respaldo` pulida:**
+    - Renombrado el bloque principal simplemente a **`Respaldo`**.
+    - Botones organizados en **2 columnas × 2 filas**: Fila 1 (`Exportar JSON` · `Importar JSON`) y Fila 2 (`Limpiar registros` en estilo normal · **`Empezar de cero`** en botón rojo llamativo).
+    - Ambos botones de borrado muestran una **burbuja centrada de alerta** explicando con claridad qué se borra y qué se conserva antes de confirmar.

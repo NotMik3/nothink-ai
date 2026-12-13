@@ -43,34 +43,35 @@ body[data-theme=rose]{--a:#be185d;--ar:190,24,93;--a2:#f29cb9}
 body[data-mode=dark][data-theme=rose]{--a:#f06299;--ar:240,98,153;--a2:#f5b88a;--bg:#140c11;--s:#1f141b}
 body[data-theme=amber]{--a:#b45309;--ar:180,83,9;--a2:#eab354}
 body[data-mode=dark][data-theme=amber]{--a:#eba034;--ar:235,160,52;--a2:#f7d488;--bg:#12100c;--s:#1c1812}
-html{background-color:#0b0d10}
+html{background-color:#0b0d10;overflow-x:clip}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--t);background:var(--bg);font:14px/1.45 Inter,sans-serif;letter-spacing:-.012em}
-body[data-bg=mesh]{background-image:radial-gradient(circle at 7% 0,rgba(var(--ar),.16),transparent 30%),radial-gradient(circle at 94% 15%,rgba(var(--ar),.09),transparent 26%);background-attachment:fixed}
-body[data-bg=glow]{background-image:radial-gradient(circle at 50% -10%,rgba(var(--ar),.24),transparent 46%);background-attachment:fixed}
-body[data-bg=meshglow]{background-image:radial-gradient(circle at 50% -12%,rgba(var(--ar),.24),transparent 44%),radial-gradient(circle at 8% 12%,rgba(var(--ar),.15),transparent 34%),radial-gradient(circle at 92% 78%,color-mix(in srgb,var(--a2) 18%,transparent),transparent 36%);background-attachment:fixed}
-body[data-bg=spotlight]{background-image:radial-gradient(ellipse 65% 42% at 50% 0,rgba(var(--ar),.26),transparent 70%),radial-gradient(circle at 12% 90%,color-mix(in srgb,var(--a2) 12%,transparent),transparent 38%);background-attachment:fixed}
-body[data-bg=aurora]{background-image:linear-gradient(125deg,rgba(var(--ar),.14),transparent 42%,color-mix(in srgb,var(--a2) 12%,transparent) 76%,transparent);background-attachment:fixed}
-body[data-bg=nebula]{background-image:radial-gradient(circle at 20% 20%,rgba(var(--ar),.18),transparent 45%),radial-gradient(circle at 82% 28%,color-mix(in srgb,var(--a2) 16%,transparent),transparent 44%),radial-gradient(circle at 50% 95%,rgba(var(--ar),.12),transparent 48%);background-attachment:fixed}
-body[data-bg=blur]{background-image:none}
-body[data-bg=paper]{background-image:linear-gradient(rgba(var(--ar),.05) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ar),.05) 1px,transparent 1px);background-size:28px 28px}
-body[data-bg=clean]{background-image:none}
-#bgFx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .5s}
-body[data-bg=blur] #bgFx,body[data-bg=aurora] #bgFx,body[data-bg=nebula] #bgFx,body[data-bg=meshglow] #bgFx{opacity:1}
-#bgFx span{position:absolute;border-radius:50%;filter:blur(95px);will-change:transform}
+body{margin:0;min-height:100dvh;overflow-x:clip;color:var(--t);background:var(--bg);font:14px/1.45 Inter,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+#bgFx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict;transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#bgFx::before{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%;transition:opacity .25s ease}
+body[data-bg=mesh] #bgFx::before{background-image:radial-gradient(circle at 7% 0,rgba(var(--ar),.16),transparent 30%),radial-gradient(circle at 94% 15%,rgba(var(--ar),.09),transparent 26%)}
+body[data-bg=glow] #bgFx::before{background-image:radial-gradient(circle at 50% -10%,rgba(var(--ar),.24),transparent 46%)}
+body[data-bg=meshglow] #bgFx::before{background-image:radial-gradient(circle at 50% -12%,rgba(var(--ar),.24),transparent 44%),radial-gradient(circle at 8% 12%,rgba(var(--ar),.15),transparent 34%),radial-gradient(circle at 92% 78%,color-mix(in srgb,var(--a2) 18%,transparent),transparent 36%)}
+body[data-bg=spotlight] #bgFx::before{background-image:radial-gradient(ellipse 65% 42% at 50% 0,rgba(var(--ar),.26),transparent 70%),radial-gradient(circle at 12% 90%,color-mix(in srgb,var(--a2) 12%,transparent),transparent 38%)}
+body[data-bg=aurora] #bgFx::before{background-image:linear-gradient(125deg,rgba(var(--ar),.14),transparent 42%,color-mix(in srgb,var(--a2) 12%,transparent) 76%,transparent)}
+body[data-bg=nebula] #bgFx::before{background-image:radial-gradient(circle at 20% 20%,rgba(var(--ar),.18),transparent 45%),radial-gradient(circle at 82% 28%,color-mix(in srgb,var(--a2) 16%,transparent),transparent 44%),radial-gradient(circle at 50% 95%,rgba(var(--ar),.12),transparent 48%)}
+body[data-bg=blur] #bgFx::before{background-image:none}
+body[data-bg=paper] #bgFx::before,body[data-bg=grid] #bgFx::before{background-image:linear-gradient(rgba(var(--ar),.05) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ar),.05) 1px,transparent 1px);background-size:28px 28px}
+body[data-bg=clean] #bgFx::before{background-image:none}
+#bgFx span{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform;opacity:0;transition:opacity .4s;backface-visibility:hidden}
+body[data-bg=blur] #bgFx span,body[data-bg=aurora] #bgFx span,body[data-bg=nebula] #bgFx span{opacity:1}
+body[data-bg=meshglow] #bgFx span,body[data-bg=prism] #bgFx span,body[data-bg=horizon] #bgFx span{opacity:.52}
 #bgFx span:nth-child(1){width:46vw;height:46vw;max-width:560px;max-height:560px;left:-10%;top:-14%;background:rgba(var(--ar),.22);animation:orbA 22s ease-in-out infinite alternate}
 #bgFx span:nth-child(2){width:40vw;height:40vw;max-width:480px;max-height:480px;right:-8%;top:18%;background:color-mix(in srgb,var(--a2) 22%,transparent);animation:orbB 26s ease-in-out infinite alternate}
 #bgFx span:nth-child(3){width:36vw;height:36vw;max-width:420px;max-height:420px;left:28%;bottom:-16%;background:rgba(var(--ar),.14);animation:orbC 28s ease-in-out infinite alternate}
-body[data-bg=aurora] #bgFx span:nth-child(1){width:78vw;height:32vh;border-radius:40%;left:-5%;top:-10%;filter:blur(80px);background:linear-gradient(90deg,rgba(var(--ar),.28),color-mix(in srgb,var(--a2) 26%,transparent))}
-body[data-bg=aurora] #bgFx span:nth-child(2){width:65vw;height:28vh;border-radius:45%;right:-10%;top:12%;filter:blur(90px);background:linear-gradient(90deg,color-mix(in srgb,var(--a2) 22%,transparent),rgba(var(--ar),.18))}
-body[data-bg=meshglow] #bgFx span{opacity:.55}
-body[data-bg=nebula] #bgFx span{filter:blur(115px);opacity:.85}
+body[data-bg=aurora] #bgFx span:nth-child(1){width:78vw;height:32vh;border-radius:40%;left:-5%;top:-10%;filter:blur(72px);background:linear-gradient(90deg,rgba(var(--ar),.28),color-mix(in srgb,var(--a2) 26%,transparent))}
+body[data-bg=aurora] #bgFx span:nth-child(2){width:65vw;height:28vh;border-radius:45%;right:-10%;top:12%;filter:blur(76px);background:linear-gradient(90deg,color-mix(in srgb,var(--a2) 22%,transparent),rgba(var(--ar),.18))}
+body[data-bg=nebula] #bgFx span{filter:blur(92px);opacity:.82}
 @keyframes orbA{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(10vw,8vh,0) scale(1.16)}}
 @keyframes orbB{0%{transform:translate3d(0,0,0) scale(1.05)}100%{transform:translate3d(-9vw,10vh,0) scale(.92)}}
 @keyframes orbC{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(7vw,-9vh,0) scale(1.12)}}
 button,input,select,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}svg{display:block}
 .mono{font-variant-numeric:tabular-nums}
-#par{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#par{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict;transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);backface-visibility:hidden}
 .pt{position:absolute;top:-50px;color:var(--a);opacity:.2;animation:fall linear infinite;will-change:transform}
 .pt.pt-up{top:auto;bottom:-50px;animation-name:rise}
 .pt.pt-float{top:0;animation-name:drift;animation-direction:alternate;animation-timing-function:ease-in-out}
@@ -3477,14 +3478,13 @@ body.pub[data-mode="light"][data-surface="soft"] .pp,body.pub[data-mode="light"]
  box-shadow:0 14px 34px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.04)!important;
 }
 
-/* Nuevos fondos: Prisma y Horizonte + miniaturas */
-body[data-bg="prism"]{
+/* Nuevos fondos: Prisma y Horizonte + miniaturas (GPU sin parpadeo al deslizar) */
+body[data-bg="prism"] #bgFx::before{
  background-image:linear-gradient(118deg,rgba(var(--ar),.2) 0%,transparent 32%,color-mix(in srgb,var(--a2) 18%,transparent) 52%,transparent 74%,rgba(var(--ar),.14) 100%);
 }
-body[data-bg="horizon"]{
+body[data-bg="horizon"] #bgFx::before{
  background-image:radial-gradient(ellipse 95% 50% at 50% 105%,rgba(var(--ar),.28),transparent 70%),radial-gradient(ellipse 65% 35% at 50% 100%,color-mix(in srgb,var(--a2) 22%,transparent),transparent 65%);
 }
-body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
 .bg-vthumb.t-nebula{background:radial-gradient(circle at 22% 24%,rgba(var(--ar),.52),transparent 52%),radial-gradient(circle at 78% 35%,color-mix(in srgb,var(--a2) 48%,transparent),transparent 52%),radial-gradient(circle at 50% 92%,rgba(var(--ar),.38),transparent 55%),var(--bg)}
 .bg-vthumb.t-prism{background:linear-gradient(118deg,rgba(var(--ar),.48) 0%,transparent 36%,color-mix(in srgb,var(--a2) 46%,transparent) 56%,transparent 78%,rgba(var(--ar),.34) 100%),var(--bg)}
 .bg-vthumb.t-horizon{background:radial-gradient(ellipse 95% 65% at 50% 105%,rgba(var(--ar),.58),transparent 72%),radial-gradient(ellipse 60% 45% at 50% 100%,color-mix(in srgb,var(--a2) 46%,transparent),transparent 68%),var(--bg)}
@@ -3593,6 +3593,27 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
 .cloud-num{
  width:22px;height:22px;border-radius:999px;background:rgba(var(--a-ink-rgb),.14);
  color:var(--a-ink);font-size:11px;font-weight:800;display:grid;place-items:center;flex-shrink:0;
+}
+/* v5.32 Respaldo 2x2 + botón rojo llamativo + anti-parpadeo GPU al deslizar */
+.respaldo-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.respaldo-grid2>*{width:100%;justify-content:center;text-align:center;min-height:44px;margin:0!important}
+.btn-danger-red{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ padding:10px 16px;border-radius:999px;border:1px solid rgba(239,68,68,.55);
+ background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff!important;
+ font-size:13px;font-weight:800;cursor:pointer;
+ box-shadow:0 8px 22px rgba(220,38,38,.32);transition:transform .14s,filter .15s,box-shadow .15s;
+}
+.btn-danger-red:hover{filter:brightness(1.06);box-shadow:0 10px 26px rgba(220,38,38,.42)}
+.btn-danger-red:active{transform:scale(.97)}
+.tb,.ptb{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0)}
+.bnav,.qb-dock,.pub-wa-fab,.cmp-bar{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+@media (max-width:768px),(hover:none){
+ #bgFx span{filter:blur(48px)!important;animation:none!important}
+ .oui-grp,.acc,.pp,.combo-card,.step3-i,.faq-item,.rev-card,.db-tile,.db-hero,.st-card{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+ body[data-surface="glass"] .oui-grp,body[data-surface="glass"] .acc,body[data-surface="glass"] .pp,body[data-surface="glass"] .step3-i,body[data-surface="glass"] .faq-item,body[data-surface="glass"] .rev-card{
+  backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+ }
 }
 .pub-vis-tabs button{
  padding:9px 8px;border-radius:999px;border:1px solid var(--gb);background:var(--sr);
@@ -4908,7 +4929,7 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
         <summary>
           <div class="oui-acc-l">
             <span class="oui-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-            <div><div class="acc-t">Respaldo y datos locales</div><div class="acc-s">Tus datos viven en este navegador. Exporta un JSON antes de limpiar el dispositivo.</div></div>
+            <div><div class="acc-t">Respaldo</div><div class="acc-s">Exporta o importa tus datos en JSON, limpia registros o empieza de cero.</div></div>
           </div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
@@ -4925,11 +4946,11 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
             <button class="p1 sm" type="button" onclick="exportData()">Respaldar ahora</button>
           </div>
           <div class="meter" id="storageMeter" style="border:0;margin-top:6px;padding-top:0"></div>
-          <div class="set-actions">
-            <button class="p1" onclick="exportData()">Exportar respaldo JSON</button>
-            <label class="p2" style="display:inline-grid;place-items:center;cursor:pointer">Importar JSON<input type="file" accept=".json" hidden onchange="importData(event)"></label>
-            <button class="p2" type="button" onclick="clearRecordsKeepConfig()">Limpiar registros (conservar perfil)</button>
-            <button class="gh" style="color:var(--b);margin-left:auto" onclick="resetAll()">Empezar todo en cero</button>
+          <div class="respaldo-grid2">
+            <button class="p1" type="button" onclick="exportData()">Exportar JSON</button>
+            <label class="p2" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">Importar JSON<input type="file" accept=".json" hidden onchange="importData(event)"></label>
+            <button class="p2" type="button" onclick="clearRecordsKeepConfig()">Limpiar registros</button>
+            <button class="btn-danger-red" type="button" onclick="resetAll()">Empezar de cero</button>
           </div>
         </div>
       </details>
@@ -6863,7 +6884,7 @@ body[data-bg="prism"] #bgFx,body[data-bg="horizon"] #bgFx{opacity:.55}
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.31";
+var KEY="nothink_ai_v4",APP_VERSION="v5.32";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -14037,7 +14058,7 @@ function importData(ev){
  ev.target.value="";
 }
 function clearRecordsKeepConfig(){
- confirmAction("Limpiar registros y números","Se borrarán clientes, cotizaciones, gastos, inventario, productos, combos y reseñas (dejando todo en 0), pero se conservará tu logotipo, colores, máquinas, tarifas y contraseña.","Sí, dejar registros en 0",function(){
+ confirmAction("Limpiar registros","Esta acción pondrá en 0 tus clientes, cotizaciones, gastos, inventario, productos, combos, reseñas y horas de máquinas. Tu logotipo, colores, máquinas, tarifas, WhatsApp y contraseña se conservan intactos.","Sí, limpiar registros",function(){
   db.clients=[];db.inv=[];db.jobs=[];db.products=[];db.combos=[];
   db.quotes=[];db.expenses=[];db.recurringExpenses=[];db.reviews=[];
   db.requests=[];db.futurePlans=[];db.portfolio=[];
@@ -14046,8 +14067,8 @@ function clearRecordsKeepConfig(){
  });
 }
 function resetAll(){
- confirmAction("Empezar todo en cero","Se borrarán todos tus datos, clientes, inventario, catálogo y configuración para iniciar desde cero. Exporta un respaldo JSON primero si deseas conservar algo.","Sí, iniciar en cero",function(){
-  db=JSON.parse(JSON.stringify(seed));save();boot();toast("App reiniciada en cero ✓");
+ confirmAction("⚠ Empezar de cero","¡Atención! Esta acción borrará ABSOLUTAMENTE TODO: clientes, ventas, gastos, inventario, productos, catálogo, logotipo, colores, máquinas, tarifas y contraseña. Exporta un respaldo JSON primero si deseas conservar algo.","Sí, borrar todo y empezar de cero",function(){
+  db=JSON.parse(JSON.stringify(seed));save();boot();toast("App reiniciada completamente de cero ✓");
  });
 }
 
