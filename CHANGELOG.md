@@ -888,3 +888,19 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Carrusel pegado desde la parte superior:** eliminado el espacio vacío superior en el Catálogo Público para que el carrusel panorámico arranque justo desde el borde de arriba debajo de la cabecera.
   - **Barra horizontal divisoria entre el carrusel y los productos (`.pub-div-search`):** buscador amplio siempre accesible + **botón de filtro en ícono** (despliega píldoras de ordenamiento *Destacados · Menor precio · Mayor precio · Entrega rápida*) + botón de favoritos `♡`.
   - **Tarjetas de productos con jerarquía editorial más baja:** título y precio pegados más hacia el borde inferior de la foto; la palabra **`Desde`** en tamaño pequeño justo **arriba** del número de precio, y **Anticipo + Entrega** alineados a la derecha en perfecto equilibrio visual.
+
+
+## v5.45 — Migración de Fotos a Supabase Storage CDN (WebP + Auto-Migración + Carga Lazy)
+- **Archivo de respaldo:** `versiones/v5.45-supabase-storage-cdn-webp-auto-migracion.html`
+- **Cambios:**
+  - **Bucket público `nothink-media` con RLS estricto por propietario en Supabase Storage:** migración SQL aplicada en vivo (`init_nothink_media_storage_bucket`) con límite de `5 MB`, tipos permitidos (`image/webp`, `image/jpeg`, `image/png`) y políticas por carpeta de usuario `(storage.foldername(name))[1] = (SELECT auth.uid())::text` sin listado anónimo (0 alertas de seguridad).
+  - **Subida instantánea en formato WebP al CDN desde el recortador de fotos (`confirmImgCrop`):** cada nueva foto de **Productos**, **Carrusel / Portafolio**, **Combos** y **Logotipo** se comprime automáticamente a **WebP** y se sube a `nothink-media/<uid>/<carpeta>/<hash>.webp` con caché de 1 año (`31536000`), guardando solo la URL ligera en tu base de datos (con respaldo automático local si estás sin internet).
+  - **Auto-migración de tus fotos actuales (`sbMigratePublicMediaToStorage`):** al tocar **☁ Subir a la nube** (o el botón **`⚡ Migrar`** dentro de *Publicar Catálogo y Nube*) todas tus fotos anteriores en base64 se optimizan a WebP, se suben al CDN Storage deduplicadas y reducen el peso del JSON público en más de 90%. Tus recibos privados de Gastos nunca salen a Storage público.
+  - **Carga optimizada en móvil (`loading="lazy" decoding="async"`) + ícono CORS-safe:** las tarjetas del Catálogo Público, Combos, Carrusel y Cotizador Paso 2 cargan de forma diferida para abrir veloz en datos 4G, y `buildRoundedLogoIcon` soporta logotipos servidos desde CDN con `crossOrigin="anonymous"`.
+
+
+## v5.46 — Transición Cinematográfica de 5s en Fotos de Productos del Catálogo (Sin Etiqueta "1/2 fotos")
+- **Archivo de respaldo:** `versiones/v5.46-transicion-fotos-5s-catalogo-sin-etiqueta.html`
+- **Cambios:**
+  - **Eliminada la etiqueta `1/2 fotos` (`.pim-cnt`)** de las tarjetas del Catálogo Público para dejar la fotografía completamente limpia de borde a borde.
+  - **Transición elegante automática cada 5 segundos (`startPubCardSlideshow`):** cuando un producto tiene 2 a 4 fotos cargadas, alterna suavemente con un fundido cruzado cinematográfico (`1.05s` sin parpadeo ni destello oscuro) acompañado de un leve ajuste de escala (`scale 1.055 → 1`) y un ligero desfase orgánico entre tarjetas. Se pausa automáticamente en segundo plano o fuera del catálogo para no consumir batería.
