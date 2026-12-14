@@ -849,3 +849,12 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cambios:**
   - Se retiró la clase fija `on` del `#v-dashboard` en el HTML estático y se reforzó la regla CSS `body.pub` para ocultar desde el milisegundo `0` la cabecera Admin (`#oneuiHeader`), la barra inferior (`#shPillBar`), el dock del cotizador (`#qbDock`) y cualquier sección que no sea `#pubView`.
   - Ahora al recargar **`https://nothink.cc`** en cualquier celular de cliente, el panel Admin **nunca aparece ni por una fracción de segundo**.
+
+
+## v5.40 — Fotos Protagonistas 1:1 en Catálogo y Carrusel 4:5 + Ícono de App Enlazado al Logotipo + Control Uniforme de Sombras
+- **Archivo de respaldo:** `versiones/v5.40-fotos-grandes-catalogo-carrusel-icono-logo-sombras.html`
+- **Cambios:**
+  - **Fotos grandes protagonistas en el Catálogo Público:** las tarjetas de producto pasan a formato cuadrado **`1:1` de borde a borde** (tanto en móvil como en escritorio), quitando la categoría y la descripción de la tarjeta principal para dejar únicamente **Nombre, Precio, Anticipo y Tiempo de entrega** *(la descripción completa sigue visible al abrir el producto)*.
+  - **Carrusel de trabajos realizados ampliado:** las fotos del carrusel continuo crecieron a formato vertical **`4:5`** (`260×310 px` en escritorio y `205×252 px` en móvil) para lucir mucho más tus trabajos terminados.
+  - **Ícono de la app enlazado automáticamente a tu logotipo (`syncAppIconWithLogo`):** al subir o cambiar tu foto de perfil/logotipo, se actualiza automáticamente el **favicon**, el **Apple Touch Icon** y el **manifest PWA** con tu logo redondeado `192×192`, además de un botón **`Ícono PNG`** en *Perfil y contacto* por si quieres descargar el archivo estático `icon-192.png`.
+  - **Control global y uniforme de sombras (`Configuración → Apariencia → Modo visual`):** 4 niveles configurables (**`Sin sombra`**, **`Sutil`**, **`Media`**, **`Profunda`**) aplicados de forma idéntica a todos los cuadros de la app y del catálogo.

@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="Nothink AI">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" id="metaThemeColor" content="#0f6f66">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="./icon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="https://nothink.cc/icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" id="appManifestLink" href="./manifest.json">
+<link rel="icon" id="appFaviconSvg" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" id="appFavicon" type="image/png" sizes="192x192" href="https://nothink.cc/icon-192.png">
+<link rel="apple-touch-icon" id="appTouchIcon" href="./icon-192.png">
 <link rel="canonical" href="https://nothink.cc/">
 <title>Nothink AI · Catálogo Personalizado</title>
 <meta name="description" content="Catálogo personalizado: grabado láser, impresión 3D, stickers y servicios para eventos. Cotiza al instante por WhatsApp.">
@@ -3743,11 +3743,74 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
 .pub-adm-edit-ico.editing{background:var(--a-ink)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 18px rgba(var(--a-ink-rgb),.34)}
 .pub-foot-ed-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(var(--a-ink-rgb),.14);color:var(--a-ink);font-size:10.5px;font-weight:800;margin-left:4px}
 
+/* =========================================================================
+   v5.40 FOTOS PROTAGONISTAS EN CATÁLOGO Y CARRUSEL + SOMBRAS UNIFORMES CONFIGURABLES
+   ========================================================================= */
+/* 1. Fotos grandes 1:1 en productos del Catálogo (desktop y móvil) + cuerpo limpio */
+body.pub .pp .pim{
+ height:auto!important;aspect-ratio:1/1!important;width:100%!important;
+ border-radius:0!important;border-bottom:1px solid var(--l)!important;
+}
+body.pub .pp .pim img{width:100%!important;height:100%!important;object-fit:cover!important}
+body.pub .pp .pbd{padding:12px 13px 13px!important;gap:8px!important}
+body.pub .pp .pbd h3{
+ font-size:14.5px!important;line-height:1.25!important;min-height:0!important;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+body.pub .pp .pm{
+ margin-top:auto!important;padding-top:8px!important;border-top:1px solid var(--l)!important;
+ display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:8px!important;
+}
+body.pub .pp .ptr{font-size:10.5px!important;line-height:1.4!important;text-align:right!important;color:var(--m)!important}
+@media(max-width:520px){
+ body.pub .pp .pim{height:auto!important;aspect-ratio:1/1!important}
+ body.pub .pp .pbd{padding:10px 10px 11px!important;gap:6px!important}
+ body.pub .pp .pbd h3{font-size:13.5px!important}
+ body.pub .pp .ppr{font-size:14.5px!important}
+ body.pub .pp .ptr{font-size:9.8px!important}
+}
+
+/* 2. Carrusel de trabajos realizados mucho más grande (4:5 protagonista) */
+.port-tile{flex:0 0 260px!important;height:310px!important}
+@media(max-width:520px){
+ .port-tile{flex:0 0 205px!important;height:252px!important}
+}
+
+/* 3. Sombras 100% uniformes y configurables (Sin sombra · Sutil · Media · Profunda) */
+:root,body[data-shadow="soft"]{--card-sh:0 6px 18px rgba(15,23,42,.08)}
+body[data-mode="dark"],body[data-mode="dark"][data-shadow="soft"]{--card-sh:0 8px 22px rgba(0,0,0,.22)}
+body[data-shadow="none"]{--card-sh:none}
+body[data-shadow="medium"]{--card-sh:0 12px 30px rgba(15,23,42,.13)}
+body[data-mode="dark"][data-shadow="medium"]{--card-sh:0 14px 36px rgba(0,0,0,.36)}
+body[data-shadow="deep"]{--card-sh:0 20px 46px rgba(15,23,42,.20)}
+body[data-mode="dark"][data-shadow="deep"]{--card-sh:0 22px 54px rgba(0,0,0,.52)}
+.oui-grp,.acc,.pp,.combo-card,.step3-i,.faq-item,.rev-card,.st-card,.db-tile,.db-hero,
+.ap-prev,.ws-banner,.q-ord-card,.mac-card-wrap,.cloud-card,.port-marquee,.kp.kp-row3{
+ box-shadow:var(--card-sh)!important;
+}
+body[data-surface="glass"] .oui-grp,body[data-surface="glass"] .acc,body[data-surface="glass"] .ap-prev,
+body[data-surface="glass"] .ws-banner,body[data-surface="glass"] .q-ord-card,
+body.pub[data-surface="glass"] .pp,body.pub[data-surface="glass"] .combo-card,
+body.pub[data-surface="glass"] .step3-i,body.pub[data-surface="glass"] .faq-item,
+body.pub[data-surface="glass"] .rev-card{
+ box-shadow:inset 0 1px 0 var(--ghi),var(--card-sh)!important;
+}
+body[data-shadow="none"] .oui-grp,body[data-shadow="none"] .acc,body[data-shadow="none"] .pp,
+body[data-shadow="none"] .combo-card,body[data-shadow="none"] .step3-i,body[data-shadow="none"] .faq-item,
+body[data-shadow="none"] .rev-card,body[data-shadow="none"] .st-card,body[data-shadow="none"] .db-tile,
+body[data-shadow="none"] .db-hero,body[data-shadow="none"] .ap-prev,body[data-shadow="none"] .ws-banner,
+body[data-shadow="none"] .q-ord-card,body[data-shadow="none"] .mac-card-wrap,body[data-shadow="none"] .cloud-card,
+body[data-shadow="none"] .port-marquee{
+ box-shadow:none!important;
+}
+.shadow-pills-row4{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;width:100%}
+.shadow-pills-row4 .pill-opt{justify-content:center;padding:8px 4px;font-size:11px;white-space:nowrap;margin:0}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
-<script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):{},lk=d&&d.look||{};var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
+<script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):{},lk=d&&d.look||{};var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";var sh=["none","soft","medium","deep"].indexOf(lk.shadow)>=0?lk.shadow:"soft";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-shadow",sh);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
 <div id="bgFx" aria-hidden="true"><span></span><span></span><span></span></div>
 <div id="par"></div>
 <div class="shell">
@@ -6403,6 +6466,7 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
           <div style="font-weight:700;font-size:14px;margin-bottom:8px">Foto de perfil o logotipo</div>
           <div class="ta">
             <label class="p2 sm" style="display:inline-grid;place-items:center;cursor:pointer">Cambiar foto<input type="file" accept="image/*" hidden onchange="uploadProfileImg(event)"></label>
+            <button class="gh sm" type="button" onclick="downloadAppIconPng()" title="Guardar PNG 192x192 de tu logo">Ícono PNG</button>
             <button class="gh sm" style="color:var(--b)" onclick="removeProfileImg()">Quitar</button>
           </div>
         </div>
@@ -6513,6 +6577,16 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
           <button class="pill-opt" type="button" data-surf="crystal" onclick="setSurfaceMode('crystal')">🫧 Cristal Ultra</button>
           <button class="pill-opt" type="button" data-surf="outline" onclick="setSurfaceMode('outline')">▭ Contorno Fino</button>
           <button class="pill-opt" type="button" data-surf="soft" onclick="setSurfaceMode('soft')">☁ Elevado Suave</button>
+        </div>
+      </div>
+
+      <div style="padding-top:14px;border-top:1px solid var(--l);margin-bottom:16px">
+        <label class="lb">Sombra de cuadros (uniforme en toda la app)</label>
+        <div class="pill-grp shadow-pills-row4" id="shadowPills" style="margin:0">
+          <button class="pill-opt sm" type="button" data-shd="none" onclick="setShadowMode('none')">Sin sombra</button>
+          <button class="pill-opt sm on" type="button" data-shd="soft" onclick="setShadowMode('soft')">Sutil</button>
+          <button class="pill-opt sm" type="button" data-shd="medium" onclick="setShadowMode('medium')">Media</button>
+          <button class="pill-opt sm" type="button" data-shd="deep" onclick="setShadowMode('deep')">Profunda</button>
         </div>
       </div>
 
@@ -7124,7 +7198,7 @@ body.pub[data-surface="crystal"] .faq-item,body.pub[data-surface="crystal"] .rev
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.39";
+var KEY="nothink_ai_v4",APP_VERSION="v5.40";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -7204,7 +7278,7 @@ function defaultPublicFaqs(){
 }
 var seed={
 settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:0,salesGoal:0,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:"",quoteDefaults:defaultQuoteDefaults()},
-look:{theme:"midnight",styleName:"Midnight Studio",mode:"dark",pubMode:"same",surface:"glass",bg:"meshglow",bgIntensity:"normal",fest:"none",festColors:false,festScope:"both",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"},pubVisual:{useOwn:false,theme:"midnight",styleName:"Midnight Studio",custom:{a:"#3b82f6",a2:"#60a5fa"},bg:"meshglow",bgIntensity:"normal",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"}},dep:true,pubCurrency:"MXN",saleMode:"retail",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada actual",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
+look:{theme:"midnight",styleName:"Midnight Studio",mode:"dark",pubMode:"same",surface:"glass",shadow:"soft",bg:"meshglow",bgIntensity:"normal",fest:"none",festColors:false,festScope:"both",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"},pubVisual:{useOwn:false,theme:"midnight",styleName:"Midnight Studio",custom:{a:"#3b82f6",a2:"#60a5fa"},bg:"meshglow",bgIntensity:"normal",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"}},dep:true,pubCurrency:"MXN",saleMode:"retail",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"dark"},showPodium:true,podiumSeason:"Temporada actual",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
 clients:[],
 inv:[],
 jobs:[],
@@ -13356,6 +13430,8 @@ var STUDIO_STYLES=[
 ];
 var VALID_SURFACES=["glass","solid","crystal","outline","soft"];
 var SURFACE_LABELS={glass:"Glass Blur",solid:"Sólido Mate",crystal:"Cristal Ultra",outline:"Contorno Fino",soft:"Elevado Suave"};
+var VALID_SHADOWS=["none","soft","medium","deep"];
+var SHADOW_LABELS={none:"Sin sombra",soft:"Sombra sutil",medium:"Sombra media",deep:"Sombra profunda"};
 var bgs=[
  {k:"meshglow",n:"Mesh Glow",d:"Degradado suave moderno"},
  {k:"blur",n:"Blur Orbs",d:"Esferas desenfocadas"},
@@ -13541,11 +13617,13 @@ function applyThemeVisuals(skipParticles){
  var k=src.theme||"midnight";
  var mode=effectiveColorMode();
  var surf=(VALID_SURFACES.indexOf(db.look.surface)>=0)?db.look.surface:"glass";
+ var shd=(VALID_SHADOWS.indexOf(db.look.shadow)>=0)?db.look.shadow:"soft";
  var bgInt=(src.bgIntensity==="subtle"||src.bgIntensity==="vivid")?src.bgIntensity:"normal";
  var fSt=effectiveFestState();
  var useFestCols=!!(!isOwnPub&&db.look.festColors&&fSt.fest!=="none"&&fSt.a);
  document.body.setAttribute("data-mode",mode);
  document.body.setAttribute("data-surface",surf);
+ document.body.setAttribute("data-shadow",shd);
  document.body.setAttribute("data-bg",src.bg||"meshglow");
  document.body.setAttribute("data-bg-int",bgInt);
  document.body.setAttribute("data-theme",(k==="custom"||useFestCols)?"custom":k);
@@ -13653,6 +13731,9 @@ function renderAppearance(){
  var curSurf=(VALID_SURFACES.indexOf(db.look.surface)>=0)?db.look.surface:"glass";
  var sps=document.querySelectorAll("#surfacePills [data-surf]");
  for(var si=0;si<sps.length;si++)sps[si].classList.toggle("on",sps[si].getAttribute("data-surf")===curSurf);
+ var curShd=(VALID_SHADOWS.indexOf(db.look.shadow)>=0)?db.look.shadow:"soft";
+ var shps=document.querySelectorAll("#shadowPills [data-shd]");
+ for(var shi=0;shi<shps.length;shi++)shps[shi].classList.toggle("on",shps[shi].getAttribute("data-shd")===curShd);
  var curPm=db.look.pubMode||"same";
  var pmps=document.querySelectorAll("#pubModePills [data-pm]");
  for(var pmi=0;pmi<pmps.length;pmi++)pmps[pmi].classList.toggle("on",pmps[pmi].getAttribute("data-pm")===curPm);
@@ -13795,6 +13876,11 @@ function setSurfaceMode(s){
  db.look.surface=(VALID_SURFACES.indexOf(s)>=0)?s:"glass";
  save();applyThemeVisuals();renderAppearance();
  toast("Cuadros "+(SURFACE_LABELS[db.look.surface]||"Glass Blur")+" activados");
+}
+function setShadowMode(sh){
+ db.look.shadow=(VALID_SHADOWS.indexOf(sh)>=0)?sh:"soft";
+ save();applyThemeVisuals();renderAppearance();
+ toast(SHADOW_LABELS[db.look.shadow]||"Sombra actualizada");
 }
 var PODIUM_PERK_OPTIONS=["10% de descuento","15% de descuento","Envío local gratis","Regalo sorpresa","Grabado extra gratis","Prioridad entrega rápida","Diseño personalizado gratis","Stickers de cortesía"];
 function goPodiumSettings(){
@@ -13949,6 +14035,63 @@ function reviewStats(){
  var pend=(db.reviews||[]).filter(function(r){return r.status==="Pendiente"}).length;
  return {avg:avg.toFixed(1),count:app.length,pend:pend};
 }
+var _lastIconSrc="",_manifestBlobUrl="";
+function buildRoundedLogoIcon(src,size,cb){
+ var img=new Image();
+ img.onload=function(){
+  var cv=document.createElement("canvas");cv.width=size;cv.height=size;
+  var ctx=cv.getContext("2d"),r=Math.round(size*0.22);
+  ctx.beginPath();
+  ctx.moveTo(r,0);ctx.lineTo(size-r,0);ctx.quadraticCurveTo(size,0,size,r);
+  ctx.lineTo(size,size-r);ctx.quadraticCurveTo(size,size,size-r,size);
+  ctx.lineTo(r,size);ctx.quadraticCurveTo(0,size,0,size-r);
+  ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);ctx.closePath();ctx.clip();
+  var sc=Math.max(size/img.width,size/img.height);
+  var w=img.width*sc,h=img.height*sc;
+  ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h);
+  cb(cv.toDataURL("image/png"));
+ };
+ img.src=src;
+}
+function syncAppIconWithLogo(){
+ var av=(db&&db.settings&&db.settings.avatar)||"";
+ if(!av){
+  _lastIconSrc="";
+  if($("appFavicon"))$("appFavicon").href="https://nothink.cc/icon-192.png";
+  if($("appTouchIcon"))$("appTouchIcon").href="./icon-192.png";
+  return;
+ }
+ if(av===_lastIconSrc)return;
+ _lastIconSrc=av;
+ buildRoundedLogoIcon(av,192,function(pngUrl){
+  if($("appFavicon"))$("appFavicon").href=pngUrl;
+  if($("appFaviconSvg"))$("appFaviconSvg").href=pngUrl;
+  if($("appTouchIcon"))$("appTouchIcon").href=pngUrl;
+  try{
+   var mf={
+    name:(db.settings.name||"Nothink")+" AI",
+    short_name:db.settings.name||"Nothink",
+    start_url:location.origin+location.pathname,
+    display:"standalone",
+    background_color:"#0b0d10",
+    theme_color:"#0b0d10",
+    icons:[{src:pngUrl,sizes:"192x192",type:"image/png",purpose:"any maskable"}]
+   };
+   var b=new Blob([JSON.stringify(mf)],{type:"application/manifest+json"});
+   if(_manifestBlobUrl)try{URL.revokeObjectURL(_manifestBlobUrl)}catch(e){}
+   _manifestBlobUrl=URL.createObjectURL(b);
+   if($("appManifestLink"))$("appManifestLink").href=_manifestBlobUrl;
+  }catch(e){}
+ });
+}
+function downloadAppIconPng(){
+ var av=(db&&db.settings&&db.settings.avatar)||"";
+ if(!av)return toast("Primero sube tu logotipo / foto de perfil arriba");
+ buildRoundedLogoIcon(av,192,function(pngUrl){
+  var a=document.createElement("a");a.href=pngUrl;a.download="icon-192.png";a.click();
+  toast("icon-192.png descargado · puedes reemplazarlo en tu carpeta si deseas ✓");
+ });
+}
 function renderProfileAndRating(){
  var av=db.settings.avatar||"";
  var init=esc((db.settings.name||"N").slice(0,1).toUpperCase());
@@ -13957,6 +14100,7 @@ function renderProfileAndRating(){
  if($("shAvatar"))$("shAvatar").innerHTML=html;
  if($("pubAvatar"))$("pubAvatar").innerHTML=html+ring;
  if($("setAvatarPrev"))$("setAvatarPrev").innerHTML=html;
+ syncAppIconWithLogo();
  var st=reviewStats();
  var rHtml="★ "+st.avg+" <span>("+st.count+(st.count===1?" opinión":" opiniones")+")</span>";
  if($("pubRating")){
@@ -15261,10 +15405,9 @@ function renderPublicCardHtml(p,i,isEd){
  '<button class="pact'+(isCmp?' cmp-on':'')+'" type="button" title="Comparar lado a lado" onclick="event.stopPropagation();togglePubCompare(\''+p.id+'\')">⇄</button>'+
  '</div>'+
  (p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span style="font-size:28px;font-weight:800;opacity:.75">'+esc(p.name.slice(0,1))+'</span>')+'</div>'+
- '<div class="pbd"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
- '<div class="pm"><div><div class="ppr">'+priceHtml(p)+'</div>'+
- '<div style="color:var(--m);font-size:10px;margin-top:3px">'+esc(catName(p.cat))+'</div></div>'+
- '<div class="ptr">Entrega '+p.days+' días'+(db.look.dep?'<br>'+dep:'')+'</div></div>'+admRow+'</div></article>';
+ '<div class="pbd"><h3>'+esc(p.name)+'</h3>'+
+ '<div class="pm"><div class="ppr">'+priceHtml(p)+'</div>'+
+ '<div class="ptr">'+(db.look.dep?dep+'<br>':'')+'Entrega '+p.days+(+p.days===1?' día':' días')+'</div></div>'+admRow+'</div></article>';
 }
 function renderPublicMirrorCardHtml(isEd){
  var sv=db.services||seed.services;
@@ -15272,8 +15415,8 @@ function renderPublicMirrorCardHtml(isEd){
  var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openContractEditor(\'mirror\',\'Renta de Espejo\')">📄 Contrato</button><button type="button" onclick="event.stopPropagation();openPubMirrorModal()">⚙ Tarifas</button></div>'):"";
  return '<article class="pp" onclick="waPubMirror()">'+
   '<div class="pim no-img"><span style="font-size:15px;font-weight:800;letter-spacing:-.02em">Espejo 1.85 m × 85 cm</span></div>'+
-  '<div class="pbd"><h3>Renta de Espejo</h3><p>Ideal para eventos y fotos. Opcional con frase personalizada en vinil y luz LED.</p>'+
-  '<div class="pm"><div><div class="ppr">Desde '+mx(base)+'</div><div style="color:var(--m);font-size:10px;margin-top:3px">Por evento</div></div>'+
+  '<div class="pbd"><h3>Renta de Espejo</h3>'+
+  '<div class="pm"><div><div class="ppr">Desde '+mx(base)+'</div><div style="color:var(--m);font-size:10px;margin-top:2px">Anticipo 50% · Por evento</div></div>'+
   '<div class="pp-mir-acts" onclick="event.stopPropagation()"><button class="p2 sm" type="button" onclick="addMirrorToCart()">+ Pedido</button><button class="p1 sm" type="button" onclick="waPubMirror()">Pedir</button></div></div>'+admRow+'</div></article>';
 }
 function renderPublic(){
