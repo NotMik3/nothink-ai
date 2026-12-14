@@ -1,4 +1,4 @@
-/* Nothink AI — styles.css (v5.49) */
+/* Nothink AI — styles.css (v5.50) */
 :root{--a:#0f6f66;--ar:15,111,102;--a2:#77c8ba;--bg:#f6f6f4;--s:#fff;--soft:#ecece8;--sr:rgba(24,25,29,.055);--as:rgba(var(--ar),.11);--t:#18191d;--i:#18191d;--m:#70737b;--f:#a2a5ad;--l:rgba(24,25,29,.07);--g:#14805b;--w:#a96310;--b:#bd3e4d;--e:cubic-bezier(.16,1,.3,1);--sh:0 8px 28px rgba(18,20,28,.045)}
 /* MODO OSCURO UNIVERSAL COMPATIBLE CON TODOS LOS TEMAS v4.1 */
 body[data-mode=dark]{--bg:#0d1015;--s:#161a22;--soft:#222733;--sr:rgba(255,255,255,.065);--t:#f4f5f8;--i:#f4f5f8;--m:#9ea4b2;--f:#6f7685;--l:rgba(255,255,255,.075);--g:#27c48d;--w:#f0a93b;--b:#f06575;--sh:0 12px 36px rgba(0,0,0,.36)}
@@ -2775,8 +2775,18 @@ body[data-mode=dark]:not(.pub) .bud-wrap .bud-bar{background:rgba(255,255,255,.1
  0%,100%{box-shadow:0 12px 28px rgba(251,113,133,.14),inset 0 0 0 1px rgba(251,113,133,.22)}
  50%{box-shadow:0 14px 36px rgba(251,113,133,.32),inset 0 0 0 1px rgba(251,113,133,.52)}
 }
-.db-tel-stage{transition:opacity .42s var(--e),transform .42s var(--e)}
+.db-tel-stage{transition:opacity .32s var(--e),transform .32s var(--e)}
 .db-tel-stage.is-swap{opacity:0;transform:translateY(6px)}
+.db-tel-stage.is-swap-l{opacity:0;transform:translateX(-20px)}
+.db-tel-stage.is-swap-r{opacity:0;transform:translateX(20px)}
+.db-tel{cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.db-tel-cfg-btn{
+ width:28px;height:28px;border-radius:50%;border:1px solid var(--l);
+ background:var(--sr);color:var(--m);display:grid;place-items:center;
+ cursor:pointer;flex-shrink:0;transition:background .16s,color .16s,transform .16s;
+}
+.db-tel-cfg-btn:hover{background:var(--as);color:var(--t);transform:rotate(24deg)}
+.db-tel-cfg-btn svg{width:14px;height:14px}
 .db-tel-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .db-tel-l{display:flex;align-items:center;gap:10px;min-width:0}
 .db-tel-ico{

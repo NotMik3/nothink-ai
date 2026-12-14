@@ -1,5 +1,5 @@
-/* Nothink AI — app.js (v5.49) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.49";
+/* Nothink AI — app.js (v5.50) */
+var KEY="nothink_ai_v4",APP_VERSION="v5.50";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -1160,8 +1160,8 @@ function delFuturePlan(id){
  });
 }
 
-/* TELEMETRÍA ANIMADA DE SALUD DE MÁQUINAS (1 CADA 10 SEGUNDOS) */
-var telIdx=0,telTimer=null,telSwitchTs=0,TEL_INTERVAL=10000;
+/* TELEMETRÍA ANIMADA DE SALUD DE MÁQUINAS (DESLIZABLE + TOCA PARA CONFIGURAR EN BURBUJA) */
+var telIdx=0,telTimer=null,telSwitchTs=0,TEL_INTERVAL=10000,_telSwipeBound=false,_telSwipeMoved=false;
 function telMachineHealth(m){
  var used=Math.max(0,+(m&&m.used)||0),svc=Math.max(1,+(m&&m.service)||500);
  var usePct=Math.min(100,Math.round((used/svc)*100));
@@ -1171,12 +1171,13 @@ function telMachineHealth(m){
  var color=status==="bd"?"#fb7185":(status==="wn"?"#f59e0b":"#34d399");
  return {used:used,svc:svc,usePct:usePct,health:health,status:status,label:label,color:color,rem:Math.max(0,+(svc-used).toFixed(1))};
 }
-function renderTelemetryMeta(animate){
+function renderTelemetryMeta(animate,dir){
  var macs=db.machines||[];
  var card=$("dbTelemetry");if(!card)return;
  if(!macs.length){card.style.display="none";return}
  card.style.display="block";
- telIdx=telIdx%macs.length;
+ initTelemetrySwipe();
+ telIdx=((telIdx%macs.length)+macs.length)%macs.length;
  var apply=function(){
   var m=macs[telIdx]||macs[0];
   var h=telMachineHealth(m);
@@ -1184,7 +1185,7 @@ function renderTelemetryMeta(animate){
   var icoEl=$("telMacIco");
   if(icoEl){icoEl.className="db-tel-ico "+stationPastelClass(m);icoEl.style.background="var(--p-bg)";icoEl.style.color="var(--p-acc)";icoEl.innerHTML=machineIconSvg(m.icon)}
   if($("telMacName"))$("telMacName").textContent=m.name;
-  if($("telMacSub"))$("telMacSub").textContent=h.status==="bd"?"Requiere mantenimiento preventivo inmediato":(h.status==="wn"?("Faltan ~"+h.rem+" h para mantenimiento"):("Operación óptima · "+h.rem+" h restantes de ciclo"));
+  if($("telMacSub"))$("telMacSub").textContent=h.status==="bd"?"Requiere mantenimiento · toca para configurar":(h.status==="wn"?("Faltan ~"+h.rem+" h · toca para configurar"):("Operación óptima · "+h.rem+" h · desliza o toca"));
   var bdg=$("telStateBadge");if(bdg)bdg.className="db-tel-badge "+h.status;
   if($("telStateTxt"))$("telStateTxt").textContent=h.label;
   if($("telHealthPct")){$("telHealthPct").textContent=h.health+"%";$("telHealthPct").style.color=h.color}
@@ -1193,21 +1194,67 @@ function renderTelemetryMeta(animate){
   var dots=$("telDots");
   if(dots){
    dots.innerHTML=macs.map(function(x,idx){
-    return '<button class="db-tel-dot'+(idx===telIdx?' on':'')+'" type="button" title="'+esc(x.name)+'" onclick="pickTelMachine('+idx+')"></button>';
+    return '<button class="db-tel-dot'+(idx===telIdx?' on':'')+'" type="button" title="'+esc(x.name)+'" onclick="event.stopPropagation();pickTelMachine('+idx+')"></button>';
    }).join("");
   }
  };
  var stg=$("dbTelStage");
  if(animate&&stg){
-  stg.classList.add("is-swap");
-  setTimeout(function(){apply();stg.classList.remove("is-swap")},210);
+  var cls=dir>0?"is-swap-l":(dir<0?"is-swap-r":"is-swap");
+  stg.classList.add(cls);
+  setTimeout(function(){apply();stg.classList.remove("is-swap","is-swap-l","is-swap-r")},190);
  }else apply();
  telSwitchTs=performance.now();
 }
-function pickTelMachine(idx){
- telIdx=idx;
- renderTelemetryMeta(true);
+function pickTelMachine(idx,dir){
+ var macs=db.machines||[];if(!macs.length)return;
+ telIdx=((idx%macs.length)+macs.length)%macs.length;
+ renderTelemetryMeta(true,dir||0);
  restartTelTimer();
+}
+function stepTelMachine(delta){
+ var macs=db.machines||[];if(macs.length<=1)return;
+ pickTelMachine(telIdx+delta,delta);
+}
+function initTelemetrySwipe(){
+ if(_telSwipeBound)return;
+ var card=$("dbTelemetry");if(!card)return;
+ _telSwipeBound=true;
+ var sx=0,sy=0,active=false;
+ function onStart(x,y){sx=x;sy=y;active=true;_telSwipeMoved=false}
+ function onEnd(x,y){
+  if(!active)return;
+  active=false;
+  var dx=x-sx,dy=y-sy;
+  if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.15){
+   _telSwipeMoved=true;
+   stepTelMachine(dx<0?1:-1);
+   setTimeout(function(){_telSwipeMoved=false},260);
+  }
+ }
+ card.addEventListener("touchstart",function(e){if(e.touches&&e.touches.length===1)onStart(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+ card.addEventListener("touchend",function(e){if(e.changedTouches&&e.changedTouches[0])onEnd(e.changedTouches[0].clientX,e.changedTouches[0].clientY)},{passive:true});
+ card.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")onStart(e.clientX,e.clientY)});
+ card.addEventListener("pointerup",function(e){if(e.pointerType==="mouse")onEnd(e.clientX,e.clientY)});
+ card.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"){e.preventDefault();stepTelMachine(1)}
+  else if(e.key==="ArrowLeft"){e.preventDefault();stepTelMachine(-1)}
+  else if(e.key==="Enter"||e.key===" "){e.preventDefault();openCurrentTelMachineConfig()}
+ });
+}
+function openCurrentTelMachineConfig(ev){
+ if(_telSwipeMoved)return;
+ if(ev&&ev.target&&ev.target.closest&&ev.target.closest("button"))return;
+ var macs=db.machines||[];
+ var m=macs.length?(macs[telIdx%macs.length]||macs[0]):null;
+ if(m)openSetMacId=m.id;
+ openEmpModal("machines");
+ if(m){
+  setTimeout(function(){
+   var row=document.querySelector('#machineSettings .mac-card-wrap.on');
+   if(row&&row.scrollIntoView)row.scrollIntoView({behavior:"smooth",block:"nearest"});
+  },120);
+ }
 }
 function resetCurrentTelMachine(){
  resetMachineService(telIdx);
@@ -7239,6 +7286,7 @@ function openEmpModal(key){
 }
 function closeEmpModal(){
  if($("empModal"))$("empModal").classList.remove("on");
+ if(typeof renderTelemetryMeta==="function")renderTelemetryMeta(false);
 }
 function renderMachineSettings(){
  var el=$("machineSettings");if(!el)return;

@@ -16,27 +16,27 @@
 <link rel="icon" id="appFavicon" type="image/png" sizes="192x192" href="https://nothink.cc/icon-192.png">
 <link rel="apple-touch-icon" id="appTouchIcon" href="./icon-192.png">
 <link rel="canonical" href="https://nothink.cc/">
-<title>Nothink AI · Catálogo Personalizado</title>
-<meta name="description" content="Catálogo personalizado: grabado láser, impresión 3D, stickers y servicios para eventos. Cotiza al instante por WhatsApp.">
-<meta property="og:site_name" content="Nothink AI">
+<title>Catálogo Nothink</title>
+<meta name="description" content="Ideas que toman forma, piezas hechas a tu medida. Grabado láser, impresión 3D, stickers y servicios. Cotiza al instante por WhatsApp.">
+<meta property="og:site_name" content="Catálogo Nothink">
 <meta property="og:locale" content="es_MX">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nothink.cc/">
-<meta property="og:title" content="Nothink AI · Catálogo Personalizado">
-<meta property="og:description" content="Piezas hechas a tu medida: grabado láser, impresión 3D, stickers y servicios para eventos. Explora colores disponibles y cotiza por WhatsApp.">
-<meta property="og:image" content="https://nothink.cc/og-preview.png?v=2">
-<meta property="og:image:secure_url" content="https://nothink.cc/og-preview.png?v=2">
+<meta property="og:title" content="Catálogo Nothink">
+<meta property="og:description" content="Ideas que toman forma, piezas hechas a tu medida. Grabado láser, impresión 3D, stickers y servicios. Cotiza al instante por WhatsApp.">
+<meta property="og:image" content="https://nothink.cc/og-preview.png?v=3">
+<meta property="og:image:secure_url" content="https://nothink.cc/og-preview.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nothink AI · Catálogo Personalizado">
+<meta property="og:image:alt" content="Catálogo Nothink · Piezas hechas a tu medida">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nothink AI · Catálogo Personalizado">
-<meta name="twitter:description" content="Piezas hechas a tu medida: grabado láser, impresión 3D, stickers y servicios para eventos.">
-<meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=2">
+<meta name="twitter:title" content="Catálogo Nothink">
+<meta name="twitter:description" content="Ideas que toman forma, piezas hechas a tu medida. Grabado láser, impresión 3D, stickers y servicios.">
+<meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}</style>
-<link rel="stylesheet" href="./styles.css?v=5.49">
+<link rel="stylesheet" href="./styles.css?v=5.50">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(/[?&]p=[^&]+/.test(location.search))||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):{},lk=d&&d.look||{};var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";var sh=["none","soft","medium","deep"].indexOf(lk.shadow)>=0?lk.shadow:"soft";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-shadow",sh);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
@@ -218,8 +218,8 @@
       <div class="db-an-top" id="dbAnTop"></div>
     </div>
 
-    <!-- ZONA 3 (AL FONDO): TELEMETRÍA ANIMADA DE SALUD DE MÁQUINAS (1 CADA 10S) -->
-    <div class="db-tel st-ok" id="dbTelemetry">
+    <!-- ZONA 3 (AL FONDO): TELEMETRÍA ANIMADA DE SALUD DE MÁQUINAS (DESLIZABLE + TOCA PARA CONFIGURAR) -->
+    <div class="db-tel st-ok" id="dbTelemetry" role="button" tabindex="0" title="Desliza para cambiar máquina o toca para configurar" onclick="openCurrentTelMachineConfig(event)">
       <div class="db-tel-stage" id="dbTelStage">
         <div class="db-tel-top">
           <div class="db-tel-l">
@@ -231,6 +231,9 @@
           </div>
           <div class="db-tel-r">
             <span class="db-tel-badge ok" id="telStateBadge"><i></i><span id="telStateTxt">Saludable</span></span>
+            <button class="db-tel-cfg-btn" type="button" title="Configurar esta máquina" aria-label="Configurar esta máquina" onclick="event.stopPropagation();openCurrentTelMachineConfig()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg>
+            </button>
           </div>
         </div>
         <div class="db-tel-cv-wrap">
@@ -240,7 +243,7 @@
           <div class="db-tel-meta">
             <span>Salud: <b class="mono" id="telHealthPct">98%</b></span>
             <span>Uso: <b class="mono" id="telHoursTxt">0 / 500 h</b></span>
-            <button class="gh sm" id="telMaintBtn" style="display:none;color:#fb7185;padding:0;min-height:auto;font-size:11px" type="button" onclick="resetCurrentTelMachine()">Registrar mantenimiento</button>
+            <button class="gh sm" id="telMaintBtn" style="display:none;color:#fb7185;padding:0;min-height:auto;font-size:11px" type="button" onclick="event.stopPropagation();resetCurrentTelMachine()">Registrar mantenimiento</button>
           </div>
           <div class="db-tel-dots" id="telDots"></div>
         </div>
@@ -3453,6 +3456,6 @@
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.49"></script>
+<script src="./app.js?v=5.50"></script>
 </body>
 </html>

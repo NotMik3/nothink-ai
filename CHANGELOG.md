@@ -936,3 +936,11 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - `app.js` (~`508 KB`): toda la lógica del Cotizador, Inventario, Gastos, Clientes, Catálogo Público, Supabase Auth/Storage/Analítica y PWA.
   - **Cache-busting automático (`?v=5.49`) + `sw.js` optimizado:** `index.html` siempre se obtiene en vivo (`no-store`), mientras `styles.css?v=5.49` y `app.js?v=5.49` aprovechan caché HTTP del navegador para arranques instantáneos y se renuevan en automático en cada nueva versión.
   - **100% compatible con GitHub Pages (`https://nothink.cc`) y apertura local (`file://`).**
+
+
+## v5.50 — Portada Compartible Obsidiana con tu Logo Real (`og-preview.png`) + Telemetría Deslizable con Acceso a Burbuja de Máquina
+- **Respaldo:** `versiones/v5.50-og-obsidiana-logo-y-telemetria-deslizable/`
+- **Cambios:**
+  - **Nueva imagen Open Graph Obsidiana (`og-preview.png?v=3`, `1200×630 px`):** integra tu logotipo real circular de **Nothink**, el título **`Catálogo Nothink`**, la frase **`Ideas que toman forma, piezas hechas a tu medida.`**, las 4 píldoras exactas (**`Grabado Láser` · `Impresión 3D` · `Stickers` · `Servicios`** — sin la palabra *Vinil*) y meta etiquetas actualizadas para WhatsApp, Instagram y Facebook.
+  - **Telemetría de salud de máquinas deslizable en el Dashboard:** ahora puedes **deslizar izquierda/derecha** con el dedo (o arrastrar / flechas en laptop) entre tus máquinas con transición direccional suave (reiniciando el temporizador de 10 s automáticamente).
+  - **Acceso directo a la burbuja de configuración de esa máquina:** al tocar la tarjeta de telemetría (o su botón **`⚙`**) se abre directamente la burbuja centrada One UI de **Máquinas** con **esa máquina ya desplegada** lista para ajustar tarifas, desgaste, mantenimiento o insumos, y al cerrar actualiza la salud al instante.
