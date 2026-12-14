@@ -944,3 +944,18 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Nueva imagen Open Graph Obsidiana (`og-preview.png?v=3`, `1200×630 px`):** integra tu logotipo real circular de **Nothink**, el título **`Catálogo Nothink`**, la frase **`Ideas que toman forma, piezas hechas a tu medida.`**, las 4 píldoras exactas (**`Grabado Láser` · `Impresión 3D` · `Stickers` · `Servicios`** — sin la palabra *Vinil*) y meta etiquetas actualizadas para WhatsApp, Instagram y Facebook.
   - **Telemetría de salud de máquinas deslizable en el Dashboard:** ahora puedes **deslizar izquierda/derecha** con el dedo (o arrastrar / flechas en laptop) entre tus máquinas con transición direccional suave (reiniciando el temporizador de 10 s automáticamente).
   - **Acceso directo a la burbuja de configuración de esa máquina:** al tocar la tarjeta de telemetría (o su botón **`⚙`**) se abre directamente la burbuja centrada One UI de **Máquinas** con **esa máquina ya desplegada** lista para ajustar tarifas, desgaste, mantenimiento o insumos, y al cerrar actualiza la salud al instante.
+
+
+## v5.51 — Asistente de Servicios + Extras Configurables + Contrato en Catálogo + Stock Conectado vs Insumos (Sin Categorías) + Banner de Anuncios
+- **Respaldo:** `versiones/v5.51-servicios-asistente-stock-vs-insumos-banner-anuncios/`
+- **Cambios:**
+  - **Servicios limpios desde cero + Asistente Guiado (`#svcWizModal`):**
+    - Se eliminó la tarjeta fija prellenada de *Renta de Espejo* del Catálogo Público, Cotizador y Configuración para que tu app arranque 100% vacía de servicios.
+    - Nuevo **Asistente de Servicios** con plantillas opcionales (**🪞 Renta de Espejo**, **💡 Renta de Letrero Neón** con frases elegibles, o **✨ Desde cero**), foto en WebP CDN, precio, anticipo, modalidad, variantes/frases y **lista 100% editable de Servicios Adicionales / Extras** (*Marco de luz LED, Frase en vinil, Letrero Neón, Letrero MDF forrado en vinil*, o cualquier otro que agregues/modifiques).
+    - **Burbuja completa de Servicios en el Catálogo Público:** al tocar cualquier servicio abre la misma burbuja/detalle que los productos con descripción, frases/opciones disponibles, casillas de **extras adicionales que suman al total en vivo**, nombre, WhatsApp, notas y botón **`📄 Ver y descargar contrato`** (con visor limpio `#pubContractViewModal` y descarga PDF imprimible).
+  - **Inventario dividido en `Stock (Catálogo)` vs `Insumos (Uso interno)` — Cero Categorías:**
+    - Pestaña **`Stock (Catálogo)`**: todo lo registrado aquí con existencia (`> 0`) se conecta automáticamente a tu Catálogo Público mostrando sus **colores disponibles** (círculos) y **tamaños disponibles** (píldoras) — organizado por máquina internamente, pero **sin mencionar ninguna máquina ni costo en el Catálogo**.
+    - Pestaña **`Insumos (Uso interno)`**: filamento 3D, rollos de vinil, hojas y consumibles internos que **nunca aparecen en el Catálogo**.
+    - Eliminadas las categorías de insumos (`Categoría de insumo` en Inventario y lista de categorías en Máquinas).
+  - **Banner de Anuncios editable debajo del Carrusel (`#pubAnnWrap` / `#pubBannerModal`):**
+    - Actívalo o desactívalo en 1 toque, edita etiqueta, frase, color de fondo (con 6 presets rápidos), color de texto, estilo (*Sólido / Degradado / Glass*) y opción de abrir WhatsApp al tocarlo, con vista previa en vivo y lápiz directo en Modo Edición.

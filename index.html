@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}</style>
-<link rel="stylesheet" href="./styles.css?v=5.50">
+<link rel="stylesheet" href="./styles.css?v=5.51">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(/[?&]p=[^&]+/.test(location.search))||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):{},lk=d&&d.look||{};var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";var sh=["none","soft","medium","deep"].indexOf(lk.shadow)>=0?lk.shadow:"soft";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-shadow",sh);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
@@ -930,10 +930,21 @@
       <option value="general">General</option>
     </select>
 
+    <div class="inv-kind-tabs" id="invKindTabs">
+      <button class="inv-ktab on" type="button" data-ik="stock" onclick="setInvKindTab('stock')">
+        <span>Stock (Catálogo)</span>
+        <span class="inv-ktab-c mono" id="invStockTabCnt">0</span>
+      </button>
+      <button class="inv-ktab" type="button" data-ik="supply" onclick="setInvKindTab('supply')">
+        <span>Insumos (Uso interno)</span>
+        <span class="inv-ktab-c mono" id="invSupplyTabCnt">0</span>
+      </button>
+    </div>
+
     <div class="kp kp-row3" style="padding:12px 0 18px;grid-template-columns:repeat(3,1fr)">
-      <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Artículos activos</div><div class="kv mono" id="invKpiTot">0</div><div class="kn">Insumos registrados</div></div>
+      <div class="k" style="padding-right:10px;min-height:70px"><div class="kl" id="invKpiTotLbl">Stock en catálogo</div><div class="kv mono" id="invKpiTot">0</div><div class="kn" id="invKpiTotSub">Conectados al catálogo</div></div>
       <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Bajo / crítico</div><div class="kv mono" id="invKpiLow" style="color:var(--w)">0</div><div class="kn">Requieren resurtir</div></div>
-      <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Capital en stock</div><div class="kv mono" id="invKpiCap">$0</div><div class="kn">Valor actual en inventario</div></div>
+      <div class="k" style="padding-right:10px;min-height:70px"><div class="kl">Capital en stock</div><div class="kv mono" id="invKpiCap">$0</div><div class="kn">Valor actual</div></div>
     </div>
     <div class="mac-pills-bar" id="invMacPills"></div>
     <div id="invRows" class="plist"></div>
@@ -1460,6 +1471,19 @@
       </div>
     </div>
 
+    <!-- BANNER DE ANUNCIOS EDITABLE DEBAJO DEL CARRUSEL (v5.51) -->
+    <div class="pub-ann-wrap" id="pubAnnWrap" style="display:none">
+      <div class="pub-ann-bar" id="pubAnnBar" onclick="onPubAnnClick()">
+        <span class="pub-ann-badge" id="pubAnnBadge" style="display:none"></span>
+        <span class="pub-ann-txt" id="pubAnnTxt"></span>
+        <span class="pub-ann-cta" id="pubAnnCta" style="display:none">WhatsApp →</span>
+      </div>
+      <button class="pub-inline-edit pub-ann-ed-btn" id="pubEditAnnBtn" type="button" onclick="openPubBannerModal()" style="display:none">✎ Editar banner</button>
+    </div>
+    <div class="pub-ann-add-wrap" id="pubAnnAddWrap" style="display:none">
+      <button class="pub-inline-edit" type="button" onclick="openPubBannerModal()">+ Activar banner de anuncios</button>
+    </div>
+
     <!-- BARRA HORIZONTAL DIVISORIA: BUSCADOR + FILTRO (ÍCONO) + FAVORITOS -->
     <div class="pub-div-search">
       <div class="pub-sbar">
@@ -1631,8 +1655,10 @@
     </div>
     <div class="adm-tools-grid">
       <button class="adm-tool-btn pri" type="button" onclick="closePubAdminToolsModal();openProduct()"><span>+ Producto</span><span>›</span></button>
+      <button class="adm-tool-btn pri" type="button" onclick="closePubAdminToolsModal();openServiceWizard()"><span>✨ + Servicio</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openCombo()"><span>+ Combo especial</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPortAddModal()"><span>+ Trabajo (carrusel)</span><span>›</span></button>
+      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubBannerModal()"><span>📢 Banner de anuncios</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubLookModal()"><span>Portada y frases</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubVisualModal('theme')"><span>Apariencia catálogo</span><span>›</span></button>
       <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubPricesModal()"><span>Precios vigentes</span><span>›</span></button>
@@ -1695,18 +1721,17 @@
 
 <aside class="dr" id="invDrawer">
   <button class="ic dcl" onclick="closeDrawers()">×</button>
-  <h2 id="invTitle">Nuevo insumo / stock</h2><p class="dd">Registra tu materia prima o consumible (filamento, vinil, hojas, termos sin grabar) para monitorear su salud y descontarlo al cotizar.</p>
+  <h2 id="invTitle">Nuevo registro</h2><p class="dd" id="invDrawerSub">Todo lo dado de alta en <b>Stock</b> se conecta automáticamente a tu Catálogo Público; lo registrado en <b>Insumos</b> es solo para tu operación interna.</p>
   <div class="ds fg">
-    <div><label class="lb">Máquina donde se usa</label><select id="iTech" class="fd" onchange="onInvTechChange()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios (Espejo / DTF)</option></select></div>
-    <div><label class="lb">Nombre del insumo / producto</label><input id="iName" class="fd" placeholder="Ej. Termo 20oz Negro / PLA Rojo / Hojas Carta Brillante"></div>
-    <div id="iSupplyWrap">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <label class="lb" style="margin:0">Categoría de insumo</label>
-        <button class="alnk" type="button" onclick="closeDrawers();route('settings');setTab('workshop');openEmpModal('machines')">Configurar insumos ⚙</button>
+    <div>
+      <label class="lb">Destino del registro</label>
+      <div class="pill-grp" id="invKindPills">
+        <button class="pill-opt sm on" type="button" data-ikd="stock" onclick="setInvKind('stock')">Stock (Sale en Catálogo)</button>
+        <button class="pill-opt sm" type="button" data-ikd="supply" onclick="setInvKind('supply')">Insumo (Solo interno)</button>
       </div>
-      <select id="iSupplyType" class="fd" onchange="onInvSupplyTypeChange()"></select>
-      <div class="sup-chips" id="iSupplyChips"></div>
     </div>
+    <div><label class="lb">Máquina donde se usa / produce</label><select id="iTech" class="fd" onchange="onInvTechChange()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
+    <div><label class="lb" id="iNameLbl">Nombre del artículo</label><input id="iName" class="fd" placeholder="Ej. Termo 20oz / Playera / PLA Negro / Hojas Carta"></div>
     <div id="invMatPillsWrap">
       <label class="lb">Formato de medición</label>
       <div class="pill-grp" id="invMatPills">
@@ -1719,11 +1744,22 @@
 
     <!-- ESTÁNDAR -->
     <div id="invStdBox" class="fg two">
-      <div style="grid-column:1/-1"><label class="lb">Color (se muestra como círculo en catálogo y cotizador)</label><div class="qrow"><input id="iStdColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iStdColor" class="fd" placeholder="Ej. Negro, Blanco, Rosa, Acero..."></div></div>
+      <div style="grid-column:1/-1"><label class="lb">Color disponible (aparece como círculo en catálogo y cotizador)</label><div class="qrow"><input id="iStdColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iStdColor" class="fd" placeholder="Ej. Negro, Blanco, Rosa, Acero..."></div></div>
+      <div style="grid-column:1/-1" id="invStdSizeWrap"><label class="lb">Tamaño / medida disponible (opcional, ej. 20 oz, 30 oz, Ch / M / G)</label><input id="iStdSize" class="fd" placeholder="Ej. 20 oz · o varios separados por coma: Ch, M, G"></div>
       <div><label class="lb">Existencia</label><input id="iStock" class="fd" type="number" step="any" min="0"></div>
       <div><label class="lb">Mínimo alerta</label><input id="iMin" class="fd" type="number" step="any" min="0"></div>
       <div><label class="lb">Unidad</label><input id="iUnit" class="fd" value="pz"></div>
       <div><label class="lb">Costo unitario ($)</label><input id="iCost" class="fd" type="number" step="0.01" min="0"></div>
+      <div style="grid-column:1/-1;padding-top:10px;border-top:1px solid var(--l)" id="invStockCatBox">
+        <div class="st" style="font-size:12px;margin-bottom:4px">Conexión con Catálogo Público</div>
+        <div class="ss" style="margin-bottom:10px">Si tiene existencia, sus colores y tamaños se muestran en vivo en tu catálogo (sin mostrar nombres de máquinas ni tus costos).</div>
+        <div class="fg two" style="margin-bottom:10px">
+          <div><label class="lb">Precio de venta en catálogo ($)</label><input id="iSalePrice" class="fd" type="number" step="1" min="0" placeholder="Opcional · 0 = A cotizar"></div>
+          <div><label class="lb">Entrega estimada (días)</label><input id="iSaleDays" class="fd" type="number" min="1" value="3"></div>
+        </div>
+        <label class="up" style="min-height:76px"><span id="iStockImgPrev">+ Agregar foto del artículo (opcional)</span><input type="file" accept="image/*" hidden onchange="uploadInvStockImg(event)"></label>
+        <button class="gh sm" id="iStockImgDelBtn" type="button" style="display:none;color:var(--b);margin-top:6px" onclick="removeInvStockImg()">Quitar foto</button>
+      </div>
     </div>
 
     <!-- HOJAS IMPRIMIBLES / ADHESIVAS (CRICUT / EPSON) -->
@@ -2658,25 +2694,15 @@
     <div class="emp-sec" id="empSec-services" style="display:none">
       <div class="set-sub-card">
         <div class="set-sub-hd">
-          <div><strong>Servicios disponibles</strong><br><span>Servicios activos y sus contratos de responsabilidad</span></div>
-          <button class="p1 sm" type="button" onclick="closeEmpModal();openProduct(null,'service')">+ Agregar</button>
+          <div><strong>Servicios dados de alta</strong><br><span>Crea rentas y servicios paso a paso con extras configurables y contrato</span></div>
+          <button class="p1 sm" type="button" onclick="closeEmpModal();openServiceWizard()">✨ Asistente</button>
         </div>
         <div class="svc-ov-list" id="svcOverviewList"></div>
       </div>
-      <div class="set-sub-hd" style="margin-top:6px;margin-bottom:10px">
-        <div><strong>Tarifas base · Renta de Espejo (1.85 m × 85 cm)</strong></div>
-      </div>
-      <div class="fg two" style="gap:14px 20px">
-        <div><label class="lb">Renta base espejo ($)</label><input id="scMirBase" class="fd" type="number" step="10" min="0" value="450" oninput="saveQuoteDefaults()"></div>
-        <div>
-          <label class="lb">Vinil frase espejo ($)</label>
-          <div class="qrow"><input id="scMirVinyl" class="fd" type="number" step="5" min="0" value="140" oninput="saveQuoteDefaults()"><button class="alnk" type="button" onclick="openMirVinylAssist()">Asistente</button></div>
-        </div>
-        <div>
-          <label class="lb">Accesorio luz LED espejo ($)</label>
-          <div class="qrow"><input id="scMirLed" class="fd" type="number" step="5" min="0" value="160" oninput="saveQuoteDefaults()"><button class="alnk" type="button" onclick="openLedAssist()">Asistente</button></div>
-        </div>
-        <div style="display:flex;align-items:flex-end"><button class="p2 sm" type="button" onclick="openMirLaborAssist()">Asistente mano de obra (frase)</button></div>
+      <div style="display:none" aria-hidden="true">
+        <input id="scMirBase" type="number" value="450">
+        <input id="scMirVinyl" type="number" value="140">
+        <input id="scMirLed" type="number" value="160">
       </div>
     </div>
 
@@ -3453,9 +3479,193 @@
   </div>
 </div>
 
+<!-- MODAL CENTRADO ONE UI: ASISTENTE DE SERVICIOS Y EXTRAS CONFIGURABLES (v5.51) -->
+<div class="modal" id="svcWizModal" onclick="if(event.target===this)closeServiceWizard()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd">
+      <div>
+        <h3 id="svcWizTitle">✨ Asistente de Servicio</h3>
+        <div class="ss" id="svcWizSub">Crea un servicio con extras editables y contrato listo para tu catálogo</div>
+      </div>
+      <button class="ic" type="button" onclick="closeServiceWizard()">✕</button>
+    </div>
+
+    <div id="svcWizTplWrap" style="margin-bottom:14px">
+      <label class="lb">Elige una plantilla rápida o empieza desde cero</label>
+      <div class="svc-tpl-grid">
+        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('mirror')">
+          <b>🪞 Renta de Espejo</b>
+          <small>1.85 m × 85 cm + extras LED, vinil, neón y MDF</small>
+        </button>
+        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('neon')">
+          <b>💡 Renta de Letrero Neón</b>
+          <small>Múltiples frases elegibles + base e instalación</small>
+        </button>
+        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('blank')">
+          <b>✨ Desde cero</b>
+          <small>Configura cualquier otro servicio o renta</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="fg" style="gap:12px">
+      <div>
+        <label class="up" style="min-height:84px"><span id="svcWizImgPrev">+ Agregar foto del servicio (opcional)</span><input type="file" accept="image/*" hidden onchange="uploadSvcWizImg(event)"></label>
+        <button class="gh sm" id="svcWizImgDel" type="button" style="display:none;color:var(--b);margin-top:6px" onclick="removeSvcWizImg()">Quitar foto</button>
+      </div>
+      <div><label class="lb">Nombre del servicio</label><input id="swName" class="fd" placeholder="Ej. Renta de Espejo / Renta de Letrero Neón"></div>
+      <div><label class="lb">Descripción visible para el cliente</label><textarea id="swDesc" class="fd" style="min-height:66px" placeholder="Medidas, qué incluye, duración de renta o detalles clave..."></textarea></div>
+      <div class="fg two">
+        <div>
+          <label class="lb">Tipo de precio</label>
+          <select id="swMode" class="fd"><option value="from">Desde</option><option value="exact">Precio exacto</option><option value="quote">A cotizar</option></select>
+        </div>
+        <div><label class="lb">Precio base ($ MXN)</label><input id="swPrice" class="fd mono" type="number" min="0" step="10" placeholder="450"></div>
+        <div><label class="lb">Anticipo (%)</label><input id="swDep" class="fd mono" type="number" min="0" max="100" value="50"></div>
+        <div><label class="lb">Modalidad / unidad</label><input id="swUnit" class="fd" value="Por evento" placeholder="Por evento / Por día"></div>
+      </div>
+      <div>
+        <label class="lb">Opciones o frases disponibles (opcional, separadas por coma)</label>
+        <input id="swVars" class="fd" placeholder="Ej. Better Together, Mis XV, Feliz Cumpleaños, Recién Casados">
+      </div>
+
+      <!-- EXTRAS / SERVICIOS ADICIONALES CONFIGURABLES -->
+      <div class="set-sub-card" style="margin:4px 0">
+        <div class="set-sub-hd" style="margin-bottom:8px">
+          <div><strong>Servicios adicionales / extras</strong><br><span>El cliente podrá marcarlos en el catálogo y sumar al total</span></div>
+        </div>
+        <div class="svc-ex-quick">
+          <button class="perk-pill" type="button" onclick="addSvcWizExtra('Marco de luz LED',160)">+ Marco de luz LED</button>
+          <button class="perk-pill" type="button" onclick="addSvcWizExtra('Frase en vinil',140)">+ Frase en vinil</button>
+          <button class="perk-pill" type="button" onclick="addSvcWizExtra('Letrero Neón',350)">+ Letrero Neón</button>
+          <button class="perk-pill" type="button" onclick="addSvcWizExtra('Letrero MDF forrado en vinil',280)">+ Letrero MDF forrado</button>
+        </div>
+        <div id="svcWizExtrasList" class="fg" style="gap:8px;margin:10px 0"></div>
+        <button class="p2 sm" type="button" style="width:100%" onclick="addSvcWizExtra('',0)">+ Agregar otro adicional personalizado</button>
+      </div>
+
+      <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+        <div><b style="font-size:13px">Mostrar botón "Ver y descargar contrato"</b><div class="ss">Permite al cliente consultar y descargar el contrato antes de apartar</div></div>
+        <button class="sw on" id="swShowContract" type="button" onclick="this.classList.toggle('on')"></button>
+      </div>
+      <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+        <div><b style="font-size:13px">Visible en Catálogo Público</b><div class="ss">Actívalo para publicarlo al instante en nothink.cc</div></div>
+        <button class="sw on" id="swVis" type="button" onclick="this.classList.toggle('on')"></button>
+      </div>
+    </div>
+
+    <div class="mact" style="margin-top:16px">
+      <button class="p2" id="svcWizContractBtn" type="button" onclick="openSvcWizContract()" style="display:none">📄 Editar contrato</button>
+      <button class="p2" type="button" onclick="closeServiceWizard()">Cancelar</button>
+      <button class="p1" type="button" onclick="saveServiceWizard()">Guardar servicio ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CENTRADO ONE UI: VER Y DESCARGAR CONTRATO DESDE EL CATÁLOGO PÚBLICO (v5.51) -->
+<div class="modal" id="pubContractViewModal" style="z-index:96" onclick="if(event.target===this)closePubContractView()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd">
+      <div>
+        <h3 id="pcvTitle">Contrato de Servicio</h3>
+        <div class="ss" id="pcvSub">Condiciones de cuidado, garantía y reposición</div>
+      </div>
+      <button class="ic" type="button" onclick="closePubContractView()">✕</button>
+    </div>
+    <div class="pcv-meta" id="pcvMeta"></div>
+    <div class="pcv-body" id="pcvBody"></div>
+    <div class="mact" style="margin-top:16px">
+      <button class="p2" type="button" onclick="closePubContractView()">Cerrar</button>
+      <button class="p1" type="button" onclick="downloadPubServiceContract()">⬇ Descargar contrato (PDF)</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CENTRADO ONE UI: BANNER DE ANUNCIOS DEL CATÁLOGO (v5.51) -->
+<div class="modal" id="pubBannerModal" onclick="if(event.target===this)closePubBannerModal()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd">
+      <div>
+        <h3>Banner de anuncios</h3>
+        <div class="ss">Aparece justo debajo del carrusel en tu Catálogo Público</div>
+      </div>
+      <button class="ic" type="button" onclick="closePubBannerModal()">✕</button>
+    </div>
+
+    <div class="fg" style="gap:12px">
+      <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+        <div><b style="font-size:13px">Activar banner de anuncios</b><div class="ss">Muéstralo u ocúltalo cuando quieras sin borrar tu texto</div></div>
+        <button class="sw" id="swBanEnabled" type="button" onclick="toggleBanField('enabled')"></button>
+      </div>
+
+      <div>
+        <label class="lb">Vista previa en vivo</label>
+        <div class="pub-ann-bar" id="banPreviewBar" style="cursor:default">
+          <span class="pub-ann-badge" id="banPrevBadge">Aviso</span>
+          <span class="pub-ann-txt" id="banPrevTxt">Escribe aquí tu anuncio...</span>
+          <span class="pub-ann-cta" id="banPrevCta" style="display:none">WhatsApp →</span>
+        </div>
+      </div>
+
+      <div class="fg two">
+        <div><label class="lb">Etiqueta corta (opcional)</label><input id="banBadge" class="fd" placeholder="Ej. Promo, Aviso, Nuevo" oninput="updatePubBannerPreview()"></div>
+        <div>
+          <label class="lb">Estilo del banner</label>
+          <select id="banStyle" class="fd" onchange="updatePubBannerPreview()">
+            <option value="solid">Sólido elegante</option>
+            <option value="gradient">Degradado suave</option>
+            <option value="glass">Glass translúcido</option>
+          </select>
+        </div>
+      </div>
+
+      <div><label class="lb">Frase del anuncio</label><input id="banText" class="fd" placeholder="Ej. Envíos gratis en pedidos mayores a $800 · Pedidos de temporada abiertos" oninput="updatePubBannerPreview()"></div>
+
+      <div class="fg two">
+        <div>
+          <label class="lb">Color de fondo</label>
+          <div class="qrow">
+            <input id="banBgColor" type="color" value="#151820" style="width:42px;height:36px;border:0;background:transparent;cursor:pointer;padding:0" oninput="updatePubBannerPreview()">
+            <input id="banBgHex" class="fd mono" value="#151820" oninput="syncBanHex('bg',this.value)">
+          </div>
+        </div>
+        <div>
+          <label class="lb">Color del texto</label>
+          <div class="qrow">
+            <input id="banTxtColor" type="color" value="#f8fafc" style="width:42px;height:36px;border:0;background:transparent;cursor:pointer;padding:0" oninput="updatePubBannerPreview()">
+            <input id="banTxtHex" class="fd mono" value="#f8fafc" oninput="syncBanHex('txt',this.value)">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="lb">Combinaciones rápidas</label>
+        <div class="svc-ex-quick">
+          <button class="perk-pill" type="button" onclick="applyBanPreset('#14171f','#f8fafc','gradient')">Obsidiana</button>
+          <button class="perk-pill" type="button" onclick="applyBanPreset('#0f5132','#ecfdf5','gradient')">Esmeralda</button>
+          <button class="perk-pill" type="button" onclick="applyBanPreset('#78350f','#fef3c7','gradient')">Ámbar</button>
+          <button class="perk-pill" type="button" onclick="applyBanPreset('#1e3a8a','#eff6ff','gradient')">Cobalto</button>
+          <button class="perk-pill" type="button" onclick="applyBanPreset('#7f1d1d','#fef2f2','gradient')">Vino</button>
+          <button class="perk-pill" type="button" onclick="applyBanPreset('#f5f3ee','#18191d','solid')">Hueso claro</button>
+        </div>
+      </div>
+
+      <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+        <div><b style="font-size:13px">Abrir WhatsApp al tocar el banner</b><div class="ss">Ideal para promociones o apartados rápidos</div></div>
+        <button class="sw" id="swBanWa" type="button" onclick="toggleBanField('waCta')"></button>
+      </div>
+    </div>
+
+    <div class="mact" style="margin-top:16px">
+      <button class="p2" type="button" onclick="closePubBannerModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="savePubBanner()">Guardar banner ✓</button>
+    </div>
+  </div>
+</div>
+
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.50"></script>
+<script src="./app.js?v=5.51"></script>
 </body>
 </html>

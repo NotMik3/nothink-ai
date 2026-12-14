@@ -1,5 +1,5 @@
-/* Nothink AI — app.js (v5.50) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.50";
+/* Nothink AI — app.js (v5.51) */
+var KEY="nothink_ai_v4",APP_VERSION="v5.51";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -422,6 +422,7 @@ function walkMediaFields(obj,fn){
  });
  (obj.combos||[]).forEach(function(c){if(typeof c.img==="string")c.img=fn(c.img)});
  (obj.portfolio||[]).forEach(function(it){if(typeof it.img==="string")it.img=fn(it.img)});
+ (obj.inv||[]).forEach(function(it){if(typeof it.img==="string")it.img=fn(it.img)});
  (obj.expenses||[]).forEach(function(ex){if(typeof ex.receipt==="string")ex.receipt=fn(ex.receipt)});
  (obj.jobs||[]).forEach(function(j){if(typeof j.refImg==="string")j.refImg=fn(j.refImg)});
 }
@@ -2071,7 +2072,7 @@ function renderStep1Products(){
  applyStationTint($("qPickedBar"),stTech);
  if($("stProdTitle"))$("stProdTitle").textContent=machineDisplayName(stTech);
  if($("stProdSub")){
-  $("stProdSub").textContent=stTech==="service"?"Servicios · Espejo 1.85 m × 85 cm":(mObj?("$"+(mObj.rateMin!=null?mObj.rateMin:1.5)+"/min · "+(mObj.kw||0)+" kW · $"+(mObj.wearHr!=null?mObj.wearHr:10)+"/h"):"Elige un producto para cotizar");
+  $("stProdSub").textContent=stTech==="service"?"Servicios y rentas configurados":(mObj?("$"+(mObj.rateMin!=null?mObj.rateMin:1.5)+"/min · "+(mObj.kw||0)+" kW · $"+(mObj.wearHr!=null?mObj.wearHr:10)+"/h"):"Elige un producto para cotizar");
  }
  var isVin=(stTech!=="service"&&machineCalcType(stTech)==="vinyl");
  if(vinWrap){
@@ -2083,17 +2084,14 @@ function renderStep1Products(){
  if(!grid)return;
  var cards=[];
  if(stTech==="service"){
-  cards.push('<div class="st-card st-prod-card" role="button" tabindex="0" onclick="pickStep1Service(\'mirror\')">'+
-   '<div class="stp-media" style="background:linear-gradient(150deg,#b4861e,#1c1810)"><span class="stp-bdg">Por evento</span><span class="stp-ph">Espejo 1.85 m × 85 cm</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Renta de Espejo</div><div class="stp-meta"><span>Vinil y LED opcional</span><span>Por evento</span></div></div></div>');
   var svcProds=(db.products||[]).filter(function(p){return (p.tech||"laser")==="service"});
   for(var s=0;s<svcProds.length;s++)cards.push(renderStationProdCard(svcProds[s],mObj));
   cards.push('<div class="st-card st-prod-card st-free" role="button" tabindex="0" onclick="pickStep1Product(\'custom\')">'+
    '<div class="stp-media"><span class="stp-bdg">Personalizado</span><span class="stp-ph">Cotización abierta</span></div>'+
    '<div class="stp-body"><div class="stp-title">Servicio libre</div><div class="stp-meta"><span>Fuera de catálogo</span><span>A medida</span></div></div></div>');
-  cards.push('<div class="st-card st-prod-card st-add-prod" role="button" tabindex="0" onclick="openProduct(null,\'service\')">'+
+  cards.push('<div class="st-card st-prod-card st-add-prod" role="button" tabindex="0" onclick="openServiceWizard()">'+
    '<div class="stp-media"><span class="st-add-plus">+</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Agregar servicio</div><div class="stp-meta"><span>Nuevo en esta estación</span></div></div></div>');
+   '<div class="stp-body"><div class="stp-title">Asistente de servicio</div><div class="stp-meta"><span>Crear renta o servicio</span></div></div></div>');
  }else{
   var list=(db.products||[]).filter(function(p){return (p.tech||"laser")===stTech});
   for(var i=0;i<list.length;i++)cards.push(renderStationProdCard(list[i],mObj));
@@ -5128,46 +5126,51 @@ function invHealthInfo(i){
  var cls=s.c==="bd"?"bd":(s.c==="wn"||pct<=30?"wn":"ok");
  return {pct:pct,cap:cap,cls:cls,label:s.t};
 }
-var invMatType="standard",invFilUnit="g",invSpoolType="1000",invVinUnit="cm",invDraftScraps=[];
-function renderInvSupplyOptions(selectedVal){
- var tk=$("iTech")?$("iTech").value:"laser";
- var list=getMachineSupplyTypes(tk);
- var sel=$("iSupplyType"),chips=$("iSupplyChips");
- var cur=selectedVal!=null?selectedVal:(sel?sel.value:"");
- if(sel){
-  var opts='<option value="">— Elegir insumo de '+esc(machineDisplayName(tk))+' —</option>'+list.map(function(st){
-   return '<option value="'+esc(st)+'">'+esc(st)+'</option>';
-  }).join("");
-  if(cur&&list.indexOf(cur)<0)opts+='<option value="'+esc(cur)+'">'+esc(cur)+'</option>';
-  sel.innerHTML=opts;
-  sel.value=cur&&Array.prototype.some.call(sel.options,function(o){return o.value===cur})?cur:"";
- }
- if(chips){
-  chips.innerHTML=list.map(function(st){
-   var on=sel&&sel.value===st;
-   return '<button class="sup-pick-chip'+(on?' on':'')+'" type="button" onclick="pickInvSupplyChip(\''+esc(st)+'\')">'+esc(st)+'</button>';
-  }).join("");
- }
+var invMatType="standard",invFilUnit="g",invSpoolType="1000",invVinUnit="cm",invDraftScraps=[],invKindTab="stock",invDraftKind="stock",invDraftImg="";
+function invItemKind(i){
+ if(!i)return "stock";
+ if(i.kind==="supply"||i.kind==="stock")return i.kind;
+ if(i.matType==="filament"||i.matType==="vinyl"||i.matType==="sheets")return "supply";
+ return "stock";
 }
-function pickInvSupplyChip(val){
- if($("iSupplyType"))$("iSupplyType").value=val;
- onInvSupplyTypeChange();
+function setInvKindTab(k){
+ invKindTab=(k==="supply")?"supply":"stock";
+ var bs=document.querySelectorAll("#invKindTabs [data-ik]");
+ for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-ik")===invKindTab);
+ renderInv();
 }
-function onInvSupplyTypeChange(){
- var val=$("iSupplyType")?$("iSupplyType").value:"";
- renderInvSupplyOptions(val);
- if(!val)return;
- var low=val.toLowerCase();
- if(/filamento|pla|petg|tpu|abs/.test(low))setInvMatType("filament");
- else if(/rollo|vinil de corte|vinil textil/.test(low))setInvMatType("vinyl");
- else if(/hoja|laminado|papel/.test(low)&&machineCalcType($("iTech").value)==="vinyl")setInvMatType("sheets");
- else if(/termo|tabla|llavero|vaso|taza|acrílico|acrilico|boquilla|pila|led|empaque|caja/.test(low))setInvMatType("standard");
- if($("iName")&&!$("iName").value.trim())$("iName").value=val+" ";
+function setInvKind(k){
+ invDraftKind=(k==="supply")?"supply":"stock";
+ var bs=document.querySelectorAll("#invKindPills [data-ikd]");
+ for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-ikd")===invDraftKind);
+ if($("invStockCatBox"))$("invStockCatBox").style.display=(invDraftKind==="stock")?"block":"none";
+ if($("invStdSizeWrap"))$("invStdSizeWrap").style.display=(invDraftKind==="stock")?"block":"none";
+ if($("iNameLbl"))$("iNameLbl").textContent=(invDraftKind==="stock")?"Nombre del producto en stock":"Nombre del insumo interno";
+ syncInvMatPillsForTech();
+}
+function uploadInvStockImg(ev){
+ var f=ev.target.files&&ev.target.files[0];if(!f)return;
+ ev.target.value="";
+ openImgCropper(f,{aspect:"4:5",storageFolder:"products",title:"Acomodar foto del artículo"},function(data){
+  invDraftImg=data;
+  if($("iStockImgPrev"))$("iStockImgPrev").innerHTML='<img src="'+data+'" style="max-height:92px;border-radius:10px;object-fit:cover">';
+  if($("iStockImgDelBtn"))$("iStockImgDelBtn").style.display="inline-flex";
+ });
+}
+function removeInvStockImg(){
+ invDraftImg="";
+ if($("iStockImgPrev"))$("iStockImgPrev").textContent="+ Agregar foto del artículo (opcional)";
+ if($("iStockImgDelBtn"))$("iStockImgDelBtn").style.display="none";
 }
 function syncInvMatPillsForTech(){
  var tk=$("iTech")?$("iTech").value:"laser";
  var ct=machineCalcType(tk);
- var allowed=ct==="3d"?["filament"]:(ct==="vinyl"?["vinyl","sheets"]:["standard"]);
+ var allowed;
+ if(invDraftKind==="stock"){
+  allowed=["standard"];
+ }else{
+  allowed=ct==="3d"?["filament","standard"]:(ct==="vinyl"?["vinyl","sheets","standard"]:["standard"]);
+ }
  var wrap=$("invMatPillsWrap");
  if(wrap)wrap.style.display=allowed.length>1?"block":"none";
  var bs=document.querySelectorAll("#invMatPills [data-mt]");
@@ -5178,9 +5181,9 @@ function syncInvMatPillsForTech(){
  if(allowed.indexOf(invMatType)<0)setInvMatType(allowed[0]);
 }
 function onInvTechChange(){
- renderInvSupplyOptions("");
  syncInvMatPillsForTech();
  if(editInv)return;
+ if(invDraftKind==="stock"){setInvMatType("standard");return}
  var ct=machineCalcType($("iTech").value||"laser");
  if(ct==="3d")setInvMatType("filament");
  else if(ct==="vinyl")setInvMatType("vinyl");
@@ -5350,10 +5353,13 @@ function renderInvRowHtml(i){
  var costStr=i.matType==="filament"?("$"+Number(i.cost).toFixed(3)+"/g · "+mx(i.pricePerKg||Math.round(i.cost*1000))+"/kg"):(i.matType==="vinyl"?("$"+Number(i.cost).toFixed(2)+"/cm · "+mx(i.pricePerM||Math.round(i.cost*100))+"/m"):(i.matType==="sheets"?("$"+Number(i.cost).toFixed(2)+"/hoja · "+(i.sheetSize?esc(i.sheetSize.split(" ")[0]):"Hoja")):(i.cost<10?"$"+Number(i.cost).toFixed(2):mx(i.cost))+"/"+i.unit));
  var stockDisp=i.matType==="filament"?(i.stock+' g'):(i.matType==="vinyl"?(i.stock+' cm'):(i.matType==="sheets"?(i.stock+' hojas'):(i.stock+' '+esc(i.unit))));
  var subParts=[costStr];
- if(i.supplyType)subParts.unshift(esc(i.supplyType));
  if(i.matType==="filament"&&i.filMat)subParts.unshift(esc(i.filMat)+(i.color?" "+esc(i.color):""));
  if(i.matType==="sheets"&&i.sheetType)subParts.unshift(esc(i.sheetType));
- if(i.matType==="standard"&&i.color)subParts.unshift(esc(i.color));
+ if(i.matType==="standard"){
+  if(i.size)subParts.unshift(esc(i.size));
+  if(i.color)subParts.unshift(esc(i.color));
+  if(invItemKind(i)==="stock"&&+i.salePrice>0)subParts.push("Catálogo: "+mx(i.salePrice));
+ }
  if(i.matType==="vinyl"&&Array.isArray(i.scraps)&&i.scraps.length)subParts.push('<span style="color:var(--a-ink);font-weight:700">♻️ '+i.scraps.length+'</span>');
  var h=invHealthInfo(i);
  var uShort=i.matType==="filament"?"g":(i.matType==="vinyl"?"cm":esc(i.unit));
@@ -5375,9 +5381,18 @@ function renderInv(){
  var q=($("invSearch")?$("invSearch").value:"").toLowerCase().trim();
  var fl=$("invFilter")?$("invFilter").value:"all";
  var tf=$("invTechFilter")?$("invTechFilter").value:"all";
- var all=db.inv||[];
+ var allRaw=db.inv||[];
+ var stockAll=allRaw.filter(function(i){return invItemKind(i)==="stock"});
+ var supplyAll=allRaw.filter(function(i){return invItemKind(i)==="supply"});
+ if($("invStockTabCnt"))$("invStockTabCnt").textContent=stockAll.length;
+ if($("invSupplyTabCnt"))$("invSupplyTabCnt").textContent=supplyAll.length;
+ var kbs=document.querySelectorAll("#invKindTabs [data-ik]");
+ for(var kb=0;kb<kbs.length;kb++)kbs[kb].classList.toggle("on",kbs[kb].getAttribute("data-ik")===invKindTab);
+ var all=(invKindTab==="supply")?supplyAll:stockAll;
  var lowN=all.filter(function(i){return i.stock<i.min}).length;
  var capSum=all.reduce(function(a,i){return a+(+i.stock||0)*(+i.cost||0)},0);
+ if($("invKpiTotLbl"))$("invKpiTotLbl").textContent=(invKindTab==="supply")?"Insumos internos":"Stock en catálogo";
+ if($("invKpiTotSub"))$("invKpiTotSub").textContent=(invKindTab==="supply")?"Solo uso interno":"Conectados al catálogo";
  if($("invKpiTot"))$("invKpiTot").textContent=all.length;
  if($("invKpiLow"))$("invKpiLow").textContent=lowN;
  if($("invKpiCap"))$("invKpiCap").textContent=mx(capSum);
@@ -5385,23 +5400,24 @@ function renderInv(){
   var s=invState(i);
   if(fl!=="all"&&s.c!==fl)return false;
   if(tf!=="all"&&(i.tech||"general")!==tf)return false;
-  if(q&&(i.name+" "+i.unit+" "+(i.color||"")+" "+(i.filMat||"")+" "+(i.supplyType||"")+" "+techName(i.tech)).toLowerCase().indexOf(q)<0)return false;
+  if(q&&(i.name+" "+i.unit+" "+(i.color||"")+" "+(i.size||"")+" "+(i.filMat||"")+" "+techName(i.tech)).toLowerCase().indexOf(q)<0)return false;
   return true;
  });
  if(!list.length){
-  $("invRows").innerHTML='<div class="emp" style="background:none">'+(all.length?"No hay artículos que coincidan con la búsqueda.":"Sin artículos todavía.")+'</div>';
+  var emptyMsg=all.length?"No hay artículos que coincidan con la búsqueda.":(invKindTab==="supply"?"Sin insumos internos todavía. Aquí van filamentos, viniles, hojas y consumibles que NO salen en el catálogo.":"Sin artículos en Stock todavía. Todo lo que registres aquí aparecerá con sus colores y tamaños en tu Catálogo Público.");
+  $("invRows").innerHTML='<div class="emp" style="background:none">'+emptyMsg+'</div>';
   return;
  }
  var colHd='<div class="inv-col-hd"><span>Nombre</span><span>Estatus</span><span>Stock</span></div>';
  if(tf==="all"){
-  var order=(db.machines||[]).map(function(m){return {k:m.tech,n:m.name,ico:m.icon}}).concat([{k:"service",n:"Servicios",ico:"spark"},{k:"general",n:"General",ico:"spark"}]);
+  var order=(db.machines||[]).map(function(m){return {k:m.tech,n:m.name,ico:m.icon}}).concat([{k:"service",n:"Servicios",ico:"spark"}]);
   var out=[],usedKeys={};
   order.forEach(function(g){
    var items=list.filter(function(i){return (i.tech||"general")===g.k});
    if(!items.length)return;
    usedKeys[g.k]=true;
    var mRef=(db.machines||[]).filter(function(x){return x.tech===g.k})[0];
-   var pCls=g.k==="general"?"":stationPastelClass(g.k==="service"?"service":mRef);
+   var pCls=stationPastelClass(g.k==="service"?"service":mRef);
    out.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico '+pCls+'">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv(null,\''+esc(g.k)+'\')">+ Agregar</button></div><div class="oui-grp">'+colHd+items.map(renderInvRowHtml).join("")+'</div>');
   });
   var rest=list.filter(function(i){return !usedKeys[i.tech||"general"]});
@@ -5415,16 +5431,22 @@ function openInv(id,preTech){
  editInv=id||null;
  var item=id?db.inv.filter(function(i){return i.id===id})[0]:null;
  var curFilterTech=$("invTechFilter")&&$("invTechFilter").value!=="all"?$("invTechFilter").value:"laser";
- $("invTitle").textContent=item?"Editar insumo / stock":"Nuevo insumo / stock";
+ var kind=item?invItemKind(item):invKindTab;
+ $("invTitle").textContent=item?(kind==="supply"?"Editar insumo":"Editar artículo en stock"):(kind==="supply"?"Nuevo insumo interno":"Nuevo artículo en stock");
  $("iName").value=item?item.name:"";
  $("iTech").value=item?((item.tech&&item.tech!=="general")?item.tech:"laser"):(preTech&&preTech!=="general"?preTech:curFilterTech);
- renderInvSupplyOptions(item?(item.supplyType||""):"");
  $("iStock").value=item?item.stock:"";
  $("iMin").value=item?item.min:"";
  $("iUnit").value=item?item.unit:"pz";
  $("iCost").value=item?item.cost:"";
  if($("iStdColor"))$("iStdColor").value=(item&&item.color)||"";
  if($("iStdColorHex"))$("iStdColorHex").value=(item&&item.colorHex)||"#18181b";
+ if($("iStdSize"))$("iStdSize").value=(item&&item.size)||"";
+ if($("iSalePrice"))$("iSalePrice").value=(item&&+item.salePrice>0)?item.salePrice:"";
+ if($("iSaleDays"))$("iSaleDays").value=(item&&item.saleDays)?item.saleDays:3;
+ invDraftImg=(item&&item.img)||"";
+ if($("iStockImgPrev"))$("iStockImgPrev").innerHTML=invDraftImg?('<img src="'+invDraftImg+'" style="max-height:92px;border-radius:10px;object-fit:cover">'):"+ Agregar foto del artículo (opcional)";
+ if($("iStockImgDelBtn"))$("iStockImgDelBtn").style.display=invDraftImg?"inline-flex":"none";
  // Sheets defaults
  if($("iShSize"))$("iShSize").value=(item&&item.sheetSize)||"Carta (21.5 × 28 cm)";
  if($("iShType"))$("iShType").value=(item&&item.sheetType)||"Vinil imprimible brillante";
@@ -5437,7 +5459,7 @@ function openInv(id,preTech){
  if($("iShStock"))$("iShStock").value=item?+item.stock||0:20;
  if($("iShMin"))$("iShMin").value=item?+item.min||0:5;
  var isSheetItem=item&&(item.matType==="sheets"||(item.tech==="vinyl"&&(item.unit==="hojas"||/hoja|papel/i.test(item.name||""))));
- var detectedMt=item?(isSheetItem?"sheets":(item.matType||((item.tech==="3d"&&item.unit==="g")?"filament":((item.tech==="vinyl"&&(item.unit==="m"||item.unit==="cm"))?"vinyl":"standard")))):(machineCalcType($("iTech").value)==="3d"?"filament":(machineCalcType($("iTech").value)==="vinyl"?"vinyl":"standard"));
+ var detectedMt=item?(isSheetItem?"sheets":(item.matType||((item.tech==="3d"&&item.unit==="g")?"filament":((item.tech==="vinyl"&&(item.unit==="m"||item.unit==="cm"))?"vinyl":"standard")))):(kind==="stock"?"standard":(machineCalcType($("iTech").value)==="3d"?"filament":(machineCalcType($("iTech").value)==="vinyl"?"vinyl":"standard")));
  // Filament defaults
  invFilUnit=(item&&item.filUnit==="kg")?"kg":"g";
  invSpoolType=(item&&item.spoolType)?item.spoolType:"1000";
@@ -5473,6 +5495,7 @@ function openInv(id,preTech){
  var vbs=document.querySelectorAll("#invVinBox [data-vu]");for(var v=0;v<vbs.length;v++)vbs[v].classList.toggle("on",vbs[v].getAttribute("data-vu")===invVinUnit);
  $("iVinStockLbl").textContent=invVinUnit==="m"?"Largo disponible (m)":"Largo disponible (cm)";
  $("iVinMinLbl").textContent=invVinUnit==="m"?"Mínimo alerta (m)":"Mínimo alerta (cm)";
+ setInvKind(kind);
  setInvMatType(detectedMt);
  syncInvMatPillsForTech();
  openDrawer("invDrawer");
@@ -5492,7 +5515,8 @@ function delInv(id){
 }
 function saveInv(){
  var n=$("iName").value.trim();if(!n)return toast("Escribe un nombre");
- var obj={name:n,tech:$("iTech").value||"general",matType:invMatType,supplyType:$("iSupplyType")?$("iSupplyType").value:""};
+ var effKind=(invMatType==="filament"||invMatType==="vinyl"||invMatType==="sheets")?"supply":invDraftKind;
+ var obj={name:n,tech:$("iTech").value||"laser",kind:effKind,matType:invMatType,supplyType:""};
  if(invMatType==="filament"){
   var stRaw=Math.max(0,+$("iFilStock").value||0),mnRaw=Math.max(0,+$("iFilMin").value||0);
   var kgP=Math.max(0,+$("iFilKgPrice").value||0);
@@ -5539,6 +5563,10 @@ function saveInv(){
   obj.cost=Math.max(0,+$("iCost").value||0);
   obj.color=$("iStdColor")?$("iStdColor").value.trim():"";
   obj.colorHex=$("iStdColorHex")?$("iStdColorHex").value:"#18181b";
+  obj.size=$("iStdSize")?$("iStdSize").value.trim():"";
+  obj.salePrice=effKind==="stock"?Math.max(0,+($("iSalePrice")?$("iSalePrice").value:0)||0):0;
+  obj.saleDays=effKind==="stock"?Math.max(1,+($("iSaleDays")?$("iSaleDays").value:3)||3):3;
+  obj.img=effKind==="stock"?(invDraftImg||""):"";
  }
  if(editInv){
   for(var i=0;i<db.inv.length;i++)if(db.inv[i].id===editInv){
@@ -5549,7 +5577,10 @@ function saveInv(){
  }else{
   obj.id=uid();obj.capacity=Math.max(obj.stock,invCapacity(obj));db.inv.push(obj);
  }
- editInv=null;save();closeDrawers();renderInv();fillInvSelect();toast("Artículo guardado");
+ invKindTab=effKind;
+ editInv=null;save();closeDrawers();renderInv();fillInvSelect();
+ if(document.body.classList.contains("pub"))renderPublicAll();
+ toast(effKind==="stock"?"Stock guardado y conectado al catálogo ✓":"Insumo interno guardado ✓");
 }
 
 /* CLIENTES Y SEGMENTOS */
@@ -7173,17 +7204,248 @@ function printCurrentServiceContract(){
 }
 function renderServicesOverview(){
  var box=$("svcOverviewList");if(!box)return;
- var sv=db.services||seed.services;
- var mirCt=getServiceContract("mirror","Renta de Espejo");
- var mirMeta="Base "+mx(sv.mirrorBase!=null?sv.mirrorBase:450)+" · Reposición "+mx(mirCt.replacementVal)+(mirCt.guaranteeDep>0?(" · Garantía "+mx(mirCt.guaranteeDep)):"");
- var rows='<div class="svc-ov-row"><div><b>Renta de Espejo (1.85 m × 85 cm)</b><small>'+mirMeta+'</small></div><div class="svc-ov-acts"><button class="p2 sm" type="button" onclick="openContractEditor(\'mirror\',\'Renta de Espejo\')">Contrato</button></div></div>';
- var extra=(db.products||[]).filter(function(p){return (p.tech||"")==="service"});
- rows+=extra.map(function(p){
+ var list=(db.products||[]).filter(function(p){return (p.tech||"")==="service"});
+ if(!list.length){
+  box.innerHTML='<div class="emp" style="background:none;padding:18px 8px">Aún no tienes servicios dados de alta.<br>Usa el <b>✨ Asistente</b> arriba para crear tu Renta de Espejo, Renta de Letrero Neón o cualquier otro servicio con sus extras y contrato.</div>';
+  return;
+ }
+ box.innerHTML=list.map(function(p){
   var ct=getServiceContract(p.id,p.name);
-  var meta=(p.price?(mx(p.price)+' · '):'')+'Reposición '+mx(ct.replacementVal)+(ct.guaranteeDep>0?(' · Garantía '+mx(ct.guaranteeDep)):'');
-  return '<div class="svc-ov-row" style="cursor:pointer" onclick="openProduct(\''+p.id+'\')"><div><b>'+esc(p.name)+'</b><small>'+esc(meta)+'</small></div><div class="svc-ov-acts" onclick="event.stopPropagation()"><button class="p2 sm" type="button" onclick="openContractEditor(\''+p.id+'\',\''+esc(p.name)+'\')">Contrato</button><button class="gh sm" type="button" onclick="openProduct(\''+p.id+'\')">Editar</button></div></div>';
+  var exN=Array.isArray(p.serviceExtras)?p.serviceExtras.length:0;
+  var parts=[];
+  if(+p.price>0)parts.push((p.mode==="from"?"Desde ":"")+mx(p.price));
+  else parts.push("A cotizar");
+  if(exN)parts.push(exN+" extra"+(exN===1?"":"s"));
+  parts.push("Reposición "+mx(ct.replacementVal));
+  if(ct.guaranteeDep>0)parts.push("Garantía "+mx(ct.guaranteeDep));
+  return '<div class="svc-ov-row" style="cursor:pointer" onclick="closeEmpModal();openServiceWizard(\''+p.id+'\')">'+
+   '<div><b>'+esc(p.name)+'</b><small>'+esc(parts.join(" · "))+'</small></div>'+
+   '<div class="svc-ov-acts" onclick="event.stopPropagation()">'+
+    '<button class="p2 sm" type="button" onclick="openContractEditor(\''+p.id+'\',\''+esc(p.name).replace(/'/g,"\\'")+'\')">Contrato</button>'+
+    '<button class="gh sm" type="button" onclick="closeEmpModal();openServiceWizard(\''+p.id+'\')">Editar</button>'+
+    '<button class="gh sm" type="button" style="color:var(--b)" onclick="delProduct(\''+p.id+'\')">×</button>'+
+   '</div></div>';
  }).join("");
- box.innerHTML=rows;
+}
+/* =========================================================================
+   v5.51 ASISTENTE DE SERVICIOS + EXTRAS CONFIGURABLES + VISOR CONTRATO PÚBLICO
+   ========================================================================= */
+var svcWizEditId=null,svcWizImg="",svcWizExtras=[],pubContractSvcId=null;
+function openServiceWizard(id){
+ svcWizEditId=id||null;
+ var p=id?(db.products||[]).filter(function(x){return x.id===id})[0]:null;
+ if($("svcWizTitle"))$("svcWizTitle").textContent=p?"Editar servicio":"✨ Asistente de Servicio";
+ if($("svcWizSub"))$("svcWizSub").textContent=p?"Modifica precios, frases, extras adicionales y contrato":"Llena tu servicio paso a paso o usa una plantilla rápida";
+ if($("svcWizTplWrap"))$("svcWizTplWrap").style.display=p?"none":"block";
+ if($("svcWizContractBtn"))$("svcWizContractBtn").style.display=p?"inline-flex":"none";
+ svcWizImg=p?(p.img||""):"";
+ if($("svcWizImgPrev"))$("svcWizImgPrev").innerHTML=svcWizImg?('<img src="'+svcWizImg+'" style="max-height:92px;border-radius:10px;object-fit:cover">'):"+ Agregar foto del servicio (opcional)";
+ if($("svcWizImgDel"))$("svcWizImgDel").style.display=svcWizImg?"inline-flex":"none";
+ if($("swName"))$("swName").value=p?(p.name||""):"";
+ if($("swDesc"))$("swDesc").value=p?(p.desc||""):"";
+ if($("swMode"))$("swMode").value=p?(p.mode||"from"):"from";
+ if($("swPrice"))$("swPrice").value=p?(p.price!=null?p.price:""):"";
+ if($("swDep"))$("swDep").value=p?(p.dep!=null?p.dep:50):50;
+ if($("swUnit"))$("swUnit").value=p?(p.serviceUnit||"Por evento"):"Por evento";
+ if($("swVars"))$("swVars").value=p?(p.var||""):"";
+ if($("swShowContract"))$("swShowContract").classList.toggle("on",p?(p.showContract!==false):true);
+ if($("swVis"))$("swVis").classList.toggle("on",p?(p.vis!==false):true);
+ svcWizExtras=p&&Array.isArray(p.serviceExtras)?JSON.parse(JSON.stringify(p.serviceExtras)):[];
+ renderSvcWizExtras();
+ if($("svcWizModal"))$("svcWizModal").classList.add("on");
+}
+function closeServiceWizard(){
+ svcWizEditId=null;
+ if($("svcWizModal"))$("svcWizModal").classList.remove("on");
+}
+function applySvcWizardTemplate(tpl){
+ if(tpl==="mirror"){
+  if($("swName"))$("swName").value="Renta de Espejo";
+  if($("swDesc"))$("swDesc").value="Espejo decorativo de 1.85 m × 85 cm ideal para bodas, XV años, graduaciones y eventos especiales.";
+  if($("swMode"))$("swMode").value="from";
+  if($("swPrice"))$("swPrice").value=450;
+  if($("swDep"))$("swDep").value=50;
+  if($("swUnit"))$("swUnit").value="Por evento";
+  if($("swVars"))$("swVars").value="";
+  svcWizExtras=[
+   {id:uid(),name:"Marco de luz LED",price:160},
+   {id:uid(),name:"Frase personalizada en vinil",price:140},
+   {id:uid(),name:"Letrero Neón",price:350},
+   {id:uid(),name:"Letrero MDF forrado en vinil",price:280}
+  ];
+  if($("swShowContract"))$("swShowContract").classList.add("on");
+  renderSvcWizExtras();
+  toast("Plantilla Renta de Espejo cargada · ajusta tus precios y guarda ✓");
+ }else if(tpl==="neon"){
+  if($("swName"))$("swName").value="Renta de Letrero Neón";
+  if($("swDesc"))$("swDesc").value="Letreros LED neón luminosos con diferentes frases para darle un toque único a tu evento.";
+  if($("swMode"))$("swMode").value="from";
+  if($("swPrice"))$("swPrice").value=350;
+  if($("swDep"))$("swDep").value=50;
+  if($("swUnit"))$("swUnit").value="Por evento";
+  if($("swVars"))$("swVars").value="Better Together, Mis XV, Feliz Cumpleaños, Recién Casados, Oh Baby";
+  svcWizExtras=[
+   {id:uid(),name:"Base / atril para letrero",price:100},
+   {id:uid(),name:"Marco de luz LED",price:160},
+   {id:uid(),name:"Letrero MDF forrado en vinil",price:280},
+   {id:uid(),name:"Entrega y recolección a domicilio",price:150}
+  ];
+  if($("swShowContract"))$("swShowContract").classList.add("on");
+  renderSvcWizExtras();
+  toast("Plantilla Letrero Neón cargada · edita las frases y precios ✓");
+ }else{
+  if($("swName"))$("swName").value="";
+  if($("swDesc"))$("swDesc").value="";
+  if($("swMode"))$("swMode").value="from";
+  if($("swPrice"))$("swPrice").value="";
+  if($("swDep"))$("swDep").value=50;
+  if($("swUnit"))$("swUnit").value="Por evento";
+  if($("swVars"))$("swVars").value="";
+  svcWizExtras=[];
+  renderSvcWizExtras();
+ }
+}
+function renderSvcWizExtras(){
+ var box=$("svcWizExtrasList");if(!box)return;
+ if(!svcWizExtras.length){
+  box.innerHTML='<div class="ss" style="text-align:center;padding:8px 4px">Sin adicionales todavía · toca una sugerencia arriba o agrega uno personalizado.</div>';
+  return;
+ }
+ box.innerHTML=svcWizExtras.map(function(ex,idx){
+  return '<div class="svc-ex-row">'+
+   '<input class="fd" value="'+esc(ex.name||"")+'" placeholder="Nombre del adicional" oninput="updateSvcWizExtra('+idx+',\'name\',this.value)">'+
+   '<input class="fd mono" type="number" min="0" step="10" value="'+(ex.price!=null?ex.price:0)+'" placeholder="$" oninput="updateSvcWizExtra('+idx+',\'price\',+this.value||0)">'+
+   '<button class="svc-ex-del" type="button" title="Quitar adicional" onclick="delSvcWizExtra('+idx+')">×</button>'+
+  '</div>';
+ }).join("");
+}
+function addSvcWizExtra(name,price){
+ if(name&&svcWizExtras.some(function(x){return String(x.name||"").toLowerCase()===String(name).toLowerCase()})){
+  return toast("Ese adicional ya está en la lista");
+ }
+ svcWizExtras.push({id:uid(),name:name||"",price:Math.max(0,+price||0)});
+ renderSvcWizExtras();
+}
+function updateSvcWizExtra(idx,field,val){
+ if(!svcWizExtras[idx])return;
+ svcWizExtras[idx][field]=field==="price"?Math.max(0,+val||0):val;
+}
+function delSvcWizExtra(idx){
+ svcWizExtras.splice(idx,1);
+ renderSvcWizExtras();
+}
+function uploadSvcWizImg(ev){
+ var f=ev.target.files&&ev.target.files[0];if(!f)return;
+ ev.target.value="";
+ openImgCropper(f,{aspect:"4:5",storageFolder:"services",title:"Acomodar foto del servicio"},function(data){
+  svcWizImg=data;
+  if($("svcWizImgPrev"))$("svcWizImgPrev").innerHTML='<img src="'+data+'" style="max-height:92px;border-radius:10px;object-fit:cover">';
+  if($("svcWizImgDel"))$("svcWizImgDel").style.display="inline-flex";
+ });
+}
+function removeSvcWizImg(){
+ svcWizImg="";
+ if($("svcWizImgPrev"))$("svcWizImgPrev").textContent="+ Agregar foto del servicio (opcional)";
+ if($("svcWizImgDel"))$("svcWizImgDel").style.display="none";
+}
+function openSvcWizContract(){
+ if(!svcWizEditId)return toast("Guarda primero el servicio para editar su contrato");
+ var nm=($("swName")?$("swName").value.trim():"")||"Servicio";
+ openContractEditor(svcWizEditId,nm);
+}
+function saveServiceWizard(){
+ var name=($("swName")?$("swName").value.trim():"");
+ if(!name)return toast("Escribe el nombre del servicio");
+ var cleanExtras=svcWizExtras.filter(function(ex){return String(ex.name||"").trim()}).map(function(ex){
+  return {id:ex.id||uid(),name:String(ex.name).trim(),price:Math.max(0,+ex.price||0)};
+ });
+ var existing=svcWizEditId?(db.products||[]).filter(function(x){return x.id===svcWizEditId})[0]:null;
+ var imgs=svcWizImg?[svcWizImg]:(existing&&Array.isArray(existing.imgs)?existing.imgs:[]);
+ var obj={
+  id:svcWizEditId||uid(),
+  name:name,cat:"",tech:"service",invId:"",isService:true,
+  desc:$("swDesc")?$("swDesc").value.trim():"",
+  mode:$("swMode")?$("swMode").value:"from",
+  price:Math.max(0,+($("swPrice")?$("swPrice").value:0)||0),
+  oldPrice:existing?(+existing.oldPrice||0):0,
+  days:existing?(+existing.days||1):1,
+  dep:Math.max(0,Math.min(100,+($("swDep")?$("swDep").value:50)||50)),
+  serviceUnit:($("swUnit")?$("swUnit").value.trim():"")||"Por evento",
+  var:$("swVars")?$("swVars").value.trim():"",
+  serviceExtras:cleanExtras,
+  showContract:$("swShowContract")?$("swShowContract").classList.contains("on"):true,
+  badges:existing&&Array.isArray(existing.badges)?existing.badges.slice():[],
+  feat:existing?!!existing.feat:false,
+  vis:$("swVis")?$("swVis").classList.contains("on"):true,
+  imgs:imgs,img:imgs[0]||""
+ };
+ if(svcWizEditId){
+  for(var i=0;i<db.products.length;i++)if(db.products[i].id===svcWizEditId)db.products[i]=obj;
+ }else{
+  db.products.push(obj);
+ }
+ save();closeServiceWizard();renderProducts();renderServicesOverview();renderStep1Products();syncPubAdminAfterMutation();
+ toast("Servicio guardado ✓");
+}
+function formatServiceContractData(svc){
+ var c=getServiceContract(svc.id,svc.name);
+ var repTxt=c.replacementVal>0?(mx(c.replacementVal)+" MXN"):"el valor comercial del material dañado";
+ var guarTxt=c.guaranteeDep>0?(mx(c.guaranteeDep)+" MXN"):"$0 (sin depósito en garantía)";
+ var hrsTxt=String(c.cancelHours!=null?c.cancelHours:72);
+ var bodyTxt=String(c.clauses||"").replace(/\{\{REPOSICION\}\}/g,repTxt).replace(/\{\{GARANTIA\}\}/g,guarTxt).replace(/\{\{HORAS_CANCEL\}\}/g,hrsTxt);
+ return {c:c,repTxt:repTxt,guarTxt:guarTxt,hrsTxt:hrsTxt,bodyTxt:bodyTxt};
+}
+function openPubContractView(id){
+ var p=findCatalogProductById(id);if(!p)return;
+ pubContractSvcId=p.id;
+ var f=formatServiceContractData(p);
+ if($("pcvTitle"))$("pcvTitle").textContent=f.c.title||("Contrato · "+p.name);
+ if($("pcvSub"))$("pcvSub").textContent=p.name+" · "+(db.settings.name||"Nothink");
+ if($("pcvMeta"))$("pcvMeta").innerHTML=
+  '<div><span>Valor de reposición</span><b>'+esc(f.repTxt)+'</b></div>'+
+  '<div><span>Depósito en garantía</span><b>'+esc(f.guarTxt)+'</b></div>'+
+  '<div><span>Cancelación / cambio</span><b>'+esc(f.hrsTxt)+' h de anticipación</b></div>'+
+  '<div><span>Anticipo requerido</span><b>'+(p.dep!=null?p.dep:50)+'% del total</b></div>';
+ if($("pcvBody"))$("pcvBody").textContent=f.bodyTxt;
+ if($("pubContractViewModal"))$("pubContractViewModal").classList.add("on");
+}
+function closePubContractView(){
+ if($("pubContractViewModal"))$("pubContractViewModal").classList.remove("on");
+}
+function downloadPubServiceContract(){
+ var p=findCatalogProductById(pubContractSvcId);if(!p)return;
+ var f=formatServiceContractData(p);
+ var cliName=($("dName")?$("dName").value.trim():"")||"________________________";
+ var cliPhone=($("dPhone")?$("dPhone").value.trim():"")||"______________________";
+ var opt=($("dVar")?$("dVar").value.trim():"");
+ var selEx=getSelectedDetailExtras(p);
+ var exNames=selEx.map(function(e){return e.name+" (+"+mx(e.price)+")"});
+ var tot=detailServiceFinalTotal(p);
+ var depAmt=Math.round(tot*((p.dep!=null?p.dep:50)/100));
+ var logoHtml=db.settings.avatar?'<img src="'+db.settings.avatar+'" style="width:48px;height:48px;border-radius:12px;object-fit:cover">':'<div style="width:44px;height:44px;border-radius:12px;background:#18191d;color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center">'+esc((db.settings.name||"N").slice(0,1))+'</div>';
+ var html='<div class="ct-doc">'+
+  '<div class="ct-doc-hd">'+
+   '<div style="display:flex;align-items:center;gap:12px">'+logoHtml+'<div><div style="font-size:17px;font-weight:800">'+esc(db.settings.name||"Nothink")+'</div><div style="font-size:11px;color:#555">'+(db.settings.wa?('WhatsApp: '+esc(db.settings.wa)):'')+(db.settings.social?(' · '+esc(db.settings.social)):'')+'</div></div></div>'+
+   '<div style="text-align:right"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#666;font-weight:700">Contrato de servicio</div><div style="font-size:11px;color:#555">'+new Date().toLocaleDateString("es-MX")+'</div></div>'+
+  '</div>'+
+  '<h2 style="margin:0 0 12px;font-size:15px;text-align:center">'+esc(f.c.title||("Contrato · "+p.name))+'</h2>'+
+  '<div class="ct-doc-grid">'+
+   '<div><b>Cliente:</b> '+esc(cliName)+'</div>'+
+   '<div><b>Teléfono:</b> '+esc(cliPhone)+'</div>'+
+   '<div><b>Servicio:</b> '+esc(p.name)+(opt?(' · '+esc(opt)):'')+'</div>'+
+   (exNames.length?'<div><b>Adicionales:</b> '+esc(exNames.join(", "))+'</div>':'<div><b>Modalidad:</b> '+esc(p.serviceUnit||"Por evento")+'</div>')+
+   (tot>0?'<div><b>Total estimado:</b> '+mx(tot)+'</div><div><b>Anticipo ('+(p.dep!=null?p.dep:50)+'%):</b> '+mx(depAmt)+'</div>':'<div><b>Precio:</b> A cotizar</div><div><b>Anticipo:</b> '+(p.dep!=null?p.dep:50)+'%</div>')+
+   '<div><b>Depósito en garantía:</b> '+esc(f.guarTxt)+'</div>'+
+   '<div><b>Valor de reposición:</b> '+esc(f.repTxt)+'</div>'+
+  '</div>'+
+  '<div class="ct-doc-cl">'+esc(f.bodyTxt)+'</div>'+
+  '<div style="font-size:11px;color:#444;margin-bottom:8px">Leído el presente acuerdo y enteradas ambas partes de su alcance y responsabilidad sobre el cuidado del material, firman de conformidad:</div>'+
+  '<div class="ct-doc-sigs">'+
+   '<div class="ct-doc-sig"><b>Firma del Cliente</b><br>'+esc(cliName)+'</div>'+
+   '<div class="ct-doc-sig"><b>'+esc(db.settings.name||"Nothink")+'</b><br>Responsable de entrega</div>'+
+  '</div></div>';
+ $("printSheet").innerHTML=html;
+ window.print();
 }
 function setTab(k,btn){
  if(k==="machines"||k==="rates"||k==="costs"||k==="brand")k="workshop";
@@ -7328,7 +7590,6 @@ function renderMachineSettings(){
    '<div><label class="lb">Intervalo servicio (h)</label><input class="fd" type="number" min="1" value="'+m.service+'" oninput="updateMachine('+idx+',\'service\',+this.value||100)"></div>'+
    '</div>'+
    renderStationCostsHtml(m.calcType||"piece")+
-   renderMachineSupplyTypesHtml(m,idx)+
    '<div class="mac-ed-act">'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p2 sm" type="button" onclick="openMachineDrawer(\''+m.id+'\')">Cambiar ícono / tipo</button><button class="gh sm" type="button" onclick="resetMachineService('+idx+')">Reiniciar horas</button></div>'+
    '<button class="gh sm" type="button" style="color:var(--b)" onclick="deleteMachine(\''+m.id+'\')">Eliminar máquina</button>'+
@@ -7528,7 +7789,7 @@ function updateCompareBar(){
 function clearCompare(){pubCompare=[];updateCompareBar();renderPublic()}
 function openCompareModal(){
  if(pubCompare.length<2)return toast("Elige al menos 2 productos con ⇄ para comparar");
- var items=pubCompare.map(function(id){return db.products.filter(function(p){return p.id===id})[0]}).filter(Boolean);
+ var items=pubCompare.map(function(id){return findCatalogProductById(id)}).filter(Boolean);
  if(items.length<2)return;
  $("cmpGrid").innerHTML=items.map(function(p){
   var dep=p.mode==="quote"?p.dep+"%":mx(p.price*p.dep/100);
@@ -7618,7 +7879,7 @@ function buildProductShareUrl(id){
  return base+sep+(isHostedWeb()||custom?"":"catalogo=1&")+"p="+encodeURIComponent(id);
 }
 function sharePubProduct(id){
- var p=db.products.filter(function(x){return x.id===id})[0];if(!p)return;
+ var p=findCatalogProductById(id);if(!p)return;
  var url=buildProductShareUrl(p.id);
  var title=p.name+" · "+(db.settings.name||"Nothink");
  var txt="Mira "+p.name+" ("+priceLabel(p)+") en "+(db.settings.name||"Nothink");
@@ -7930,7 +8191,7 @@ function renderPublicAll(){
  var ban=$("pubBanner");
  if(p.c==="ok"){ban.classList.remove("on");ban.textContent=""}
  else{ban.classList.add("on");ban.textContent=p.c==="wn"?"Los precios están próximos a revisión. Confirma el precio final por WhatsApp.":"Los precios pueden variar por actualización pendiente. Confirma el precio final por WhatsApp."}
- var validFavs=pubFavs.filter(function(fid){return db.products.some(function(pr){return pr.id===fid&&pr.vis})});
+ var validFavs=pubFavs.filter(function(fid){var pr=findCatalogProductById(fid);return !!(pr&&pr.vis!==false)});
  if(pubCat==="favs"&&!validFavs.length)pubCat="all";
  if($("pubFavBtn"))$("pubFavBtn").classList.toggle("fav-act",pubCat==="favs");
  if($("pubFavCnt")){$("pubFavCnt").textContent=validFavs.length;$("pubFavCnt").classList.toggle("on",validFavs.length>0)}
@@ -7944,6 +8205,7 @@ function renderPublicAll(){
  syncPubAdminBar();
  syncPubWaFab();
  renderProfileAndRating();
+ renderPublicAnnBanner();
  renderPublic();
  renderPublicCombos();
  renderPublicPortfolio();
@@ -8273,7 +8535,143 @@ function startPubCardSlideshow(){
   }
  },5000);
 }
+/* =========================================================================
+   v5.51 BANNER DE ANUNCIOS EDITABLE DEBAJO DEL CARRUSEL
+   ========================================================================= */
+var banDraftCfg=null;
+function getAnnBannerCfg(){
+ var b=(db&&db.look&&db.look.annBanner)||{};
+ return {
+  enabled:!!b.enabled,
+  badge:b.badge!=null?String(b.badge):"Aviso",
+  text:b.text!=null?String(b.text):"",
+  bgColor:/^#[0-9a-f]{6}$/i.test(b.bgColor||"")?b.bgColor:"#14171f",
+  textColor:/^#[0-9a-f]{6}$/i.test(b.textColor||"")?b.textColor:"#f8fafc",
+  style:(b.style==="gradient"||b.style==="glass")?b.style:"solid",
+  waCta:!!b.waCta
+ };
+}
+function styleAnnBannerEl(bar,cfg){
+ if(!bar)return;
+ var bg=cfg.bgColor||"#14171f",tx=cfg.textColor||"#f8fafc";
+ bar.style.color=tx;
+ if(cfg.style==="gradient"){
+  bar.style.background="linear-gradient(135deg, "+bg+" 0%, color-mix(in srgb, "+bg+" 72%, #ffffff) 100%)";
+  bar.style.borderColor="rgba(255,255,255,.16)";
+ }else if(cfg.style==="glass"){
+  bar.style.background="color-mix(in srgb, "+bg+" 62%, transparent)";
+  bar.style.borderColor="color-mix(in srgb, "+tx+" 22%, transparent)";
+ }else{
+  bar.style.background=bg;
+  bar.style.borderColor="color-mix(in srgb, "+tx+" 16%, transparent)";
+ }
+}
+function renderPublicAnnBanner(){
+ var cfg=getAnnBannerCfg();
+ var isEd=pubAdminEditMode&&canUsePubAdmin();
+ var wrap=$("pubAnnWrap"),bar=$("pubAnnBar"),addWrap=$("pubAnnAddWrap");
+ var show=cfg.enabled&&!!cfg.text.trim();
+ if(wrap)wrap.style.display=show?"flex":"none";
+ if(addWrap)addWrap.style.display=(!show&&isEd)?"flex":"none";
+ if($("pubEditAnnBtn"))$("pubEditAnnBtn").style.display=(show&&isEd)?"inline-flex":"none";
+ if(!show||!bar)return;
+ styleAnnBannerEl(bar,cfg);
+ bar.classList.toggle("is-click",!!cfg.waCta);
+ if($("pubAnnBadge")){
+  $("pubAnnBadge").textContent=cfg.badge.trim();
+  $("pubAnnBadge").style.display=cfg.badge.trim()?"inline-flex":"none";
+ }
+ if($("pubAnnTxt"))$("pubAnnTxt").textContent=cfg.text.trim();
+ if($("pubAnnCta"))$("pubAnnCta").style.display=cfg.waCta?"inline-flex":"none";
+}
+function onPubAnnClick(){
+ var cfg=getAnnBannerCfg();
+ if(pubAdminEditMode&&canUsePubAdmin()){openPubBannerModal();return}
+ if(!cfg.waCta)return;
+ var txt="Hola "+(db.settings.name||"Nothink")+", vi el anuncio en tu catálogo: \""+cfg.text.trim()+"\". Me gustaría más información.";
+ window.open("https://wa.me/"+formatWa(db.settings.wa)+"?text="+encodeURIComponent(txt),"_blank");
+}
+function openPubBannerModal(){
+ banDraftCfg=getAnnBannerCfg();
+ if($("swBanEnabled"))$("swBanEnabled").classList.toggle("on",!!banDraftCfg.enabled);
+ if($("swBanWa"))$("swBanWa").classList.toggle("on",!!banDraftCfg.waCta);
+ if($("banBadge"))$("banBadge").value=banDraftCfg.badge;
+ if($("banText"))$("banText").value=banDraftCfg.text;
+ if($("banStyle"))$("banStyle").value=banDraftCfg.style;
+ if($("banBgColor"))$("banBgColor").value=banDraftCfg.bgColor;
+ if($("banBgHex"))$("banBgHex").value=banDraftCfg.bgColor;
+ if($("banTxtColor"))$("banTxtColor").value=banDraftCfg.textColor;
+ if($("banTxtHex"))$("banTxtHex").value=banDraftCfg.textColor;
+ updatePubBannerPreview();
+ if($("pubBannerModal"))$("pubBannerModal").classList.add("on");
+}
+function closePubBannerModal(){
+ if($("pubBannerModal"))$("pubBannerModal").classList.remove("on");
+}
+function toggleBanField(k){
+ if(!banDraftCfg)banDraftCfg=getAnnBannerCfg();
+ banDraftCfg[k]=!banDraftCfg[k];
+ if(k==="enabled"&&$("swBanEnabled"))$("swBanEnabled").classList.toggle("on",banDraftCfg.enabled);
+ if(k==="waCta"&&$("swBanWa"))$("swBanWa").classList.toggle("on",banDraftCfg.waCta);
+ updatePubBannerPreview();
+}
+function syncBanHex(which,val){
+ var v=String(val||"").trim();
+ if(/^#[0-9a-f]{6}$/i.test(v)){
+  if(which==="bg"&&$("banBgColor"))$("banBgColor").value=v;
+  if(which==="txt"&&$("banTxtColor"))$("banTxtColor").value=v;
+  updatePubBannerPreview();
+ }
+}
+function applyBanPreset(bg,txt,style){
+ if($("banBgColor"))$("banBgColor").value=bg;
+ if($("banBgHex"))$("banBgHex").value=bg;
+ if($("banTxtColor"))$("banTxtColor").value=txt;
+ if($("banTxtHex"))$("banTxtHex").value=txt;
+ if($("banStyle")&&style)$("banStyle").value=style;
+ updatePubBannerPreview();
+}
+function updatePubBannerPreview(){
+ if(!banDraftCfg)banDraftCfg=getAnnBannerCfg();
+ var cfg={
+  enabled:banDraftCfg.enabled,
+  badge:$("banBadge")?$("banBadge").value:"",
+  text:$("banText")?$("banText").value:"",
+  style:$("banStyle")?$("banStyle").value:"solid",
+  bgColor:$("banBgColor")?$("banBgColor").value:"#14171f",
+  textColor:$("banTxtColor")?$("banTxtColor").value:"#f8fafc",
+  waCta:banDraftCfg.waCta
+ };
+ if($("banBgHex"))$("banBgHex").value=cfg.bgColor;
+ if($("banTxtHex"))$("banTxtHex").value=cfg.textColor;
+ var bar=$("banPreviewBar");
+ styleAnnBannerEl(bar,cfg);
+ if(bar)bar.style.opacity=cfg.enabled?"1":".45";
+ if($("banPrevBadge")){
+  $("banPrevBadge").textContent=cfg.badge.trim();
+  $("banPrevBadge").style.display=cfg.badge.trim()?"inline-flex":"none";
+ }
+ if($("banPrevTxt"))$("banPrevTxt").textContent=cfg.text.trim()||"Escribe aquí la frase de tu anuncio...";
+ if($("banPrevCta"))$("banPrevCta").style.display=cfg.waCta?"inline-flex":"none";
+}
+function savePubBanner(){
+ if(!banDraftCfg)banDraftCfg=getAnnBannerCfg();
+ var txt=($("banText")?$("banText").value:"").trim();
+ if(banDraftCfg.enabled&&!txt)return toast("Escribe la frase del anuncio antes de activarlo");
+ db.look.annBanner={
+  enabled:!!banDraftCfg.enabled,
+  badge:($("banBadge")?$("banBadge").value:"").trim(),
+  text:txt,
+  style:$("banStyle")?$("banStyle").value:"solid",
+  bgColor:$("banBgColor")?$("banBgColor").value:"#14171f",
+  textColor:$("banTxtColor")?$("banTxtColor").value:"#f8fafc",
+  waCta:!!banDraftCfg.waCta
+ };
+ save();closePubBannerModal();renderPublicAnnBanner();
+ toast(db.look.annBanner.enabled?"Banner de anuncios publicado ✓":"Banner desactivado");
+}
 function renderPublicCardHtml(p,i,isEd){
+ var isSvc=(p.tech==="service"||p.isService);
  var dep=p.mode==="quote"?"Anticipo "+p.dep+"%":"Anticipo "+mx(p.price*p.dep/100);
  var isFav=pubFavs.indexOf(p.id)>=0,isCmp=pubCompare.indexOf(p.id)>=0;
  var badgesHtml=renderProdBadgeTags(p,2);
@@ -8282,8 +8680,13 @@ function renderPublicCardHtml(p,i,isEd){
  var mediaHtml=hasSlides
   ?imgsList.map(function(src,si){return '<img class="pim-slide'+(si===0?' is-on':'')+'" src="'+src+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">'}).join("")
   :(imgsList[0]?'<img src="'+imgsList[0]+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">':'<span style="font-size:28px;font-weight:800;opacity:.75">'+esc(p.name.slice(0,1))+'</span>');
- var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openProduct(\''+p.id+'\')">✎ Editar</button><button type="button" onclick="event.stopPropagation();togglePubProdVis(\''+p.id+'\')">'+(p.vis?'Ocultar':'Mostrar')+'</button><button class="del" type="button" onclick="event.stopPropagation();delProduct(\''+p.id+'\')">×</button></div>'):"";
- return '<article class="pp'+(isEd&&!p.vis?' adm-hidden':'')+'" style="animation-delay:'+(i*35)+'ms" onclick="'+(isEd?'openProduct(\''+p.id+'\')':'openDetail(\''+p.id+'\')')+'">'+
+ var editAction=p.fromStock?("openInv('"+p.stockSourceId+"')"):(isSvc?("openServiceWizard('"+p.id+"')"):("openProduct('"+p.id+"')"));
+ var admRow=isEd?(p.fromStock
+  ?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();'+editAction+'">✎ Stock</button></div>')
+  :('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();'+editAction+'">✎ Editar</button>'+(isSvc?('<button type="button" onclick="event.stopPropagation();openContractEditor(\''+p.id+'\',\''+esc(p.name).replace(/'/g,"\\'")+'\')">📄 Contrato</button>'):('<button type="button" onclick="event.stopPropagation();togglePubProdVis(\''+p.id+'\')">'+(p.vis?'Ocultar':'Mostrar')+'</button>'))+'<button class="del" type="button" onclick="event.stopPropagation();delProduct(\''+p.id+'\')">×</button></div>')
+ ):"";
+ var rightSub=isSvc?(esc(p.serviceUnit||"Por evento")):('Entrega '+p.days+(+p.days===1?' día':' días'));
+ return '<article class="pp'+(isEd&&!p.vis?' adm-hidden':'')+'" style="animation-delay:'+(i*35)+'ms" onclick="'+(isEd?editAction:('openDetail(\''+p.id+'\')'))+'">'+
  '<div class="pim'+(imgsList.length?'':' no-img')+(hasSlides?' has-slides':'')+'"'+(hasSlides?' data-sidx="0"':'')+'>'+(badgesHtml?'<div class="fb-stack">'+badgesHtml+'</div>':'')+
  (isEd&&!p.vis?'<span class="pp-hid-tag">Oculto</span>':'')+
  '<div class="pacts">'+
@@ -8294,17 +8697,75 @@ function renderPublicCardHtml(p,i,isEd){
  mediaHtml+'</div>'+
  '<div class="pbd"><h3>'+esc(p.name)+'</h3>'+
  '<div class="pm">'+priceCardHtml(p)+
- '<div class="ptr">'+(db.look.dep?dep+'<br>':'')+'Entrega '+p.days+(+p.days===1?' día':' días')+'</div></div>'+admRow+'</div></article>';
+ '<div class="ptr">'+(db.look.dep?dep+'<br>':'')+rightSub+'</div></div>'+admRow+'</div></article>';
 }
-function renderPublicMirrorCardHtml(isEd){
- var sv=db.services||seed.services;
- var base=sv.mirrorBase!=null?sv.mirrorBase:450;
- var admRow=isEd?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();openContractEditor(\'mirror\',\'Renta de Espejo\')">📄 Contrato</button><button type="button" onclick="event.stopPropagation();openPubMirrorModal()">⚙ Tarifas</button></div>'):"";
- return '<article class="pp" onclick="waPubMirror()">'+
-  '<div class="pim no-img"><span style="font-size:15px;font-weight:800;letter-spacing:-.02em">Espejo 1.85 m × 85 cm</span></div>'+
-  '<div class="pbd"><h3>Renta de Espejo</h3>'+
-  '<div class="pm"><div class="ppr-blk"><span class="ppr-from">Desde</span><span class="ppr-num">'+mx(base)+'</span></div>'+
-  '<div class="ptr">Anticipo 50%<br>Por evento</div></div>'+admRow+'</div></article>';
+function normalizeStockBaseName(name,color){
+ var s=String(name||"").trim();
+ if(color){
+  var cEsc=String(color).trim().replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  if(cEsc)s=s.replace(new RegExp("\\s*[-–·/]?\\s*"+cEsc+"\\s*$","i"),"").trim();
+ }
+ return s||String(name||"").trim();
+}
+function getActiveStockList(){
+ var local=(db.inv||[]).filter(function(i){return invItemKind(i)==="stock"&&(+i.stock||0)>0});
+ if(local.length)return local;
+ return Array.isArray(db.publicStock)?db.publicStock.filter(function(i){return i.inStock!==false}):[];
+}
+function getVirtualStockCatalogProducts(){
+ var stock=getActiveStockList();
+ if(!stock.length)return [];
+ var manual=db.products||[];
+ var groups={},order=[];
+ stock.forEach(function(it){
+  var base=normalizeStockBaseName(it.name,it.color);
+  var sec=it.sec||pubSectionKeyFor({tech:it.tech||"laser"});
+  var alreadyInManual=manual.some(function(p){
+   if(p.invId&&p.invId===it.id)return true;
+   if(pubSectionKeyFor(p)!==sec)return false;
+   var pn=String(p.name||"").toLowerCase(),bn=base.toLowerCase();
+   return pn===bn||(bn.length>=4&&(pn.indexOf(bn)>=0||bn.indexOf(pn)>=0));
+  });
+  if(alreadyInManual)return;
+  var gk=sec+"::"+base.toLowerCase();
+  if(!groups[gk]){
+   groups[gk]={
+    id:"stk_"+it.id,stockSourceId:it.id,fromStock:true,
+    name:base,tech:it.tech||(sec==="3d"?"3d":(sec==="vinyl"?"vinyl":(sec==="service"?"service":"laser"))),
+    desc:"Disponible en stock listo para personalizar a tu gusto.",
+    price:Math.max(0,+it.salePrice||0),
+    mode:(+it.salePrice>0)?"from":"quote",
+    days:Math.max(1,+it.saleDays||3),dep:50,vis:true,
+    img:it.img||"",imgs:it.img?[it.img]:[],
+    pubColors:[],pubSizes:[],_cSeen:{},_sSeen:{}
+   };
+   order.push(gk);
+  }
+  var g=groups[gk];
+  if(+it.salePrice>0&&(g.price===0||+it.salePrice<g.price)){g.price=+it.salePrice;g.mode="from"}
+  if(it.img&&g.imgs.indexOf(it.img)<0){g.imgs.push(it.img);if(!g.img)g.img=it.img}
+  if(it.color){
+   var ck=it.color.toLowerCase().trim();
+   if(!g._cSeen[ck]){g._cSeen[ck]=true;g.pubColors.push({name:it.color.trim(),hex:it.colorHex||colorNameToHex(it.color)})}
+  }
+  if(it.size){
+   String(it.size).split(",").map(function(x){return x.trim()}).filter(Boolean).forEach(function(sz){
+    var sk=sz.toLowerCase();
+    if(!g._sSeen[sk]){g._sSeen[sk]=true;g.pubSizes.push(sz)}
+   });
+  }
+ });
+ return order.map(function(k){var g=groups[k];delete g._cSeen;delete g._sSeen;return g});
+}
+function allCatalogProducts(includeHidden){
+ var base=(db.products||[]).filter(function(p){return includeHidden||p.vis!==false});
+ return base.concat(getVirtualStockCatalogProducts());
+}
+function findCatalogProductById(id){
+ if(!id)return null;
+ var list=allCatalogProducts(true);
+ for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];
+ return null;
 }
 function renderPublic(){
  var q=($("pubSearch")?$("pubSearch").value:"").toLowerCase().trim();
@@ -8318,11 +8779,12 @@ function renderPublic(){
   var ba=productBadges(a).length?1:0,bb=productBadges(b).length?1:0;
   return (bb+(b.feat?1:0))-(ba+(a.feat?1:0));
  };
+ var catalogAll=allCatalogProducts(isEd);
  if(pubCat==="favs"){
-  var favList=db.products.filter(function(p){
+  var favList=catalogAll.filter(function(p){
    if(!p.vis&&!isEd)return false;
    if(pubFavs.indexOf(p.id)<0)return false;
-   if(q&&(p.name+" "+p.desc).toLowerCase().indexOf(q)<0)return false;
+   if(q&&(p.name+" "+(p.desc||"")).toLowerCase().indexOf(q)<0)return false;
    return true;
   }).sort(sortFn);
   $("pubProducts").innerHTML='<div class="pub-sec-grp"><div class="pub-sec-hd"><div><h2>Tus favoritos</h2><p>Productos que guardaste con ♡</p></div><span class="pub-sec-cnt">'+favList.length+'</span></div><div class="pg2">'+(favList.length?favList.map(function(p,i){return renderPublicCardHtml(p,i,isEd)}).join(""):'<div class="emp" style="grid-column:1/-1;background:none">Aún no tienes favoritos guardados.</div>')+'</div></div>';
@@ -8332,24 +8794,23 @@ function renderPublic(){
  var sectionsToShow=(pubCat==="all")?PUB_SECTIONS:PUB_SECTIONS.filter(function(s){return s.k===pubCat});
  var out=[];
  sectionsToShow.forEach(function(sec){
-  var items=db.products.filter(function(p){
+  var items=catalogAll.filter(function(p){
    if(!p.vis&&!isEd)return false;
    if(pubSectionKeyFor(p)!==sec.k)return false;
-   if(q&&(p.name+" "+p.desc+" "+sec.name).toLowerCase().indexOf(q)<0)return false;
+   if(q&&(p.name+" "+(p.desc||"")+" "+sec.name).toLowerCase().indexOf(q)<0)return false;
    return true;
   }).sort(sortFn);
-  var showMirror=(sec.k==="service"&&(!q||"renta de espejo eventos vinil led servicios".indexOf(q)>=0));
-  var totalInSec=items.length+(showMirror?1:0);
+  var totalInSec=items.length;
   if(!totalInSec&&!isEd)return;
   var cardsHtml=[];
-  if(showMirror)cardsHtml.push(renderPublicMirrorCardHtml(isEd));
   for(var i=0;i<items.length;i++)cardsHtml.push(renderPublicCardHtml(items[i],i,isEd));
   if(isEd){
-   cardsHtml.push('<button class="pp-add-card" type="button" onclick="openProduct(null,\''+sec.defTech+'\')"><span class="pp-add-ico">+</span><b>'+esc(sec.addLbl)+'</b><small>Se publicará directo en '+esc(sec.name)+'</small></button>');
+   var addClick=(sec.k==="service")?"openServiceWizard()":("openProduct(null,'"+sec.defTech+"')");
+   cardsHtml.push('<button class="pp-add-card" type="button" onclick="'+addClick+'"><span class="pp-add-ico">+</span><b>'+esc(sec.addLbl)+'</b><small>Se publicará directo en '+esc(sec.name)+'</small></button>');
   }
   out.push('<div class="pub-sec-grp '+sec.pCls+'"><div class="pub-sec-hd"><div><div class="pub-sec-hd-t"><span class="pub-sec-dot"></span><h2>'+esc(sec.name)+'</h2></div><p>'+esc(sec.sub)+'</p></div><span class="pub-sec-cnt">'+totalInSec+(totalInSec===1?' opción':' opciones')+'</span></div><div class="pg2">'+cardsHtml.join("")+'</div></div>');
  });
- $("pubProducts").innerHTML=out.length?out.join(""):'<div class="emp" style="background:none">No encontramos productos con ese criterio.</div>';
+ $("pubProducts").innerHTML=out.length?out.join(""):'<div class="emp" style="background:none">Aún no hay productos o servicios publicados aquí.</div>';
  startPubCardSlideshow();
 }
 function galStep(dir){
@@ -8396,7 +8857,30 @@ function colorNameToHex(name){
  if(/beige|arena|kraft|crema/.test(s))return "#d6b892";
  return "#64748b";
 }
+function productSizeOptions(p){
+ var out=[],seen={};
+ var add=function(s){
+  var t=String(s||"").trim();if(!t)return;
+  var k=t.toLowerCase();if(seen[k])return;
+  seen[k]=true;out.push(t);
+ };
+ if(Array.isArray(p.pubSizes))p.pubSizes.forEach(add);
+ var stock=getActiveStockList();
+ var pSec=pubSectionKeyFor(p);
+ var pLow=String(p.name||"").toLowerCase();
+ stock.forEach(function(it){
+  if(!it.size)return;
+  var iSec=it.sec||pubSectionKeyFor({tech:it.tech});
+  if(iSec!==pSec)return;
+  var base=normalizeStockBaseName(it.name,it.color).toLowerCase();
+  var kw=pLow.split(/\s+/)[0]||"";
+  var match=(p.invId&&it.id===p.invId)||(base===pLow)||(base.length>=3&&pLow.indexOf(base)>=0)||(kw.length>=3&&base.indexOf(kw)>=0);
+  if(match)String(it.size).split(",").forEach(add);
+ });
+ return out;
+}
 function productColorOptions(p){
+ if(p.tech==="service"||p.isService)return [];
  if(Array.isArray(p.pubColors)&&p.pubColors.length&&!(db.inv&&db.inv.length))return p.pubColors;
  var out=[],seen={};
  var add=function(name,hex){
@@ -8405,24 +8889,21 @@ function productColorOptions(p){
   seen[k]=true;
   out.push({name:nm,hex:hex||colorNameToHex(nm)});
  };
+ if(Array.isArray(p.pubColors))p.pubColors.forEach(function(c){add(c.name,c.hex)});
  var pSec=pubSectionKeyFor(p);
- // 1) Colores reales disponibles en tu stock (con existencia > 0)
- var invList=(db.inv||[]).filter(function(i){return (+i.stock||0)>0&&(i.color||i.colorHex)});
+ var stockList=getActiveStockList().filter(function(i){return i.color||i.colorHex});
  if(p.invId){
-  var linked=invList.filter(function(i){return i.id===p.invId})[0];
+  var linked=stockList.filter(function(i){return i.id===p.invId})[0];
   if(linked&&(linked.color||linked.name))add(linked.color||linked.name,linked.colorHex||colorNameToHex(linked.color||linked.name));
  }
- var matchedInv=invList.filter(function(i){
-  var iSec=pubSectionKeyFor({tech:i.tech});
-  if(iSec!==pSec)return false;
-  if(pSec==="3d"||pSec==="vinyl")return true;
-  var kw=String(p.name||"").toLowerCase().split(/\s+/)[0]||"";
-  return kw.length>=3&&String(i.name||"").toLowerCase().indexOf(kw)>=0;
+ var pLow=String(p.name||"").toLowerCase(),kw=pLow.split(/\s+/)[0]||"";
+ stockList.forEach(function(i){
+  var iSec=i.sec||pubSectionKeyFor({tech:i.tech});
+  if(iSec!==pSec)return;
+  var base=normalizeStockBaseName(i.name,i.color).toLowerCase();
+  var ok=(base===pLow)||(base.length>=3&&pLow.indexOf(base)>=0)||(kw.length>=3&&String(i.name||"").toLowerCase().indexOf(kw)>=0);
+  if(ok&&i.color)add(i.color,i.colorHex||colorNameToHex(i.color));
  });
- matchedInv.forEach(function(i){
-  if(i.color)add(i.color,i.colorHex||colorNameToHex(i.color));
- });
- // 2) Colores adicionales escritos en el producto (sin mostrar medidas/materiales genéricos si ya hay colores en stock)
  var vars=(p.var||"").split(",").map(function(v){return v.trim()}).filter(Boolean);
  vars.forEach(function(v){
   if(/^(chica|mediana|grande|pla|petg|tpu|abs|est[aá]ndar|brillante|mate)$/i.test(v)&&out.length>0)return;
@@ -8436,11 +8917,57 @@ function pickDetailColor(idx,name){
  if($("dVar"))$("dVar").value=name||"";
  if($("dColorLbl"))$("dColorLbl").textContent=name||"";
 }
+function pickDetailSize(idx,size){
+ var ps=document.querySelectorAll("#dSizePills .det-size-pill");
+ for(var i=0;i<ps.length;i++)ps[i].classList.toggle("on",i===idx);
+ if($("dSize"))$("dSize").value=size||"";
+}
+function pickDetailSvcOpt(idx,val){
+ var ps=document.querySelectorAll("#dSvcOptRow .det-size-pill");
+ for(var i=0;i<ps.length;i++)ps[i].classList.toggle("on",i===idx);
+ if($("dVar"))$("dVar").value=val||"";
+}
+var detSelectedExtras={};
+function toggleDetailSvcExtra(pid,idx){
+ detSelectedExtras[idx]=!detSelectedExtras[idx];
+ var row=document.querySelector('#dSvcExtrasList [data-sex="'+idx+'"]');
+ if(row){
+  row.classList.toggle("on",!!detSelectedExtras[idx]);
+  var chk=row.querySelector(".det-ex-chk");
+  if(chk)chk.textContent=detSelectedExtras[idx]?"✓":"";
+ }
+ updateDetailServiceTotal(pid);
+}
+function getSelectedDetailExtras(p){
+ var list=(p&&Array.isArray(p.serviceExtras))?p.serviceExtras:[];
+ var out=[];
+ for(var i=0;i<list.length;i++)if(detSelectedExtras[i])out.push(list[i]);
+ return out;
+}
+function detailServiceFinalTotal(p){
+ var qty=Math.max(1,+($("dQty")?$("dQty").value:1)||1);
+ var base=(p.mode==="quote")?0:(+p.price||0);
+ var exSum=getSelectedDetailExtras(p).reduce(function(a,e){return a+(+e.price||0)},0);
+ return (base+exSum)*qty;
+}
+function updateDetailServiceTotal(pid){
+ var p=findCatalogProductById(pid);if(!p)return;
+ var tot=detailServiceFinalTotal(p);
+ var depPct=(p.dep!=null?p.dep:50);
+ var depAmt=Math.round(tot*(depPct/100));
+ if($("dSvcPriceVal"))$("dSvcPriceVal").innerHTML=(p.mode==="quote"&&tot===0)?"A cotizar":mx(tot);
+ if($("dSvcDepVal"))$("dSvcDepVal").textContent=(p.mode==="quote"&&tot===0)?(depPct+"% del total"):mx(depAmt);
+}
 function openDetail(id){
- var p=null;for(var i=0;i<db.products.length;i++)if(db.products[i].id===id)p=db.products[i];
+ var p=findCatalogProductById(id);
  if(!p)return;
+ detSelectedExtras={};
+ var isSvc=(p.tech==="service"||p.isService);
  var dep=p.mode==="quote"?p.dep+"% del total":mx(p.price*p.dep/100);
- var colors=productColorOptions(p);
+ var colors=isSvc?[]:productColorOptions(p);
+ var sizes=isSvc?[]:productSizeOptions(p);
+ var svcOpts=isSvc?(p.var||"").split(",").map(function(v){return v.trim()}).filter(Boolean):[];
+ var svcExtras=isSvc&&Array.isArray(p.serviceExtras)?p.serviceExtras:[];
  var detBdgs=renderProdBadgeTags(p);
  var imgs=Array.isArray(p.imgs)&&p.imgs.length?p.imgs:(p.img?[p.img]:[]);
  var mediaHtml=imgs.length>1?('<div class="gal-wrap"><div class="gal-track" id="detGalTrack" onscroll="onGalScroll()">'+
@@ -8454,26 +8981,46 @@ function openDetail(id){
    return '<button type="button" class="pub-clr-dot'+(ix===0?' on':'')+'" title="'+esc(c.name)+'" aria-label="'+esc(c.name)+'" style="background:'+esc(c.hex)+'" onclick="pickDetailColor('+ix+',\''+esc(c.name).replace(/'/g,"\\'")+'\')"></button>';
   }).join("")+'</div><input type="hidden" id="dVar" value="'+esc(colors[0].name)+'"></div>'
  ):'';
+ var sizePickerHtml=sizes.length?(
+  '<div class="ds"><label class="lb">Tamaños disponibles</label><div class="det-size-row" id="dSizePills">'+sizes.map(function(sz,ix){
+   return '<button type="button" class="det-size-pill'+(ix===0?' on':'')+'" onclick="pickDetailSize('+ix+',\''+esc(sz).replace(/'/g,"\\'")+'\')">'+esc(sz)+'</button>';
+  }).join("")+'</div><input type="hidden" id="dSize" value="'+esc(sizes[0])+'"></div>'
+ ):'';
+ var svcOptHtml=svcOpts.length?(
+  '<div class="ds"><label class="lb">Elige opción / frase disponible</label><div class="det-size-row" id="dSvcOptRow">'+svcOpts.map(function(op,ix){
+   return '<button type="button" class="det-size-pill'+(ix===0?' on':'')+'" onclick="pickDetailSvcOpt('+ix+',\''+esc(op).replace(/'/g,"\\'")+'\')">'+esc(op)+'</button>';
+  }).join("")+'</div><input type="hidden" id="dVar" value="'+esc(svcOpts[0])+'"></div>'
+ ):'';
+ var svcExtrasHtml=svcExtras.length?(
+  '<div class="ds"><label class="lb">Servicios adicionales (opcionales)</label><div class="det-ex-list" id="dSvcExtrasList">'+svcExtras.map(function(ex,ix){
+   return '<button type="button" class="det-ex-item" data-sex="'+ix+'" onclick="toggleDetailSvcExtra(\''+p.id+'\','+ix+')">'+
+    '<span class="det-ex-l"><span class="det-ex-chk"></span><span>'+esc(ex.name)+'</span></span>'+
+    '<span class="det-ex-pr mono">'+(+ex.price>0?('+'+mx(ex.price)):'Cotizar')+'</span>'+
+   '</button>';
+  }).join("")+'</div></div>'
+ ):'';
+ var contractBtnHtml=(isSvc&&p.showContract!==false)?('<button class="p2" style="width:100%" type="button" onclick="openPubContractView(\''+p.id+'\')">📄 Ver y descargar contrato</button>'):'';
  $("detBody").innerHTML='<h2>'+esc(p.name)+'</h2><p class="dd">'+esc(pubSectionNameFor(p))+'</p>'+
  (detBdgs?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px">'+detBdgs+'</div>':'')+
  mediaHtml+
- '<div class="ds"><p style="margin:0 0 14px;color:var(--m);line-height:1.6">'+esc(p.desc)+'</p>'+
- '<div class="drw"><span>Precio</span><b>'+priceHtml(p)+'</b></div>'+
- '<div class="drw"><span>Tiempo de entrega</span><b>'+p.days+' días hábiles</b></div>'+
- (db.look.dep?'<div class="drw" style="border:0"><span>Anticipo obligatorio</span><b>'+dep+'</b></div>':'')+
+ '<div class="ds">'+(p.desc?'<p style="margin:0 0 14px;color:var(--m);line-height:1.6">'+esc(p.desc)+'</p>':'')+
+ '<div class="drw"><span>'+(isSvc?'Total estimado':'Precio')+'</span><b id="dSvcPriceVal">'+priceHtml(p)+'</b></div>'+
+ '<div class="drw"><span>'+(isSvc?'Modalidad':'Tiempo de entrega')+'</span><b>'+(isSvc?esc(p.serviceUnit||"Por evento"):(p.days+' días hábiles'))+'</b></div>'+
+ (db.look.dep?'<div class="drw" style="border:0"><span>Anticipo obligatorio</span><b id="dSvcDepVal">'+dep+'</b></div>':'')+
  '</div>'+
- colorPickerHtml+
- '<div class="ds fg"><div class="fg two"><div><label class="lb">Cantidad'+((db.look.saleMode==="wholesale")?' (mín. '+(db.look.whMinQty||6)+')':'')+'</label>'+
- '<input id="dQty" class="fd" type="number" min="'+((db.look.saleMode==="wholesale")?(db.look.whMinQty||6):1)+'" value="'+((db.look.saleMode==="wholesale")?(db.look.whMinQty||6):1)+'" oninput="updateDetailBulk(\''+p.id+'\')"></div>'+
+ colorPickerHtml+sizePickerHtml+svcOptHtml+svcExtrasHtml+
+ '<div class="ds fg"><div class="fg two"><div><label class="lb">'+(isSvc?'Cantidad / días':('Cantidad'+((db.look.saleMode==="wholesale")?' (mín. '+(db.look.whMinQty||6)+')':'')))+'</label>'+
+ '<input id="dQty" class="fd" type="number" min="'+((!isSvc&&db.look.saleMode==="wholesale")?(db.look.whMinQty||6):1)+'" value="'+((!isSvc&&db.look.saleMode==="wholesale")?(db.look.whMinQty||6):1)+'" oninput="'+(isSvc?('updateDetailServiceTotal(\''+p.id+'\')'):('updateDetailBulk(\''+p.id+'\')'))+'"></div>'+
  '<div><label class="lb">Tu nombre</label><input id="dName" class="fd" placeholder="Nombre"></div></div>'+
  '<div class="info-pill" id="dBulkBox" style="display:none;margin-top:0"></div>'+
- '<div><label class="lb">Tu WhatsApp / teléfono (opcional)</label><input id="dPhone" class="fd" placeholder="Ej. 8441234567"></div>'+
- '<div><label class="lb">Notas de personalización</label><textarea id="dNotes" class="fd" style="min-height:70px" placeholder="Nombre a grabar, color, logotipo, fecha deseada..."></textarea></div></div>'+
+ '<div><label class="lb">Tu WhatsApp / teléfono'+(isSvc?'':' (opcional)')+'</label><input id="dPhone" class="fd" placeholder="Ej. 8441234567"></div>'+
+ '<div><label class="lb">'+(isSvc?'Fecha del evento, ubicación o notas':'Notas de personalización')+'</label><textarea id="dNotes" class="fd" style="min-height:70px" placeholder="'+(isSvc?'Fecha de tu evento, frase deseada, dirección o dudas...':'Nombre a grabar, color, logotipo, fecha deseada...')+'"></textarea></div></div>'+
  '<div class="fg" style="gap:9px">'+
+ contractBtnHtml+
  '<button class="p1" style="width:100%" onclick="addToCart(\''+p.id+'\')">+ Agregar a tu pedido</button>'+
  '<button class="wa" onclick="sendWhats(\''+p.id+'\')">Solicitar directo por WhatsApp</button>'+
  '<button class="p2" style="width:100%" type="button" onclick="sharePubProduct(\''+p.id+'\')">↗ Compartir enlace del producto</button></div>';
- updateDetailBulk(p.id);
+ if(!isSvc)updateDetailBulk(p.id);
  openDrawer("detDrawer");
  if(typeof trackCatalogEvent==="function")trackCatalogEvent("view_product",p);
 }
@@ -8484,16 +9031,23 @@ function updateCartBadges(){
  if($("cartFab"))$("cartFab").classList.toggle("has",totalQty>0);
 }
 function addToCart(id){
- var p=db.products.filter(function(x){return x.id===id})[0];if(!p)return;
- var minQ=(db.look.saleMode==="wholesale")?Math.max(2,+db.look.whMinQty||6):1;
+ var p=findCatalogProductById(id);if(!p)return;
+ var isSvc=(p.tech==="service"||p.isService);
+ var minQ=(!isSvc&&db.look.saleMode==="wholesale")?Math.max(2,+db.look.whMinQty||6):1;
  var rawQ=$("dQty")?(+$("dQty").value||0):minQ;
  if(rawQ<minQ){if($("dQty"))$("dQty").value=minQ;updateDetailBulk(id);toast("Pedido mínimo de mayoreo: "+minQ+" piezas");return}
  var qty=Math.max(minQ,rawQ);
- var vr=$("dVar")?$("dVar").value:"";
+ var vrParts=[];
+ if($("dVar")&&$("dVar").value)vrParts.push($("dVar").value);
+ if($("dSize")&&$("dSize").value)vrParts.push($("dSize").value);
+ var selEx=isSvc?getSelectedDetailExtras(p):[];
+ if(selEx.length)vrParts.push("+ "+selEx.map(function(e){return e.name}).join(", "));
+ var vr=vrParts.join(" · ");
  var notes=$("dNotes")?$("dNotes").value.trim():"";
+ var unitPrice=(+p.price||0)+selEx.reduce(function(a,e){return a+(+e.price||0)},0);
  var existing=cart.filter(function(it){return it.prodId===p.id&&it.vr===vr&&it.notes===notes})[0];
  if(existing)existing.qty+=qty;
- else cart.push({id:uid(),prodId:p.id,name:p.name,vr:vr,qty:qty,price:+p.price||0,mode:p.mode,dep:+p.dep||50,days:+p.days||3,notes:notes});
+ else cart.push({id:uid(),prodId:p.id,name:p.name,vr:vr,qty:qty,price:unitPrice,mode:(unitPrice>0&&p.mode==="quote")?"from":p.mode,dep:+p.dep||50,days:+p.days||1,notes:notes});
  updateCartBadges();closeDrawers();toast("Agregado a tu pedido ("+qty+")");
  if(typeof trackCatalogEvent==="function")trackCatalogEvent("add_cart",p);
 }
@@ -8573,9 +9127,9 @@ function sendCartWhats(){
  cart=[];updateCartBadges();closeDrawers();toast("Pedido enviado y registrado");
 }
 function sendWhats(id){
- var p=null;for(var i=0;i<db.products.length;i++)if(db.products[i].id===id)p=db.products[i];
- if(!p)return;
- var minQ=(db.look.saleMode==="wholesale")?Math.max(2,+db.look.whMinQty||6):1;
+ var p=findCatalogProductById(id);if(!p)return;
+ var isSvc=(p.tech==="service"||p.isService);
+ var minQ=(!isSvc&&db.look.saleMode==="wholesale")?Math.max(2,+db.look.whMinQty||6):1;
  var rawQ=$("dQty")?(+$("dQty").value||0):minQ;
  if(rawQ<minQ){if($("dQty"))$("dQty").value=minQ;updateDetailBulk(id);toast("Pedido mínimo de mayoreo: "+minQ+" piezas");return}
  var qty=Math.max(minQ,rawQ);
@@ -8583,15 +9137,22 @@ function sendWhats(id){
  var phone=($("dPhone")?$("dPhone").value:"").trim();
  var notes=($("dNotes")?$("dNotes").value:"").trim();
  var vr=$("dVar")?$("dVar").value:"";
- var disc=bulkDiscountFor(qty);
+ var sz=$("dSize")?$("dSize").value:"";
+ var selEx=isSvc?getSelectedDetailExtras(p):[];
+ var extraTxt=selEx.length?("\nAdicionales: "+selEx.map(function(e){return e.name+(+e.price>0?" (+"+mx(e.price)+")":"")}).join(", ")):"";
+ var svcTot=isSvc?detailServiceFinalTotal(p):0;
+ var disc=isSvc?0:bulkDiscountFor(qty);
  var discTxt=(disc>0&&p.mode!=="quote"&&p.price>0)?("\nDescuento mayoreo estimado: "+disc+"% (Total est. "+mx(Math.round(p.price*qty*(1-disc/100)))+")"):"";
- var txt="Hola "+db.settings.name+", me interesa:\n\n"+p.name+(vr?" ("+vr+")":"")+
- "\nCantidad: "+qty+"\nPrecio publicado: "+priceLabel(p)+discTxt+
- "\nEntrega estimada: "+p.days+" días"+
- (notes?"\nPersonalización: "+notes:"")+
+ var vrAll=[vr,sz].filter(Boolean).join(" · ");
+ var txt="Hola "+db.settings.name+", me interesa:\n\n"+p.name+(vrAll?" ("+vrAll+")":"")+
+ "\nCantidad: "+qty+
+ extraTxt+
+ (isSvc&&svcTot>0?("\nTotal estimado: "+mx(svcTot)):("\nPrecio publicado: "+priceLabel(p)+discTxt))+
+ (isSvc?("\nModalidad: "+(p.serviceUnit||"Por evento")):("\nEntrega estimada: "+p.days+" días"))+
+ (notes?"\n"+(isSvc?"Fecha / notas: ":"Personalización: ")+notes:"")+
  "\n\nMi nombre es "+name+(phone?" ("+phone+")":"")+".";
  db.requests.unshift({id:uid(),date:new Date().toLocaleDateString("es-MX"),client:name,
- product:p.name+(vr?" ("+vr+")":"")+" x"+qty,phone:phone||"Por WhatsApp",notes:notes,status:"Nueva"});
+ product:p.name+(vrAll?" ("+vrAll+")":"")+(selEx.length?(" + "+selEx.map(function(e){return e.name}).join(", ")):"")+" x"+qty,phone:phone||"Por WhatsApp",notes:notes,status:"Nueva"});
  save();
  if(typeof trackCatalogEvent==="function")trackCatalogEvent("whatsapp_click",p);
  window.open("https://wa.me/"+formatWa(db.settings.wa)+"?text="+encodeURIComponent(txt),"_blank");
@@ -8623,7 +9184,7 @@ var isAdminUrlMode=location.search.indexOf("admin=1")>=0;
 var pendingDeepProdId=(function(){try{return (new URLSearchParams(location.search).get("p")||"").trim()}catch(e){return ""}})();
 function tryOpenPendingDeepProduct(){
  if(!pendingDeepProdId)return false;
- var found=(db.products||[]).filter(function(x){return x.id===pendingDeepProdId})[0];
+ var found=findCatalogProductById(pendingDeepProdId);
  if(!found)return false;
  var targetId=pendingDeepProdId;
  pendingDeepProdId="";
@@ -9066,8 +9627,21 @@ function buildPublicCatalogPayload(){
  var visProds=(db.products||[]).filter(function(p){return p.vis!==false}).map(function(p){
   var cp=JSON.parse(JSON.stringify(p));
   cp.pubColors=productColorOptions(p);
+  cp.pubSizes=productSizeOptions(p);
   delete cp.invId;
   return cp;
+ });
+ var pubStock=(db.inv||[]).filter(function(i){return invItemKind(i)==="stock"&&(+i.stock||0)>0}).map(function(i){
+  return {
+   id:i.id,name:i.name||"",sec:pubSectionKeyFor({tech:i.tech||"laser"}),
+   color:i.color||"",colorHex:i.colorHex||"",size:i.size||"",
+   salePrice:Math.max(0,+i.salePrice||0),saleDays:Math.max(1,+i.saleDays||3),
+   img:i.img||"",inStock:true
+  };
+ });
+ var pubContracts={};
+ visProds.forEach(function(p){
+  if(p.tech==="service"||p.isService)pubContracts[p.id]=getServiceContract(p.id,p.name);
  });
  var visCombos=(db.combos||[]).filter(function(cb){return cb.vis!==false});
  return {
@@ -9081,18 +9655,19 @@ function buildPublicCatalogPayload(){
    enabledCurrencies:s.enabledCurrencies||["MXN"],fxRates:s.fxRates||{MXN:1}
   },
   publicLook:JSON.parse(JSON.stringify(lk)),
-  cats:JSON.parse(JSON.stringify(db.cats||[])),
+  cats:[],
   products:visProds,
+  publicStock:pubStock,
   combos:JSON.parse(JSON.stringify(visCombos)),
   portfolio:JSON.parse(JSON.stringify(db.portfolio||[])),
   reviews:approvedReviews(),
   topClients:top,
-  services:{mirrorBase:sv.mirrorBase!=null?sv.mirrorBase:450,mirrorVinyl:sv.mirrorVinyl!=null?sv.mirrorVinyl:140,mirrorLed:sv.mirrorLed!=null?sv.mirrorLed:160}
+  services:{contracts:pubContracts}
  };
 }
 function applyPublicCatalogPayload(data){
  if(!data||data.schema!=="nothink_public_v1")return false;
- var hasAnything=(Array.isArray(data.products)&&data.products.length)||(Array.isArray(data.combos)&&data.combos.length)||(Array.isArray(data.portfolio)&&data.portfolio.length)||(data.publicSettings&&data.publicSettings.wa);
+ var hasAnything=(Array.isArray(data.products)&&data.products.length)||(Array.isArray(data.publicStock)&&data.publicStock.length)||(Array.isArray(data.combos)&&data.combos.length)||(Array.isArray(data.portfolio)&&data.portfolio.length)||(data.publicSettings&&data.publicSettings.wa);
  if(!hasAnything&&!data.publishedAt)return false;
  var localTs=(db.meta&&db.meta.localUpdatedAt)?Date.parse(db.meta.localUpdatedAt):0;
  var remTs=data.publishedAt?Date.parse(data.publishedAt):0;
@@ -9111,13 +9686,16 @@ function applyPublicCatalogPayload(data){
   if(ps.fxRates)db.settings.fxRates=Object.assign({},db.settings.fxRates,ps.fxRates);
  }
  if(data.publicLook)db.look=Object.assign({},db.look,data.publicLook);
- if(Array.isArray(data.cats)&&data.cats.length)db.cats=data.cats;
  if(Array.isArray(data.products))db.products=data.products;
+ if(Array.isArray(data.publicStock))db.publicStock=data.publicStock;
  if(Array.isArray(data.combos))db.combos=data.combos;
  if(Array.isArray(data.portfolio))db.portfolio=data.portfolio;
  if(Array.isArray(data.reviews))db.reviews=data.reviews;
  if(Array.isArray(data.topClients)&&data.topClients.length&&!(db.clients&&db.clients.length))db.clients=data.topClients;
- if(data.services)db.services=Object.assign({},db.services,data.services);
+ if(data.services){
+  if(!db.services)db.services={};
+  if(data.services.contracts)db.services.contracts=Object.assign({},db.services.contracts,data.services.contracts);
+ }
  applyThemeVisuals();syncCurrencyUI();renderPublicAll();
  if(typeof tryOpenPendingDeepProduct==="function")setTimeout(tryOpenPendingDeepProduct,90);
  return true;
@@ -9199,6 +9777,7 @@ function walkPublicMediaFields(obj,fn){
  });
  (obj.combos||[]).forEach(function(c){if(typeof c.img==="string")c.img=fn(c.img,"combos")});
  (obj.portfolio||[]).forEach(function(it){if(typeof it.img==="string")it.img=fn(it.img,"portfolio")});
+ (obj.inv||[]).forEach(function(it){if(invItemKind(it)==="stock"&&typeof it.img==="string")it.img=fn(it.img,"products")});
 }
 function sbGetPublicMediaStats(){
  var cdn={},loc={};
@@ -9682,6 +10261,6 @@ document.addEventListener("keydown",function(e){
   return;
  }
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==="E"||e.key==="e")){e.preventDefault();triggerSecretPubAdmin();return}
- if(e.key==="Escape"){cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closeServiceWizard();closePubContractView();closePubBannerModal();cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
