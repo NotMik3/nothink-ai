@@ -865,3 +865,18 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cambios:**
   - **Carrusel integrado como fondo de la portada (`#pubHeroStage`):** tus fotos de trabajos realizados rotan suavemente detrás de **`Catálogo · [Mes]`**, tus frases animadas y tu descripción, con un filtro atmosférico sutil + velo radial oscuro que hace resaltar al 100% los textos sin distraer. En Modo Edición (`✎`) aparece una mini-barra de miniaturas para quitar o agregar fotos del carrusel en 1 toque.
   - **Tarjetas de productos a foto completa (`4:5` Poster Style):** la foto ocupa ahora el **100% del cuadro de borde a borde**, y el **Nombre, Precio, Anticipo y Entrega** flotan nítidos en blanco sobre un degradado oscuro suave en la parte inferior para lectura perfecta sobre cualquier fotografía (tanto en modo claro como oscuro).
+
+
+## v5.42 — Carrusel Panorámico de Borde a Borde en Pantalla + Textos Fijos Abajo en Tarjetas de Producto
+- **Archivo de respaldo:** `versiones/v5.42-carrusel-borde-a-borde-texto-inferior-productos.html`
+- **Cambios:**
+  - **Carrusel de portada de lado a lado (`100vw`, formato rectangular panorámico):** se eliminó el marco/cuadro redondeado para que las fotos entren desde un borde de la pantalla y salgan por el otro de forma continua (`218 px` de alto en escritorio / `186 px` en celular).
+  - **Textos de productos fijados en la parte inferior:** se corrigió el `flex: 1` heredado en `.pbd` anclándolo al borde inferior (`position: absolute; bottom: 0`) para que el nombre, precio, anticipo y entrega queden siempre abajo y dejen limpia la foto completa arriba.
+
+
+## v5.43 — Switches Blindados (Cero Desborde) + Botones Fluidos Globales + Cotizador Paso 2 en Formato Póster 4:5
+- **Archivo de respaldo:** `versiones/v5.43-switches-botones-fluidos-cotizador-poster-catalogo.html`
+- **Cambios:**
+  - **Switches deslizables (`.sw`) corregidos en toda la app (incluyendo *Publicar Catálogo y Nube* y *Seguridad*):** tamaño fijo inviolable (`46×26 px`, `flex-shrink: 0`) con texto flexible a la izquierda (`flex: 1; min-width: 0`) para que el botón jamás se aplaste ni desborde en pantallas pequeñas.
+  - **Botones fluidos en toda la app:** ajustes de flujo, ajuste de línea y reparto proporcional en `.mact`, `.cloud-tabs`, `.pub-vis-tabs`, `.pill-grp`, `.cloud-card` y `.respaldo-grid2` para que ningún botón se corte o salga de su contenedor en celular.
+  - **Cotizador Paso 2 igualado al Catálogo Público:** las tarjetas de productos (`#stProdGrid`) usan ahora el **mismo formato póster `4:5` de foto completa** con degradado oscuro inferior y textos nítidos anclados abajo (Nombre, Anticipo y Entrega, conservando el botón rápido `Foto` arriba y sin mostrar precios en el paso 2).

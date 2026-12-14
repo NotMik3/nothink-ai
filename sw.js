@@ -1,4 +1,4 @@
-/* Nothink AI PWA Service Worker — v5.41 (Siempre en vivo, sin caché vieja de HTML) */
+/* Nothink AI PWA Service Worker — v5.43 (Siempre en vivo, sin caché vieja de HTML) */
 self.addEventListener("install", () => {
   self.skipWaiting();
 });
