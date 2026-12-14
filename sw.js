@@ -1,4 +1,4 @@
-/* Nothink AI PWA Service Worker — v5.48 (Siempre en vivo, sin caché vieja de HTML) */
+/* Nothink AI PWA Service Worker — v5.49 (HTML siempre en vivo + caché inteligente para CSS/JS versionados ?v=) */
 self.addEventListener("install", () => {
   self.skipWaiting();
 });
@@ -15,5 +15,6 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  e.respondWith(fetch(e.request, { cache: "no-store" }));
+  const isVersionedAsset = url.searchParams.has("v") && /\.(css|js|png|svg|webp)$/i.test(url.pathname);
+  e.respondWith(fetch(e.request, { cache: isVersionedAsset ? "default" : "no-store" }));
 });

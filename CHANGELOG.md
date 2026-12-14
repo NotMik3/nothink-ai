@@ -925,3 +925,14 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Eliminado el campo `Categoría del producto`** del formulario de alta/edición de productos (`#prodDrawer`), dejando el campo **Nombre del producto** a ancho completo y mucho más rápido de llenar.
   - **Eliminada la gestión de Categorías** de las herramientas del Modo Admin en el Catálogo Público (`#pubAdminToolsModal`), del drawer de administración (`#pubAdminDrawer`) y de los cajones `#catDrawer` / `#reaDrawer` (las categorías de **Gastos** e **Insumos** permanecen intactas).
   - **Limpiado el comparador (`⇄`) y las listas de productos** para no mostrar etiquetas de categoría en ningún lado; los productos se organizan únicamente por la máquina/sección donde se producen (*Grabado Láser, Impresión 3D, Stickers y Servicios*).
+
+
+## v5.49 — Arquitectura Modular (`index.html` + `styles.css` + `app.js`) con Versionado Inteligente
+- **Respaldo:** `versiones/v5.49-arquitectura-modular/` (`index.html`, `styles.css`, `app.js`)
+- **Cambios:**
+  - **Separación limpia del monolito de `1.01 MB` en 3 archivos independientes:**
+    - `index.html` (~`229 KB`): estructura HTML + mini CSS crítico anti-parpadeo (`#critCss`) + script `#prePaint` en línea para garantizar arranque en milisegundo `0` sin destello del panel Admin.
+    - `styles.css` (~`272 KB`): todo el sistema visual One UI, Midnight Studio, temas, glass/sombras y estilos del Catálogo Público.
+    - `app.js` (~`508 KB`): toda la lógica del Cotizador, Inventario, Gastos, Clientes, Catálogo Público, Supabase Auth/Storage/Analítica y PWA.
+  - **Cache-busting automático (`?v=5.49`) + `sw.js` optimizado:** `index.html` siempre se obtiene en vivo (`no-store`), mientras `styles.css?v=5.49` y `app.js?v=5.49` aprovechan caché HTTP del navegador para arranques instantáneos y se renuevan en automático en cada nueva versión.
+  - **100% compatible con GitHub Pages (`https://nothink.cc`) y apertura local (`file://`).**
