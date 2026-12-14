@@ -904,3 +904,16 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cambios:**
   - **Eliminada la etiqueta `1/2 fotos` (`.pim-cnt`)** de las tarjetas del Catálogo Público para dejar la fotografía completamente limpia de borde a borde.
   - **Transición elegante automática cada 5 segundos (`startPubCardSlideshow`):** cuando un producto tiene 2 a 4 fotos cargadas, alterna suavemente con un fundido cruzado cinematográfico (`1.05s` sin parpadeo ni destello oscuro) acompañado de un leve ajuste de escala (`scale 1.055 → 1`) y un ligero desfase orgánico entre tarjetas. Se pausa automáticamente en segundo plano o fuera del catálogo para no consumir batería.
+
+
+## v5.47 — Botón Compartir con Enlace Directo por Producto (`?p=ID`) + Analítica Real del Catálogo en Supabase
+- **Archivo de respaldo:** `versiones/v5.47-compartir-producto-enlace-directo-y-analitica.html`
+- **Cambios:**
+  - **Botón Compartir con enlace directo por producto (`https://nothink.cc/?p=<id>`):**
+    - Nuevo icono de compartir en la esquina superior derecha de cada tarjeta del Catálogo Público (junto a `♡` y `⇄`) y botón destacado **`↗ Compartir enlace del producto`** dentro del detalle.
+    - En celular usa la hoja nativa de compartir (`navigator.share` para WhatsApp, Instagram, Mensajes, etc.) y en PC copia el mensaje + enlace directo al portapapeles.
+    - Al abrir cualquier enlace `?p=<id>`, la app entra en modo Catálogo Público desde el milisegundo `0` (sin destello del panel Admin) y abre automáticamente ese producto en cuanto cargan los datos.
+  - **Analítica real del catálogo en vivo (`public.nothink_catalog_events` + RLS):**
+    - Nueva tabla en Supabase con RLS estricto (los clientes solo registran eventos anónimos válidos; **solo tu cuenta autenticada** puede consultar las métricas; 0 alertas de seguridad).
+    - Registra automáticamente visitas reales de clientes (1 por sesión, excluyendo tus propias ediciones en modo Admin), productos vistos, clics a WhatsApp, agregados al pedido y productos compartidos.
+    - Nueva tarjeta One UI **`Analítica del catálogo`** en tu **Inicio (Dashboard)** con filtro **`7d / 30d`**, 3 KPIs en 1 fila (**Visitas · Vistas prod. · WhatsApp / % intención**) y ranking **Top 3 productos con mayor interés**.
