@@ -842,3 +842,10 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Edición directa de *Precios vigentes* y *Términos y condiciones* en el Catálogo:** al activar el lápiz `✎` superior, aparecen los distintivos `✎` en el pie junto a *Actualizado el ... / Precios vigentes* (abre la burbuja de vigencia) y *Términos y condiciones* (abre directo el editor).
   - **Términos y condiciones 100% dinámicos:** soportan variables automáticas `{{ANTICIPO}}`, `{{VIGENCIA}}`, `{{MESES_PRECIOS}}` y `{{NEGOCIO}}` para que al cambiar tu anticipo habitual o vigencia de cotización en Configuración, los Términos del Catálogo se actualicen solos en vivo (también sincronizados al Catálogo Público de Supabase).
   - **Eliminado el PIN local obsoleto:** la seguridad queda unificada 100% con tu cuenta de **Supabase Auth** (se limpia automáticamente cualquier PIN viejo y `Emprendimiento → Seguridad / Acceso` ahora muestra directamente tu estado de Supabase Auth).
+
+
+## v5.39 — Cero Destello del Panel Admin al Recargar para Clientes
+- **Archivo de respaldo:** `versiones/v5.39-cero-destello-admin-al-recargar-clientes.html`
+- **Cambios:**
+  - Se retiró la clase fija `on` del `#v-dashboard` en el HTML estático y se reforzó la regla CSS `body.pub` para ocultar desde el milisegundo `0` la cabecera Admin (`#oneuiHeader`), la barra inferior (`#shPillBar`), el dock del cotizador (`#qbDock`) y cualquier sección que no sea `#pubView`.
+  - Ahora al recargar **`https://nothink.cc`** en cualquier celular de cliente, el panel Admin **nunca aparece ni por una fracción de segundo**.
