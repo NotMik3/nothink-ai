@@ -880,3 +880,11 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Switches deslizables (`.sw`) corregidos en toda la app (incluyendo *Publicar Catálogo y Nube* y *Seguridad*):** tamaño fijo inviolable (`46×26 px`, `flex-shrink: 0`) con texto flexible a la izquierda (`flex: 1; min-width: 0`) para que el botón jamás se aplaste ni desborde en pantallas pequeñas.
   - **Botones fluidos en toda la app:** ajustes de flujo, ajuste de línea y reparto proporcional en `.mact`, `.cloud-tabs`, `.pub-vis-tabs`, `.pill-grp`, `.cloud-card` y `.respaldo-grid2` para que ningún botón se corte o salga de su contenedor en celular.
   - **Cotizador Paso 2 igualado al Catálogo Público:** las tarjetas de productos (`#stProdGrid`) usan ahora el **mismo formato póster `4:5` de foto completa** con degradado oscuro inferior y textos nítidos anclados abajo (Nombre, Anticipo y Entrega, conservando el botón rápido `Foto` arriba y sin mostrar precios en el paso 2).
+
+
+## v5.44 — Carrusel Desde el Borde Superior + Barra Horizontal de Búsqueda con Filtro en Ícono + Precio "Desde" Apilado Abajo
+- **Archivo de respaldo:** `versiones/v5.44-carrusel-superior-barra-buscador-filtro-precio-desde.html`
+- **Cambios:**
+  - **Carrusel pegado desde la parte superior:** eliminado el espacio vacío superior en el Catálogo Público para que el carrusel panorámico arranque justo desde el borde de arriba debajo de la cabecera.
+  - **Barra horizontal divisoria entre el carrusel y los productos (`.pub-div-search`):** buscador amplio siempre accesible + **botón de filtro en ícono** (despliega píldoras de ordenamiento *Destacados · Menor precio · Mayor precio · Entrega rápida*) + botón de favoritos `♡`.
+  - **Tarjetas de productos con jerarquía editorial más baja:** título y precio pegados más hacia el borde inferior de la foto; la palabra **`Desde`** en tamaño pequeño justo **arriba** del número de precio, y **Anticipo + Entrega** alineados a la derecha en perfecto equilibrio visual.

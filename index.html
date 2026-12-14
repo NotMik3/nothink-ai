@@ -4091,6 +4091,87 @@ body[data-mode="light"] #stProdGrid .st-prod-card{border-color:rgba(15,23,42,.12
  #stProdGrid .st-prod-card .stp-meta{font-size:9.6px!important}
 }
 
+/* =========================================================================
+   v5.44 CARRUSEL DESDE ARRIBA + BARRA HORIZONTAL BUSCADOR/FILTRO + PRECIO "DESDE" APILADO ABAJO
+   ========================================================================= */
+/* 1. Carrusel pegado desde la parte superior sin hueco debajo de la cabecera */
+body.pub .cn{padding-top:0!important}
+body.pub #pubView .zen-stage{padding-top:0!important}
+body.pub .pub-hero-stage{margin-top:0!important;margin-bottom:14px!important}
+body.pub .pub-hero-stage.has-bg{border-top:0!important}
+
+/* 2. Barra horizontal divisoria: Buscador + Botón icono de Filtro + Favoritos */
+.pub-div-search{
+ display:flex;align-items:center;gap:8px;
+ margin:0 auto 18px;padding:0 2px;
+}
+.pub-sbar{
+ flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:9px;
+ height:44px;padding:0 12px 0 14px;border-radius:999px;
+ border:1px solid var(--gb);background:var(--gbg);
+ box-shadow:var(--card-sh);transition:border-color .18s;
+}
+body[data-surface="solid"] .pub-sbar{background:var(--s)}
+.pub-sbar:focus-within{border-color:var(--a-ink)}
+.pub-sbar-ico{width:17px;height:17px;color:var(--m);flex-shrink:0}
+.pub-sbar-in{
+ flex:1 1 auto;min-width:0;border:0!important;outline:0!important;background:transparent!important;
+ color:var(--t);font-size:13.5px;font-weight:500;padding:0!important;height:100%;
+}
+.pub-sbar-in::placeholder{color:var(--m);opacity:.85}
+.pub-sbar-clr{
+ width:24px;height:24px;border:0;border-radius:999px;background:var(--sr);color:var(--m);
+ display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0;cursor:pointer;padding:0;
+}
+.pub-div-search .pub-ico-btn{
+ width:44px!important;height:44px!important;flex:0 0 44px!important;
+ border-radius:999px!important;box-shadow:var(--card-sh)!important;
+}
+.pub-filter-tray{
+ display:none;margin:-8px auto 18px;padding:10px 12px;border-radius:20px;
+ border:1px solid var(--gb);background:var(--gbg);box-shadow:var(--card-sh);
+}
+body[data-surface="solid"] .pub-filter-tray{background:var(--s)}
+.pub-filter-tray.on{display:block;animation:en .18s var(--e)}
+.pub-catalog-stage .pub-sec-grp:first-child .pub-sec-hd{padding-right:0!important;min-height:0!important}
+
+/* 3. Tarjetas de productos: textos más abajo + "Desde" pequeño arriba del precio + anticipo/entrega al lado */
+body.pub .pp .pbd{
+ padding:28px 12px 9px!important;gap:3px!important;
+ background:linear-gradient(180deg,transparent 0%,rgba(6,8,14,.28) 28%,rgba(6,8,14,.80) 62%,rgba(6,8,14,.96) 100%)!important;
+}
+body.pub .pp .pbd h3{font-size:14.5px!important;line-height:1.18!important}
+body.pub .pp .pm{
+ margin-top:2px!important;padding-top:5px!important;
+ display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+ gap:6px!important;flex-wrap:nowrap!important;
+}
+.ppr-blk{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;flex-shrink:0}
+.ppr-from{
+ font-size:9.5px;font-weight:700;line-height:1;letter-spacing:.02em;
+ color:rgba(255,255,255,.76);
+}
+.ppr-from.old-pr{text-decoration:line-through;opacity:.68}
+.ppr-num{
+ font-size:16.5px;font-weight:800;line-height:1.05;color:#fff;
+ font-variant-numeric:tabular-nums;text-shadow:0 2px 8px rgba(0,0,0,.6);
+ white-space:nowrap;
+}
+.ppr-num.is-q{font-size:13px}
+body.pub .pp .ptr{
+ font-size:10px!important;line-height:1.28!important;text-align:right!important;
+ color:rgba(255,255,255,.84)!important;min-width:0;flex:1 1 auto;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+@media(max-width:520px){
+ body.pub .pp .pbd{padding:24px 9px 8px!important;gap:2px!important}
+ body.pub .pp .pbd h3{font-size:13px!important}
+ .ppr-from{font-size:8.8px}
+ .ppr-num{font-size:14.5px}
+ .ppr-num.is-q{font-size:12px}
+ body.pub .pp .ptr{font-size:9.2px!important;line-height:1.25!important}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -5488,31 +5569,42 @@ body[data-mode="light"] #stProdGrid .st-prod-card{border-color:rgba(15,23,42,.12
       </div>
     </div>
 
+    <!-- BARRA HORIZONTAL DIVISORIA: BUSCADOR + FILTRO (ÍCONO) + FAVORITOS -->
+    <div class="pub-div-search">
+      <div class="pub-sbar">
+        <svg class="pub-sbar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="pubSearch" class="pub-sbar-in" placeholder="Buscar producto, material o color..." oninput="onPubSearchInput()">
+        <button class="pub-sbar-clr" id="pubSearchClr" type="button" style="display:none" onclick="clearPubSearch()" aria-label="Limpiar búsqueda">✕</button>
+      </div>
+      <button class="pub-ico-btn" id="pubSearchBtn" type="button" title="Filtrar y ordenar" onclick="togglePubSearchTray()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      </button>
+      <button class="pub-ico-btn" id="pubFavBtn" type="button" title="Ver mis favoritos" onclick="togglePubFavView()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7-4.6-9.2-8.7C1.1 8.6 3.1 5 6.8 5c2 0 3.6 1.1 5.2 2.9C13.6 6.1 15.2 5 17.2 5c3.7 0 5.7 3.6 4 6.8-2.2 4.1-9.2 8.7-9.2 8.7Z"/></svg>
+        <span class="pub-ico-cnt" id="pubFavCnt">0</span>
+      </button>
+    </div>
+
+    <div class="pub-filter-tray" id="pubSearchTray">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+        <span style="font-size:11.5px;font-weight:800;color:var(--m)">Ordenar catálogo</span>
+        <button class="gh sm" type="button" style="padding:2px 8px;min-height:24px;font-size:11px" onclick="togglePubSearchTray()">Cerrar</button>
+      </div>
+      <div class="pill-grp" id="pubSortPills" style="margin:0">
+        <button class="pill-opt sm on" type="button" data-ps="featured" onclick="setPubSortVal('featured')">Destacados</button>
+        <button class="pill-opt sm" type="button" data-ps="low" onclick="setPubSortVal('low')">Menor precio</button>
+        <button class="pill-opt sm" type="button" data-ps="high" onclick="setPubSortVal('high')">Mayor precio</button>
+        <button class="pill-opt sm" type="button" data-ps="fast" onclick="setPubSortVal('fast')">Entrega rápida</button>
+      </div>
+      <select id="pubSort" style="display:none" onchange="renderPublic()">
+        <option value="featured">Destacados</option><option value="low">Menor precio</option>
+        <option value="high">Mayor precio</option><option value="fast">Entrega rápida</option>
+      </select>
+    </div>
+
     <div class="pbn" id="pubBanner"></div>
 
-    <!-- Catálogo: Grabado Láser alineado arriba con Buscador y Favoritos -->
     <div class="pub-catalog-stage">
-      <div class="pub-top-icos">
-        <button class="pub-ico-btn" id="pubSearchBtn" type="button" title="Buscar en el catálogo" onclick="togglePubSearchTray()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        </button>
-        <button class="pub-ico-btn" id="pubFavBtn" type="button" title="Ver mis favoritos" onclick="togglePubFavView()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7-4.6-9.2-8.7C1.1 8.6 3.1 5 6.8 5c2 0 3.6 1.1 5.2 2.9C13.6 6.1 15.2 5 17.2 5c3.7 0 5.7 3.6 4 6.8-2.2 4.1-9.2 8.7-9.2 8.7Z"/></svg>
-          <span class="pub-ico-cnt" id="pubFavCnt">0</span>
-        </button>
-      </div>
-
-      <div class="pub-search-tray" id="pubSearchTray">
-        <div class="pub-search-row">
-          <input id="pubSearch" class="fd" placeholder="Buscar producto o material..." oninput="renderPublic()">
-          <select id="pubSort" class="fd" onchange="renderPublic()">
-            <option value="featured">Destacados</option><option value="low">Menor precio</option>
-            <option value="high">Mayor precio</option><option value="fast">Entrega rápida</option>
-          </select>
-          <button class="gh sm" type="button" onclick="clearPubSearch()">✕</button>
-        </div>
-      </div>
-
       <div id="pubProducts"></div>
     </div>
 
@@ -7485,7 +7577,7 @@ body[data-mode="light"] #stProdGrid .st-prod-card{border-color:rgba(15,23,42,.12
 <div id="printSheet"></div>
 
 <script>
-var KEY="nothink_ai_v4",APP_VERSION="v5.43";
+var KEY="nothink_ai_v4",APP_VERSION="v5.44";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -15130,17 +15222,28 @@ function pubSectionNameFor(p){
  var s=PUB_SECTIONS.filter(function(x){return x.k===k})[0];
  return s?s.name:"Catálogo";
 }
+function onPubSearchInput(){
+ var v=($("pubSearch")?$("pubSearch").value:"").trim();
+ if($("pubSearchClr"))$("pubSearchClr").style.display=v?"grid":"none";
+ renderPublic();
+}
+function setPubSortVal(v){
+ if($("pubSort"))$("pubSort").value=v||"featured";
+ var ps=document.querySelectorAll("#pubSortPills [data-ps]");
+ for(var i=0;i<ps.length;i++)ps[i].classList.toggle("on",ps[i].getAttribute("data-ps")===(v||"featured"));
+ if($("pubSearchBtn"))$("pubSearchBtn").classList.toggle("on",(v&&v!=="featured")||($("pubSearchTray")&&$("pubSearchTray").classList.contains("on")));
+ renderPublic();
+}
 function togglePubSearchTray(){
  var tr=$("pubSearchTray");if(!tr)return;
  var on=!tr.classList.contains("on");
  tr.classList.toggle("on",on);
- if($("pubSearchBtn"))$("pubSearchBtn").classList.toggle("on",on||!!(($("pubSearch")&&$("pubSearch").value.trim())));
- if(on&&$("pubSearch"))setTimeout(function(){$("pubSearch").focus()},40);
+ var curSort=$("pubSort")?$("pubSort").value:"featured";
+ if($("pubSearchBtn"))$("pubSearchBtn").classList.toggle("on",on||curSort!=="featured");
 }
 function clearPubSearch(){
  if($("pubSearch"))$("pubSearch").value="";
- if($("pubSearchTray"))$("pubSearchTray").classList.remove("on");
- if($("pubSearchBtn"))$("pubSearchBtn").classList.remove("on");
+ if($("pubSearchClr"))$("pubSearchClr").style.display="none";
  renderPublic();
 }
 function togglePubFavView(){
@@ -15683,6 +15786,15 @@ function waCombo(id){
  toast("Solicitud de combo registrada");
 }
 function setPubCat(id){pubCat=id;renderPublicAll()}
+function priceCardHtml(p){
+ if(p.mode==="quote")return '<div class="ppr-blk"><span class="ppr-from">Precio</span><span class="ppr-num is-q">A cotizar</span></div>';
+ var oldP=+p.oldPrice||0;
+ var hasOld=(oldP>+p.price&&+p.price>0);
+ if(p.mode==="from"){
+  return '<div class="ppr-blk"><span class="ppr-from">Desde</span><span class="ppr-num">'+mx(p.price)+'</span></div>';
+ }
+ return '<div class="ppr-blk">'+(hasOld?'<span class="ppr-from old-pr">'+mx(oldP)+'</span>':'')+'<span class="ppr-num">'+mx(p.price)+'</span></div>';
+}
 function renderPublicCardHtml(p,i,isEd){
  var dep=p.mode==="quote"?"Anticipo "+p.dep+"%":"Anticipo "+mx(p.price*p.dep/100);
  var isFav=pubFavs.indexOf(p.id)>=0,isCmp=pubCompare.indexOf(p.id)>=0;
@@ -15699,7 +15811,7 @@ function renderPublicCardHtml(p,i,isEd){
  '</div>'+
  (p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<span style="font-size:28px;font-weight:800;opacity:.75">'+esc(p.name.slice(0,1))+'</span>')+'</div>'+
  '<div class="pbd"><h3>'+esc(p.name)+'</h3>'+
- '<div class="pm"><div class="ppr">'+priceHtml(p)+'</div>'+
+ '<div class="pm">'+priceCardHtml(p)+
  '<div class="ptr">'+(db.look.dep?dep+'<br>':'')+'Entrega '+p.days+(+p.days===1?' día':' días')+'</div></div>'+admRow+'</div></article>';
 }
 function renderPublicMirrorCardHtml(isEd){
@@ -15709,14 +15821,14 @@ function renderPublicMirrorCardHtml(isEd){
  return '<article class="pp" onclick="waPubMirror()">'+
   '<div class="pim no-img"><span style="font-size:15px;font-weight:800;letter-spacing:-.02em">Espejo 1.85 m × 85 cm</span></div>'+
   '<div class="pbd"><h3>Renta de Espejo</h3>'+
-  '<div class="pm"><div><div class="ppr">Desde '+mx(base)+'</div><div style="color:var(--m);font-size:10px;margin-top:2px">Anticipo 50% · Por evento</div></div>'+
-  '<div class="pp-mir-acts" onclick="event.stopPropagation()"><button class="p2 sm" type="button" onclick="addMirrorToCart()">+ Pedido</button><button class="p1 sm" type="button" onclick="waPubMirror()">Pedir</button></div></div>'+admRow+'</div></article>';
+  '<div class="pm"><div class="ppr-blk"><span class="ppr-from">Desde</span><span class="ppr-num">'+mx(base)+'</span></div>'+
+  '<div class="ptr">Anticipo 50%<br>Por evento</div></div>'+admRow+'</div></article>';
 }
 function renderPublic(){
  var q=($("pubSearch")?$("pubSearch").value:"").toLowerCase().trim();
  var sort=$("pubSort")?$("pubSort").value:"featured";
  var isEd=pubAdminEditMode&&canUsePubAdmin();
- if($("pubSearchBtn"))$("pubSearchBtn").classList.toggle("on",!!q||($("pubSearchTray")&&$("pubSearchTray").classList.contains("on")));
+ if($("pubSearchBtn"))$("pubSearchBtn").classList.toggle("on",(sort!=="featured")||($("pubSearchTray")&&$("pubSearchTray").classList.contains("on")));
  var sortFn=function(a,b){
   if(sort==="low")return (a.price||99999)-(b.price||99999);
   if(sort==="high")return (b.price||0)-(a.price||0);
