@@ -917,3 +917,11 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Nueva tabla en Supabase con RLS estricto (los clientes solo registran eventos anónimos válidos; **solo tu cuenta autenticada** puede consultar las métricas; 0 alertas de seguridad).
     - Registra automáticamente visitas reales de clientes (1 por sesión, excluyendo tus propias ediciones en modo Admin), productos vistos, clics a WhatsApp, agregados al pedido y productos compartidos.
     - Nueva tarjeta One UI **`Analítica del catálogo`** en tu **Inicio (Dashboard)** con filtro **`7d / 30d`**, 3 KPIs en 1 fila (**Visitas · Vistas prod. · WhatsApp / % intención**) y ranking **Top 3 productos con mayor interés**.
+
+
+## v5.48 — Eliminación Total de Categorías de Producto
+- **Archivo de respaldo:** `versiones/v5.48-sin-categorias-de-producto.html`
+- **Cambios:**
+  - **Eliminado el campo `Categoría del producto`** del formulario de alta/edición de productos (`#prodDrawer`), dejando el campo **Nombre del producto** a ancho completo y mucho más rápido de llenar.
+  - **Eliminada la gestión de Categorías** de las herramientas del Modo Admin en el Catálogo Público (`#pubAdminToolsModal`), del drawer de administración (`#pubAdminDrawer`) y de los cajones `#catDrawer` / `#reaDrawer` (las categorías de **Gastos** e **Insumos** permanecen intactas).
+  - **Limpiado el comparador (`⇄`) y las listas de productos** para no mostrar etiquetas de categoría en ningún lado; los productos se organizan únicamente por la máquina/sección donde se producen (*Grabado Láser, Impresión 3D, Stickers y Servicios*).
