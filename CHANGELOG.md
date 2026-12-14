@@ -858,3 +858,10 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Carrusel de trabajos realizados ampliado:** las fotos del carrusel continuo crecieron a formato vertical **`4:5`** (`260×310 px` en escritorio y `205×252 px` en móvil) para lucir mucho más tus trabajos terminados.
   - **Ícono de la app enlazado automáticamente a tu logotipo (`syncAppIconWithLogo`):** al subir o cambiar tu foto de perfil/logotipo, se actualiza automáticamente el **favicon**, el **Apple Touch Icon** y el **manifest PWA** con tu logo redondeado `192×192`, además de un botón **`Ícono PNG`** en *Perfil y contacto* por si quieres descargar el archivo estático `icon-192.png`.
   - **Control global y uniforme de sombras (`Configuración → Apariencia → Modo visual`):** 4 niveles configurables (**`Sin sombra`**, **`Sutil`**, **`Media`**, **`Profunda`**) aplicados de forma idéntica a todos los cuadros de la app y del catálogo.
+
+
+## v5.41 — Portada Cinematográfica con Carrusel de Fondo + Tarjetas de Producto a Foto Completa (Poster Style)
+- **Archivo de respaldo:** `versiones/v5.41-portada-carrusel-fondo-tarjetas-foto-completa.html`
+- **Cambios:**
+  - **Carrusel integrado como fondo de la portada (`#pubHeroStage`):** tus fotos de trabajos realizados rotan suavemente detrás de **`Catálogo · [Mes]`**, tus frases animadas y tu descripción, con un filtro atmosférico sutil + velo radial oscuro que hace resaltar al 100% los textos sin distraer. En Modo Edición (`✎`) aparece una mini-barra de miniaturas para quitar o agregar fotos del carrusel en 1 toque.
+  - **Tarjetas de productos a foto completa (`4:5` Poster Style):** la foto ocupa ahora el **100% del cuadro de borde a borde**, y el **Nombre, Precio, Anticipo y Entrega** flotan nítidos en blanco sobre un degradado oscuro suave en la parte inferior para lectura perfecta sobre cualquier fotografía (tanto en modo claro como oscuro).
