@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.59";
+var KEY="nothink_ai_v4",APP_VERSION="v5.61";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -141,10 +141,14 @@ function getMachineSupplyTypes(tk){
 function machineCalcType(t){
  if(t==="service")return "service";
  var m=getMachine(t);
- if(m&&m.calcType)return m.calcType;
+ if(m&&m.calcType){
+  if(String(m.calcType).indexOf("custom:")===0)return "piece";
+  return m.calcType;
+ }
  return t==="vinyl"?"vinyl":(t==="3d"?"3d":"piece");
 }
 function calcTypeLabel(ct){
+ if(ct&&String(ct).indexOf("custom:")===0)return String(ct).slice(7);
  return ct==="vinyl"?"Stickers / Vinil / DTF":(ct==="3d"?"Impresión 3D (g)":"Por pieza / artículo");
 }
 var db=load(),tech=(db.machines&&db.machines[0]?db.machines[0].tech:"laser"),activeStationTech="",selectedColor="",step1Open=true,selectedProdId="",editMachineId=null,mIconPick="laser",wizStep=1,vinylMode="epson",epsonCharge="full",serviceType="mirror",dtfCharge="full",wearTargetTech=null,consTargetId="qCon",lastQuoteMsg="",rvStars=5,months=6,editProduct=null,editCat=null,delCat=null,editInv=null,editCli=null,editJob=null,editExp=null,dragJobId=null,pubCat="all",cart=[],lineData=[],hoverIdx=-1,donutAutoIdx=-1,mixTimer=null,sbTimer=null,donutT=0,lineIntro=0,dashRaf=null,dashClock=0,dashStart=0,confirmCb=null,booted=false;
@@ -849,7 +853,7 @@ function route(n){
  }
  var openCobrosAfter=false;
  if(n==="services")n="quote";
- if(n==="production"){n="quote";openCobrosAfter=true}
+ if(n==="production"){n="expenses";openCobrosAfter=true}
  if(n==="catalog"){openPublic(true);return}
  document.body.classList.remove("pub");
  document.body.classList.toggle("on-dash",n==="dashboard");
@@ -857,7 +861,7 @@ function route(n){
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
  var el=$("v-"+n);if(el){void el.offsetWidth;el.classList.add("on");}
  var sb=document.querySelectorAll("#shPillBar .sh-pbtn");for(var k=0;k<sb.length;k++)sb[k].classList.toggle("on",sb[k].getAttribute("data-sh")===n);
- var labels={dashboard:"Inicio",quote:"Cotizador",inventory:"Inventario",expenses:"Gastos",clients:"Clientes",settings:"Configuración"};
+ var labels={dashboard:"Inicio",quote:"Cotizador",inventory:"Inventario",expenses:"Finanzas",clients:"Clientes",settings:"Configuración"};
  $("rLabel").textContent=labels[n]||"Inicio";
  closeMobQuickMenu();window.scrollTo(0,0);
  if(n==="dashboard"){
@@ -865,11 +869,13 @@ function route(n){
  }else stopDashAnim();
  stopPubPhraseCycle();
  if(n==="quote"){
-  fillInvSelect();fillDtfSelect();syncQuoteDefaults();syncWizardUI();calc();renderQuotes();renderProdCobros();
-  if(openCobrosAfter)quoteTab("cobros");
+  fillInvSelect();fillDtfSelect();syncQuoteDefaults();syncWizardUI();calc();renderQuotes();
  }
  if(n==="inventory")renderInv();
- if(n==="expenses")renderExpenses();
+ if(n==="expenses"){
+  renderExpenses();renderProdCobros();
+  if(openCobrosAfter)expTab("cobros");
+ }
  if(n==="clients")renderClients();
  if(n==="settings")fillSettings();
 }
@@ -1729,11 +1735,10 @@ function lineOut(){hoverIdx=-1;drawLine(1,dashClock);$("lTip").style.opacity=0}
 var supplyMode="stock";
 var lastCalc={cost:0,total:0,profit:0,unit:0,dep:0,bal:0,hours:0,qty:1,depPct:50,mat:0,mac:0,wear:0,elec:0,lab:0,trip:0,gas:0,tripMin:0,distKm:0,gramsUsed:0,remainingG:0,summaryNote:""};
 function quoteTab(t){
+ if(t==="cobros"){route("expenses");expTab("cobros");return}
  $("q-calc").classList.toggle("on",t==="calc");
  $("q-hist").classList.toggle("on",t==="hist");
- if($("q-cobros"))$("q-cobros").classList.toggle("on",t==="cobros");
  if(t==="hist")renderQuotes();
- if(t==="cobros")renderProdCobros();
 }
 function onQuoteQtyChange(){
  if(machineCalcType(tech)==="vinyl"&&vinylMode==="roll"&&$("qVrW")&&+$("qVrW").value>0&&$("qVrH")&&+$("qVrH").value>0){
@@ -4105,6 +4110,11 @@ function expTab(k,btn){
   ps[j].classList.remove("on");
   if(on){void ps[j].offsetWidth;ps[j].classList.add("on")}
  }
+ var hideExpTools=(k==="cobros");
+ if($("expPeriodBtn"))$("expPeriodBtn").style.display=hideExpTools?"none":"inline-grid";
+ if($("expAddBtn"))$("expAddBtn").style.display=hideExpTools?"none":"inline-grid";
+ if(hideExpTools&&$("expPeriodTray"))$("expPeriodTray").classList.remove("on");
+ if(k==="cobros")renderProdCobros();
  if(k==="charts"){renderExpenseCharts();setTimeout(animBars,60)}
  if(k==="fixed")renderRecurringExpenses();
 }
@@ -5176,7 +5186,329 @@ function invHealthInfo(i){
  var cls=s.c==="bd"?"bd":(s.c==="wn"||pct<=30?"wn":"ok");
  return {pct:pct,cap:cap,cls:cls,label:s.t};
 }
-var invMatType="standard",invFilUnit="g",invSpoolType="1000",invVinUnit="cm",invDraftScraps=[],invKindTab="stock",invDraftKind="stock",invDraftImg="";
+var invMatType="standard",invCustomMatLabel="",invFilUnit="g",invSpoolType="1000",invVinUnit="cm",invDraftScraps=[],invKindTab="stock",invDraftKind="stock",invDraftImg="",invDraftColors=[];
+var PRESET_STOCK_COLORS=[
+ {name:"Negro",hex:"#18181b"},
+ {name:"Blanco",hex:"#f8fafc"},
+ {name:"Gris",hex:"#6b7280"},
+ {name:"Plata",hex:"#cbd5e1"},
+ {name:"Dorado",hex:"#d4af37"},
+ {name:"Rose Gold",hex:"#e2a79d"},
+ {name:"Rojo",hex:"#dc2626"},
+ {name:"Vino",hex:"#7f1d1d"},
+ {name:"Coral",hex:"#fb7185"},
+ {name:"Rosa",hex:"#ec4899"},
+ {name:"Rosa pastel",hex:"#f9a8d4"},
+ {name:"Naranja",hex:"#f97316"},
+ {name:"Amarillo",hex:"#eab308"},
+ {name:"Crema",hex:"#f5f0e1"},
+ {name:"Beige",hex:"#d6b892"},
+ {name:"Café",hex:"#78350f"},
+ {name:"Verde",hex:"#16a34a"},
+ {name:"Menta",hex:"#6ee7b7"},
+ {name:"Turquesa",hex:"#14b8a6"},
+ {name:"Celeste",hex:"#38bdf8"},
+ {name:"Azul",hex:"#2563eb"},
+ {name:"Azul marino",hex:"#1e3a8a"},
+ {name:"Lila",hex:"#c084fc"},
+ {name:"Morado",hex:"#7c3aed"}
+];
+var DEFAULT_INV_UNITS=["pz","juego","paquete","caja","rollo","metro","par","set"];
+var DEFAULT_SH_SIZES=["Carta (21.5 × 28 cm)","A4 (21 × 29.7 cm)","Tabloide (28 × 43 cm)","A3 (29.7 × 42 cm)","Personalizado"];
+var DEFAULT_SH_TYPES=["Vinil imprimible brillante","Vinil imprimible mate","Papel fotográfico adhesivo","Vinil transparente","Holográfico adhesivo","Kraft adhesivo","Laminado protector"];
+var DEFAULT_FIL_MATS=["PLA","PLA+","PLA Silk","PETG","TPU","ABS","ASA","Otro"];
+var DEFAULT_STICKER_MATS=["Vinil brillante","Vinil mate","Vinil transparente","Holográfico","Papel fotográfico","Kraft adhesivo","Vinil de corte","DTF"];
+function ensureCustomLists(){
+ if(!db.customLists||typeof db.customLists!=="object")db.customLists={};
+ var cl=db.customLists;
+ ["stockCats","sizes","units","matTypes","filMats","sheetSizes","sheetTypes","stickerMats","spools","calcTypes"].forEach(function(k){
+  if(!Array.isArray(cl[k]))cl[k]=[];
+ });
+ if(!Array.isArray(cl.colors))cl.colors=[];
+ return cl;
+}
+function allAvailableColors(){
+ var cl=ensureCustomLists();
+ var out=[],seen={};
+ PRESET_STOCK_COLORS.concat(cl.colors).forEach(function(c){
+  if(!c||!c.name)return;
+  var k=String(c.name).trim().toLowerCase();
+  if(!k||seen[k])return;
+  seen[k]=true;
+  out.push({name:String(c.name).trim(),hex:c.hex||colorNameToHex(c.name)});
+ });
+ return out;
+}
+function itemColorList(it){
+ if(!it)return [];
+ var out=[],seen={};
+ var pushC=function(nm,hx){
+  var n=String(nm||"").trim();if(!n)return;
+  var k=n.toLowerCase();if(seen[k])return;
+  seen[k]=true;out.push({name:n,hex:hx||colorNameToHex(n)});
+ };
+ if(Array.isArray(it.colors)&&it.colors.length)it.colors.forEach(function(c){if(c)pushC(c.name,c.hex)});
+ if(!out.length&&it.color)pushC(it.color,it.colorHex);
+ return out;
+}
+function renderInvColorPalette(){
+ var grid=$("invColorPalette"),bar=$("invColorSelBar");
+ var all=allAvailableColors();
+ var selKeys={};
+ invDraftColors.forEach(function(c){selKeys[String(c.name||"").toLowerCase()]=true});
+ if(grid){
+  grid.innerHTML=all.map(function(c,idx){
+   var on=!!selKeys[c.name.toLowerCase()];
+   return '<button type="button" class="inv-clr-dot'+(on?' on':'')+'" title="'+esc(c.name)+'" aria-label="'+esc(c.name)+'" style="background:'+esc(c.hex)+'" onclick="toggleInvDraftColor('+idx+')"></button>';
+  }).join("");
+ }
+ if(bar){
+  bar.innerHTML=invDraftColors.length?invDraftColors.map(function(c,idx){
+   return '<span class="inv-clr-chip"><i style="background:'+esc(c.hex)+'"></i><span>'+esc(c.name)+'</span><button type="button" onclick="removeInvDraftColor('+idx+')" aria-label="Quitar">×</button></span>';
+  }).join(""):'<span style="font-size:11.5px;color:var(--m)">Toca uno o varios círculos para marcar los colores disponibles.</span>';
+ }
+ var first=invDraftColors[0]||null;
+ if($("iStdColor"))$("iStdColor").value=first?first.name:"";
+ if($("iStdColorHex"))$("iStdColorHex").value=(first&&first.hex&&first.hex.charAt(0)==="#")?first.hex:"#18181b";
+}
+function toggleInvDraftColor(idx){
+ var all=allAvailableColors(),c=all[idx];if(!c)return;
+ var key=c.name.toLowerCase(),found=-1;
+ for(var i=0;i<invDraftColors.length;i++)if(String(invDraftColors[i].name||"").toLowerCase()===key){found=i;break}
+ if(found>=0)invDraftColors.splice(found,1);
+ else invDraftColors.push({name:c.name,hex:c.hex});
+ renderInvColorPalette();
+}
+function removeInvDraftColor(idx){
+ invDraftColors.splice(idx,1);
+ renderInvColorPalette();
+}
+function openQuickColorModal(){
+ if($("qcHex"))$("qcHex").value="#3b82f6";
+ if($("qcName"))$("qcName").value="";
+ syncQuickColorPrev();
+ if($("quickColorModal"))$("quickColorModal").classList.add("on");
+ setTimeout(function(){if($("qcName"))$("qcName").focus()},60);
+}
+function closeQuickColorModal(){
+ if($("quickColorModal"))$("quickColorModal").classList.remove("on");
+}
+function syncQuickColorPrev(){
+ var hx=$("qcHex")?$("qcHex").value:"#3b82f6";
+ if($("qcPrev"))$("qcPrev").style.background=hx;
+}
+function saveQuickColor(){
+ var nm=($("qcName")?$("qcName").value:"").trim();
+ if(!nm)return toast("Escribe el nombre del color");
+ var hx=$("qcHex")?$("qcHex").value:"#3b82f6";
+ var cl=ensureCustomLists();
+ var key=nm.toLowerCase();
+ var ex=cl.colors.filter(function(c){return String(c.name||"").toLowerCase()===key})[0];
+ if(ex)ex.hex=hx;
+ else cl.colors.push({name:nm,hex:hx});
+ var inDraft=invDraftColors.some(function(c){return String(c.name||"").toLowerCase()===key});
+ if(!inDraft)invDraftColors.push({name:nm,hex:hx});
+ else invDraftColors.forEach(function(c){if(String(c.name||"").toLowerCase()===key)c.hex=hx});
+ save();
+ closeQuickColorModal();
+ renderInvColorPalette();
+ toast("Color agregado ✓");
+}
+function fillSelectWithCustom(elId,baseList,customList,emptyLabel,preferVal){
+ var el=$(elId);if(!el)return;
+ var cur=preferVal!==undefined?preferVal:el.value;
+ var seen={},vals=[];
+ (baseList||[]).concat(customList||[]).forEach(function(v){
+  var s=String(v||"").trim();if(!s)return;
+  var k=s.toLowerCase();if(seen[k])return;
+  seen[k]=true;vals.push(s);
+ });
+ if(cur&&!seen[String(cur).toLowerCase()]){vals.push(cur);seen[String(cur).toLowerCase()]=true}
+ var html=emptyLabel!==null?('<option value="">'+esc(emptyLabel)+'</option>'):"";
+ html+=vals.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>'}).join("");
+ el.innerHTML=html;
+ el.value=cur||((emptyLabel===null&&vals[0])?vals[0]:"");
+}
+function onInvUnitSelChange(){
+ if($("iUnit")&&$("iUnitSel"))$("iUnit").value=$("iUnitSel").value||"pz";
+}
+function renderInvSizePills(){
+ var box=$("invSizePills");if(!box)return;
+ var cl=ensureCustomLists();
+ if(!cl.sizes.length){box.innerHTML="";box.style.display="none";return}
+ box.style.display="flex";
+ box.innerHTML=cl.sizes.map(function(sz){
+  return '<button class="pill-opt sm" type="button" data-isz="'+esc(sz)+'" onclick="toggleInvSizePill(\''+esc(sz).replace(/'/g,"\\'")+'\')">'+esc(sz)+'</button>';
+ }).join("");
+ syncInvSizePillsActive();
+}
+function syncInvSizePillsActive(){
+ var raw=($("iStdSize")?$("iStdSize").value:"").split(",").map(function(x){return x.trim().toLowerCase()}).filter(Boolean);
+ var bs=document.querySelectorAll("#invSizePills [data-isz]");
+ for(var i=0;i<bs.length;i++){
+  var v=(bs[i].getAttribute("data-isz")||"").toLowerCase();
+  bs[i].classList.toggle("on",raw.indexOf(v)>=0);
+ }
+}
+function toggleInvSizePill(sz){
+ var cur=($("iStdSize")?$("iStdSize").value:"").split(",").map(function(x){return x.trim()}).filter(Boolean);
+ var key=String(sz||"").trim().toLowerCase(),idx=-1;
+ for(var i=0;i<cur.length;i++)if(cur[i].toLowerCase()===key){idx=i;break}
+ if(idx>=0)cur.splice(idx,1);
+ else cur.push(sz);
+ if($("iStdSize"))$("iStdSize").value=cur.join(", ");
+ syncInvSizePillsActive();
+}
+function renderCustomMatPills(){
+ var box=$("invMatPills");if(!box)return;
+ var old=box.querySelectorAll('[data-mt-custom="1"]');
+ for(var i=0;i<old.length;i++)old[i].remove();
+ var cl=ensureCustomLists();
+ cl.matTypes.forEach(function(mt){
+  var b=document.createElement("button");
+  b.type="button";b.className="pill-opt sm";
+  b.setAttribute("data-mt","custom:"+mt);
+  b.setAttribute("data-mt-custom","1");
+  b.textContent=mt;
+  b.onclick=function(){setInvMatType("custom:"+mt)};
+  box.appendChild(b);
+ });
+}
+function renderCustomSpoolPills(){
+ var box=$("invSpoolPills");if(!box)return;
+ var old=box.querySelectorAll('[data-sp-custom="1"]');
+ for(var i=0;i<old.length;i++)old[i].remove();
+ var cl=ensureCustomLists();
+ cl.spools.forEach(function(sp){
+  var num=parseInt(String(sp).replace(/[^0-9]/g,""),10)||0;
+  var val=num>0?String(num):"custom";
+  var b=document.createElement("button");
+  b.type="button";b.className="pill-opt sm";
+  b.setAttribute("data-sp",val);
+  b.setAttribute("data-sp-custom","1");
+  b.textContent=sp;
+  b.onclick=function(){setInvSpoolType(val)};
+  box.appendChild(b);
+ });
+}
+function renderCustomStickerMatPills(){
+ var box=$("pStickerMatPills");if(!box)return;
+ var old=box.querySelectorAll('[data-sm-custom="1"]');
+ for(var i=0;i<old.length;i++)old[i].remove();
+ var cl=ensureCustomLists();
+ cl.stickerMats.forEach(function(sm){
+  var b=document.createElement("button");
+  b.type="button";b.className="pill-opt sm";
+  b.setAttribute("data-sm",sm);
+  b.setAttribute("data-sm-custom","1");
+  b.textContent=sm;
+  b.onclick=function(){pickProdStickerMat(sm)};
+  box.appendChild(b);
+ });
+ syncProdStickerMatPills();
+}
+function fillCalcTypeSelect(preferVal){
+ var el=$("mCalcType");if(!el)return;
+ var cur=preferVal!==undefined?preferVal:el.value;
+ var cl=ensureCustomLists();
+ var opts=[
+  {v:"piece",t:"Por pieza / artículo (como Láser, Sublimación, CNC, Bordado)"},
+  {v:"vinyl",t:"Stickers y Vinil (EPSON por hoja, Vinil rollo, DTF)"},
+  {v:"3d",t:"Impresión 3D (bobina en gramos y $/kg)"}
+ ];
+ cl.calcTypes.forEach(function(ct){
+  var s=String(ct||"").trim();if(!s)return;
+  opts.push({v:"custom:"+s,t:s});
+ });
+ if(cur&&!opts.some(function(o){return o.v===cur})){
+  opts.push({v:cur,t:calcTypeLabel(cur)});
+ }
+ el.innerHTML=opts.map(function(o){return '<option value="'+esc(o.v)+'">'+esc(o.t)+'</option>'}).join("");
+ el.value=cur||"piece";
+}
+function syncCustomOptionControls(pref){
+ pref=pref||{};
+ var cl=ensureCustomLists();
+ fillSelectWithCustom("iStockCat",[],cl.stockCats,"Sin categoría",pref.iStockCat);
+ fillSelectWithCustom("pStockCat",[],cl.stockCats,"Sin categoría",pref.pStockCat);
+ fillSelectWithCustom("iUnitSel",DEFAULT_INV_UNITS,cl.units,null,pref.unit);
+ if($("iUnit")&&$("iUnitSel"))$("iUnit").value=$("iUnitSel").value||"pz";
+ fillSelectWithCustom("iShSize",DEFAULT_SH_SIZES,cl.sheetSizes,null,pref.sheetSize);
+ fillSelectWithCustom("iShType",DEFAULT_SH_TYPES,cl.sheetTypes,null,pref.sheetType);
+ fillSelectWithCustom("iFilMat",DEFAULT_FIL_MATS,cl.filMats,null,pref.filMat);
+ fillCalcTypeSelect(pref.calcType);
+ renderInvSizePills();
+ renderCustomMatPills();
+ renderCustomSpoolPills();
+ renderCustomStickerMatPills();
+}
+var quickAddKind="";
+var QUICK_ADD_META={
+ stockCat:{title:"Nueva categoría",sub:"Agrupa tus productos en Stock y en tu Catálogo Público con el nombre que tú elijas",lbl:"Nombre de la categoría",list:"stockCats"},
+ matType:{title:"Nuevo formato de medición",sub:"Se agregará a tus opciones de formato al registrar artículos o insumos",lbl:"Nombre del formato",list:"matTypes"},
+ size:{title:"Nueva medida / tamaño",sub:"Podrás seleccionarla en un toque en tus artículos de Stock",lbl:"Medida o tamaño",list:"sizes"},
+ unit:{title:"Nueva unidad",sub:"Se agregará a tu lista de unidades disponibles",lbl:"Nombre de la unidad",list:"units"},
+ sheetSize:{title:"Nuevo tamaño de hoja",sub:"Quedará disponible al registrar paquetes de hojas",lbl:"Tamaño de hoja",list:"sheetSizes"},
+ sheetType:{title:"Nuevo tipo / acabado de hoja",sub:"Quedará disponible al registrar paquetes de hojas",lbl:"Tipo o acabado",list:"sheetTypes"},
+ filMat:{title:"Nuevo material de filamento",sub:"Quedará disponible en tu lista de materiales 3D",lbl:"Nombre del material",list:"filMats"},
+ stickerMat:{title:"Nuevo papel / vinil",sub:"Quedará disponible como botón rápido en tus productos",lbl:"Nombre del papel o vinil",list:"stickerMats"},
+ spool:{title:"Nuevo tipo de carrete",sub:"Escribe el peso en gramos o su nombre",lbl:"Peso o presentación del carrete",list:"spools"},
+ calcType:{title:"Nuevo tipo de cotización",sub:"Crea un modelo de cotización propio para asignarlo a tus máquinas",lbl:"Nombre del tipo de cotización",list:"calcTypes"}
+};
+function openQuickAddOpt(kind){
+ var m=QUICK_ADD_META[kind];if(!m)return;
+ quickAddKind=kind;
+ if($("qaTitle"))$("qaTitle").textContent=m.title;
+ if($("qaSub"))$("qaSub").textContent=m.sub;
+ if($("qaLbl"))$("qaLbl").textContent=m.lbl;
+ if($("qaInput"))$("qaInput").value="";
+ if($("quickAddOptModal"))$("quickAddOptModal").classList.add("on");
+ setTimeout(function(){if($("qaInput"))$("qaInput").focus()},60);
+}
+function closeQuickAddOpt(){
+ if($("quickAddOptModal"))$("quickAddOptModal").classList.remove("on");
+}
+function saveQuickAddOpt(){
+ var m=QUICK_ADD_META[quickAddKind];if(!m)return closeQuickAddOpt();
+ var val=($("qaInput")?$("qaInput").value:"").trim();
+ if(!val)return toast("Escribe un nombre para agregarlo");
+ var cl=ensureCustomLists();
+ var arr=cl[m.list];
+ var exists=arr.some(function(x){return String(x).toLowerCase()===val.toLowerCase()});
+ if(!exists)arr.push(val);
+ save();
+ closeQuickAddOpt();
+ syncCustomOptionControls();
+ if(quickAddKind==="stockCat"){
+  if($("iStockCat"))$("iStockCat").value=val;
+  if($("pStockCat"))$("pStockCat").value=val;
+ }else if(quickAddKind==="unit"){
+  if($("iUnitSel"))$("iUnitSel").value=val;
+  if($("iUnit"))$("iUnit").value=val;
+ }else if(quickAddKind==="size"){
+  toggleInvSizePill(val);
+ }else if(quickAddKind==="matType"){
+  syncInvMatPillsForTech();
+  setInvMatType("custom:"+val);
+ }else if(quickAddKind==="sheetSize"){
+  if($("iShSize"))$("iShSize").value=val;
+  syncInvSheetsCalc();
+ }else if(quickAddKind==="sheetType"){
+  if($("iShType"))$("iShType").value=val;
+  syncInvSheetsCalc();
+ }else if(quickAddKind==="filMat"){
+  if($("iFilMat"))$("iFilMat").value=val;
+  syncInvFilCalc();
+ }else if(quickAddKind==="stickerMat"){
+  pickProdStickerMat(val);
+ }else if(quickAddKind==="spool"){
+  var num=parseInt(val.replace(/[^0-9]/g,""),10)||0;
+  setInvSpoolType(num>0?String(num):"custom");
+ }else if(quickAddKind==="calcType"){
+  if($("mCalcType"))$("mCalcType").value="custom:"+val;
+ }
+ toast("Opción agregada ✓");
+}
 function invItemKind(i){
  if(!i)return "stock";
  if(i.kind==="supply"||i.kind==="stock")return i.kind;
@@ -5193,6 +5525,7 @@ function setInvKind(k){
  invDraftKind=(k==="supply")?"supply":"stock";
  var bs=document.querySelectorAll("#invKindPills [data-ikd]");
  for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-ikd")===invDraftKind);
+ if($("iStockCatWrap"))$("iStockCatWrap").style.display=(invDraftKind==="stock")?"block":"none";
  if($("invStockCatBox"))$("invStockCatBox").style.display=(invDraftKind==="stock")?"block":"none";
  if($("invStdSizeWrap"))$("invStdSizeWrap").style.display=(invDraftKind==="stock")?"block":"none";
  if($("iNameLbl"))$("iNameLbl").textContent=(invDraftKind==="stock")?"Nombre del producto en stock":"Nombre del insumo interno";
@@ -5222,13 +5555,14 @@ function syncInvMatPillsForTech(){
   allowed=ct==="3d"?["filament","standard"]:(ct==="vinyl"?["vinyl","sheets","standard"]:["standard"]);
  }
  var wrap=$("invMatPillsWrap");
- if(wrap)wrap.style.display=allowed.length>1?"block":"none";
+ if(wrap)wrap.style.display="block";
  var bs=document.querySelectorAll("#invMatPills [data-mt]");
  for(var i=0;i<bs.length;i++){
   var mt=bs[i].getAttribute("data-mt");
-  bs[i].style.display=allowed.indexOf(mt)>=0?"inline-flex":"none";
+  var isCust=mt&&mt.indexOf("custom:")===0;
+  bs[i].style.display=(isCust||allowed.indexOf(mt)>=0)?"inline-flex":"none";
  }
- if(allowed.indexOf(invMatType)<0)setInvMatType(allowed[0]);
+ if(!invCustomMatLabel&&allowed.indexOf(invMatType)<0)setInvMatType(allowed[0]);
 }
 function onInvTechChange(){
  syncInvMatPillsForTech();
@@ -5240,9 +5574,17 @@ function onInvTechChange(){
  else setInvMatType("standard");
 }
 function setInvMatType(t){
- invMatType=(t==="filament"||t==="vinyl"||t==="sheets")?t:"standard";
+ var activeKey=t;
+ if(t&&String(t).indexOf("custom:")===0){
+  invMatType="standard";
+  invCustomMatLabel=String(t).slice(7);
+ }else{
+  invMatType=(t==="filament"||t==="vinyl"||t==="sheets")?t:"standard";
+  invCustomMatLabel="";
+  activeKey=invMatType;
+ }
  var bs=document.querySelectorAll("#invMatPills [data-mt]");
- for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-mt")===invMatType);
+ for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-mt")===activeKey);
  if($("invStdBox"))$("invStdBox").style.display=invMatType==="standard"?"grid":"none";
  if($("invFilBox"))$("invFilBox").style.display=invMatType==="filament"?"grid":"none";
  if($("invVinBox"))$("invVinBox").style.display=invMatType==="vinyl"?"grid":"none";
@@ -5425,6 +5767,36 @@ function renderInvRowHtml(i){
  '<button class="gh sm" type="button" onclick="adj(\''+i.id+'\',-'+step+')">−</button><b class="mono">'+stockDisp+'</b><button class="gh sm" type="button" onclick="adj(\''+i.id+'\','+step+')">+</button>'+
  '<button class="ctx-btn" type="button" title="Más acciones" onclick="openInvMenu(event,\''+i.id+'\')">···</button></div></div>';
 }
+function renderStockCardHtml(i){
+ var s=invState(i);
+ var h=invHealthInfo(i);
+ var clrs=itemColorList(i);
+ var sizes=i.size?String(i.size).split(",").map(function(x){return x.trim()}).filter(Boolean):[];
+ var uShort=esc(i.unit||"pz");
+ var thumb=i.img?('<img src="'+i.img+'" alt="'+esc(i.name)+'" loading="lazy">'):('<span>'+esc((i.name||"S").slice(0,1).toUpperCase())+'</span>');
+ var tags=[];
+ if(i.stockCat)tags.push('<span class="stk-tag cat">'+esc(i.stockCat)+'</span>');
+ if(i.customMatLabel)tags.push('<span class="stk-tag">'+esc(i.customMatLabel)+'</span>');
+ sizes.slice(0,3).forEach(function(sz){tags.push('<span class="stk-tag">'+esc(sz)+'</span>')});
+ if(sizes.length>3)tags.push('<span class="stk-tag">+'+(sizes.length-3)+'</span>');
+ var clrHtml=clrs.length?('<div class="stk-clrs">'+clrs.slice(0,9).map(function(c){
+  return '<span class="stk-clr-dot" title="'+esc(c.name)+'" style="background:'+esc(c.hex)+'"></span>';
+ }).join("")+(clrs.length>9?'<span class="stk-clr-more">+'+(clrs.length-9)+'</span>':'')+'</div>'):"";
+ var costFmt=(+i.cost<10&&+i.cost>0)?("$"+Number(i.cost).toFixed(2)):mx(+i.cost||0);
+ var pubPrHtml=+i.salePrice>0?('<div class="stk-pub-pr">Catálogo <b>'+mx(i.salePrice)+'</b></div>'):('<div style="color:var(--f)">Catálogo: Cotizar</div>');
+ return '<article class="stk-card" onclick="openInv(\''+i.id+'\')">'+
+ '<div class="stk-card-top"><div class="stk-thumb">'+thumb+'</div>'+
+ '<div class="stk-info"><div class="stk-head"><div class="stk-name">'+esc(i.name)+'</div><span class="bg '+s.c+'">'+s.t+'</span></div>'+
+ (tags.length?'<div class="stk-tags">'+tags.join("")+'</div>':'')+'</div></div>'+
+ clrHtml+
+ '<div><div class="oui-stk-meta" style="margin-top:0"><span>Salud: '+h.pct+'%</span><span class="mono">'+i.stock+' / '+h.cap+' '+uShort+'</span></div>'+
+ '<div class="oui-stk-bar"><i class="'+h.cls+'" style="width:'+Math.max(4,h.pct)+'%"></i></div></div>'+
+ '<div class="stk-prices"><div>Costo <b class="mono">'+costFmt+'/'+uShort+'</b></div>'+pubPrHtml+'</div>'+
+ '<div class="stk-foot" onclick="event.stopPropagation()">'+
+ '<div class="stk-step"><button type="button" onclick="adj(\''+i.id+'\',-1)">−</button><b class="mono">'+i.stock+' '+uShort+'</b><button type="button" onclick="adj(\''+i.id+'\',1)">+</button></div>'+
+ '<div class="stk-acts"><button class="gh sm" type="button" onclick="openInv(\''+i.id+'\')">✎ Editar</button><button class="ctx-btn" type="button" title="Más acciones" onclick="openInvMenu(event,\''+i.id+'\')">···</button></div>'+
+ '</div></article>';
+}
 function renderInv(){
  renderInvMacPills();
  syncInvToolIcons();
@@ -5450,48 +5822,86 @@ function renderInv(){
   var s=invState(i);
   if(fl!=="all"&&s.c!==fl)return false;
   if(tf!=="all"&&(i.tech||"general")!==tf)return false;
-  if(q&&(i.name+" "+i.unit+" "+(i.color||"")+" "+(i.size||"")+" "+(i.filMat||"")+" "+techName(i.tech)).toLowerCase().indexOf(q)<0)return false;
+  var clrNames=itemColorList(i).map(function(c){return c.name}).join(" ");
+  if(q&&(i.name+" "+i.unit+" "+(i.stockCat||"")+" "+clrNames+" "+(i.size||"")+" "+(i.filMat||"")+" "+techName(i.tech)).toLowerCase().indexOf(q)<0)return false;
   return true;
  });
  if(!list.length){
-  var emptyMsg=all.length?"No hay artículos que coincidan con la búsqueda.":(invKindTab==="supply"?"Sin insumos internos todavía. Aquí van filamentos, viniles, hojas y consumibles que NO salen en el catálogo.":"Sin artículos en Stock todavía. Todo lo que registres aquí aparecerá con sus colores y tamaños en tu Catálogo Público.");
+  var emptyMsg=all.length?"No hay artículos que coincidan con la búsqueda.":(invKindTab==="supply"?"Sin insumos internos todavía. Aquí van filamentos, viniles, hojas y consumibles que NO salen en el catálogo.":"Sin artículos en Stock todavía. Todo lo que registres aquí aparecerá con sus colores, categorías y tamaños en tu Catálogo Público.");
   $("invRows").innerHTML='<div class="emp" style="background:none">'+emptyMsg+'</div>';
+  return;
+ }
+ if(invKindTab==="stock"){
+  var catMap={},catOrder=[];
+  var cl=ensureCustomLists();
+  cl.stockCats.forEach(function(c){if(c){catOrder.push(c);catMap[c]=[]}});
+  var uncat=[];
+  list.forEach(function(it){
+   var c=(it.stockCat||"").trim();
+   if(c){
+    if(!catMap[c]){catMap[c]=[];catOrder.push(c)}
+    catMap[c].push(it);
+   }else uncat.push(it);
+  });
+  var activeCats=catOrder.filter(function(c){return catMap[c]&&catMap[c].length});
+  if(!activeCats.length){
+   $("invRows").innerHTML='<div class="stk-grid">'+list.map(renderStockCardHtml).join("")+'</div>';
+   return;
+  }
+  var out=[];
+  activeCats.forEach(function(c){
+   var arr=catMap[c];
+   out.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-t">'+esc(c)+'</span><span class="mac-grp-c">('+arr.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv(null,null,\''+esc(c).replace(/'/g,"\\'")+'\')">+ Agregar</button></div><div class="stk-grid">'+arr.map(renderStockCardHtml).join("")+'</div>');
+  });
+  if(uncat.length){
+   out.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-t">Sin categoría</span><span class="mac-grp-c">('+uncat.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv()">+ Agregar</button></div><div class="stk-grid">'+uncat.map(renderStockCardHtml).join("")+'</div>');
+  }
+  $("invRows").innerHTML=out.join("");
   return;
  }
  var colHd='<div class="inv-col-hd"><span>Nombre</span><span>Estatus</span><span>Stock</span></div>';
  if(tf==="all"){
   var order=(db.machines||[]).map(function(m){return {k:m.tech,n:m.name,ico:m.icon}}).concat([{k:"service",n:"Servicios",ico:"spark"}]);
-  var out=[],usedKeys={};
+  var out2=[],usedKeys={};
   order.forEach(function(g){
    var items=list.filter(function(i){return (i.tech||"general")===g.k});
    if(!items.length)return;
    usedKeys[g.k]=true;
    var mRef=(db.machines||[]).filter(function(x){return x.tech===g.k})[0];
    var pCls=stationPastelClass(g.k==="service"?"service":mRef);
-   out.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico '+pCls+'">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv(null,\''+esc(g.k)+'\')">+ Agregar</button></div><div class="oui-grp">'+colHd+items.map(renderInvRowHtml).join("")+'</div>');
+   out2.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico '+pCls+'">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv(null,\''+esc(g.k)+'\')">+ Agregar</button></div><div class="oui-grp">'+colHd+items.map(renderInvRowHtml).join("")+'</div>');
   });
   var rest=list.filter(function(i){return !usedKeys[i.tech||"general"]});
-  if(rest.length)out.push('<div class="oui-grp">'+colHd+rest.map(renderInvRowHtml).join("")+'</div>');
-  $("invRows").innerHTML=out.join("");
+  if(rest.length)out2.push('<div class="oui-grp">'+colHd+rest.map(renderInvRowHtml).join("")+'</div>');
+  $("invRows").innerHTML=out2.join("");
  }else{
   $("invRows").innerHTML='<div class="oui-grp">'+colHd+list.map(renderInvRowHtml).join("")+'</div>';
  }
 }
-function openInv(id,preTech){
+function openInv(id,preTech,preCat){
  editInv=id||null;
  var item=id?db.inv.filter(function(i){return i.id===id})[0]:null;
  var curFilterTech=$("invTechFilter")&&$("invTechFilter").value!=="all"?$("invTechFilter").value:"laser";
  var kind=item?invItemKind(item):invKindTab;
+ syncCustomOptionControls({
+  iStockCat:item?(item.stockCat||""):(preCat||""),
+  unit:item?(item.unit||"pz"):"pz",
+  sheetSize:(item&&item.sheetSize)||"Carta (21.5 × 28 cm)",
+  sheetType:(item&&item.sheetType)||"Vinil imprimible brillante",
+  filMat:(item&&item.filMat)||"PLA"
+ });
  $("invTitle").textContent=item?(kind==="supply"?"Editar insumo":"Editar artículo en stock"):(kind==="supply"?"Nuevo insumo interno":"Nuevo artículo en stock");
  $("iName").value=item?item.name:"";
  $("iTech").value=item?((item.tech&&item.tech!=="general")?item.tech:"laser"):(preTech&&preTech!=="general"?preTech:curFilterTech);
  $("iStock").value=item?item.stock:"";
  $("iMin").value=item?item.min:"";
- $("iUnit").value=item?item.unit:"pz";
+ $("iUnit").value=item?(item.unit||"pz"):"pz";
+ if($("iUnitSel"))$("iUnitSel").value=$("iUnit").value;
  $("iCost").value=item?item.cost:"";
- if($("iStdColor"))$("iStdColor").value=(item&&item.color)||"";
- if($("iStdColorHex"))$("iStdColorHex").value=(item&&item.colorHex)||"#18181b";
+ invDraftColors=item?itemColorList(item):[];
+ renderInvColorPalette();
  if($("iStdSize"))$("iStdSize").value=(item&&item.size)||"";
+ syncInvSizePillsActive();
  if($("iSalePrice"))$("iSalePrice").value=(item&&+item.salePrice>0)?item.salePrice:"";
  if($("iSaleDays"))$("iSaleDays").value=(item&&item.saleDays)?item.saleDays:3;
  invDraftImg=(item&&item.img)||"";
@@ -5545,8 +5955,9 @@ function openInv(id,preTech){
  var vbs=document.querySelectorAll("#invVinBox [data-vu]");for(var v=0;v<vbs.length;v++)vbs[v].classList.toggle("on",vbs[v].getAttribute("data-vu")===invVinUnit);
  $("iVinStockLbl").textContent=invVinUnit==="m"?"Largo disponible (m)":"Largo disponible (cm)";
  $("iVinMinLbl").textContent=invVinUnit==="m"?"Mínimo alerta (m)":"Mínimo alerta (cm)";
+ invCustomMatLabel=(item&&item.customMatLabel)||"";
  setInvKind(kind);
- setInvMatType(detectedMt);
+ setInvMatType(invCustomMatLabel?("custom:"+invCustomMatLabel):detectedMt);
  syncInvMatPillsForTech();
  openDrawer("invDrawer");
 }
@@ -5609,11 +6020,14 @@ function saveInv(){
  }else{
   obj.stock=Math.max(0,+$("iStock").value||0);
   obj.min=Math.max(0,+$("iMin").value||0);
-  obj.unit=$("iUnit").value.trim()||"pz";
+  obj.unit=($("iUnitSel")?$("iUnitSel").value:$("iUnit").value).trim()||"pz";
   obj.cost=Math.max(0,+$("iCost").value||0);
-  obj.color=$("iStdColor")?$("iStdColor").value.trim():"";
-  obj.colorHex=$("iStdColorHex")?$("iStdColorHex").value:"#18181b";
+  obj.colors=invDraftColors.slice();
+  obj.color=invDraftColors[0]?invDraftColors[0].name:"";
+  obj.colorHex=invDraftColors[0]?invDraftColors[0].hex:"";
   obj.size=$("iStdSize")?$("iStdSize").value.trim():"";
+  obj.stockCat=effKind==="stock"?($("iStockCat")?$("iStockCat").value.trim():""):"";
+  obj.customMatLabel=invCustomMatLabel||"";
   obj.salePrice=effKind==="stock"?Math.max(0,+($("iSalePrice")?$("iSalePrice").value:0)||0):0;
   obj.saleDays=effKind==="stock"?Math.max(1,+($("iSaleDays")?$("iSaleDays").value:3)||3):3;
   obj.img=effKind==="stock"?(invDraftImg||""):"";
@@ -6011,10 +6425,12 @@ function openProduct(id,defTech){
  editProduct=id||null;
  syncMachineSelects();
  var p=null;if(id)for(var i=0;i<db.products.length;i++)if(db.products[i].id===id)p=db.products[i];
+ syncCustomOptionControls({pStockCat:(p&&p.stockCat)||""});
  var fallbackTech=(db.machines&&db.machines[0]?db.machines[0].tech:"service");
  $("prodTitle").textContent=p?"Editar producto":"Nuevo producto";
  $("pName").value=p?p.name:"";
  $("pTech").value=p?(p.tech||fallbackTech):(defTech||fallbackTech);
+ if($("pStockCat"))$("pStockCat").value=(p&&p.stockCat)||"";
  fillProdInvOptions(p?(p.invId||""):"");
  syncProd3dBox();
  setProd3dColorMode(p&&p.colorMode3d?p.colorMode3d:"1");
@@ -6216,7 +6632,7 @@ function saveProduct(){
  var numOrNull=function(id){var v=$(id).value.trim();return v===""?null:Math.max(0,+v||0)};
  var is3dP=machineCalcType($("pTech").value||"laser")==="3d";
  var isVinP=machineCalcType($("pTech").value||"laser")==="vinyl";
- var obj={name:n,cat:"",tech:$("pTech").value||"laser",invId:$("pInv").value||"",desc:$("pDesc").value,mode:$("pMode").value,
+ var obj={name:n,cat:"",stockCat:$("pStockCat")?$("pStockCat").value.trim():"",tech:$("pTech").value||"laser",invId:$("pInv").value||"",desc:$("pDesc").value,mode:$("pMode").value,
  price:+$("pPrice").value||0,oldPrice:Math.max(0,$("pOldPrice")?(+$("pOldPrice").value||0):0),days:+$("pDays").value||1,dep:+$("pDep").value||50,
  var:(is3dP||isVinP)?"":$("pVar").value,macMin:numOrNull("pMacMin"),labMin:numOrNull("pLabMin"),baseCost:numOrNull("pBaseCost"),conCost:numOrNull("pConCost"),
  colorMode3d:is3dP?prod3dColorMode:"1",
@@ -7736,7 +8152,7 @@ function openMachineDrawer(id){
  var m=id?(db.machines||[]).filter(function(x){return x.id===id})[0]:null;
  $("macDrTitle").textContent=m?"Editar máquina":"Nueva máquina";
  $("mName").value=m?m.name:"";
- $("mCalcType").value=m?(m.calcType||"piece"):"piece";
+ fillCalcTypeSelect(m?(m.calcType||"piece"):"piece");
  mIconPick=m?(m.icon||"spark"):"press";
  $("mRateMin").value=m&&m.rateMin!=null?m.rateMin:1.5;
  $("mKw").value=m&&m.kw!=null?m.kw:0.5;
@@ -8329,6 +8745,7 @@ function renderPublicAll(){
  updateCartBadges();
  updateCompareBar();
  syncPubAdminBar();
+ renderPublicMaintState();
  syncPubWaFab();
  renderProfileAndRating();
  renderPublicAnnBanner();
@@ -8342,9 +8759,13 @@ function renderPublicAll(){
 function syncPubWaFab(){
  var fab=$("pubWaFab"),dock=$("pubFabDock");
  var inPub=document.body.classList.contains("pub");
- var showWa=(db.look.showWaFab!==false)&&inPub;
+ var maintBlock=isMaintScreenVisible();
+ var showWa=(db.look.showWaFab!==false)&&inPub&&!maintBlock;
  if(fab)fab.classList.toggle("on",showWa);
- if(dock)dock.classList.toggle("cmp-up",pubCompare.length>0);
+ if(dock){
+  dock.style.display=maintBlock?"none":"";
+  dock.classList.toggle("cmp-up",pubCompare.length>0);
+ }
  syncPubAdminBar();
 }
 /* =========================================================================
@@ -8603,12 +9024,22 @@ function renderPublicPortfolio(){
  }).join("");
  strip.innerHTML='<div class="port-track" style="--port-dur:'+dur+'s">'+tiles+'</div>';
 }
+function renderPortModalList(){
+ var mgr=$("portModalMgr"),box=$("portModalList");if(!mgr||!box)return;
+ var list=Array.isArray(db.portfolio)?db.portfolio:[];
+ mgr.style.display=list.length?"block":"none";
+ box.innerHTML=list.map(function(it){
+  return '<div class="port-mgr-item"><img src="'+it.img+'" alt="'+esc(it.title||"Foto")+'">'+
+   '<button class="port-mgr-del" type="button" title="Quitar del carrusel" onclick="event.stopPropagation();delPortItem(\''+it.id+'\')">×</button></div>';
+ }).join("");
+}
 function openPortAddModal(){
  portDraftImg="";
  if($("paTitle"))$("paTitle").value="";
  if($("paSec"))$("paSec").value="laser";
  if($("portFileIn"))$("portFileIn").value="";
- if($("portPreviewBox"))$("portPreviewBox").innerHTML='<span style="font-size:12.5px;font-weight:700;color:var(--m)">+ Toca para elegir foto</span>';
+ if($("portPreviewBox"))$("portPreviewBox").innerHTML='<span style="font-size:12.5px;font-weight:700;color:var(--m)">+ Toca para elegir foto nueva</span>';
+ renderPortModalList();
  if($("portAddModal"))$("portAddModal").classList.add("on");
 }
 function closePortAddModal(){if($("portAddModal"))$("portAddModal").classList.remove("on")}
@@ -8621,19 +9052,22 @@ function handlePortImgUpload(e){
  });
 }
 function savePortItem(){
- if(!portDraftImg)return toast("Elige primero una foto del trabajo");
+ if(!portDraftImg)return toast("Elige primero una foto");
  var title=($("paTitle")?$("paTitle").value.trim():"")||"Trabajo personalizado";
  var sec=$("paSec")?$("paSec").value:"laser";
  if(!Array.isArray(db.portfolio))db.portfolio=[];
  db.portfolio.unshift({id:uid(),title:title,sec:sec,img:portDraftImg});
  db.look.showPortfolio=true;
- save();closePortAddModal();renderPublicPortfolio();
- toast("Trabajo publicado en el portafolio");
+ portDraftImg="";
+ if($("paTitle"))$("paTitle").value="";
+ if($("portPreviewBox"))$("portPreviewBox").innerHTML='<span style="font-size:12.5px;font-weight:700;color:var(--m)">+ Toca para elegir foto nueva</span>';
+ save();renderPublicPortfolio();renderPortModalList();
+ toast("Foto agregada al carrusel ✓");
 }
 function delPortItem(id){
- openConfirm("Eliminar foto","¿Quitar este trabajo de la galería de trabajos realizados?",function(){
+ confirmAction("Eliminar foto","¿Quitar esta foto del carrusel de portada?","Eliminar foto",function(){
   db.portfolio=(db.portfolio||[]).filter(function(x){return x.id!==id});
-  save();renderPublicPortfolio();toast("Foto eliminada");
+  save();renderPublicPortfolio();renderPortModalList();toast("Foto eliminada del carrusel");
  });
 }
 function openPortView(id){
@@ -8741,11 +9175,12 @@ function startPubCardSlideshow(){
  },5000);
 }
 /* =========================================================================
-   v5.51 BANNER DE ANUNCIOS EDITABLE DEBAJO DEL CARRUSEL
+   v5.61 BANNER BORDE A BORDE + ANIMACIONES Y MODO MANTENIMIENTO DEL CATÁLOGO
    ========================================================================= */
 var banDraftCfg=null;
 function getAnnBannerCfg(){
  var b=(db&&db.look&&db.look.annBanner)||{};
+ var an=["shimmer","marquee","aurora","pulse","none"].indexOf(b.anim)>=0?b.anim:"shimmer";
  return {
   enabled:!!b.enabled,
   badge:b.badge!=null?String(b.badge):"Aviso",
@@ -8753,6 +9188,7 @@ function getAnnBannerCfg(){
   bgColor:/^#[0-9a-f]{6}$/i.test(b.bgColor||"")?b.bgColor:"#14171f",
   textColor:/^#[0-9a-f]{6}$/i.test(b.textColor||"")?b.textColor:"#f8fafc",
   style:(b.style==="gradient"||b.style==="glass")?b.style:"solid",
+  anim:an,
   waCta:!!b.waCta
  };
 }
@@ -8770,6 +9206,29 @@ function styleAnnBannerEl(bar,cfg){
   bar.style.background=bg;
   bar.style.borderColor="color-mix(in srgb, "+tx+" 16%, transparent)";
  }
+ bar.classList.remove("anim-shimmer","anim-marquee","anim-aurora","anim-pulse","anim-none");
+ bar.classList.add("anim-"+(cfg.anim||"shimmer"));
+}
+function applyAnnBarContent(bar,cfg,ids,fallbackTxt){
+ if(!bar)return;
+ var oldMq=bar.querySelector(".pub-ann-mq-track");
+ if(oldMq)oldMq.remove();
+ var badgeEl=$(ids.badge),txtEl=$(ids.txt),ctaEl=$(ids.cta);
+ var bTxt=(cfg.badge||"").trim(),mTxt=(cfg.text||"").trim()||fallbackTxt||"";
+ if(cfg.anim==="marquee"){
+  if(badgeEl)badgeEl.style.display="none";
+  if(txtEl)txtEl.style.display="none";
+  if(ctaEl)ctaEl.style.display="none";
+  var unit='<span class="pub-ann-mq-item">'+(bTxt?'<span class="pub-ann-badge">'+esc(bTxt)+'</span>':'')+'<span>'+esc(mTxt)+'</span>'+(cfg.waCta?'<span class="pub-ann-cta">WhatsApp →</span>':'')+'</span>';
+  var tr=document.createElement("div");
+  tr.className="pub-ann-mq-track";
+  tr.innerHTML=unit+unit+unit+unit+unit+unit;
+  bar.appendChild(tr);
+ }else{
+  if(badgeEl){badgeEl.textContent=bTxt;badgeEl.style.display=bTxt?"inline-flex":"none"}
+  if(txtEl){txtEl.textContent=mTxt;txtEl.style.display="inline"}
+  if(ctaEl)ctaEl.style.display=cfg.waCta?"inline-flex":"none";
+ }
 }
 function renderPublicAnnBanner(){
  var cfg=getAnnBannerCfg();
@@ -8782,12 +9241,7 @@ function renderPublicAnnBanner(){
  if(!show||!bar)return;
  styleAnnBannerEl(bar,cfg);
  bar.classList.toggle("is-click",!!cfg.waCta);
- if($("pubAnnBadge")){
-  $("pubAnnBadge").textContent=cfg.badge.trim();
-  $("pubAnnBadge").style.display=cfg.badge.trim()?"inline-flex":"none";
- }
- if($("pubAnnTxt"))$("pubAnnTxt").textContent=cfg.text.trim();
- if($("pubAnnCta"))$("pubAnnCta").style.display=cfg.waCta?"inline-flex":"none";
+ applyAnnBarContent(bar,cfg,{badge:"pubAnnBadge",txt:"pubAnnTxt",cta:"pubAnnCta"},"");
 }
 function onPubAnnClick(){
  var cfg=getAnnBannerCfg();
@@ -8803,6 +9257,7 @@ function openPubBannerModal(){
  if($("banBadge"))$("banBadge").value=banDraftCfg.badge;
  if($("banText"))$("banText").value=banDraftCfg.text;
  if($("banStyle"))$("banStyle").value=banDraftCfg.style;
+ if($("banAnim"))$("banAnim").value=banDraftCfg.anim||"shimmer";
  if($("banBgColor"))$("banBgColor").value=banDraftCfg.bgColor;
  if($("banBgHex"))$("banBgHex").value=banDraftCfg.bgColor;
  if($("banTxtColor"))$("banTxtColor").value=banDraftCfg.textColor;
@@ -8843,6 +9298,7 @@ function updatePubBannerPreview(){
   badge:$("banBadge")?$("banBadge").value:"",
   text:$("banText")?$("banText").value:"",
   style:$("banStyle")?$("banStyle").value:"solid",
+  anim:$("banAnim")?$("banAnim").value:"shimmer",
   bgColor:$("banBgColor")?$("banBgColor").value:"#14171f",
   textColor:$("banTxtColor")?$("banTxtColor").value:"#f8fafc",
   waCta:banDraftCfg.waCta
@@ -8852,12 +9308,7 @@ function updatePubBannerPreview(){
  var bar=$("banPreviewBar");
  styleAnnBannerEl(bar,cfg);
  if(bar)bar.style.opacity=cfg.enabled?"1":".45";
- if($("banPrevBadge")){
-  $("banPrevBadge").textContent=cfg.badge.trim();
-  $("banPrevBadge").style.display=cfg.badge.trim()?"inline-flex":"none";
- }
- if($("banPrevTxt"))$("banPrevTxt").textContent=cfg.text.trim()||"Escribe aquí la frase de tu anuncio...";
- if($("banPrevCta"))$("banPrevCta").style.display=cfg.waCta?"inline-flex":"none";
+ applyAnnBarContent(bar,cfg,{badge:"banPrevBadge",txt:"banPrevTxt",cta:"banPrevCta"},"Escribe aquí la frase de tu anuncio...");
 }
 function savePubBanner(){
  if(!banDraftCfg)banDraftCfg=getAnnBannerCfg();
@@ -8868,12 +9319,131 @@ function savePubBanner(){
   badge:($("banBadge")?$("banBadge").value:"").trim(),
   text:txt,
   style:$("banStyle")?$("banStyle").value:"solid",
+  anim:$("banAnim")?$("banAnim").value:"shimmer",
   bgColor:$("banBgColor")?$("banBgColor").value:"#14171f",
   textColor:$("banTxtColor")?$("banTxtColor").value:"#f8fafc",
   waCta:!!banDraftCfg.waCta
  };
  save();closePubBannerModal();renderPublicAnnBanner();
  toast(db.look.annBanner.enabled?"Banner de anuncios publicado ✓":"Banner desactivado");
+}
+/* MODO MANTENIMIENTO DEL CATÁLOGO */
+var maintDraft=null,maintClientPreview=false;
+function getMaintCfg(){
+ var m=(db&&db.look&&db.look.maint)||{};
+ return {
+  enabled:!!m.enabled,
+  img:m.img?String(m.img):"",
+  title:m.title!=null&&String(m.title).trim()?String(m.title):"Catálogo en mantenimiento",
+  message:m.message!=null&&String(m.message).trim()?String(m.message):"Estamos actualizando nuestros productos y precios para atenderte mejor.",
+  eta:m.eta!=null?String(m.eta):"",
+  showWa:m.showWa!==false
+ };
+}
+function isMaintScreenVisible(){
+ var cfg=getMaintCfg();
+ if(!cfg.enabled)return false;
+ var isAdm=canUsePubAdmin()&&(pubAdminUnlockedSession||pubAdminEditMode);
+ return !isAdm||maintClientPreview;
+}
+function renderPublicMaintState(){
+ var cfg=getMaintCfg();
+ var isAdm=canUsePubAdmin()&&(pubAdminUnlockedSession||pubAdminEditMode);
+ var showClientScreen=cfg.enabled&&(!isAdm||maintClientPreview);
+ if(!cfg.enabled)maintClientPreview=false;
+ if($("pubMaintMenuBdg")){
+  $("pubMaintMenuBdg").textContent=cfg.enabled?"Apagado":"Activo";
+  $("pubMaintMenuBdg").className="bg "+(cfg.enabled?"wn":"ok");
+ }
+ if($("pubMaintMenuSub"))$("pubMaintMenuSub").textContent=cfg.enabled?(cfg.eta?("Regresa aprox.: "+cfg.eta):"Catálogo apagado para clientes"):"Modo mantenimiento con imagen y horario";
+ if($("pubMaintAdmBar"))$("pubMaintAdmBar").style.display=(cfg.enabled&&isAdm&&!maintClientPreview)?"flex":"none";
+ if($("pubMaintAdmSub"))$("pubMaintAdmSub").textContent=cfg.eta?("Disponible aprox.: "+cfg.eta):"Tus clientes ven el aviso de mantenimiento.";
+ if($("pubMaintScreen"))$("pubMaintScreen").style.display=showClientScreen?"flex":"none";
+ if($("pubMainStage"))$("pubMainStage").style.display=showClientScreen?"none":"block";
+ if($("pubMaintPrevBar"))$("pubMaintPrevBar").style.display=(showClientScreen&&isAdm)?"inline-flex":"none";
+ if(showClientScreen){
+  if($("pubMaintMedia"))$("pubMaintMedia").innerHTML=cfg.img?('<img src="'+cfg.img+'" alt="Mantenimiento">'):'<div class="pub-maint-ico-fallback">🛠️</div>';
+  if($("pubMaintTitle"))$("pubMaintTitle").textContent=cfg.title;
+  if($("pubMaintMsg"))$("pubMaintMsg").textContent=cfg.message;
+  var hasEta=!!cfg.eta.trim();
+  if($("pubMaintEtaWrap"))$("pubMaintEtaWrap").style.display=hasEta?"inline-flex":"none";
+  if($("pubMaintEtaVal"))$("pubMaintEtaVal").textContent=cfg.eta.trim();
+  if($("pubMaintWaBtn"))$("pubMaintWaBtn").style.display=(cfg.showWa&&db.settings&&db.settings.wa)?"inline-flex":"none";
+  if($("cartFab"))$("cartFab").classList.remove("has");
+  if($("cmpBar"))$("cmpBar").classList.remove("on");
+ }
+}
+function openPubMaintModal(){
+ maintDraft=getMaintCfg();
+ if($("swMaintEnabled"))$("swMaintEnabled").classList.toggle("on",!!maintDraft.enabled);
+ if($("swMtWa"))$("swMtWa").classList.toggle("on",!!maintDraft.showWa);
+ if($("mtTitle"))$("mtTitle").value=maintDraft.title;
+ if($("mtMsg"))$("mtMsg").value=maintDraft.message;
+ if($("mtEta"))$("mtEta").value=maintDraft.eta;
+ syncMaintImgPrev();
+ if($("pubMaintModal"))$("pubMaintModal").classList.add("on");
+}
+function closePubMaintModal(){
+ if($("pubMaintModal"))$("pubMaintModal").classList.remove("on");
+}
+function toggleMaintDraft(k){
+ if(!maintDraft)maintDraft=getMaintCfg();
+ maintDraft[k]=!maintDraft[k];
+ if(k==="enabled"&&$("swMaintEnabled"))$("swMaintEnabled").classList.toggle("on",!!maintDraft.enabled);
+ if(k==="showWa"&&$("swMtWa"))$("swMtWa").classList.toggle("on",!!maintDraft.showWa);
+}
+function syncMaintImgPrev(){
+ var img=maintDraft&&maintDraft.img;
+ if($("mtImgPrev"))$("mtImgPrev").innerHTML=img?('<img src="'+img+'" style="max-height:110px;border-radius:12px;object-fit:cover">'):"+ Subir imagen de mantenimiento";
+ if($("mtImgDelBtn"))$("mtImgDelBtn").style.display=img?"inline-flex":"none";
+}
+function uploadMaintImg(ev){
+ var f=ev.target.files&&ev.target.files[0];if(!f)return;
+ ev.target.value="";
+ openImgCropper(f,{aspect:"16:9",storageFolder:"portfolio",title:"Imagen de mantenimiento"},function(data){
+  if(!maintDraft)maintDraft=getMaintCfg();
+  maintDraft.img=data;
+  syncMaintImgPrev();
+ });
+}
+function removeMaintImg(){
+ if(!maintDraft)maintDraft=getMaintCfg();
+ maintDraft.img="";
+ syncMaintImgPrev();
+}
+function savePubMaint(){
+ if(!maintDraft)maintDraft=getMaintCfg();
+ db.look.maint={
+  enabled:!!maintDraft.enabled,
+  img:maintDraft.img||"",
+  title:($("mtTitle")?$("mtTitle").value.trim():"")||"Catálogo en mantenimiento",
+  message:($("mtMsg")?$("mtMsg").value.trim():"")||"Estamos actualizando nuestros productos y precios para atenderte mejor.",
+  eta:($("mtEta")?$("mtEta").value.trim():""),
+  showWa:!!maintDraft.showWa
+ };
+ maintClientPreview=false;
+ save();closePubMaintModal();
+ if(document.body.classList.contains("pub"))renderPublicAll();
+ toast(db.look.maint.enabled?"Catálogo apagado (Modo mantenimiento activo) 🛠️":"Catálogo encendido y visible ✓");
+}
+function quickToggleCatalogMaint(on){
+ var cur=getMaintCfg();
+ cur.enabled=!!on;
+ db.look.maint=cur;
+ maintClientPreview=false;
+ save();
+ if(document.body.classList.contains("pub"))renderPublicAll();
+ toast(on?"Catálogo apagado (Modo mantenimiento)":"Catálogo encendido ✓");
+}
+function toggleMaintClientPreview(){
+ maintClientPreview=!maintClientPreview;
+ renderPublicMaintState();
+ syncPubWaFab();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function openMaintWhatsApp(){
+ var txt="Hola "+(db.settings.name||"Nothink")+", vi que el catálogo está en mantenimiento y me gustaría pedir información.";
+ window.open("https://wa.me/"+formatWa(db.settings.wa)+"?text="+encodeURIComponent(txt),"_blank");
 }
 function renderPublicCardHtml(p,i,isEd){
  var isSvc=(p.tech==="service"||p.isService);
@@ -8936,7 +9506,7 @@ function getVirtualStockCatalogProducts(){
   if(!groups[gk]){
    groups[gk]={
     id:"stk_"+it.id,stockSourceId:it.id,fromStock:true,
-    name:base,tech:it.tech||(sec==="3d"?"3d":(sec==="vinyl"?"vinyl":(sec==="service"?"service":"laser"))),
+    name:base,stockCat:(it.stockCat||"").trim(),tech:it.tech||(sec==="3d"?"3d":(sec==="vinyl"?"vinyl":(sec==="service"?"service":"laser"))),
     desc:"Disponible en stock listo para personalizar a tu gusto.",
     price:Math.max(0,+it.salePrice||0),
     mode:(+it.salePrice>0)?"from":"quote",
@@ -8947,12 +9517,13 @@ function getVirtualStockCatalogProducts(){
    order.push(gk);
   }
   var g=groups[gk];
+  if(!g.stockCat&&it.stockCat)g.stockCat=String(it.stockCat).trim();
   if(+it.salePrice>0&&(g.price===0||+it.salePrice<g.price)){g.price=+it.salePrice;g.mode="from"}
   if(it.img&&g.imgs.indexOf(it.img)<0){g.imgs.push(it.img);if(!g.img)g.img=it.img}
-  if(it.color){
-   var ck=it.color.toLowerCase().trim();
-   if(!g._cSeen[ck]){g._cSeen[ck]=true;g.pubColors.push({name:it.color.trim(),hex:it.colorHex||colorNameToHex(it.color)})}
-  }
+  itemColorList(it).forEach(function(c){
+   var ck=c.name.toLowerCase().trim();
+   if(!g._cSeen[ck]){g._cSeen[ck]=true;g.pubColors.push({name:c.name.trim(),hex:c.hex||colorNameToHex(c.name)})}
+  });
   if(it.size){
    String(it.size).split(",").map(function(x){return x.trim()}).filter(Boolean).forEach(function(sz){
     var sk=sz.toLowerCase();
@@ -8996,26 +9567,47 @@ function renderPublic(){
   startPubCardSlideshow();
   return;
  }
- var sectionsToShow=(pubCat==="all")?PUB_SECTIONS:PUB_SECTIONS.filter(function(s){return s.k===pubCat});
+ var items=catalogAll.filter(function(p){
+  if(!p.vis&&!isEd)return false;
+  if(q&&(p.name+" "+(p.desc||"")+" "+(p.stockCat||"")).toLowerCase().indexOf(q)<0)return false;
+  return true;
+ }).sort(sortFn);
  var out=[];
- sectionsToShow.forEach(function(sec){
-  var items=catalogAll.filter(function(p){
-   if(!p.vis&&!isEd)return false;
-   if(pubSectionKeyFor(p)!==sec.k)return false;
-   if(q&&(p.name+" "+(p.desc||"")+" "+sec.name).toLowerCase().indexOf(q)<0)return false;
-   return true;
-  }).sort(sortFn);
-  var totalInSec=items.length;
-  if(!totalInSec&&!isEd)return;
-  var cardsHtml=[];
-  for(var i=0;i<items.length;i++)cardsHtml.push(renderPublicCardHtml(items[i],i,isEd));
-  if(isEd){
-   var addClick=(sec.k==="service")?"openServiceWizard()":("openProduct(null,'"+sec.defTech+"')");
-   cardsHtml.push('<button class="pp-add-card" type="button" onclick="'+addClick+'"><span class="pp-add-ico">+</span><b>'+esc(sec.addLbl)+'</b><small>Se publicará directo en '+esc(sec.name)+'</small></button>');
-  }
-  out.push('<div class="pub-sec-grp '+sec.pCls+'"><div class="pub-sec-hd"><div><div class="pub-sec-hd-t"><span class="pub-sec-dot"></span><h2>'+esc(sec.name)+'</h2></div><p>'+esc(sec.sub)+'</p></div><span class="pub-sec-cnt">'+totalInSec+(totalInSec===1?' opción':' opciones')+'</span></div><div class="pg2">'+cardsHtml.join("")+'</div></div>');
+ if(isEd){
+  out.push('<div class="pub-ed-add-row">'+
+   '<button class="pub-ed-add-btn" type="button" onclick="openProduct()"><span class="pub-ed-add-ico">+</span><div><b>Agregar producto</b><small>Publica un artículo personalizado en el catálogo</small></div></button>'+
+   '<button class="pub-ed-add-btn" type="button" onclick="openServiceWizard()"><span class="pub-ed-add-ico">✨</span><div><b>Agregar servicio</b><small>Asistente para renta de espejo, neón o eventos</small></div></button>'+
+  '</div>');
+ }
+ if(!items.length){
+  if(!isEd)out.push('<div class="emp" style="background:none">Aún no hay productos o servicios publicados aquí.</div>');
+  $("pubProducts").innerHTML=out.join("");
+  startPubCardSlideshow();
+  return;
+ }
+ var catMap={},catOrder=[],cl=ensureCustomLists();
+ cl.stockCats.forEach(function(c){if(c){catOrder.push(c);catMap[c]=[]}});
+ var uncat=[];
+ items.forEach(function(p){
+  var c=(p.stockCat||"").trim();
+  if(c){
+   if(!catMap[c]){catMap[c]=[];catOrder.push(c)}
+   catMap[c].push(p);
+  }else uncat.push(p);
  });
- $("pubProducts").innerHTML=out.length?out.join(""):'<div class="emp" style="background:none">Aún no hay productos o servicios publicados aquí.</div>';
+ var activeCats=catOrder.filter(function(c){return catMap[c]&&catMap[c].length});
+ if(!activeCats.length){
+  out.push('<div class="pg2">'+items.map(function(p,i){return renderPublicCardHtml(p,i,isEd)}).join("")+'</div>');
+ }else{
+  activeCats.forEach(function(c){
+   var arr=catMap[c];
+   out.push('<div class="pub-sec-grp"><div class="pub-sec-hd"><div><div class="pub-sec-hd-t"><span class="pub-sec-dot"></span><h2>'+esc(c)+'</h2></div></div><span class="pub-sec-cnt">'+arr.length+(arr.length===1?' opción':' opciones')+'</span></div><div class="pg2">'+arr.map(function(p,i){return renderPublicCardHtml(p,i,isEd)}).join("")+'</div></div>');
+  });
+  if(uncat.length){
+   out.push('<div class="pub-sec-grp"><div class="pg2">'+uncat.map(function(p,i){return renderPublicCardHtml(p,i,isEd)}).join("")+'</div></div>');
+  }
+ }
+ $("pubProducts").innerHTML=out.join("");
  startPubCardSlideshow();
 }
 function galStep(dir){
@@ -9096,10 +9688,10 @@ function productColorOptions(p){
  };
  if(Array.isArray(p.pubColors))p.pubColors.forEach(function(c){add(c.name,c.hex)});
  var pSec=pubSectionKeyFor(p);
- var stockList=getActiveStockList().filter(function(i){return i.color||i.colorHex});
+ var stockList=getActiveStockList().filter(function(i){return itemColorList(i).length>0});
  if(p.invId){
   var linked=stockList.filter(function(i){return i.id===p.invId})[0];
-  if(linked&&(linked.color||linked.name))add(linked.color||linked.name,linked.colorHex||colorNameToHex(linked.color||linked.name));
+  if(linked)itemColorList(linked).forEach(function(c){add(c.name,c.hex)});
  }
  var pLow=String(p.name||"").toLowerCase(),kw=pLow.split(/\s+/)[0]||"";
  stockList.forEach(function(i){
@@ -9107,7 +9699,7 @@ function productColorOptions(p){
   if(iSec!==pSec)return;
   var base=normalizeStockBaseName(i.name,i.color).toLowerCase();
   var ok=(base===pLow)||(base.length>=3&&pLow.indexOf(base)>=0)||(kw.length>=3&&String(i.name||"").toLowerCase().indexOf(kw)>=0);
-  if(ok&&i.color)add(i.color,i.colorHex||colorNameToHex(i.color));
+  if(ok)itemColorList(i).forEach(function(c){add(c.name,c.hex)});
  });
  var vars=(p.var||"").split(",").map(function(v){return v.trim()}).filter(Boolean);
  vars.forEach(function(v){
@@ -9215,7 +9807,7 @@ function openDetail(id){
   }).join("")+'</div></div>'
  ):'';
  var contractBtnHtml=(isSvc&&p.showContract!==false)?('<button class="p2" style="width:100%" type="button" onclick="openPubContractView(\''+p.id+'\')">📄 Ver y descargar contrato</button>'):'';
- $("detBody").innerHTML='<h2>'+esc(p.name)+'</h2><p class="dd">'+esc(pubSectionNameFor(p))+'</p>'+
+ $("detBody").innerHTML='<h2>'+esc(p.name)+'</h2>'+(p.stockCat?('<p class="dd">'+esc(p.stockCat)+'</p>'):'')+
  (detBdgs?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px">'+detBdgs+'</div>':'')+
  mediaHtml+
  '<div class="ds">'+(p.desc?'<p style="margin:0 0 14px;color:var(--m);line-height:1.6">'+esc(p.desc)+'</p>':'')+
@@ -9899,8 +10491,8 @@ function buildPublicCatalogPayload(){
  });
  var pubStock=(db.inv||[]).filter(function(i){return invItemKind(i)==="stock"&&(+i.stock||0)>0}).map(function(i){
   return {
-   id:i.id,name:i.name||"",sec:pubSectionKeyFor({tech:i.tech||"laser"}),
-   color:i.color||"",colorHex:i.colorHex||"",size:i.size||"",
+   id:i.id,name:i.name||"",stockCat:i.stockCat||"",sec:pubSectionKeyFor({tech:i.tech||"laser"}),
+   color:i.color||"",colorHex:i.colorHex||"",colors:itemColorList(i),size:i.size||"",
    salePrice:Math.max(0,+i.salePrice||0),saleDays:Math.max(1,+i.saleDays||3),
    img:i.img||"",inStock:true
   };
@@ -9921,7 +10513,7 @@ function buildPublicCatalogPayload(){
    enabledCurrencies:s.enabledCurrencies||["MXN"],fxRates:s.fxRates||{MXN:1}
   },
   publicLook:JSON.parse(JSON.stringify(lk)),
-  cats:[],
+  cats:ensureCustomLists().stockCats.slice(),
   products:visProds,
   publicStock:pubStock,
   combos:JSON.parse(JSON.stringify(visCombos)),
@@ -9952,6 +10544,7 @@ function applyPublicCatalogPayload(data){
   if(ps.fxRates)db.settings.fxRates=Object.assign({},db.settings.fxRates,ps.fxRates);
  }
  if(data.publicLook)db.look=Object.assign({},db.look,data.publicLook);
+ if(Array.isArray(data.cats)&&data.cats.length){ensureCustomLists().stockCats=data.cats.slice()}
  if(Array.isArray(data.products))db.products=data.products;
  if(Array.isArray(data.publicStock))db.publicStock=data.publicStock;
  if(Array.isArray(data.combos))db.combos=data.combos;
@@ -10599,6 +11192,6 @@ document.addEventListener("keydown",function(e){
   return;
  }
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==="E"||e.key==="e")){e.preventDefault();triggerSecretPubAdmin();return}
- if(e.key==="Escape"){closeBadgeEditModal();closePwaGuideModal();closePubShareModal();closeServiceWizard();closePubContractView();closePubBannerModal();cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closePubMaintModal();closeQuickAddOpt();closeQuickColorModal();closeBadgeEditModal();closePwaGuideModal();closePubShareModal();closeServiceWizard();closePubContractView();closePubBannerModal();cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();

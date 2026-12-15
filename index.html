@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}</style>
-<link rel="stylesheet" href="./styles.css?v=5.59">
+<link rel="stylesheet" href="./styles.css?v=5.61">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(/[?&]p=[^&]+/.test(location.search))||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):{},lk=d&&d.look||{};var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";var sh=["none","soft","medium","deep"].indexOf(lk.shadow)>=0?lk.shadow:"soft";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-shadow",sh);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
@@ -130,7 +130,7 @@
         </div>
       </button>
 
-      <button class="db-tile st-pastel-yellow" type="button" onclick="route('quote');quoteTab('cobros')">
+      <button class="db-tile st-pastel-yellow" type="button" onclick="route('expenses');expTab('cobros')">
         <div class="db-tile-top">
           <span class="db-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span>
           <span class="db-tile-tag" id="dbCobTag">Al día</span>
@@ -260,7 +260,7 @@
         <div class="kp" style="padding-top:4px">
           <div class="k"><div class="kl">Ventas confirmadas</div><div class="kv mono" id="kSales">$0</div><div class="kn" id="kSalesNote"><b>0</b> ventas registradas</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rSales" data-p="82" cx="23" cy="23" r="18"/></svg></div>
           <div class="k"><div class="kl">Utilidad neta</div><div class="kv mono" id="kProfit">$0</div><div class="kn" id="kProfitNote"><b>0%</b> margen neto</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rProfit" data-p="42" cx="23" cy="23" r="18"/></svg></div>
-          <div class="k" style="cursor:pointer" onclick="route('quote');quoteTab('cobros')"><div class="kl">Por cobrar</div><div class="kv mono" id="kOrders">$0</div><div class="kn" id="kHours">0 saldos pendientes</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rOrders" data-p="64" cx="23" cy="23" r="18"/></svg></div>
+          <div class="k" style="cursor:pointer" onclick="route('expenses');expTab('cobros')"><div class="kl">Por cobrar</div><div class="kv mono" id="kOrders">$0</div><div class="kn" id="kHours">0 saldos pendientes</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rOrders" data-p="64" cx="23" cy="23" r="18"/></svg></div>
           <div class="k"><div class="kl">Capital detenido</div><div class="kv mono" id="kStock">$0</div><div class="kn" id="kStockNote">Inventario disponible</div><svg class="kr" viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="18"/><circle class="pg" id="rStock" data-p="58" cx="23" cy="23" r="18"/></svg></div>
         </div>
         <div class="dg">
@@ -771,24 +771,6 @@
     <div class="pnh"><div><div class="st">Historial de cotizaciones y ventas</div><div class="ss">Recarga, confirma, descarga Ticket Digital / Cotización Formal o imprime etiqueta QR</div></div></div>
     <div class="tw"><table><thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Total / Utilidad</th><th>Estado</th><th></th></tr></thead><tbody id="quoteRows"></tbody></table></div>
   </div>
-
-  <div class="cs" id="q-cobros">
-    <div class="q-back-bar"><button class="gh sm" type="button" onclick="quoteTab('calc')">← Cotizador</button><span id="cobrosCount" style="display:none">0</span></div>
-    <div class="kp" style="padding:4px 0 20px;grid-template-columns:repeat(3,1fr)">
-      <div class="k" style="padding-right:10px;min-height:72px"><div class="kl">Total por cobrar</div><div class="kv mono" id="cbKpiPend" style="color:var(--w)">$0</div><div class="kn">Saldos pendientes contra entrega</div></div>
-      <div class="k" style="padding-right:10px;min-height:72px"><div class="kl">Ventas con saldo</div><div class="kv mono" id="cbKpiCount">0</div><div class="kn">Pendientes de liquidar</div></div>
-      <div class="k" style="padding-right:10px;min-height:72px"><div class="kl">Abonos registrados</div><div class="kv mono" id="cbKpiPaid" style="color:var(--g)">$0</div><div class="kn">Anticipos y pagos parciales</div></div>
-    </div>
-    <div class="phead" style="padding:0;margin-bottom:14px">
-      <div><div class="st">Cuentas por cobrar</div><div class="ss">Registra abonos parciales, manda recordatorios con tu CLABE o imprime la etiqueta QR del paquete.</div></div>
-      <div class="pill-grp" id="cobrosFilterPills">
-        <button class="pill-opt sm on" type="button" data-cbf="pending" onclick="setCobrosFilter('pending')">Con saldo</button>
-        <button class="pill-opt sm" type="button" data-cbf="paid" onclick="setCobrosFilter('paid')">Liquidados</button>
-        <button class="pill-opt sm" type="button" data-cbf="all" onclick="setCobrosFilter('all')">Todos</button>
-      </div>
-    </div>
-    <div id="cobrosList" class="plist"></div>
-  </div>
 </section>
 
 <section class="v" id="v-production">
@@ -959,15 +941,15 @@
     <div class="inv-head-bar">
       <div class="inv-head-l">
         <div class="zstep-num">Finanzas</div>
-        <h1 class="ztitle" style="margin:0 0 4px">Gastos del emprendimiento</h1>
-        <p class="zdesc">Controla presupuesto, gastos fijos, compras de inventario y su impacto en tu utilidad real.</p>
+        <h1 class="ztitle" style="margin:0 0 4px">Finanzas · Gastos y Cobros</h1>
+        <p class="zdesc">Controla tus gastos, pagos fijos, cuentas por cobrar y análisis financiero desde un solo lugar.</p>
       </div>
       <div class="inv-head-acts">
         <button class="inv-ico-btn" id="expPeriodBtn" type="button" title="Cambiar periodo / historial" onclick="toggleExpPeriodTray()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
           <span class="inv-st-dot" id="expPeriodDot"></span>
         </button>
-        <button class="inv-ico-btn pri" type="button" title="Registrar gasto" onclick="openExpense()">
+        <button class="inv-ico-btn pri" id="expAddBtn" type="button" title="Registrar gasto" onclick="openExpense()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
@@ -989,18 +971,23 @@
       <option value="all" selected>Todo el historial</option>
     </select>
 
-    <div class="mac-strip has-pick" id="expStrip">
+    <div class="mac-strip has-pick fin-strip" id="expStrip">
       <button class="mac-btn on" data-exp="list" type="button" onclick="expTab('list',this)">
-        <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg></span>
-        <strong>Movimientos</strong>
+        <span class="mico is-em">💸</span>
+        <strong>Gastos</strong>
+      </button>
+      <button class="mac-btn" data-exp="cobros" type="button" onclick="expTab('cobros',this)">
+        <span class="mico is-em">💳</span>
+        <strong>Por cobrar</strong>
+        <span class="mac-badge" id="cobrosCount" style="display:none">0</span>
       </button>
       <button class="mac-btn" data-exp="fixed" type="button" onclick="expTab('fixed',this)">
-        <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
-        <strong>Gastos fijos</strong>
+        <span class="mico is-em">🔁</span>
+        <strong>Fijos</strong>
         <span class="mac-badge" id="recPendCount" style="display:none">0</span>
       </button>
       <button class="mac-btn" data-exp="charts" type="button" onclick="expTab('charts',this)">
-        <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h16M7 16v-5m5 5V6m5 10v-8"/></svg></span>
+        <span class="mico is-em">📊</span>
         <strong>Análisis</strong>
       </button>
     </div>
@@ -1046,6 +1033,24 @@
       </div>
 
       <div id="expRows" class="plist"></div>
+    </div>
+
+    <!-- CUENTAS POR COBRAR (UNIFICADO EN FINANZAS) -->
+    <div class="exp-panel" id="e-cobros">
+      <div class="kp kp-row3" style="padding:10px 0 18px;grid-template-columns:repeat(3,1fr)">
+        <div class="k" style="padding-right:10px;min-height:80px"><div class="kl">Total por cobrar</div><div class="kv mono" id="cbKpiPend" style="color:var(--w)">$0</div><div class="kn">Saldos pendientes</div></div>
+        <div class="k" style="padding-right:10px;min-height:80px"><div class="kl">Ventas con saldo</div><div class="kv mono" id="cbKpiCount">0</div><div class="kn">Por liquidar</div></div>
+        <div class="k" style="padding-right:10px;min-height:80px"><div class="kl">Abonos cobrados</div><div class="kv mono" id="cbKpiPaid" style="color:var(--g)">$0</div><div class="kn">Anticipos y pagos</div></div>
+      </div>
+      <div class="phead" style="padding:0;margin-bottom:14px">
+        <div><div class="st">Cuentas por cobrar</div><div class="ss">Registra abonos parciales, manda recordatorios con tu CLABE o imprime etiqueta QR.</div></div>
+        <div class="pill-grp" id="cobrosFilterPills">
+          <button class="pill-opt sm on" type="button" data-cbf="pending" onclick="setCobrosFilter('pending')">Con saldo</button>
+          <button class="pill-opt sm" type="button" data-cbf="paid" onclick="setCobrosFilter('paid')">Liquidados</button>
+          <button class="pill-opt sm" type="button" data-cbf="all" onclick="setCobrosFilter('all')">Todos</button>
+        </div>
+      </div>
+      <div id="cobrosList" class="plist"></div>
     </div>
 
     <!-- GASTOS FIJOS / RECURRENTES -->
@@ -1455,7 +1460,42 @@
 </section>
 
 <section class="v" id="pubView">
-  <div class="zen-stage" style="max-width:1080px;padding-top:6px">
+  <!-- BARRA DE AVISO PARA EL ADMIN CUANDO EL CATÁLOGO ESTÁ APAGADO -->
+  <div class="pub-maint-admbar" id="pubMaintAdmBar" style="display:none">
+    <div class="pub-maint-adml">
+      <span>🛠️</span>
+      <div>
+        <b>Catálogo apagado (Modo mantenimiento)</b>
+        <small id="pubMaintAdmSub">Tus clientes ven el aviso de mantenimiento.</small>
+      </div>
+    </div>
+    <div class="pub-maint-adma">
+      <button class="p2 sm" type="button" onclick="toggleMaintClientPreview()">👁️ Vista previa</button>
+      <button class="p2 sm" type="button" onclick="openPubMaintModal()">✎ Configurar</button>
+      <button class="p1 sm" type="button" onclick="quickToggleCatalogMaint(false)">⚡ Encender</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE MANTENIMIENTO PARA CLIENTES (100% CONFIGURABLE) -->
+  <div class="pub-maint-screen" id="pubMaintScreen" style="display:none">
+    <div class="pub-maint-prev-bar" id="pubMaintPrevBar" style="display:none">
+      <span>Vista previa de cliente</span>
+      <button class="p1 sm" type="button" onclick="toggleMaintClientPreview()">← Volver al editor</button>
+    </div>
+    <div class="pub-maint-card">
+      <div class="pub-maint-media" id="pubMaintMedia"></div>
+      <div class="pub-maint-badge">🛠️ En mantenimiento</div>
+      <h1 class="pub-maint-title" id="pubMaintTitle">Catálogo en mantenimiento</h1>
+      <p class="pub-maint-msg" id="pubMaintMsg">Estamos actualizando nuestros productos y precios para atenderte mejor.</p>
+      <div class="pub-maint-eta" id="pubMaintEtaWrap" style="display:none">
+        <span>🕒 Regresamos aprox.:</span>
+        <b id="pubMaintEtaVal"></b>
+      </div>
+      <button class="wa pub-maint-wa" id="pubMaintWaBtn" type="button" onclick="openMaintWhatsApp()">💬 Escribir por WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="zen-stage" id="pubMainStage" style="max-width:1080px;padding-top:6px">
     <!-- PORTADA CINEMATOGRÁFICA CON CARRUSEL INTEGRADO DE FONDO -->
     <div class="pub-hero-stage" id="pubHeroStage">
       <div class="pub-hero-bg-wrap" id="pubPortfolioWrap" style="display:none">
@@ -1723,6 +1763,11 @@
 
     <div class="adm-sec-lbl">Diseño y anuncios</div>
     <div class="adm-list-grp">
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubMaintModal()">
+        <span class="adm-row-ico">🔌</span>
+        <span class="adm-row-txt"><b>Apagar / encender catálogo</b><small id="pubMaintMenuSub">Modo mantenimiento con imagen y horario</small></span>
+        <span class="adm-row-r"><span class="bg ok" id="pubMaintMenuBdg">Activo</span> ›</span>
+      </button>
       <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubBannerModal()">
         <span class="adm-row-ico">📢</span>
         <span class="adm-row-txt"><b>Banner de anuncios</b><small>Frase, colores y estilo debajo del carrusel</small></span>
@@ -1804,6 +1849,10 @@
   <div class="pimg-strip" id="prodImgsStrip"></div>
   <div class="ds fg">
     <div><label class="lb">Máquina donde se produce</label><select id="pTech" class="fd" onchange="fillProdInvOptions();syncProd3dBox()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
+    <div>
+      <div class="opt-hd-row"><label class="lb" style="margin:0">Categoría (opcional)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('stockCat')">+ Agregar</button></div>
+      <select id="pStockCat" class="fd"><option value="">Sin categoría</option></select>
+    </div>
     <div><label class="lb">Nombre del producto</label><input id="pName" class="fd"></div>
     <div><label class="lb">Insumo de inventario vinculado (opcional)</label><select id="pInv" class="fd"></select></div>
     <div><label class="lb">Descripción</label><textarea id="pDesc" class="fd"></textarea></div>
@@ -1824,7 +1873,7 @@
       </div>
     </div>
     <div id="pStickerMatBox" style="display:none;padding-top:10px;border-top:1px solid var(--l)">
-      <label class="lb">Tipo de papel / vinil (Stickers)</label>
+      <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de papel / vinil (Stickers)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('stickerMat')">+ Agregar</button></div>
       <div class="pill-grp" id="pStickerMatPills" style="margin-bottom:8px">
         <button class="pill-opt sm on" type="button" data-sm="Vinil brillante" onclick="pickProdStickerMat('Vinil brillante')">Vinil brillante</button>
         <button class="pill-opt sm" type="button" data-sm="Vinil mate" onclick="pickProdStickerMat('Vinil mate')">Vinil mate</button>
@@ -1876,9 +1925,13 @@
       </div>
     </div>
     <div><label class="lb">Máquina donde se usa / produce</label><select id="iTech" class="fd" onchange="onInvTechChange()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
+    <div id="iStockCatWrap">
+      <div class="opt-hd-row"><label class="lb" style="margin:0">Categoría</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('stockCat')">+ Agregar</button></div>
+      <select id="iStockCat" class="fd"><option value="">Sin categoría</option></select>
+    </div>
     <div><label class="lb" id="iNameLbl">Nombre del artículo</label><input id="iName" class="fd"></div>
     <div id="invMatPillsWrap">
-      <label class="lb">Formato de medición</label>
+      <div class="opt-hd-row"><label class="lb" style="margin:0">Formato de medición</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('matType')">+ Agregar</button></div>
       <div class="pill-grp" id="invMatPills">
         <button class="pill-opt sm on" type="button" data-mt="standard" onclick="setInvMatType('standard')">Piezas / Artículos</button>
         <button class="pill-opt sm" type="button" data-mt="filament" onclick="setInvMatType('filament')">Filamento 3D</button>
@@ -1889,11 +1942,25 @@
 
     <!-- ESTÁNDAR -->
     <div id="invStdBox" class="fg two">
-      <div style="grid-column:1/-1"><label class="lb">Color disponible (aparece como círculo en catálogo y cotizador)</label><div class="qrow"><input id="iStdColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iStdColor" class="fd"></div></div>
-      <div style="grid-column:1/-1" id="invStdSizeWrap"><label class="lb">Tamaño / medida disponible (opcional)</label><input id="iStdSize" class="fd"></div>
+      <div style="grid-column:1/-1" id="invStdColorWrap">
+        <div class="opt-hd-row"><label class="lb" style="margin:0">Colores disponibles (toca círculos para elegir)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickColorModal()">+ Agregar color</button></div>
+        <div class="inv-clr-grid" id="invColorPalette"></div>
+        <div class="inv-clr-sel" id="invColorSelBar"></div>
+        <input id="iStdColorHex" type="hidden" value="#18181b">
+        <input id="iStdColor" type="hidden" value="">
+      </div>
+      <div style="grid-column:1/-1" id="invStdSizeWrap">
+        <div class="opt-hd-row"><label class="lb" style="margin:0">Tamaño / medida disponible (opcional)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('size')">+ Agregar</button></div>
+        <div class="pill-grp" id="invSizePills" style="margin-bottom:6px"></div>
+        <input id="iStdSize" class="fd" oninput="syncInvSizePillsActive()">
+      </div>
       <div><label class="lb">Existencia</label><input id="iStock" class="fd" type="number" step="any" min="0"></div>
       <div><label class="lb">Mínimo alerta</label><input id="iMin" class="fd" type="number" step="any" min="0"></div>
-      <div><label class="lb">Unidad</label><input id="iUnit" class="fd" value="pz"></div>
+      <div>
+        <div class="opt-hd-row"><label class="lb" style="margin:0">Unidad</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('unit')">+ Agregar</button></div>
+        <select id="iUnitSel" class="fd" onchange="onInvUnitSelChange()"></select>
+        <input id="iUnit" type="hidden" value="pz">
+      </div>
       <div><label class="lb">Costo unitario ($)</label><input id="iCost" class="fd" type="number" step="0.01" min="0"></div>
       <div style="grid-column:1/-1;padding-top:10px;border-top:1px solid var(--l)" id="invStockCatBox">
         <div class="st" style="font-size:12px;margin-bottom:4px">Conexión con Catálogo Público</div>
@@ -1911,7 +1978,7 @@
     <div id="invSheetsBox" style="display:none" class="fg">
       <div class="fg two">
         <div>
-          <label class="lb">Tamaño de hoja</label>
+          <div class="opt-hd-row"><label class="lb" style="margin:0">Tamaño de hoja</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetSize')">+ Agregar</button></div>
           <select id="iShSize" class="fd" onchange="syncInvSheetsCalc()">
             <option>Carta (21.5 × 28 cm)</option>
             <option>A4 (21 × 29.7 cm)</option>
@@ -1921,7 +1988,7 @@
           </select>
         </div>
         <div>
-          <label class="lb">Tipo / acabado</label>
+          <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo / acabado</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetType')">+ Agregar</button></div>
           <select id="iShType" class="fd" onchange="syncInvSheetsCalc()">
             <option>Vinil imprimible brillante</option>
             <option>Vinil imprimible mate</option>
@@ -1951,7 +2018,7 @@
         </div>
       </div>
       <div>
-        <label class="lb">Tipo de carrete comprado</label>
+        <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de carrete comprado</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('spool')">+ Agregar</button></div>
         <div class="pill-grp" id="invSpoolPills">
           <button class="pill-opt sm on" type="button" data-sp="1000" onclick="setInvSpoolType('1000')">1 kg (1000 g)</button>
           <button class="pill-opt sm" type="button" data-sp="500" onclick="setInvSpoolType('500')">½ kg (500 g)</button>
@@ -1960,7 +2027,7 @@
         </div>
       </div>
       <div class="fg two">
-        <div><label class="lb">Material</label><select id="iFilMat" class="fd" onchange="syncInvFilCalc()"><option>PLA</option><option>PLA+</option><option>PLA Silk</option><option>PETG</option><option>TPU</option><option>ABS</option><option>ASA</option><option>Otro</option></select></div>
+        <div><div class="opt-hd-row"><label class="lb" style="margin:0">Material</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('filMat')">+ Agregar</button></div><select id="iFilMat" class="fd" onchange="syncInvFilCalc()"><option>PLA</option><option>PLA+</option><option>PLA Silk</option><option>PETG</option><option>TPU</option><option>ABS</option><option>ASA</option><option>Otro</option></select></div>
         <div><label class="lb">Color</label><div class="qrow"><input id="iFilColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iFilColor" class="fd"></div></div>
         <div><label class="lb">Precio por kilo ($/kg)</label><input id="iFilKgPrice" class="fd" type="number" step="1" min="0" value="420" oninput="syncInvFilCalc('kg')"></div>
         <div><label class="lb">Costo de este carrete ($)</label><input id="iFilSpoolPrice" class="fd" type="number" step="1" min="0" value="420" oninput="syncInvFilCalc('spool')"></div>
@@ -2455,7 +2522,7 @@
   <div class="ds fg">
     <div><label class="lb">Nombre de la máquina</label><input id="mName" class="fd"></div>
     <div>
-      <label class="lb">Tipo de cotización / cálculo</label>
+      <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de cotización / cálculo</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('calcType')">+ Agregar</button></div>
       <select id="mCalcType" class="fd">
         <option value="piece">Por pieza / artículo (como Láser, Sublimación, CNC, Bordado)</option>
         <option value="vinyl">Stickers y Vinil (EPSON por hoja, Vinil rollo, DTF)</option>
@@ -2545,15 +2612,15 @@
     <button class="sh-pbtn" data-sh="quote" type="button" title="Cotizar" onclick="route('quote')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg>
       <span>Cotizar</span>
-      <span class="sh-pbtn-dot" id="shCobDot"></span>
     </button>
     <button class="sh-pbtn" data-sh="inventory" type="button" title="Inventario" onclick="route('inventory')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg>
       <span>Stock</span>
     </button>
-    <button class="sh-pbtn" data-sh="expenses" type="button" title="Gastos" onclick="route('expenses')">
+    <button class="sh-pbtn" data-sh="expenses" type="button" title="Finanzas" onclick="route('expenses')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg>
-      <span>Gastos</span>
+      <span>Finanzas</span>
+      <span class="sh-pbtn-dot" id="shCobDot"></span>
     </button>
     <button class="sh-pbtn" data-sh="clients" type="button" title="Clientes" onclick="route('clients')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M17 14c2.5.7 4 2.8 4 6"/></svg>
@@ -2616,24 +2683,28 @@
     </div>
     <div class="sh-sheet-grid">
       <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openPublic(true)">
-        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+        <span class="sh-sheet-ico is-em">✏️</span>
         <span><b>Editar catálogo</b><small>Entrar en Modo Admin</small></span>
       </button>
       <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();copyPublicLink()">
-        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+        <span class="sh-sheet-ico is-em">🔗</span>
         <span><b>Copiar enlace</b><small>Catálogo público</small></span>
       </button>
       <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openMachineDrawer()">
-        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3M9 11h6M12 8v6"/></svg></span>
+        <span class="sh-sheet-ico is-em">⚡</span>
         <span><b>Nueva máquina</b><small>Agregar estación</small></span>
       </button>
       <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('inventory');openInv()">
-        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg></span>
-        <span><b>Nuevo insumo</b><small>Agregar al stock</small></span>
+        <span class="sh-sheet-ico is-em">📦</span>
+        <span><b>Nuevo stock</b><small>Agregar artículo o insumo</small></span>
       </button>
-      <button class="sh-sheet-btn" style="grid-column:1/-1" type="button" onclick="closeMobQuickMenu();route('settings')">
-        <span class="sh-sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l2-1.5-2-3.5-2.5 1A8 8 0 0 0 14 5l-.5-2h-3L10 5a8 8 0 0 0-2.5 1.5L5 5.5 3 9l2 1.5v3L3 15l2 3.5 2.5-1A8 8 0 0 0 10 19l.5 2h3l.5-2a8 8 0 0 0 2.5-1.5l2.5 1 2-3.5-2-1.5Z"/></svg></span>
-        <span><b>Configuración</b><small>Emprendimiento, negocio, apariencia y respaldo</small></span>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openPubMaintModal()">
+        <span class="sh-sheet-ico is-em">🔌</span>
+        <span><b>Mantenimiento</b><small>Apagar o encender catálogo</small></span>
+      </button>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('settings')">
+        <span class="sh-sheet-ico is-em">⚙️</span>
+        <span><b>Configuración</b><small>Negocio, apariencia y nube</small></span>
       </button>
     </div>
     <div class="sh-sheet-foot">
@@ -2751,27 +2822,23 @@
 
 <div class="modal" id="portAddModal" onclick="if(event.target===this)closePortAddModal()">
   <div class="mbox">
-    <h3>Agregar trabajo realizado</h3>
-    <p>Sube una foto real de un pedido entregado para inspirar a tus clientes.</p>
+    <h3>Fotos del carrusel</h3>
+    <p>Sube fotos reales para el carrusel de portada o elimina las que ya no quieras mostrar.</p>
+    <div id="portModalMgr" style="display:none;margin-bottom:14px">
+      <label class="lb">Fotos activas en el carrusel</label>
+      <div class="port-mgr-grid" id="portModalList"></div>
+    </div>
     <div class="fg" style="gap:13px;margin-bottom:18px">
       <div class="port-preview-box" id="portPreviewBox" onclick="document.getElementById('portFileIn').click()">
-        <span style="font-size:12.5px;font-weight:700;color:var(--m)">+ Toca para elegir foto</span>
+        <span style="font-size:12.5px;font-weight:700;color:var(--m)">+ Toca para elegir foto nueva</span>
       </div>
       <input id="portFileIn" type="file" accept="image/*" style="display:none" onchange="handlePortImgUpload(event)">
-      <div><label class="lb">Título corto del trabajo</label><input id="paTitle" class="fd"></div>
-      <div>
-        <label class="lb">Sección del catálogo</label>
-        <select id="paSec" class="fd">
-          <option value="laser">Grabado Láser</option>
-          <option value="3d">Impresión 3D</option>
-          <option value="vinyl">Stickers</option>
-          <option value="service">Servicios</option>
-        </select>
-      </div>
+      <div><label class="lb">Título corto (opcional)</label><input id="paTitle" class="fd"></div>
+      <select id="paSec" style="display:none"><option value="laser">General</option></select>
     </div>
     <div class="mact">
-      <button class="p2" type="button" onclick="closePortAddModal()">Cancelar</button>
-      <button class="p1" type="button" onclick="savePortItem()">Publicar en portafolio</button>
+      <button class="p2" type="button" onclick="closePortAddModal()">Cerrar</button>
+      <button class="p1" type="button" onclick="savePortItem()">Agregar al carrusel</button>
     </div>
   </div>
 </div>
@@ -3757,6 +3824,17 @@
 
       <div><label class="lb">Frase del anuncio</label><input id="banText" class="fd" oninput="updatePubBannerPreview()"></div>
 
+      <div>
+        <label class="lb">Efecto de animación</label>
+        <select id="banAnim" class="fd" onchange="updatePubBannerPreview()">
+          <option value="shimmer">✨ Brillo deslizante (Shimmer)</option>
+          <option value="marquee">➡️ Texto continuo en movimiento</option>
+          <option value="aurora">🌌 Onda luminosa</option>
+          <option value="pulse">💫 Pulso sutil</option>
+          <option value="none">Sin animación</option>
+        </select>
+      </div>
+
       <div class="fg two">
         <div>
           <label class="lb">Color de fondo</label>
@@ -3836,9 +3914,105 @@
   </div>
 </div>
 
+<!-- MODAL CENTRADO ONE UI: AGREGAR OPCIÓN PERSONALIZADA (v5.60) -->
+<div class="modal" id="quickAddOptModal" style="z-index:99" onclick="if(event.target===this)closeQuickAddOpt()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
+      <div>
+        <h3 id="qaTitle">Agregar opción</h3>
+        <div class="ss" id="qaSub">Quedará guardada para reutilizarla siempre</div>
+      </div>
+      <button class="ic" type="button" onclick="closeQuickAddOpt()">✕</button>
+    </div>
+    <div style="margin-bottom:16px">
+      <label class="lb" id="qaLbl">Nombre</label>
+      <input id="qaInput" class="fd" onkeydown="if(event.key==='Enter'){event.preventDefault();saveQuickAddOpt()}">
+    </div>
+    <div class="mact">
+      <button class="p2" type="button" onclick="closeQuickAddOpt()">Cancelar</button>
+      <button class="p1" type="button" onclick="saveQuickAddOpt()">Agregar ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CENTRADO ONE UI: AGREGAR COLOR NUEVO (v5.60) -->
+<div class="modal" id="quickColorModal" style="z-index:99" onclick="if(event.target===this)closeQuickColorModal()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
+      <div>
+        <h3>Agregar color</h3>
+        <div class="ss">Elige el tono y escribe su nombre para verlo como círculo</div>
+      </div>
+      <button class="ic" type="button" onclick="closeQuickColorModal()">✕</button>
+    </div>
+    <div class="qc-prev-row">
+      <label class="qc-wheel-wrap" title="Elegir color">
+        <span class="qc-prev-dot" id="qcPrev" style="background:#3b82f6"></span>
+        <input id="qcHex" type="color" value="#3b82f6" oninput="syncQuickColorPrev()">
+      </label>
+      <div style="flex:1;min-width:0">
+        <label class="lb">Nombre del color</label>
+        <input id="qcName" class="fd" onkeydown="if(event.key==='Enter'){event.preventDefault();saveQuickColor()}">
+      </div>
+    </div>
+    <div class="mact" style="margin-top:16px">
+      <button class="p2" type="button" onclick="closeQuickColorModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="saveQuickColor()">Guardar color ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CENTRADO ONE UI: MODO MANTENIMIENTO DEL CATÁLOGO (v5.61) -->
+<div class="modal" id="pubMaintModal" style="z-index:99" onclick="if(event.target===this)closePubMaintModal()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
+      <div>
+        <h3>Modo mantenimiento</h3>
+        <div class="ss">Apaga temporalmente el catálogo público con tu propia imagen y aviso</div>
+      </div>
+      <button class="ic" type="button" onclick="closePubMaintModal()">✕</button>
+    </div>
+
+    <div class="fg" style="gap:12px">
+      <div class="set-row" style="padding:11px 14px;border-radius:18px;border:1px solid var(--gb);background:var(--sr)">
+        <div>
+          <b style="font-size:13.5px">🔌 Apagar catálogo público</b>
+          <div class="ss">Los clientes verán tu pantalla de mantenimiento</div>
+        </div>
+        <button class="sw" id="swMaintEnabled" type="button" onclick="toggleMaintDraft('enabled')"></button>
+      </div>
+
+      <div>
+        <div class="opt-hd-row">
+          <label class="lb" style="margin:0">Imagen de mantenimiento (opcional)</label>
+          <button class="gh sm" id="mtImgDelBtn" type="button" style="display:none;color:var(--b);min-height:24px;padding:2px 8px" onclick="removeMaintImg()">Quitar imagen</button>
+        </div>
+        <label class="up" style="min-height:92px"><span id="mtImgPrev">+ Subir imagen de mantenimiento</span><input type="file" accept="image/*" hidden onchange="uploadMaintImg(event)"></label>
+      </div>
+
+      <div><label class="lb">Título principal</label><input id="mtTitle" class="fd"></div>
+      <div><label class="lb">Mensaje para tus clientes</label><textarea id="mtMsg" class="fd" style="min-height:72px"></textarea></div>
+      <div><label class="lb">¿Cuándo vuelve a estar disponible aprox.?</label><input id="mtEta" class="fd"></div>
+
+      <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+        <div>
+          <b style="font-size:13px">💬 Mostrar botón de WhatsApp</b>
+          <div class="ss">Permite escribirte si necesitan cotizar algo urgente</div>
+        </div>
+        <button class="sw" id="swMtWa" type="button" onclick="toggleMaintDraft('showWa')"></button>
+      </div>
+    </div>
+
+    <div class="mact" style="margin-top:16px">
+      <button class="p2" type="button" onclick="closePubMaintModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="savePubMaint()">Guardar cambios ✓</button>
+    </div>
+  </div>
+</div>
+
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.59"></script>
+<script src="./app.js?v=5.61"></script>
 </body>
 </html>

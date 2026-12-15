@@ -1031,3 +1031,18 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Respaldo:** `versiones/v5.59-emojis-en-configuracion/`
 - **Cambios:**
   - Agregados emojis limpios y coherentes en las 3 pestañas de **Configuración** (`🏢 Emprendimiento · 🎨 Apariencia · ☁️ Respaldo`) y en cada fila/burbuja: `⚙️ Máquinas`, `✨ Servicios`, `🏷️ Reglas`, `👤 Perfil y contacto`, `🧾 Envío cotización`, `💱 Divisa`, `🔐 Seguridad / Acceso`, `🌗 Modo visual`, `🎨 Tema personalizado`, `🌌 Efecto de fondo`, `✨ Partículas`, `💾 Respaldo` (con `📤 / 📥 / 🧹 / 🗑️`) y `🛡️ Estabilidad y diagnóstico`.
+
+## v5.60 — Catálogo sin secciones fijas, Stock visual con tarjetas, paleta de colores en círculos, categorías personalizadas y botones `+ Agregar`
+- **Catálogo Público 100% limpio**: eliminadas por completo las 4 secciones fijas (*Grabado Láser*, *Impresión 3D*, *Stickers*, *Servicios*) tanto del grid como del detalle del producto; en modo editor aparece únicamente un bloque superior con **+ Agregar producto** y **✨ + Agregar servicio**, y los artículos se agrupan solo por las categorías que tú crees (o en un grid limpio si no asignas categoría).
+- **Categorías propias en Stock y Productos**: selector `Categoría` con botón `+ Agregar` para que tú elijas libremente el nombre de cada categoría y se sincronice automáticamente con el Catálogo Público.
+- **Paleta visual de colores en círculos en Stock**: 24 tonos listos para tocar (selección múltiple en círculos) más botón **+ Agregar color** con rueda cromática y nombre propio; todos los colores elegidos aparecen como círculos en Stock y en el Catálogo Público.
+- **Botón `+ Agregar` en cada selector de opciones**: disponible en Categoría, Formato de medición (`Piezas / Artículos`, etc.), Tamaño / medida disponible, Unidad, Tamaño de hoja, Tipo / acabado de hoja, Tipo de carrete, Material de filamento y Tipo de papel / vinil (Stickers), con burbujas One UI centradas y sin textos de ejemplo.
+- **Nueva vista visual de Stock**: reemplazó la tabla comprimida por una cuadrícula moderna de tarjetas One UI con miniatura de foto/monograma, estatus, etiquetas de categoría y medidas, fila de círculos de color, barra de salud, precio de costo vs catálogo y controles rápidos `− [qty] +` / `✎ Editar`.
+
+## v5.61 — Tipo de cotización personalizable, Acciones rápidas con emojis, Finanzas unificadas (Gastos + Por cobrar), Banner borde a borde animado, fix carrusel y Modo Mantenimiento
+- **Nuevo tipo de cotización personalizable**: agregado botón `+ Agregar` junto a *Tipo de cotización / cálculo* al crear o editar máquinas para dar de alta tus propios modelos.
+- **Emojis en Acciones rápidas**: actualizados los accesos rápidos con emojis limpios y directos (`✏️`, `🔗`, `⚡`, `📦`, `🔌`, `⚙️`).
+- **Finanzas unificadas (Gastos + Por cobrar)**: la pestaña `Gastos` ahora se llama **Finanzas** e integra de forma limpia y sin choques **💸 Gastos**, **💳 Por cobrar** (con su indicador de saldos pendientes), **🔁 Fijos** y **📊 Análisis** en un solo lugar.
+- **Banner de anuncios borde a borde + animaciones**: el banner debajo del carrusel ahora corre de extremo a extremo de la pantalla con efectos seleccionables (*✨ Brillo deslizante*, *➡️ Texto continuo en movimiento*, *🌌 Onda luminosa*, *💫 Pulso sutil* o *Sin animación*).
+- **Fix para eliminar fotos del carrusel**: corregido el error (`openConfirm` → `confirmAction`) y `z-index` de confirmación, además de un gestor visual de fotos activas dentro del modal **Fotos del carrusel**.
+- **Botón para apagar el catálogo (Modo Mantenimiento)**: 100% configurable (encendido/apagado, imagen propia con recorte CDN, título, mensaje, horario aproximado de regreso y botón opcional de WhatsApp), con vista previa de cliente y barra de aviso para el administrador.
