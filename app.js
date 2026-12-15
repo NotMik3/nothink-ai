@@ -1,5 +1,5 @@
-/* Nothink AI — app.js (v5.57) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.57";
+/* Nothink AI — app.js (v5.58) */
+var KEY="nothink_ai_v4",APP_VERSION="v5.58";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -5985,8 +5985,21 @@ function label3dColorMode(m){
  return "1 Color";
 }
 function syncProd3dBox(){
- var is3d=($("pTech")&&machineCalcType($("pTech").value)==="3d");
+ var tk=$("pTech")?$("pTech").value:"laser";
+ var ct=machineCalcType(tk);
+ var is3d=(ct==="3d"),isVin=(ct==="vinyl");
  if($("p3dColorBox"))$("p3dColorBox").style.display=is3d?"block":"none";
+ if($("pStickerMatBox"))$("pStickerMatBox").style.display=isVin?"block":"none";
+ if($("pVarWrap"))$("pVarWrap").style.display=(is3d||isVin)?"none":"block";
+}
+function pickProdStickerMat(val){
+ if($("pStickerMat"))$("pStickerMat").value=val||"";
+ syncProdStickerMatPills();
+}
+function syncProdStickerMatPills(){
+ var cur=($("pStickerMat")?$("pStickerMat").value:"").trim().toLowerCase();
+ var bs=document.querySelectorAll("#pStickerMatPills [data-sm]");
+ for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",(bs[i].getAttribute("data-sm")||"").toLowerCase()===cur);
 }
 function setProd3dColorMode(m){
  var norm=(m==="single")?"1":((m==="1"||m==="2"||m==="3"||m==="4"||m==="multi")?m:"1");
@@ -6005,6 +6018,9 @@ function openProduct(id,defTech){
  fillProdInvOptions(p?(p.invId||""):"");
  syncProd3dBox();
  setProd3dColorMode(p&&p.colorMode3d?p.colorMode3d:"1");
+ if($("pStickerMat"))$("pStickerMat").value=(p&&p.stickerMat)?p.stickerMat:"Vinil brillante";
+ if($("pStickerLam"))$("pStickerLam").checked=!!(p&&p.stickerLam);
+ syncProdStickerMatPills();
  $("pDesc").value=p?p.desc:"";$("pMode").value=p?p.mode:"exact";
  $("pPrice").value=p?p.price:"";$("pDays").value=p?p.days:3;$("pDep").value=p?p.dep:50;
  $("pVar").value=p?p.var:"";
@@ -6199,10 +6215,13 @@ function saveProduct(){
  var n=$("pName").value.trim();if(!n)return toast("Escribe un nombre");
  var numOrNull=function(id){var v=$(id).value.trim();return v===""?null:Math.max(0,+v||0)};
  var is3dP=machineCalcType($("pTech").value||"laser")==="3d";
+ var isVinP=machineCalcType($("pTech").value||"laser")==="vinyl";
  var obj={name:n,cat:"",tech:$("pTech").value||"laser",invId:$("pInv").value||"",desc:$("pDesc").value,mode:$("pMode").value,
  price:+$("pPrice").value||0,oldPrice:Math.max(0,$("pOldPrice")?(+$("pOldPrice").value||0):0),days:+$("pDays").value||1,dep:+$("pDep").value||50,
- var:$("pVar").value,macMin:numOrNull("pMacMin"),labMin:numOrNull("pLabMin"),baseCost:numOrNull("pBaseCost"),conCost:numOrNull("pConCost"),
+ var:(is3dP||isVinP)?"":$("pVar").value,macMin:numOrNull("pMacMin"),labMin:numOrNull("pLabMin"),baseCost:numOrNull("pBaseCost"),conCost:numOrNull("pConCost"),
  colorMode3d:is3dP?prod3dColorMode:"1",
+ stickerMat:isVinP?(($("pStickerMat")?$("pStickerMat").value.trim():"")||"Vinil brillante"):"",
+ stickerLam:isVinP&&$("pStickerLam")?$("pStickerLam").checked:false,
  badges:prodDraftBadges.slice(),feat:prodDraftBadges.indexOf("mas_pedido")>=0||prodDraftBadges.indexOf("promocion")>=0||prodDraftBadges.indexOf("descuento")>=0,
  vis:$("pVis").checked,imgs:prodDraftImgs.slice(),img:prodDraftImgs[0]||""};
  if(editProduct){for(var i=0;i<db.products.length;i++)if(db.products[i].id===editProduct){obj.id=editProduct;db.products[i]=obj}}
@@ -9149,11 +9168,14 @@ function openDetail(id){
  if(!p)return;
  detSelectedExtras={};
  var isSvc=(p.tech==="service"||p.isService);
- var is3dPub=(pubSectionKeyFor(p)==="3d");
+ var pubSec=pubSectionKeyFor(p);
+ var is3dPub=(pubSec==="3d");
+ var isVinPub=(pubSec==="vinyl");
  var cm3d=is3dPub?(p.colorMode3d||"1"):"";
  var cm3dLbl=is3dPub?label3dColorMode(cm3d):"";
+ var vinMatLbl=isVinPub?((p.stickerMat||"Vinil brillante")+(p.stickerLam?" · Con laminado protector":"")):"";
  var dep=p.mode==="quote"?p.dep+"% del total":mx(p.price*p.dep/100);
- var colors=(isSvc||is3dPub)?[]:productColorOptions(p);
+ var colors=(isSvc||is3dPub||isVinPub)?[]:productColorOptions(p);
  var sizes=isSvc?[]:productSizeOptions(p);
  var svcOpts=isSvc?(p.var||"").split(",").map(function(v){return v.trim()}).filter(Boolean):[];
  var svcExtras=isSvc&&Array.isArray(p.serviceExtras)?p.serviceExtras:[];
@@ -9166,12 +9188,14 @@ function openDetail(id){
   ('<div class="dim">'+(imgs[0]?'<img src="'+imgs[0]+'" alt="'+esc(p.name)+'">':'<span style="font-size:40px;font-weight:800">'+esc(p.name.slice(0,1))+'</span>')+'</div>');
  var colorPickerHtml=is3dPub?(
   '<div class="ds"><div class="drw" style="border:0;padding:0"><span>Acabado de color</span><b>'+(cm3d==="multi"?'🎨 ':'')+esc(cm3dLbl)+'</b></div><input type="hidden" id="dVar" value="'+esc(cm3dLbl)+'"></div>'
+ ):(isVinPub?(
+  '<div class="ds"><div class="drw" style="border:0;padding:0"><span>Material / acabado</span><b>'+esc(vinMatLbl)+'</b></div><input type="hidden" id="dVar" value="'+esc(vinMatLbl)+'"></div>'
  ):(colors.length?(
   '<div class="ds"><div class="pub-clr-hd"><label class="lb" style="margin:0">Colores disponibles</label><span class="pub-clr-sel" id="dColorLbl">'+esc(colors[0].name)+'</span></div>'+
   '<div class="pub-clr-row" id="dColorDots">'+colors.map(function(c,ix){
    return '<button type="button" class="pub-clr-dot'+(ix===0?' on':'')+'" title="'+esc(c.name)+'" aria-label="'+esc(c.name)+'" style="background:'+esc(c.hex)+'" onclick="pickDetailColor('+ix+',\''+esc(c.name).replace(/'/g,"\\'")+'\')"></button>';
   }).join("")+'</div><input type="hidden" id="dVar" value="'+esc(colors[0].name)+'"></div>'
- ):'');
+ ):''));
  var sizePickerHtml=sizes.length?(
   '<div class="ds"><label class="lb">Tamaños disponibles</label><div class="det-size-row" id="dSizePills">'+sizes.map(function(sz,ix){
    return '<button type="button" class="det-size-pill'+(ix===0?' on':'')+'" onclick="pickDetailSize('+ix+',\''+esc(sz).replace(/'/g,"\\'")+'\')">'+esc(sz)+'</button>';

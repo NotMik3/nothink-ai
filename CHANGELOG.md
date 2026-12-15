@@ -1018,3 +1018,10 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cambios:**
   - En el alta/edición de productos de **Impresión 3D** ahora tú especificas exactamente si la pieza es **`1 Color`**, **`2 Colores`**, **`3 Colores`**, **`4 Colores`** o **`🎨 Multicolor`**.
   - En el **Catálogo Público**, los productos de Impresión 3D muestran únicamente tu especificación fija (*Acabado de color: 2 Colores / Pieza Multicolor / etc.*) sin selector de colores para el cliente, enviando esa especificación en el pedido y mensaje de WhatsApp.
+
+
+## v5.58 — Selector de Papel / Vinil para Stickers al Dar de Alta Producto
+- **Respaldo:** `versiones/v5.58-selector-papel-vinil-stickers-admin/`
+- **Cambios:**
+  - Al agregar o editar un producto de **Stickers (`pTech === "vinyl"`)** ahora tú eliges el **Tipo de papel / vinil** con píldoras rápidas (**`Vinil brillante` · `Vinil mate` · `Transparente` · `Holográfico` · `Papel fotográfico` · `Kraft` · `Vinil de corte` · `DTF`**) o escribes tu material personalizado, más la casilla opcional **`Incluye laminado protector`**.
+  - En el **Catálogo Público**, los Stickers muestran únicamente tu material/acabado definido (sin círculos de color para el cliente) y lo incluyen automáticamente en el pedido y mensaje de WhatsApp.

@@ -1,5 +1,5 @@
-/* Nothink AI PWA Service Worker — v5.57 (Instalable 100% + Network-First con respaldo offline) */
-const SHELL_CACHE = "nothink-shell-v557";
+/* Nothink AI PWA Service Worker — v5.58 (Instalable 100% + Network-First con respaldo offline) */
+const SHELL_CACHE = "nothink-shell-v558";
 const CORE_FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png?v=3", "./icon-512.png?v=3"];
 
 self.addEventListener("install", (e) => {
