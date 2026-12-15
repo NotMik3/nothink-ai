@@ -4659,4 +4659,42 @@ body.pub .pp .ptr{
 }
 .sup-wear-row b{color:var(--t)}
 
+/* v5.63 EMOJIS EN DASHBOARD, PULIDO TOTAL DE TEXTO EN BURBUJAS Y PRESETS EDITABLES */
+.db-tile-ico.is-em{font-size:21px;line-height:1;display:grid;place-items:center}
+
+/* Garantizar alineación y acomodo perfecto del texto en TODAS las burbujas y drawers */
+.mbox,.dr,.sh-sheet{box-sizing:border-box}
+.mbox *,.dr *,.sh-sheet *{box-sizing:border-box}
+.mbox h2,.mbox h3,.dr h2,.dr h3,.sh-sheet h3{
+ line-height:1.25;overflow-wrap:break-word;word-break:break-word;
+}
+.dr>h2{padding-right:38px;margin-top:0}
+.mbox p,.dr .dd,.sh-sheet p,.emp-modal-hd .ss,.set-row .ss{
+ line-height:1.42;overflow-wrap:break-word;word-break:break-word;
+}
+.emp-modal-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.emp-modal-hd>div{min-width:0;flex:1}
+.emp-modal-hd .ic{flex-shrink:0}
+.mbox .set-row,.dr .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mbox .set-row>div,.dr .set-row>div{min-width:0;flex:1}
+.mbox .set-row .sw,.dr .set-row .sw{flex-shrink:0}
+.opt-hd-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;min-width:0}
+.opt-hd-row .lb{min-width:0;flex:1;line-height:1.25;overflow-wrap:break-word}
+.opt-add-btn{white-space:nowrap;flex-shrink:0}
+.mbox .fg.two>div,.dr .fg.two>div,.mbox .fg>div,.dr .fg>div{min-width:0}
+.mbox .qrow,.dr .qrow{min-width:0;align-items:center}
+.mbox .qrow .fd,.dr .qrow .fd{min-width:0;flex:1}
+.mbox .mact,.dr .mact{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.mbox .mact button{white-space:nowrap}
+@media(max-width:460px){
+ .mbox .fg.two,.dr .fg.two{grid-template-columns:1fr!important}
+ .mbox{padding:18px 16px!important}
+ .dr{padding:18px 16px!important}
+}
+.bp-ed-row{display:grid;grid-template-columns:30px 30px minmax(0,1fr) 32px;gap:6px;align-items:center}
+.bp-ed-row input[type="color"]{width:30px;height:30px;border:0;background:transparent;padding:0;cursor:pointer}
+.bp-ed-row .fd{min-height:36px!important;padding:5px 10px!important;font-size:12.5px}
+.sep-ed-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 32px;gap:6px;align-items:center}
+.sep-ed-row .fd{min-height:36px!important;padding:5px 9px!important;font-size:12.5px}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}#pubBootCurtain{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#0b0d10;transition:opacity .24s ease;pointer-events:none}body.pub-booting #pubBootCurtain{display:flex;opacity:1;pointer-events:auto}body.pub-booting #bgFx,body.pub-booting #par,body.pub-booting .shell{opacity:0!important}body.pub-boot-out #pubBootCurtain{display:flex;opacity:0}#pubBootCurtain .pbc-mark{width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);display:grid;place-items:center;color:#f8fafc;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.06);opacity:1}}</style>
-<link rel="stylesheet" href="./styles.css?v=5.62">
+<link rel="stylesheet" href="./styles.css?v=5.63">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
@@ -100,18 +100,18 @@
     <!-- ZONA 1: HERO PRINCIPAL (BLANCO HUESO PASTEL) -->
     <div class="db-hero st-pastel-bone" onclick="editGoalPrompt()">
       <div class="db-hero-top">
-        <span class="db-hero-lbl" id="shMonthLbl">Ventas de este mes</span>
+        <span class="db-hero-lbl" id="shMonthLbl">📈 Ventas de este mes</span>
         <span class="db-hero-pill" id="shGoalPill">0% de tu meta</span>
       </div>
       <div class="db-hero-val mono" id="shSalesVal">$0</div>
       <div class="db-hero-bar"><i id="shGoalBar" style="width:0%"></i></div>
       <div class="db-hero-split">
         <div class="db-hero-sp">
-          <span>Utilidad neta del mes</span>
+          <span>💰 Utilidad neta del mes</span>
           <b class="mono" id="shNetVal">$0</b>
         </div>
         <div class="db-hero-sp">
-          <span>Por cobrar</span>
+          <span>💳 Por cobrar</span>
           <b class="mono" id="shCobVal">$0</b>
         </div>
       </div>
@@ -121,7 +121,7 @@
     <div class="db-bento">
       <button class="db-tile st-pastel-sky" type="button" onclick="route('quote');quoteTab('calc')">
         <div class="db-tile-top">
-          <span class="db-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/></svg></span>
+          <span class="db-tile-ico is-em">🧮</span>
           <span class="db-tile-tag">+ Nuevo</span>
         </div>
         <div>
@@ -133,7 +133,7 @@
 
       <button class="db-tile st-pastel-yellow" type="button" onclick="route('expenses');expTab('cobros')">
         <div class="db-tile-top">
-          <span class="db-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <span class="db-tile-ico is-em">💳</span>
           <span class="db-tile-tag" id="dbCobTag">Al día</span>
         </div>
         <div>
@@ -145,7 +145,7 @@
 
       <button class="db-tile st-pastel-mint" type="button" onclick="route('inventory')">
         <div class="db-tile-top">
-          <span class="db-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg></span>
+          <span class="db-tile-ico is-em">📦</span>
           <span class="db-tile-tag" id="dbInvTag">Sano</span>
         </div>
         <div>
@@ -157,7 +157,7 @@
 
       <button class="db-tile st-pastel-bone" type="button" onclick="route('expenses')">
         <div class="db-tile-top">
-          <span class="db-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3Zm4 5h6M9 12h6M9 16h4"/></svg></span>
+          <span class="db-tile-ico is-em">💸</span>
           <span class="db-tile-tag mono" id="shExpPct">0%</span>
         </div>
         <div>
@@ -172,7 +172,7 @@
     <div class="db-plans-card" id="dbPlansCard">
       <div class="db-plans-hd">
         <div>
-          <h3>Compras e inversiones</h3>
+          <h3>🎯 Compras e inversiones</h3>
           <p id="dbPlansSummary">Planea tu próxima máquina, herramienta o compra de stock</p>
         </div>
         <button class="inv-ico-btn pri" type="button" title="Agregar compra o inversión futura" onclick="openPlanModal()">
@@ -186,7 +186,7 @@
     <div class="db-plans-card" id="dbAnalyticsCard">
       <div class="db-plans-hd">
         <div>
-          <h3>Analítica del catálogo</h3>
+          <h3>📊 Analítica del catálogo</h3>
           <p id="dbAnSub">Visitas reales e interés en nothink.cc</p>
         </div>
         <div class="db-an-hd-r">
@@ -201,17 +201,17 @@
       </div>
       <div class="db-an-kpis">
         <div class="db-an-kpi">
-          <span>Visitas</span>
+          <span>👀 Visitas</span>
           <b class="mono" id="dbAnVisits">0</b>
           <small id="dbAnVisitsSub">Últimos 7 días</small>
         </div>
         <div class="db-an-kpi">
-          <span>Vistas prod.</span>
+          <span>🛍️ Vistas prod.</span>
           <b class="mono" id="dbAnViews">0</b>
           <small id="dbAnSharesSub">0 compartidos</small>
         </div>
         <div class="db-an-kpi">
-          <span>WhatsApp</span>
+          <span>💬 WhatsApp</span>
           <b class="mono" id="dbAnWa">0</b>
           <small id="dbAnConvSub">0% intención</small>
         </div>
@@ -242,8 +242,8 @@
         </div>
         <div class="db-tel-foot">
           <div class="db-tel-meta">
-            <span>Salud: <b class="mono" id="telHealthPct">98%</b></span>
-            <span>Uso: <b class="mono" id="telHoursTxt">0 / 500 h</b></span>
+            <span>⚡ Salud: <b class="mono" id="telHealthPct">98%</b></span>
+            <span>🕒 Uso: <b class="mono" id="telHoursTxt">0 / 500 h</b></span>
             <button class="gh sm" id="telMaintBtn" style="display:none;color:#fb7185;padding:0;min-height:auto;font-size:11px" type="button" onclick="event.stopPropagation();resetCurrentTelMachine()">Registrar mantenimiento</button>
           </div>
           <div class="db-tel-dots" id="telDots"></div>
@@ -3742,15 +3742,11 @@
 
       <!-- EXTRAS / SERVICIOS ADICIONALES CONFIGURABLES -->
       <div class="set-sub-card" style="margin:4px 0">
-        <div class="set-sub-hd" style="margin-bottom:8px">
-          <div><strong>Servicios adicionales / extras</strong><br><span>El cliente podrá marcarlos en el catálogo y sumar al total</span></div>
+        <div class="opt-hd-row" style="margin-bottom:8px">
+          <div style="min-width:0"><strong style="font-size:13px;display:block">Servicios adicionales / extras</strong><span style="font-size:11px;color:var(--m)">El cliente podrá marcarlos en el catálogo y sumar al total</span></div>
+          <button class="p2 sm opt-add-btn" type="button" onclick="openSvcExPresetModal()">+ / ✎</button>
         </div>
-        <div class="svc-ex-quick">
-          <button class="perk-pill" type="button" onclick="addSvcWizExtra('Marco de luz LED',160)">+ Marco de luz LED</button>
-          <button class="perk-pill" type="button" onclick="addSvcWizExtra('Frase en vinil',140)">+ Frase en vinil</button>
-          <button class="perk-pill" type="button" onclick="addSvcWizExtra('Letrero Neón',350)">+ Letrero Neón</button>
-          <button class="perk-pill" type="button" onclick="addSvcWizExtra('Letrero MDF forrado en vinil',280)">+ Letrero MDF forrado</button>
-        </div>
+        <div class="svc-ex-quick" id="svcExQuickPills"></div>
         <div id="svcWizExtrasList" class="fg" style="gap:8px;margin:10px 0"></div>
         <button class="p2 sm" type="button" style="width:100%" onclick="addSvcWizExtra('',0)">+ Agregar otro adicional personalizado</button>
       </div>
@@ -3861,20 +3857,41 @@
       </div>
 
       <div>
-        <label class="lb">Combinaciones rápidas</label>
-        <div class="svc-ex-quick">
-          <button class="perk-pill" type="button" onclick="applyBanPreset('#14171f','#f8fafc','gradient')">Obsidiana</button>
-          <button class="perk-pill" type="button" onclick="applyBanPreset('#0f5132','#ecfdf5','gradient')">Esmeralda</button>
-          <button class="perk-pill" type="button" onclick="applyBanPreset('#78350f','#fef3c7','gradient')">Ámbar</button>
-          <button class="perk-pill" type="button" onclick="applyBanPreset('#1e3a8a','#eff6ff','gradient')">Cobalto</button>
-          <button class="perk-pill" type="button" onclick="applyBanPreset('#7f1d1d','#fef2f2','gradient')">Vino</button>
-          <button class="perk-pill" type="button" onclick="applyBanPreset('#f5f3ee','#18191d','solid')">Hueso claro</button>
+        <div class="opt-hd-row">
+          <label class="lb" style="margin:0">Combinaciones rápidas</label>
+          <button class="p2 sm opt-add-btn" type="button" onclick="openBanPresetModal()">+ / ✎</button>
         </div>
+        <div class="svc-ex-quick" id="banPresetPills"></div>
       </div>
 
-      <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
-        <div><b style="font-size:13px">Abrir WhatsApp al tocar el banner</b><div class="ss">Ideal para promociones o apartados rápidos</div></div>
-        <button class="sw" id="swBanWa" type="button" onclick="toggleBanField('waCta')"></button>
+      <div class="set-sub-card" style="margin:2px 0">
+        <label class="lb">Acción al dar clic en el banner</label>
+        <select id="banClickAction" class="fd" onchange="onBanClickActionChange()">
+          <option value="none">Sin acción (solo informativo)</option>
+          <option value="wa">💬 Abrir WhatsApp</option>
+          <option value="url">🌐 Abrir enlace externo</option>
+          <option value="product">📦 Abrir un producto o servicio</option>
+          <option value="combos">🎁 Ir a Combo especial</option>
+          <option value="contact">📍 Ir a contacto y opiniones</option>
+        </select>
+        <div id="banClickExtraWrap" class="fg" style="display:none;gap:10px;margin-top:10px">
+          <div id="banCtaLblWrap">
+            <label class="lb">Texto del botón en el banner (opcional)</label>
+            <input id="banCtaLbl" class="fd" oninput="updatePubBannerPreview()">
+          </div>
+          <div id="banWaMsgWrap" style="display:none">
+            <label class="lb">Mensaje personalizado para WhatsApp (opcional)</label>
+            <input id="banWaMsg" class="fd">
+          </div>
+          <div id="banUrlWrap" style="display:none">
+            <label class="lb">Enlace de destino (URL)</label>
+            <input id="banClickUrl" class="fd" type="url">
+          </div>
+          <div id="banProdWrap" style="display:none">
+            <label class="lb">Producto o servicio del catálogo</label>
+            <select id="banClickProd" class="fd"></select>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -4027,9 +4044,70 @@
   </div>
 </div>
 
+<!-- MODAL CENTRADO ONE UI: EDITAR / AGREGAR COMBINACIONES RÁPIDAS DEL BANNER (v5.63) -->
+<div class="modal" id="banPresetModal" style="z-index:101" onclick="if(event.target===this)closeBanPresetModal()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
+      <div>
+        <h3>Combinaciones rápidas</h3>
+        <div class="ss">Agrega tus propias combinaciones de color o edita las guardadas</div>
+      </div>
+      <button class="ic" type="button" onclick="closeBanPresetModal()">✕</button>
+    </div>
+    <div class="fg" style="gap:10px;margin-bottom:14px">
+      <div><label class="lb">Nombre de la combinación</label><input id="bpNewName" class="fd"></div>
+      <div class="fg two">
+        <div>
+          <label class="lb">Fondo</label>
+          <div class="qrow"><input id="bpNewBg" type="color" value="#14171f" style="width:38px;height:34px;border:0;background:transparent;cursor:pointer;padding:0"><select id="bpNewStyle" class="fd"><option value="gradient">Degradado</option><option value="solid">Sólido</option><option value="glass">Glass</option></select></div>
+        </div>
+        <div>
+          <label class="lb">Texto</label>
+          <div class="qrow"><input id="bpNewTxt" type="color" value="#f8fafc" style="width:38px;height:34px;border:0;background:transparent;cursor:pointer;padding:0"><button class="p1 sm" type="button" style="flex:1" onclick="addBanPreset()">+ Agregar</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="opt-hd-row">
+      <label class="lb" style="margin:0">Combinaciones guardadas</label>
+      <button class="gh sm" type="button" style="min-height:24px;padding:2px 8px;font-size:11px" onclick="resetBanPresets()">Restaurar</button>
+    </div>
+    <div id="banPresetList" class="qa-list" style="margin-bottom:14px"></div>
+    <div class="mact">
+      <button class="p2" type="button" style="width:100%" onclick="closeBanPresetModal()">Listo ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CENTRADO ONE UI: EDITAR / AGREGAR EXTRAS RÁPIDOS DE SERVICIOS (v5.63) -->
+<div class="modal" id="svcExPresetModal" style="z-index:101" onclick="if(event.target===this)closeSvcExPresetModal()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
+      <div>
+        <h3>Adicionales rápidos</h3>
+        <div class="ss">Edita o agrega los botones rápidos de servicios adicionales</div>
+      </div>
+      <button class="ic" type="button" onclick="closeSvcExPresetModal()">✕</button>
+    </div>
+    <div class="fg" style="gap:10px;margin-bottom:14px">
+      <div class="fg two">
+        <div><label class="lb">Nombre del adicional</label><input id="sepNewName" class="fd"></div>
+        <div><label class="lb">Precio sugerido ($)</label><div class="qrow"><input id="sepNewPrice" class="fd mono" type="number" min="0" step="10"><button class="p1 sm" type="button" onclick="addSvcExPreset()">+ Agregar</button></div></div>
+      </div>
+    </div>
+    <div class="opt-hd-row">
+      <label class="lb" style="margin:0">Botones rápidos guardados</label>
+      <button class="gh sm" type="button" style="min-height:24px;padding:2px 8px;font-size:11px" onclick="resetSvcExPresets()">Restaurar</button>
+    </div>
+    <div id="svcExPresetList" class="qa-list" style="margin-bottom:14px"></div>
+    <div class="mact">
+      <button class="p2" type="button" style="width:100%" onclick="closeSvcExPresetModal()">Listo ✓</button>
+    </div>
+  </div>
+</div>
+
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.62"></script>
+<script src="./app.js?v=5.63"></script>
 </body>
 </html>
