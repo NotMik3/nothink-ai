@@ -1,5 +1,5 @@
-/* Nothink AI — app.js (v5.58) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.58";
+/* Nothink AI — app.js (v5.59) */
+var KEY="nothink_ai_v4",APP_VERSION="v5.59";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},

@@ -1025,3 +1025,9 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cambios:**
   - Al agregar o editar un producto de **Stickers (`pTech === "vinyl"`)** ahora tú eliges el **Tipo de papel / vinil** con píldoras rápidas (**`Vinil brillante` · `Vinil mate` · `Transparente` · `Holográfico` · `Papel fotográfico` · `Kraft` · `Vinil de corte` · `DTF`**) o escribes tu material personalizado, más la casilla opcional **`Incluye laminado protector`**.
   - En el **Catálogo Público**, los Stickers muestran únicamente tu material/acabado definido (sin círculos de color para el cliente) y lo incluyen automáticamente en el pedido y mensaje de WhatsApp.
+
+
+## v5.59 — Emojis en Toda la Configuración de la App (Emprendimiento · Apariencia · Respaldo)
+- **Respaldo:** `versiones/v5.59-emojis-en-configuracion/`
+- **Cambios:**
+  - Agregados emojis limpios y coherentes en las 3 pestañas de **Configuración** (`🏢 Emprendimiento · 🎨 Apariencia · ☁️ Respaldo`) y en cada fila/burbuja: `⚙️ Máquinas`, `✨ Servicios`, `🏷️ Reglas`, `👤 Perfil y contacto`, `🧾 Envío cotización`, `💱 Divisa`, `🔐 Seguridad / Acceso`, `🌗 Modo visual`, `🎨 Tema personalizado`, `🌌 Efecto de fondo`, `✨ Partículas`, `💾 Respaldo` (con `📤 / 📥 / 🧹 / 🗑️`) y `🛡️ Estabilidad y diagnóstico`.
