@@ -35,11 +35,12 @@
 <meta name="twitter:description" content="Ideas que toman forma, piezas hechas a tu medida. Grabado láser, impresión 3D, stickers y servicios.">
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}</style>
-<link rel="stylesheet" href="./styles.css?v=5.61">
+<style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}#pubBootCurtain{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#0b0d10;transition:opacity .24s ease;pointer-events:none}body.pub-booting #pubBootCurtain{display:flex;opacity:1;pointer-events:auto}body.pub-booting #bgFx,body.pub-booting #par,body.pub-booting .shell{opacity:0!important}body.pub-boot-out #pubBootCurtain{display:flex;opacity:0}#pubBootCurtain .pbc-mark{width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);display:grid;place-items:center;color:#f8fafc;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.06);opacity:1}}</style>
+<link rel="stylesheet" href="./styles.css?v=5.62">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
-<script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(/[?&]p=[^&]+/.test(location.search))||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):{},lk=d&&d.look||{};var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";var sh=["none","soft","medium","deep"].indexOf(lk.shadow)>=0?lk.shadow:"soft";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-shadow",sh);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
+<div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
+<script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(/[?&]p=[^&]+/.test(location.search))||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var pb=null;try{pb=JSON.parse(localStorage.getItem("nothink_pub_boot_v1")||"null")}catch(e3){}if(isP&&pb&&pb.m){document.body.setAttribute("data-mode",pb.m);document.body.setAttribute("data-theme",pb.t||"midnight");document.body.setAttribute("data-surface",pb.sf||"glass");document.body.setAttribute("data-shadow",pb.sh||"soft");document.body.setAttribute("data-bg",pb.bg||"meshglow");document.body.setAttribute("data-bg-int",pb.bgInt||"normal");if(pb.bgHex)document.documentElement.style.backgroundColor=pb.bgHex;else document.documentElement.style.backgroundColor=(pb.m==="light"?"#f2f4f8":"#0b0d10");if(pb.a){document.documentElement.style.setProperty("--a",pb.a);document.body.style.setProperty("--a",pb.a)}if(pb.a2){document.documentElement.style.setProperty("--a2",pb.a2);document.body.style.setProperty("--a2",pb.a2)}return}var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):null,lk=d&&d.look||{};if(isP&&isHost&&!d){document.body.classList.add("pub-booting");document.documentElement.style.backgroundColor="#0b0d10";return}var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";var sh=["none","soft","medium","deep"].indexOf(lk.shadow)>=0?lk.shadow:"soft";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-shadow",sh);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
 <div id="bgFx" aria-hidden="true"><span></span><span></span><span></span></div>
 <div id="par"></div>
 <div class="shell">
@@ -410,7 +411,7 @@
           </summary>
           <div class="acc-body">
             <div id="qInvWrap" style="margin-bottom:16px">
-              <label class="lb">Cargar desde tu inventario (opcional)</label>
+              <div class="opt-hd-row"><label class="lb" style="margin:0">Cargar desde tu inventario (opcional)</label><button class="p2 sm opt-add-btn" type="button" onclick="openInv()">+ / ✎</button></div>
               <select id="qInv" class="fd" onchange="pickInvItem()"></select>
               <div class="inv-hlth-card" id="qInvHealthCard">
                 <div class="inv-hlth-top">
@@ -460,7 +461,7 @@
               </div>
               <div class="fg two">
                 <div><label class="lb" id="qEpFitLbl">Stickers por hoja (auto Print Then Cut)</label><input id="qEpFit" class="fd mono" type="number" min="1" value="12" oninput="calc()"></div>
-                <div><label class="lb">Tipo de hoja</label><select id="qEpType" class="fd" onchange="calc()"><option>Vinil imprimible brillante</option><option>Vinil imprimible mate</option><option>Papel fotográfico adhesivo</option><option>Vinil transparente</option><option>Holográfico adhesivo</option><option>Kraft adhesivo</option></select></div>
+                <div><div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de hoja</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetType')">+ / ✎</button></div><select id="qEpType" class="fd" onchange="calc()"><option>Vinil imprimible brillante</option><option>Vinil imprimible mate</option><option>Papel fotográfico adhesivo</option><option>Vinil transparente</option><option>Holográfico adhesivo</option><option>Kraft adhesivo</option></select></div>
               </div>
               <div>
                 <label class="lb">Corte después de imprimir en EPSON</label>
@@ -474,7 +475,7 @@
               <div class="chk-card">
                 <label class="chkh"><span>Con laminado protector (por hoja)</span><input id="qEpLam" type="checkbox" onchange="calc()"></label>
                 <div id="qEpLamBox" style="display:none" class="fg two">
-                  <div><label class="lb">Acabado laminado</label><select id="qEpLamType" class="fd" onchange="calc()"><option>Brillante</option><option>Mate</option><option>Holográfico</option><option>Glitter</option></select></div>
+                  <div><div class="opt-hd-row"><label class="lb" style="margin:0">Acabado laminado</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('lamType')">+ / ✎</button></div><select id="qEpLamType" class="fd" onchange="calc()"><option>Brillante</option><option>Mate</option><option>Holográfico</option><option>Glitter</option></select></div>
                   <div><label class="lb">Costo laminado / hoja ($)</label><input id="qEpLamCost" class="fd mono" type="number" step="0.5" min="0" value="8" oninput="calc()"></div>
                 </div>
               </div>
@@ -489,7 +490,7 @@
               <details class="q-sub-acc">
                 <summary><span>Costos fijos EPSON (vienen de Configuración)</span><span>Ajustar ▾</span></summary>
                 <div class="q-sub-body fg two">
-                  <div><label class="lb">Medida de la hoja</label><select id="qEpSize" class="fd" onchange="calcEpsonFitFromSize()"><option>Carta (21.5 × 28 cm)</option><option>Tabloide (28 × 43 cm)</option><option>A4 (21 × 29.7 cm)</option><option>A3 (29.7 × 42 cm)</option><option>Personalizada</option></select></div>
+                  <div><div class="opt-hd-row"><label class="lb" style="margin:0">Medida de la hoja</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetSize')">+ / ✎</button></div><select id="qEpSize" class="fd" onchange="calcEpsonFitFromSize()"><option>Carta (21.5 × 28 cm)</option><option>Tabloide (28 × 43 cm)</option><option>A4 (21 × 29.7 cm)</option><option>A3 (29.7 × 42 cm)</option><option>Personalizada</option></select></div>
                   <div><label class="lb">Precio del paquete de hojas ($)</label><input id="qEpPackPrice" class="fd" type="number" step="0.5" min="0" value="180" oninput="calc()"></div>
                   <div><label class="lb">Hojas que trae el paquete</label><input id="qEpPackQty" class="fd" type="number" min="1" value="20" oninput="calc()"></div>
                   <div><label class="lb">Tinta por hoja ($)</label><div class="qrow"><input id="qEpInk" class="fd" type="number" step="0.5" min="0" value="5" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qEpInk')">Asistente</button></div></div>
@@ -520,7 +521,7 @@
               </div>
               <div class="fg two" style="align-items:end">
                 <div>
-                  <label class="lb">Colores / capas de vinil</label>
+                  <div class="opt-hd-row"><label class="lb" style="margin:0">Colores / capas de vinil</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('vrLayers')">+ / ✎</button></div>
                   <select id="qVrLayers" class="fd" onchange="calcVinylRollFromSize()">
                     <option value="1">1 color</option>
                     <option value="2">2 colores / capas</option>
@@ -1848,13 +1849,13 @@
   <label class="up" style="min-height:92px"><span id="prodImgPrev">+ Agregar fotos (hasta 4)</span><input type="file" accept="image/*" multiple hidden onchange="uploadImg(event)"></label>
   <div class="pimg-strip" id="prodImgsStrip"></div>
   <div class="ds fg">
-    <div><label class="lb">Máquina donde se produce</label><select id="pTech" class="fd" onchange="fillProdInvOptions();syncProd3dBox()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
+    <div><div class="opt-hd-row"><label class="lb" style="margin:0">Máquina donde se produce</label><button class="p2 sm opt-add-btn" type="button" onclick="openMachineDrawer()">+ / ✎</button></div><select id="pTech" class="fd" onchange="fillProdInvOptions();syncProd3dBox()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
     <div>
-      <div class="opt-hd-row"><label class="lb" style="margin:0">Categoría (opcional)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('stockCat')">+ Agregar</button></div>
+      <div class="opt-hd-row"><label class="lb" style="margin:0">Categoría (opcional)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('stockCat')">+ / ✎</button></div>
       <select id="pStockCat" class="fd"><option value="">Sin categoría</option></select>
     </div>
     <div><label class="lb">Nombre del producto</label><input id="pName" class="fd"></div>
-    <div><label class="lb">Insumo de inventario vinculado (opcional)</label><select id="pInv" class="fd"></select></div>
+    <div><div class="opt-hd-row"><label class="lb" style="margin:0">Insumo de inventario vinculado (opcional)</label><button class="p2 sm opt-add-btn" type="button" onclick="openInv()">+ / ✎</button></div><select id="pInv" class="fd"></select></div>
     <div><label class="lb">Descripción</label><textarea id="pDesc" class="fd"></textarea></div>
     <div class="fg two">
       <div><label class="lb">Tipo de precio</label><select id="pMode" class="fd"><option value="exact">Precio exacto</option><option value="from">Desde</option><option value="quote">Cotizar</option></select></div>
@@ -1873,7 +1874,7 @@
       </div>
     </div>
     <div id="pStickerMatBox" style="display:none;padding-top:10px;border-top:1px solid var(--l)">
-      <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de papel / vinil (Stickers)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('stickerMat')">+ Agregar</button></div>
+      <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de papel / vinil (Stickers)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('stickerMat')">+ / ✎</button></div>
       <div class="pill-grp" id="pStickerMatPills" style="margin-bottom:8px">
         <button class="pill-opt sm on" type="button" data-sm="Vinil brillante" onclick="pickProdStickerMat('Vinil brillante')">Vinil brillante</button>
         <button class="pill-opt sm" type="button" data-sm="Vinil mate" onclick="pickProdStickerMat('Vinil mate')">Vinil mate</button>
@@ -1924,14 +1925,14 @@
         <button class="pill-opt sm" type="button" data-ikd="supply" onclick="setInvKind('supply')">Insumo (Solo interno)</button>
       </div>
     </div>
-    <div><label class="lb">Máquina donde se usa / produce</label><select id="iTech" class="fd" onchange="onInvTechChange()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
+    <div><div class="opt-hd-row"><label class="lb" style="margin:0">Máquina donde se usa / produce</label><button class="p2 sm opt-add-btn" type="button" onclick="openMachineDrawer()">+ / ✎</button></div><select id="iTech" class="fd" onchange="onInvTechChange()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
     <div id="iStockCatWrap">
-      <div class="opt-hd-row"><label class="lb" style="margin:0">Categoría</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('stockCat')">+ Agregar</button></div>
+      <div class="opt-hd-row"><label class="lb" style="margin:0">Categoría</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('stockCat')">+ / ✎</button></div>
       <select id="iStockCat" class="fd"><option value="">Sin categoría</option></select>
     </div>
     <div><label class="lb" id="iNameLbl">Nombre del artículo</label><input id="iName" class="fd"></div>
     <div id="invMatPillsWrap">
-      <div class="opt-hd-row"><label class="lb" style="margin:0">Formato de medición</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('matType')">+ Agregar</button></div>
+      <div class="opt-hd-row"><label class="lb" style="margin:0">Formato de medición</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('matType')">+ / ✎</button></div>
       <div class="pill-grp" id="invMatPills">
         <button class="pill-opt sm on" type="button" data-mt="standard" onclick="setInvMatType('standard')">Piezas / Artículos</button>
         <button class="pill-opt sm" type="button" data-mt="filament" onclick="setInvMatType('filament')">Filamento 3D</button>
@@ -1950,14 +1951,14 @@
         <input id="iStdColor" type="hidden" value="">
       </div>
       <div style="grid-column:1/-1" id="invStdSizeWrap">
-        <div class="opt-hd-row"><label class="lb" style="margin:0">Tamaño / medida disponible (opcional)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('size')">+ Agregar</button></div>
+        <div class="opt-hd-row"><label class="lb" style="margin:0">Tamaño / medida disponible (opcional)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('size')">+ / ✎</button></div>
         <div class="pill-grp" id="invSizePills" style="margin-bottom:6px"></div>
         <input id="iStdSize" class="fd" oninput="syncInvSizePillsActive()">
       </div>
       <div><label class="lb">Existencia</label><input id="iStock" class="fd" type="number" step="any" min="0"></div>
       <div><label class="lb">Mínimo alerta</label><input id="iMin" class="fd" type="number" step="any" min="0"></div>
       <div>
-        <div class="opt-hd-row"><label class="lb" style="margin:0">Unidad</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('unit')">+ Agregar</button></div>
+        <div class="opt-hd-row"><label class="lb" style="margin:0">Unidad</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('unit')">+ / ✎</button></div>
         <select id="iUnitSel" class="fd" onchange="onInvUnitSelChange()"></select>
         <input id="iUnit" type="hidden" value="pz">
       </div>
@@ -1965,12 +1966,10 @@
       <div style="grid-column:1/-1;padding-top:10px;border-top:1px solid var(--l)" id="invStockCatBox">
         <div class="st" style="font-size:12px;margin-bottom:4px">Conexión con Catálogo Público</div>
         <div class="ss" style="margin-bottom:10px">Si tiene existencia, sus colores y tamaños se muestran en vivo en tu catálogo (sin mostrar nombres de máquinas ni tus costos).</div>
-        <div class="fg two" style="margin-bottom:10px">
+        <div class="fg two" style="margin-bottom:4px">
           <div><label class="lb">Precio de venta en catálogo ($)</label><input id="iSalePrice" class="fd" type="number" step="1" min="0"></div>
           <div><label class="lb">Entrega estimada (días)</label><input id="iSaleDays" class="fd" type="number" min="1" value="3"></div>
         </div>
-        <label class="up" style="min-height:76px"><span id="iStockImgPrev">+ Agregar foto del artículo (opcional)</span><input type="file" accept="image/*" hidden onchange="uploadInvStockImg(event)"></label>
-        <button class="gh sm" id="iStockImgDelBtn" type="button" style="display:none;color:var(--b);margin-top:6px" onclick="removeInvStockImg()">Quitar foto</button>
       </div>
     </div>
 
@@ -1978,7 +1977,7 @@
     <div id="invSheetsBox" style="display:none" class="fg">
       <div class="fg two">
         <div>
-          <div class="opt-hd-row"><label class="lb" style="margin:0">Tamaño de hoja</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetSize')">+ Agregar</button></div>
+          <div class="opt-hd-row"><label class="lb" style="margin:0">Tamaño de hoja</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetSize')">+ / ✎</button></div>
           <select id="iShSize" class="fd" onchange="syncInvSheetsCalc()">
             <option>Carta (21.5 × 28 cm)</option>
             <option>A4 (21 × 29.7 cm)</option>
@@ -1988,7 +1987,7 @@
           </select>
         </div>
         <div>
-          <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo / acabado</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetType')">+ Agregar</button></div>
+          <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo / acabado</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetType')">+ / ✎</button></div>
           <select id="iShType" class="fd" onchange="syncInvSheetsCalc()">
             <option>Vinil imprimible brillante</option>
             <option>Vinil imprimible mate</option>
@@ -2018,7 +2017,7 @@
         </div>
       </div>
       <div>
-        <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de carrete comprado</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('spool')">+ Agregar</button></div>
+        <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de carrete comprado</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('spool')">+ / ✎</button></div>
         <div class="pill-grp" id="invSpoolPills">
           <button class="pill-opt sm on" type="button" data-sp="1000" onclick="setInvSpoolType('1000')">1 kg (1000 g)</button>
           <button class="pill-opt sm" type="button" data-sp="500" onclick="setInvSpoolType('500')">½ kg (500 g)</button>
@@ -2027,7 +2026,7 @@
         </div>
       </div>
       <div class="fg two">
-        <div><div class="opt-hd-row"><label class="lb" style="margin:0">Material</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('filMat')">+ Agregar</button></div><select id="iFilMat" class="fd" onchange="syncInvFilCalc()"><option>PLA</option><option>PLA+</option><option>PLA Silk</option><option>PETG</option><option>TPU</option><option>ABS</option><option>ASA</option><option>Otro</option></select></div>
+        <div><div class="opt-hd-row"><label class="lb" style="margin:0">Material</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('filMat')">+ / ✎</button></div><select id="iFilMat" class="fd" onchange="syncInvFilCalc()"><option>PLA</option><option>PLA+</option><option>PLA Silk</option><option>PETG</option><option>TPU</option><option>ABS</option><option>ASA</option><option>Otro</option></select></div>
         <div><label class="lb">Color</label><div class="qrow"><input id="iFilColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iFilColor" class="fd"></div></div>
         <div><label class="lb">Precio por kilo ($/kg)</label><input id="iFilKgPrice" class="fd" type="number" step="1" min="0" value="420" oninput="syncInvFilCalc('kg')"></div>
         <div><label class="lb">Costo de este carrete ($)</label><input id="iFilSpoolPrice" class="fd" type="number" step="1" min="0" value="420" oninput="syncInvFilCalc('spool')"></div>
@@ -2069,8 +2068,17 @@
         <div class="scrap-list" id="iScrapList"></div>
       </div>
     </div>
+
+    <!-- FOTO DE REFERENCIA COMPARTIDA (STOCK E INSUMOS / CONSUMIBLES) -->
+    <div style="padding-top:10px;border-top:1px solid var(--l)">
+      <div class="opt-hd-row">
+        <label class="lb" style="margin:0" id="iPhotoLbl">Foto de referencia (opcional)</label>
+        <button class="gh sm" id="iStockImgDelBtn" type="button" style="display:none;color:var(--b);min-height:24px;padding:2px 8px" onclick="removeInvStockImg()">Quitar foto</button>
+      </div>
+      <label class="up" style="min-height:76px"><span id="iStockImgPrev">+ Agregar foto de referencia (opcional)</span><input type="file" accept="image/*" hidden onchange="uploadInvStockImg(event)"></label>
+    </div>
   </div>
-  <button class="p1" style="width:100%" onclick="saveInv()">Guardar insumo</button>
+  <button class="p1" style="width:100%" onclick="saveInv()">Guardar</button>
 </aside>
 
 <aside class="dr" id="wearDrawer">
@@ -2368,16 +2376,16 @@
     </div>
     <div><label class="lb">Concepto</label><input id="eConcept" class="fd"></div>
     <div class="fg two">
-      <div><label class="lb">Categoría</label><select id="eCat" class="fd" onchange="toggleExpInvHint()"><option>Materiales</option><option>Mantenimiento</option><option>Servicios / Luz</option><option>Envíos</option><option>Marketing</option><option>Otros</option></select></div>
-      <div><label class="lb">Máquina / área</label><select id="eTech" class="fd" onchange="fillExpInvOptions()"></select></div>
-      <div><label class="lb">Método de pago</label><select id="ePay" class="fd"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option></select></div>
+      <div><div class="opt-hd-row"><label class="lb" style="margin:0">Categoría</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('expCat')">+ / ✎</button></div><select id="eCat" class="fd" onchange="toggleExpInvHint()"><option>Materiales</option><option>Mantenimiento</option><option>Servicios / Luz</option><option>Envíos</option><option>Marketing</option><option>Otros</option></select></div>
+      <div><div class="opt-hd-row"><label class="lb" style="margin:0">Máquina / área</label><button class="p2 sm opt-add-btn" type="button" onclick="openMachineDrawer()">+ / ✎</button></div><select id="eTech" class="fd" onchange="fillExpInvOptions()"></select></div>
+      <div><div class="opt-hd-row"><label class="lb" style="margin:0">Método de pago</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('payMethod')">+ / ✎</button></div><select id="ePay" class="fd"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option></select></div>
       <div><label class="lb">Proveedor (opcional)</label><input id="eProv" class="fd"></div>
     </div>
 
     <div style="padding-top:10px;border-top:1px solid var(--l)">
       <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:700;font-size:12.5px"><input id="eAddInv" type="checkbox" onchange="toggleExpInvBox()"> Sumar compra al inventario automáticamente</label>
       <div id="eInvBox" style="display:none;margin-top:12px" class="fg">
-        <div><label class="lb">Artículo de inventario</label><select id="eInvItem" class="fd" onchange="previewExpInv()"></select></div>
+        <div><div class="opt-hd-row"><label class="lb" style="margin:0">Artículo de inventario</label><button class="p2 sm opt-add-btn" type="button" onclick="openInv()">+ / ✎</button></div><select id="eInvItem" class="fd" onchange="previewExpInv()"></select></div>
         <div class="fg two">
           <div><label class="lb">Cantidad comprada</label><input id="eInvQty" class="fd" type="number" step="any" min="0" value="1" oninput="previewExpInv()"></div>
           <div style="display:flex;align-items:flex-end"><label style="display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--m);padding-bottom:8px;cursor:pointer"><input id="eInvUpdCost" type="checkbox" checked onchange="previewExpInv()"> Actualizar costo unitario</label></div>
@@ -2407,9 +2415,9 @@
     <div class="fg two">
       <div><label class="lb">Monto estimado MXN</label><input id="rcAmount" class="fd" type="number" step="0.01" min="0"></div>
       <div><label class="lb">Día de pago (1-31)</label><input id="rcDay" class="fd" type="number" min="1" max="31" value="15"></div>
-      <div><label class="lb">Categoría</label><select id="rcCat" class="fd"><option>Servicios / Luz</option><option>Mantenimiento</option><option>Materiales</option><option>Envíos</option><option>Marketing</option><option>Otros</option></select></div>
-      <div><label class="lb">Máquina / área</label><select id="rcTech" class="fd"></select></div>
-      <div><label class="lb">Método de pago</label><select id="rcPay" class="fd"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option></select></div>
+      <div><div class="opt-hd-row"><label class="lb" style="margin:0">Categoría</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('expCat')">+ / ✎</button></div><select id="rcCat" class="fd"><option>Servicios / Luz</option><option>Mantenimiento</option><option>Materiales</option><option>Envíos</option><option>Marketing</option><option>Otros</option></select></div>
+      <div><div class="opt-hd-row"><label class="lb" style="margin:0">Máquina / área</label><button class="p2 sm opt-add-btn" type="button" onclick="openMachineDrawer()">+ / ✎</button></div><select id="rcTech" class="fd"></select></div>
+      <div><div class="opt-hd-row"><label class="lb" style="margin:0">Método de pago</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('payMethod')">+ / ✎</button></div><select id="rcPay" class="fd"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option></select></div>
       <div><label class="lb">Proveedor</label><input id="rcProv" class="fd"></div>
     </div>
   </div>
@@ -2432,7 +2440,7 @@
   <div class="ds fg">
     <div><label class="lb">Nombre</label><input id="clName" class="fd"></div>
     <div><label class="lb">WhatsApp</label><input id="clPhone" class="fd"></div>
-    <div><label class="lb">Segmento</label><select id="clTier" class="fd"><option>Frecuente</option><option>VIP / Revendedor</option><option>Empresa</option></select></div>
+    <div><div class="opt-hd-row"><label class="lb" style="margin:0">Segmento</label><button class="p2 sm opt-add-btn" type="button" onclick="openSegments()">+ / ✎</button></div><select id="clTier" class="fd"><option>Frecuente</option><option>VIP / Revendedor</option><option>Empresa</option></select></div>
     <div><label class="lb">Notas</label><textarea id="clNotes" class="fd"></textarea></div>
   </div>
   <button class="p1" style="width:100%" onclick="saveClient()">Guardar cliente</button>
@@ -2449,7 +2457,7 @@
     <div><label class="lb">Cliente</label><input id="jClient" class="fd" list="cliDatalist"><datalist id="cliDatalist"></datalist></div>
     <div><label class="lb">Producto / descripción</label><input id="jProd" class="fd"></div>
     <div class="fg two">
-      <div><label class="lb">Máquina / área</label><select id="jTech" class="fd"></select></div>
+      <div><div class="opt-hd-row"><label class="lb" style="margin:0">Máquina / área</label><button class="p2 sm opt-add-btn" type="button" onclick="openMachineDrawer()">+ / ✎</button></div><select id="jTech" class="fd"></select></div>
       <div><label class="lb">Horas estimadas</label><input id="jHours" class="fd" type="number" step="0.1" min="0"></div>
       <div><label class="lb">Fecha de entrega</label><input id="jDue" class="fd" type="date"></div>
       <div><label class="lb">Prioridad</label><select id="jPrio" class="fd"><option value="normal">Normal</option><option value="urgent">Urgente</option></select></div>
@@ -2522,7 +2530,7 @@
   <div class="ds fg">
     <div><label class="lb">Nombre de la máquina</label><input id="mName" class="fd"></div>
     <div>
-      <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de cotización / cálculo</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('calcType')">+ Agregar</button></div>
+      <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de cotización / cálculo</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('calcType')">+ / ✎</button></div>
       <select id="mCalcType" class="fd">
         <option value="piece">Por pieza / artículo (como Láser, Sublimación, CNC, Bordado)</option>
         <option value="vinyl">Stickers y Vinil (EPSON por hoja, Vinil rollo, DTF)</option>
@@ -3545,7 +3553,7 @@
       <div><label class="lb">¿Qué planeas comprar o invertir?</label><input id="plName" class="fd"></div>
       <div class="fg two">
         <div>
-          <label class="lb">Categoría</label>
+          <div class="opt-hd-row"><label class="lb" style="margin:0">Categoría</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('planCat')">+ / ✎</button></div>
           <select id="plCat" class="fd">
             <option value="Máquina / Equipo">Máquina / Equipo</option>
             <option value="Insumos / Stock">Insumos / Stock</option>
@@ -3555,7 +3563,7 @@
           </select>
         </div>
         <div>
-          <label class="lb">Prioridad</label>
+          <div class="opt-hd-row"><label class="lb" style="margin:0">Prioridad</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('planPrio')">+ / ✎</button></div>
           <select id="plPrio" class="fd">
             <option value="Alta">Alta</option>
             <option value="Media" selected>Media</option>
@@ -3583,7 +3591,7 @@
     <div class="fg" style="gap:14px;margin-bottom:18px">
       <div class="fg two">
         <div><label class="lb">Monto recibido (MXN)</label><input id="payAmt" class="fd" type="number" min="1" step="1"></div>
-        <div><label class="lb">Método de pago</label><select id="payMethod" class="fd"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option><option>Depósito</option></select></div>
+        <div><div class="opt-hd-row"><label class="lb" style="margin:0">Método de pago</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('payMethod')">+ / ✎</button></div><select id="payMethod" class="fd"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option><option>Depósito</option></select></div>
       </div>
       <div><label class="lb">Nota (opcional)</label><input id="payNote" class="fd"></div>
     </div>
@@ -3914,23 +3922,32 @@
   </div>
 </div>
 
-<!-- MODAL CENTRADO ONE UI: AGREGAR OPCIÓN PERSONALIZADA (v5.60) -->
+<!-- MODAL CENTRADO ONE UI: AGREGAR Y EDITAR OPCIONES DE SELECTORES (v5.62) -->
 <div class="modal" id="quickAddOptModal" style="z-index:99" onclick="if(event.target===this)closeQuickAddOpt()">
   <div class="mbox emp-modal-box">
     <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
       <div>
-        <h3 id="qaTitle">Agregar opción</h3>
-        <div class="ss" id="qaSub">Quedará guardada para reutilizarla siempre</div>
+        <h3 id="qaTitle">Opciones</h3>
+        <div class="ss" id="qaSub">Agrega opciones nuevas o edita las existentes</div>
       </div>
       <button class="ic" type="button" onclick="closeQuickAddOpt()">✕</button>
     </div>
-    <div style="margin-bottom:16px">
-      <label class="lb" id="qaLbl">Nombre</label>
-      <input id="qaInput" class="fd" onkeydown="if(event.key==='Enter'){event.preventDefault();saveQuickAddOpt()}">
+    <div style="margin-bottom:14px">
+      <label class="lb" id="qaLbl">Agregar nueva opción</label>
+      <div class="qrow">
+        <input id="qaInput" class="fd" onkeydown="if(event.key==='Enter'){event.preventDefault();saveQuickAddOpt()}">
+        <button class="p1 sm" type="button" onclick="saveQuickAddOpt()">+ Agregar</button>
+      </div>
+    </div>
+    <div id="qaListWrap" style="display:none;margin-bottom:14px">
+      <div class="opt-hd-row">
+        <label class="lb" style="margin:0">Opciones guardadas (edita o elimina)</label>
+        <button class="gh sm" id="qaResetBtn" type="button" style="display:none;min-height:24px;padding:2px 8px;font-size:11px" onclick="resetQuickOptDefaults()">Restaurar</button>
+      </div>
+      <div id="qaList" class="qa-list"></div>
     </div>
     <div class="mact">
-      <button class="p2" type="button" onclick="closeQuickAddOpt()">Cancelar</button>
-      <button class="p1" type="button" onclick="saveQuickAddOpt()">Agregar ✓</button>
+      <button class="p2" type="button" style="width:100%" onclick="closeQuickAddOpt()">Listo ✓</button>
     </div>
   </div>
 </div>
@@ -4013,6 +4030,6 @@
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.61"></script>
+<script src="./app.js?v=5.62"></script>
 </body>
 </html>

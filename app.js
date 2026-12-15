@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.61";
+var KEY="nothink_ai_v4",APP_VERSION="v5.62";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -5218,12 +5218,19 @@ var DEFAULT_SH_SIZES=["Carta (21.5 × 28 cm)","A4 (21 × 29.7 cm)","Tabloide (28
 var DEFAULT_SH_TYPES=["Vinil imprimible brillante","Vinil imprimible mate","Papel fotográfico adhesivo","Vinil transparente","Holográfico adhesivo","Kraft adhesivo","Laminado protector"];
 var DEFAULT_FIL_MATS=["PLA","PLA+","PLA Silk","PETG","TPU","ABS","ASA","Otro"];
 var DEFAULT_STICKER_MATS=["Vinil brillante","Vinil mate","Vinil transparente","Holográfico","Papel fotográfico","Kraft adhesivo","Vinil de corte","DTF"];
+var DEFAULT_LAM_TYPES=["Brillante","Mate","Holográfico","Glitter"];
+var DEFAULT_VR_LAYERS=["1 color","2 colores / capas","3 colores / capas","4 colores / capas"];
+var DEFAULT_EXP_CATS=["Materiales","Mantenimiento","Servicios / Luz","Envíos","Marketing","Otros"];
+var DEFAULT_PAY_METHODS=["Transferencia","Efectivo","Tarjeta","Depósito"];
+var DEFAULT_PLAN_CATS=["Máquina / Equipo","Insumos / Stock","Herramienta","Software / Mejora","Otro"];
+var DEFAULT_PLAN_PRIOS=["Alta","Media","Baja"];
 function ensureCustomLists(){
  if(!db.customLists||typeof db.customLists!=="object")db.customLists={};
  var cl=db.customLists;
- ["stockCats","sizes","units","matTypes","filMats","sheetSizes","sheetTypes","stickerMats","spools","calcTypes"].forEach(function(k){
+ ["stockCats","sizes","units","matTypes","filMats","sheetSizes","sheetTypes","stickerMats","spools","calcTypes","lamTypes","vrLayers","expCats","payMethods","planCats","planPrios"].forEach(function(k){
   if(!Array.isArray(cl[k]))cl[k]=[];
  });
+ if(!cl.edited||typeof cl.edited!=="object")cl.edited={};
  if(!Array.isArray(cl.colors))cl.colors=[];
  return cl;
 }
@@ -5426,16 +5433,61 @@ function fillCalcTypeSelect(preferVal){
  el.innerHTML=opts.map(function(o){return '<option value="'+esc(o.v)+'">'+esc(o.t)+'</option>'}).join("");
  el.value=cur||"piece";
 }
+function getEffectiveOptList(kind){
+ var m=QUICK_ADD_META[kind];if(!m)return [];
+ var cl=ensureCustomLists();
+ if(cl.edited&&Array.isArray(cl.edited[m.list]))return cl.edited[m.list].slice();
+ var out=[],seen={};
+ (m.defaults||[]).concat(cl[m.list]||[]).forEach(function(v){
+  var s=String(v||"").trim();if(!s)return;
+  var k=s.toLowerCase();if(seen[k])return;
+  seen[k]=true;out.push(s);
+ });
+ return out;
+}
+function fillVrLayersSelect(){
+ var el=$("qVrLayers");if(!el)return;
+ var cur=el.value||"1";
+ var list=getEffectiveOptList("vrLayers");
+ el.innerHTML=list.map(function(lbl,idx){
+  var num=parseInt(String(lbl).replace(/[^0-9]/g,""),10)||(idx+1);
+  return '<option value="'+num+'">'+esc(lbl)+'</option>';
+ }).join("");
+ if(el.querySelector('option[value="'+cur+'"]'))el.value=cur;
+}
 function syncCustomOptionControls(pref){
  pref=pref||{};
  var cl=ensureCustomLists();
- fillSelectWithCustom("iStockCat",[],cl.stockCats,"Sin categoría",pref.iStockCat);
- fillSelectWithCustom("pStockCat",[],cl.stockCats,"Sin categoría",pref.pStockCat);
- fillSelectWithCustom("iUnitSel",DEFAULT_INV_UNITS,cl.units,null,pref.unit);
+ var stCats=getEffectiveOptList("stockCat");
+ var units=getEffectiveOptList("unit");
+ var shSizes=getEffectiveOptList("sheetSize");
+ var shTypes=getEffectiveOptList("sheetType");
+ var filMats=getEffectiveOptList("filMat");
+ var lamTypes=getEffectiveOptList("lamType");
+ var expCats=getEffectiveOptList("expCat");
+ var payMeths=getEffectiveOptList("payMethod");
+ var planCats=getEffectiveOptList("planCat");
+ var planPrios=getEffectiveOptList("planPrio");
+ fillSelectWithCustom("iStockCat",[],stCats,"Sin categoría",pref.iStockCat);
+ fillSelectWithCustom("pStockCat",[],stCats,"Sin categoría",pref.pStockCat);
+ fillSelectWithCustom("iUnitSel",[],units,null,pref.unit);
  if($("iUnit")&&$("iUnitSel"))$("iUnit").value=$("iUnitSel").value||"pz";
- fillSelectWithCustom("iShSize",DEFAULT_SH_SIZES,cl.sheetSizes,null,pref.sheetSize);
- fillSelectWithCustom("iShType",DEFAULT_SH_TYPES,cl.sheetTypes,null,pref.sheetType);
- fillSelectWithCustom("iFilMat",DEFAULT_FIL_MATS,cl.filMats,null,pref.filMat);
+ fillSelectWithCustom("iShSize",[],shSizes,null,pref.sheetSize);
+ fillSelectWithCustom("qEpSize",[],shSizes,null,undefined);
+ fillSelectWithCustom("iShType",[],shTypes,null,pref.sheetType);
+ fillSelectWithCustom("qEpType",[],shTypes,null,undefined);
+ fillSelectWithCustom("qEpLamType",[],lamTypes,null,undefined);
+ fillSelectWithCustom("iFilMat",[],filMats,null,pref.filMat);
+ fillSelectWithCustom("eCat",[],expCats,null,undefined);
+ fillSelectWithCustom("rcCat",[],expCats,null,undefined);
+ fillSelectWithCustom("expFilter",[],expCats,"Todas las categorías",undefined);
+ fillSelectWithCustom("ePay",[],payMeths,null,undefined);
+ fillSelectWithCustom("rcPay",[],payMeths,null,undefined);
+ fillSelectWithCustom("payMethod",[],payMeths,null,undefined);
+ fillSelectWithCustom("expPayFilter",[],payMeths,"Todos los pagos",undefined);
+ fillSelectWithCustom("plCat",[],planCats,null,undefined);
+ fillSelectWithCustom("plPrio",[],planPrios,null,undefined);
+ fillVrLayersSelect();
  fillCalcTypeSelect(pref.calcType);
  renderInvSizePills();
  renderCustomMatPills();
@@ -5444,17 +5496,70 @@ function syncCustomOptionControls(pref){
 }
 var quickAddKind="";
 var QUICK_ADD_META={
- stockCat:{title:"Nueva categoría",sub:"Agrupa tus productos en Stock y en tu Catálogo Público con el nombre que tú elijas",lbl:"Nombre de la categoría",list:"stockCats"},
- matType:{title:"Nuevo formato de medición",sub:"Se agregará a tus opciones de formato al registrar artículos o insumos",lbl:"Nombre del formato",list:"matTypes"},
- size:{title:"Nueva medida / tamaño",sub:"Podrás seleccionarla en un toque en tus artículos de Stock",lbl:"Medida o tamaño",list:"sizes"},
- unit:{title:"Nueva unidad",sub:"Se agregará a tu lista de unidades disponibles",lbl:"Nombre de la unidad",list:"units"},
- sheetSize:{title:"Nuevo tamaño de hoja",sub:"Quedará disponible al registrar paquetes de hojas",lbl:"Tamaño de hoja",list:"sheetSizes"},
- sheetType:{title:"Nuevo tipo / acabado de hoja",sub:"Quedará disponible al registrar paquetes de hojas",lbl:"Tipo o acabado",list:"sheetTypes"},
- filMat:{title:"Nuevo material de filamento",sub:"Quedará disponible en tu lista de materiales 3D",lbl:"Nombre del material",list:"filMats"},
- stickerMat:{title:"Nuevo papel / vinil",sub:"Quedará disponible como botón rápido en tus productos",lbl:"Nombre del papel o vinil",list:"stickerMats"},
- spool:{title:"Nuevo tipo de carrete",sub:"Escribe el peso en gramos o su nombre",lbl:"Peso o presentación del carrete",list:"spools"},
- calcType:{title:"Nuevo tipo de cotización",sub:"Crea un modelo de cotización propio para asignarlo a tus máquinas",lbl:"Nombre del tipo de cotización",list:"calcTypes"}
+ stockCat:{title:"Categorías de productos",sub:"Agrega, renombra o elimina tus categorías de Stock y Catálogo",lbl:"Agregar categoría",list:"stockCats",defaults:[]},
+ matType:{title:"Formatos de medición",sub:"Agrega, edita o elimina formatos personalizados",lbl:"Agregar formato",list:"matTypes",defaults:[]},
+ size:{title:"Medidas / tamaños",sub:"Agrega o edita tamaños disponibles para Stock",lbl:"Agregar medida o tamaño",list:"sizes",defaults:[]},
+ unit:{title:"Unidades de medida",sub:"Agrega, edita o elimina unidades disponibles",lbl:"Agregar unidad",list:"units",defaults:DEFAULT_INV_UNITS},
+ sheetSize:{title:"Tamaños de hoja",sub:"Agrega, edita o elimina medidas de hoja",lbl:"Agregar tamaño de hoja",list:"sheetSizes",defaults:DEFAULT_SH_SIZES},
+ sheetType:{title:"Tipos / acabados de hoja",sub:"Agrega, edita o elimina papeles y viniles de hoja",lbl:"Agregar tipo de hoja",list:"sheetTypes",defaults:DEFAULT_SH_TYPES},
+ lamType:{title:"Acabados de laminado",sub:"Agrega, edita o elimina tipos de laminado protector",lbl:"Agregar acabado",list:"lamTypes",defaults:DEFAULT_LAM_TYPES},
+ vrLayers:{title:"Colores / capas de vinil",sub:"Agrega o edita opciones de capas de color",lbl:"Agregar opción de capas",list:"vrLayers",defaults:DEFAULT_VR_LAYERS},
+ filMat:{title:"Materiales de filamento",sub:"Agrega, edita o elimina materiales 3D",lbl:"Agregar material",list:"filMats",defaults:DEFAULT_FIL_MATS},
+ stickerMat:{title:"Papeles y viniles (Stickers)",sub:"Agrega o elimina materiales rápidos para Stickers",lbl:"Agregar papel o vinil",list:"stickerMats",defaults:[]},
+ spool:{title:"Tipos de carrete",sub:"Agrega o edita presentaciones de carrete",lbl:"Agregar carrete",list:"spools",defaults:[]},
+ calcType:{title:"Tipos de cotización",sub:"Agrega, edita o elimina modelos de cotización propios",lbl:"Agregar tipo de cotización",list:"calcTypes",defaults:[]},
+ expCat:{title:"Categorías de gastos",sub:"Agrega, edita o elimina categorías de tus Finanzas",lbl:"Agregar categoría de gasto",list:"expCats",defaults:DEFAULT_EXP_CATS},
+ payMethod:{title:"Métodos de pago",sub:"Agrega, edita o elimina formas de pago y cobro",lbl:"Agregar método de pago",list:"payMethods",defaults:DEFAULT_PAY_METHODS},
+ planCat:{title:"Categorías de inversión",sub:"Agrega o edita categorías para compras futuras",lbl:"Agregar categoría",list:"planCats",defaults:DEFAULT_PLAN_CATS},
+ planPrio:{title:"Niveles de prioridad",sub:"Agrega o edita niveles de prioridad",lbl:"Agregar prioridad",list:"planPrios",defaults:DEFAULT_PLAN_PRIOS}
 };
+function renderQuickOptList(){
+ var wrap=$("qaListWrap"),box=$("qaList"),rst=$("qaResetBtn");
+ var m=QUICK_ADD_META[quickAddKind];if(!wrap||!box||!m)return;
+ var list=getEffectiveOptList(quickAddKind);
+ var cl=ensureCustomLists();
+ var hasDef=Array.isArray(m.defaults)&&m.defaults.length>0;
+ if(rst)rst.style.display=(hasDef&&cl.edited&&Array.isArray(cl.edited[m.list]))?"inline-flex":"none";
+ wrap.style.display=list.length?"block":"none";
+ box.innerHTML=list.map(function(val,idx){
+  return '<div class="qa-row">'+
+   '<input class="fd" value="'+esc(val)+'" onchange="renameQuickOpt('+idx+',this.value)">'+
+   '<button class="ic" type="button" title="Eliminar" style="width:32px;height:32px;color:var(--b)" onclick="delQuickOpt('+idx+')">×</button>'+
+  '</div>';
+ }).join("");
+}
+function ensureEditableOptList(kind){
+ var m=QUICK_ADD_META[kind];if(!m)return [];
+ var cl=ensureCustomLists();
+ if(m.defaults&&m.defaults.length){
+  if(!Array.isArray(cl.edited[m.list]))cl.edited[m.list]=getEffectiveOptList(kind);
+  return cl.edited[m.list];
+ }
+ return cl[m.list];
+}
+function renameQuickOpt(idx,newVal){
+ var v=String(newVal||"").trim();
+ if(!v){renderQuickOptList();return toast("El nombre no puede quedar vacío")}
+ var arr=ensureEditableOptList(quickAddKind);
+ if(idx<0||idx>=arr.length)return;
+ arr[idx]=v;
+ save();syncCustomOptionControls();renderQuickOptList();
+ toast("Opción actualizada ✓");
+}
+function delQuickOpt(idx){
+ var arr=ensureEditableOptList(quickAddKind);
+ if(idx<0||idx>=arr.length)return;
+ arr.splice(idx,1);
+ save();syncCustomOptionControls();renderQuickOptList();
+ toast("Opción eliminada");
+}
+function resetQuickOptDefaults(){
+ var m=QUICK_ADD_META[quickAddKind];if(!m)return;
+ var cl=ensureCustomLists();
+ if(cl.edited)delete cl.edited[m.list];
+ save();syncCustomOptionControls();renderQuickOptList();
+ toast("Opciones originales restauradas ✓");
+}
 function openQuickAddOpt(kind){
  var m=QUICK_ADD_META[kind];if(!m)return;
  quickAddKind=kind;
@@ -5462,6 +5567,7 @@ function openQuickAddOpt(kind){
  if($("qaSub"))$("qaSub").textContent=m.sub;
  if($("qaLbl"))$("qaLbl").textContent=m.lbl;
  if($("qaInput"))$("qaInput").value="";
+ renderQuickOptList();
  if($("quickAddOptModal"))$("quickAddOptModal").classList.add("on");
  setTimeout(function(){if($("qaInput"))$("qaInput").focus()},60);
 }
@@ -5472,13 +5578,13 @@ function saveQuickAddOpt(){
  var m=QUICK_ADD_META[quickAddKind];if(!m)return closeQuickAddOpt();
  var val=($("qaInput")?$("qaInput").value:"").trim();
  if(!val)return toast("Escribe un nombre para agregarlo");
- var cl=ensureCustomLists();
- var arr=cl[m.list];
+ var arr=ensureEditableOptList(quickAddKind);
  var exists=arr.some(function(x){return String(x).toLowerCase()===val.toLowerCase()});
  if(!exists)arr.push(val);
  save();
- closeQuickAddOpt();
+ if($("qaInput"))$("qaInput").value="";
  syncCustomOptionControls();
+ renderQuickOptList();
  if(quickAddKind==="stockCat"){
   if($("iStockCat"))$("iStockCat").value=val;
   if($("pStockCat"))$("pStockCat").value=val;
@@ -5492,10 +5598,14 @@ function saveQuickAddOpt(){
   setInvMatType("custom:"+val);
  }else if(quickAddKind==="sheetSize"){
   if($("iShSize"))$("iShSize").value=val;
+  if($("qEpSize"))$("qEpSize").value=val;
   syncInvSheetsCalc();
  }else if(quickAddKind==="sheetType"){
   if($("iShType"))$("iShType").value=val;
+  if($("qEpType"))$("qEpType").value=val;
   syncInvSheetsCalc();
+ }else if(quickAddKind==="lamType"){
+  if($("qEpLamType"))$("qEpLamType").value=val;
  }else if(quickAddKind==="filMat"){
   if($("iFilMat"))$("iFilMat").value=val;
   syncInvFilCalc();
@@ -5506,6 +5616,17 @@ function saveQuickAddOpt(){
   setInvSpoolType(num>0?String(num):"custom");
  }else if(quickAddKind==="calcType"){
   if($("mCalcType"))$("mCalcType").value="custom:"+val;
+ }else if(quickAddKind==="expCat"){
+  if($("eCat"))$("eCat").value=val;
+  if($("rcCat"))$("rcCat").value=val;
+ }else if(quickAddKind==="payMethod"){
+  if($("ePay"))$("ePay").value=val;
+  if($("rcPay"))$("rcPay").value=val;
+  if($("payMethod"))$("payMethod").value=val;
+ }else if(quickAddKind==="planCat"){
+  if($("plCat"))$("plCat").value=val;
+ }else if(quickAddKind==="planPrio"){
+  if($("plPrio"))$("plPrio").value=val;
  }
  toast("Opción agregada ✓");
 }
@@ -5797,6 +5918,45 @@ function renderStockCardHtml(i){
  '<div class="stk-acts"><button class="gh sm" type="button" onclick="openInv(\''+i.id+'\')">✎ Editar</button><button class="ctx-btn" type="button" title="Más acciones" onclick="openInvMenu(event,\''+i.id+'\')">···</button></div>'+
  '</div></article>';
 }
+function renderSupplyCardHtml(i){
+ var s=invState(i);
+ var h=invHealthInfo(i);
+ var step=i.matType==="filament"?50:(i.matType==="vinyl"?10:1);
+ var uShort=i.matType==="filament"?"g":(i.matType==="vinyl"?"cm":(i.matType==="sheets"?"hojas":esc(i.unit||"pz")));
+ var stockDisp=i.stock+' '+uShort;
+ var costStr=i.matType==="filament"?("$"+Number(i.cost).toFixed(3)+"/g · "+mx(i.pricePerKg||Math.round(i.cost*1000))+"/kg"):(i.matType==="vinyl"?("$"+Number(i.cost).toFixed(2)+"/cm · "+mx(i.pricePerM||Math.round(i.cost*100))+"/m"):(i.matType==="sheets"?("$"+Number(i.cost).toFixed(2)+"/hoja"):(i.cost<10?"$"+Number(i.cost).toFixed(2):mx(i.cost))+"/"+uShort));
+ var iconFallback=i.matType==="filament"?"🧵":(i.matType==="vinyl"?"🎞️":(i.matType==="sheets"?"📄":"📦"));
+ var thumb=i.img?('<img src="'+i.img+'" alt="'+esc(i.name)+'" loading="lazy">'):('<span style="font-size:24px">'+iconFallback+'</span>');
+ var tags=[];
+ if(i.matType==="filament"&&i.filMat)tags.push('<span class="stk-tag cat">'+esc(i.filMat)+'</span>');
+ if(i.matType==="sheets"&&i.sheetSize)tags.push('<span class="stk-tag cat">'+esc(i.sheetSize.split(" ")[0])+'</span>');
+ if(i.matType==="sheets"&&i.sheetType)tags.push('<span class="stk-tag">'+esc(i.sheetType)+'</span>');
+ if(i.matType==="vinyl"&&i.vinWidth)tags.push('<span class="stk-tag">'+i.vinWidth+' cm ancho</span>');
+ if(i.matType==="vinyl"&&Array.isArray(i.scraps)&&i.scraps.length)tags.push('<span class="stk-tag cat">♻️ '+i.scraps.length+'</span>');
+ if(i.color){
+  tags.push('<span class="stk-tag"><i style="width:10px;height:10px;border-radius:50%;display:inline-block;background:'+esc(i.colorHex||colorNameToHex(i.color))+';border:1px solid rgba(128,128,140,.4)"></i>'+esc(i.color)+'</span>');
+ }
+ var circ=144.51;
+ var dashOff=(circ*(1-(h.pct/100))).toFixed(2);
+ var wornPct=Math.max(0,100-h.pct);
+ return '<article class="stk-card" onclick="openInv(\''+i.id+'\')">'+
+ '<div class="sup-card-top">'+
+ '<div class="stk-thumb">'+thumb+'</div>'+
+ '<div class="stk-info">'+
+ '<div class="stk-head"><div class="stk-name">'+esc(i.name)+'</div><span class="bg '+s.c+'">'+s.t+'</span></div>'+
+ (tags.length?'<div class="stk-tags">'+tags.join("")+'</div>':'')+
+ '<div class="sup-meta-line">'+costStr+'</div>'+
+ '</div>'+
+ '<div class="sup-ring-wrap" title="Restante: '+h.pct+'% · Desgaste: '+wornPct+'%">'+
+ '<svg class="sup-ring-svg" viewBox="0 0 58 58"><circle class="sup-ring-tr" cx="29" cy="29" r="23"/><circle class="sup-ring-pg '+h.cls+'" cx="29" cy="29" r="23" stroke-dasharray="'+circ+'" stroke-dashoffset="'+dashOff+'"/></svg>'+
+ '<div class="sup-ring-lbl"><b>'+h.pct+'%</b><span>rest.</span></div>'+
+ '</div></div>'+
+ '<div class="sup-wear-row"><span>Restante <b class="mono">'+i.stock+' / '+h.cap+' '+uShort+'</b></span><span>Desgaste <b class="mono">'+wornPct+'%</b></span></div>'+
+ '<div class="stk-foot" onclick="event.stopPropagation()">'+
+ '<div class="stk-step"><button type="button" onclick="adj(\''+i.id+'\',-'+step+')">−</button><b class="mono">'+stockDisp+'</b><button type="button" onclick="adj(\''+i.id+'\','+step+')">+</button></div>'+
+ '<div class="stk-acts"><button class="gh sm" type="button" onclick="openInv(\''+i.id+'\')">✎ Editar</button><button class="ctx-btn" type="button" title="Más acciones" onclick="openInvMenu(event,\''+i.id+'\')">···</button></div>'+
+ '</div></article>';
+}
 function renderInv(){
  renderInvMacPills();
  syncInvToolIcons();
@@ -5859,7 +6019,6 @@ function renderInv(){
   $("invRows").innerHTML=out.join("");
   return;
  }
- var colHd='<div class="inv-col-hd"><span>Nombre</span><span>Estatus</span><span>Stock</span></div>';
  if(tf==="all"){
   var order=(db.machines||[]).map(function(m){return {k:m.tech,n:m.name,ico:m.icon}}).concat([{k:"service",n:"Servicios",ico:"spark"}]);
   var out2=[],usedKeys={};
@@ -5869,13 +6028,13 @@ function renderInv(){
    usedKeys[g.k]=true;
    var mRef=(db.machines||[]).filter(function(x){return x.tech===g.k})[0];
    var pCls=stationPastelClass(g.k==="service"?"service":mRef);
-   out2.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico '+pCls+'">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv(null,\''+esc(g.k)+'\')">+ Agregar</button></div><div class="oui-grp">'+colHd+items.map(renderInvRowHtml).join("")+'</div>');
+   out2.push('<div class="mac-grp-h"><div class="mac-grp-l"><span class="mac-grp-ico '+pCls+'">'+machineIconSvg(g.ico)+'</span><span class="mac-grp-t">'+esc(g.n)+'</span><span class="mac-grp-c">('+items.length+')</span></div><button class="gh sm" style="color:var(--a-ink)" type="button" onclick="openInv(null,\''+esc(g.k)+'\')">+ Agregar</button></div><div class="stk-grid">'+items.map(renderSupplyCardHtml).join("")+'</div>');
   });
   var rest=list.filter(function(i){return !usedKeys[i.tech||"general"]});
-  if(rest.length)out2.push('<div class="oui-grp">'+colHd+rest.map(renderInvRowHtml).join("")+'</div>');
+  if(rest.length)out2.push('<div class="stk-grid">'+rest.map(renderSupplyCardHtml).join("")+'</div>');
   $("invRows").innerHTML=out2.join("");
  }else{
-  $("invRows").innerHTML='<div class="oui-grp">'+colHd+list.map(renderInvRowHtml).join("")+'</div>';
+  $("invRows").innerHTML='<div class="stk-grid">'+list.map(renderSupplyCardHtml).join("")+'</div>';
  }
 }
 function openInv(id,preTech,preCat){
@@ -6030,8 +6189,8 @@ function saveInv(){
   obj.customMatLabel=invCustomMatLabel||"";
   obj.salePrice=effKind==="stock"?Math.max(0,+($("iSalePrice")?$("iSalePrice").value:0)||0):0;
   obj.saleDays=effKind==="stock"?Math.max(1,+($("iSaleDays")?$("iSaleDays").value:3)||3):3;
-  obj.img=effKind==="stock"?(invDraftImg||""):"";
  }
+ obj.img=invDraftImg||"";
  if(editInv){
   for(var i=0;i<db.inv.length;i++)if(db.inv[i].id===editInv){
    obj.id=editInv;
@@ -7060,7 +7219,24 @@ function applyThemeVisuals(skipParticles){
  try{
   var bgCol=getComputedStyle(document.body).backgroundColor;
   if(bgCol)document.documentElement.style.backgroundColor=bgCol;
+  if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")){
+   localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
+    m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"meshglow",bgInt:bgInt,
+    sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol||""
+   }));
+  }
  }catch(e){}
+}
+var pubBootRevealed=false;
+function revealPublicFromBoot(){
+ if(pubBootRevealed)return;
+ pubBootRevealed=true;
+ if(!document.body.classList.contains("pub-booting"))return;
+ requestAnimationFrame(function(){
+  document.body.classList.add("pub-boot-out");
+  document.body.classList.remove("pub-booting");
+  setTimeout(function(){document.body.classList.remove("pub-boot-out")},270);
+ });
 }
 var AP_META={
  mode:{t:"Modo visual",s:"Claro / Oscuro, 5 estilos de cuadros y modo independiente del catálogo"},
@@ -10555,7 +10731,10 @@ function applyPublicCatalogPayload(data){
   if(!db.services)db.services={};
   if(data.services.contracts)db.services.contracts=Object.assign({},db.services.contracts,data.services.contracts);
  }
+ var wasBooting=document.body.classList.contains("pub-booting");
+ if(wasBooting){document.body.classList.add("pub-boot-out");document.body.classList.remove("pub-booting");setTimeout(function(){document.body.classList.remove("pub-boot-out")},270)}
  applyThemeVisuals();syncCurrencyUI();renderPublicAll();
+ pubBootRevealed=true;
  if(typeof tryOpenPendingDeepProduct==="function")setTimeout(tryOpenPendingDeepProduct,90);
  return true;
 }
@@ -11109,7 +11288,21 @@ function initRemoteCatalogOrCloud(){
  if(cloudBootDone)return;
  cloudBootDone=true;
  syncCloudUI();
- if(location.protocol.indexOf("http")!==0)return;
+ if(location.protocol.indexOf("http")!==0){revealPublicFromBoot();return}
+ if(isGuestPublicVisit()){
+  var fastPub=effectivePublicCloud();
+  if(fastPub){
+   sbFetchPublicCatalog(fastPub).then(function(pl){
+    if(pl)applyPublicCatalogPayload(pl);
+    else throw new Error("empty");
+   }).catch(function(){
+    return fetch("./catalogo.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)applyPublicCatalogPayload(d)}).catch(function(){});
+   }).finally(function(){revealPublicFromBoot()});
+  }else{
+   fetch("./catalogo.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)applyPublicCatalogPayload(d)}).catch(function(){}).finally(function(){revealPublicFromBoot()});
+  }
+  setTimeout(revealPublicFromBoot,1600);
+ }
  var loadPubCfg=fetch("./cloud-config.json?t="+Date.now(),{cache:"no-store"}).then(function(r){
   return r.ok?r.json():null;
  }).then(function(cfg){
@@ -11118,19 +11311,7 @@ function initRemoteCatalogOrCloud(){
   }
  }).catch(function(){});
  Promise.all([loadPubCfg,consumeAuthHashIfPresent()]).then(function(){
-  if(isGuestPublicVisit()){
-   var pub=effectivePublicCloud();
-   if(pub){
-    sbFetchPublicCatalog(pub).then(function(pl){
-     if(pl)applyPublicCatalogPayload(pl);
-     else throw new Error("empty");
-    }).catch(function(){
-     fetch("./catalogo.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)applyPublicCatalogPayload(d)}).catch(function(){});
-    });
-   }else{
-    fetch("./catalogo.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d)applyPublicCatalogPayload(d)}).catch(function(){});
-   }
-  }else if(sbHasActiveSession()){
+  if(!isGuestPublicVisit()&&sbHasActiveSession()){
    var c=loadCloudCfg();
    if(c.autoSync)cloudPullPrivate(true);
    else cloudPullInbox(true);
@@ -11140,8 +11321,11 @@ function initRemoteCatalogOrCloud(){
 
 /* BOOT */
 function boot(){
+ var willOpenPub=isPublicUrlMode||(isAdminUrlMode&&!sbHasActiveSession())||(isHostedWeb()&&!sbHasActiveSession())||sbRequiresAdminAuth()||(hasAdminPin()&&!isAdminUnlocked());
+ if(willOpenPub)document.body.classList.add("pub");
  document.body.setAttribute("data-bg",db.look.bg);
  applyThemeVisuals();
+ syncCustomOptionControls();
  syncMachineSelects();renderStep1Machines();renderStep1Products();
  fillClients();fillSegmentsUI();fillInvSelect();fillDtfSelect();refreshCounts();renderProducts();renderCats();renderInv();renderExpenses();renderServices();
  renderClients();renderBoard();renderRequests();renderReviewsAdmin();renderPrices();renderAppearance();renderProfileAndRating();
