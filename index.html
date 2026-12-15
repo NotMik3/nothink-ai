@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}</style>
-<link rel="stylesheet" href="./styles.css?v=5.55">
+<link rel="stylesheet" href="./styles.css?v=5.57">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(/[?&]p=[^&]+/.test(location.search))||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):{},lk=d&&d.look||{};var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";var sh=["none","soft","medium","deep"].indexOf(lk.shadow)>=0?lk.shadow:"soft";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-shadow",sh);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
@@ -459,15 +459,17 @@
                 <div><label class="lb">Medida del sticker · Alto (cm)</label><input id="qEpH" class="fd mono" type="number" step="0.5" min="1" value="5" oninput="calcEpsonFitFromSize()"></div>
               </div>
               <div class="fg two">
-                <div><label class="lb">Stickers por hoja (auto Print Then Cut)</label><input id="qEpFit" class="fd mono" type="number" min="1" value="12" oninput="calc()"></div>
+                <div><label class="lb" id="qEpFitLbl">Stickers por hoja (auto Print Then Cut)</label><input id="qEpFit" class="fd mono" type="number" min="1" value="12" oninput="calc()"></div>
                 <div><label class="lb">Tipo de hoja</label><select id="qEpType" class="fd" onchange="calc()"><option>Vinil imprimible brillante</option><option>Vinil imprimible mate</option><option>Papel fotográfico adhesivo</option><option>Vinil transparente</option><option>Holográfico adhesivo</option><option>Kraft adhesivo</option></select></div>
               </div>
               <div>
-                <label class="lb">Tipo de corte Cricut</label>
+                <label class="lb">Corte después de imprimir en EPSON</label>
                 <div class="pill-grp" style="margin:0">
-                  <button class="pill-opt sm on" type="button" id="epCutKiss" onclick="setEpsonCutMode('kiss')">Planilla (Kiss-cut)</button>
-                  <button class="pill-opt sm" type="button" id="epCutDie" onclick="setEpsonCutMode('die')">Individual (Die-cut)</button>
+                  <button class="pill-opt sm on" type="button" id="epCutKiss" onclick="setEpsonCutMode('kiss')">Cricut · Kiss-cut</button>
+                  <button class="pill-opt sm" type="button" id="epCutDie" onclick="setEpsonCutMode('die')">Cricut · Die-cut</button>
+                  <button class="pill-opt sm" type="button" id="epCutHand" onclick="setEpsonCutMode('hand')">✂️ Corte a pulso</button>
                 </div>
+                <div class="ss" id="epCutHint" style="margin-top:6px">Impresora EPSON + Troquelado Cricut (suma ambos equipos)</div>
               </div>
               <div class="chk-card">
                 <label class="chkh"><span>Con laminado protector (por hoja)</span><input id="qEpLam" type="checkbox" onchange="calc()"></label>
@@ -491,6 +493,7 @@
                   <div><label class="lb">Precio del paquete de hojas ($)</label><input id="qEpPackPrice" class="fd" type="number" step="0.5" min="0" value="180" oninput="calc()"></div>
                   <div><label class="lb">Hojas que trae el paquete</label><input id="qEpPackQty" class="fd" type="number" min="1" value="20" oninput="calc()"></div>
                   <div><label class="lb">Tinta por hoja ($)</label><div class="qrow"><input id="qEpInk" class="fd" type="number" step="0.5" min="0" value="5" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qEpInk')">Asistente</button></div></div>
+                  <div style="grid-column:1/-1"><label class="lb">Tiempo de impresión EPSON (min/hoja)</label><input id="qEpPrintMin" class="fd mono" type="number" step="0.5" min="0" value="2.5" oninput="calc()"></div>
                 </div>
               </details>
             </div>
@@ -1800,7 +1803,7 @@
   <label class="up" style="min-height:92px"><span id="prodImgPrev">+ Agregar fotos (hasta 4)</span><input type="file" accept="image/*" multiple hidden onchange="uploadImg(event)"></label>
   <div class="pimg-strip" id="prodImgsStrip"></div>
   <div class="ds fg">
-    <div><label class="lb">Máquina donde se produce</label><select id="pTech" class="fd" onchange="fillProdInvOptions()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
+    <div><label class="lb">Máquina donde se produce</label><select id="pTech" class="fd" onchange="fillProdInvOptions();syncProd3dBox()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
     <div><label class="lb">Nombre del producto</label><input id="pName" class="fd"></div>
     <div><label class="lb">Insumo de inventario vinculado (opcional)</label><select id="pInv" class="fd"></select></div>
     <div><label class="lb">Descripción</label><textarea id="pDesc" class="fd"></textarea></div>
@@ -1809,6 +1812,16 @@
       <div><label class="lb">Precio MXN</label><input id="pPrice" class="fd" type="number"></div>
       <div><label class="lb">Entrega (días)</label><input id="pDays" class="fd" type="number"></div>
       <div><label class="lb">Anticipo %</label><input id="pDep" class="fd" type="number"></div>
+    </div>
+    <div id="p3dColorBox" style="display:none;padding-top:10px;border-top:1px solid var(--l)">
+      <label class="lb">Acabado de color (Impresión 3D)</label>
+      <div class="pill-grp" id="p3dColorPills" style="margin-bottom:4px">
+        <button class="pill-opt sm on" type="button" data-c3="1" onclick="setProd3dColorMode('1')">1 Color</button>
+        <button class="pill-opt sm" type="button" data-c3="2" onclick="setProd3dColorMode('2')">2 Colores</button>
+        <button class="pill-opt sm" type="button" data-c3="3" onclick="setProd3dColorMode('3')">3 Colores</button>
+        <button class="pill-opt sm" type="button" data-c3="4" onclick="setProd3dColorMode('4')">4 Colores</button>
+        <button class="pill-opt sm" type="button" data-c3="multi" onclick="setProd3dColorMode('multi')">🎨 Multicolor</button>
+      </div>
     </div>
     <div><label class="lb">Colores disponibles (opcional, separados por coma · también toma tus colores en stock)</label><input id="pVar" class="fd"></div>
     <div style="padding-top:10px;border-top:1px solid var(--l)">
@@ -3809,6 +3822,6 @@
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.55"></script>
+<script src="./app.js?v=5.57"></script>
 </body>
 </html>

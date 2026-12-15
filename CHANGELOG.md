@@ -998,3 +998,23 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Eliminados todos los textos de ejemplo (`placeholder`) en toda la app:** ningún campo de productos, servicios, stock, insumos, gastos, clientes, cotizador ni catálogo muestra textos de ejemplo (*"Ej. Termo 20 oz..."*, *"Ej. Ana G."*, etc.), conservando únicamente `"Buscar..."` en las barras de búsqueda.
   - **Distintivos del catálogo en filas de 3 columnas + botón `✎ Editar` (`#pBadgesGrid` / `#badgeEditModal`):** se retiró *Limitado* para dejar 5 distintivos + el botón **`✎ Editar`** (2 filas × 3 columnas) desde donde puedes renombrar cualquiera, agregar distintivos propios o restaurar los originales.
   - **Menú del engrane (`#pubAdminToolsModal`) rediseñado en 1 columna One UI con emojis:** reemplazó la cuadrícula de 2 columnas por 4 grupos limpios (*Contenido · Diseño y anuncios · Políticas y clientes · Nube y enlace*) con ícono emoji en cuadro redondeado, título, subtítulo corto y flecha/badge a la derecha.
+
+
+## v5.56 — Impresión 3D (1 Color / Multicolor / Ambos) en Catálogo + Impresora EPSON Combinada con Cricut o Corte a Pulso
+- **Respaldo:** `versiones/v5.56-catalogo-3d-multicolor-y-epson-cricut-corte-pulso/`
+- **Cambios:**
+  - **Impresión 3D en Catálogo (`1 Color` / `🎨 Multicolor` / `Ambos`):**
+    - Al dar de alta o editar un producto de Impresión 3D (`#prodDrawer`) ahora puedes definir si es **1 Color**, **Multicolor** (con máximo de colores elegibles) o **Ambos** (para que el cliente elija y opcionalmente sume cargo extra por multicolor).
+    - En el Catálogo Público (`openDetail`), si la pieza es **Multicolor** o el cliente elige **Multicolor**, puede marcar varios círculos de color a la vez (tomando tus colores de stock/filamentos disponibles sin exponer marcas ni máquinas), reflejando los colores y el precio final en el carrito y en WhatsApp.
+  - **Impresora EPSON combinada con Cricut o Corte a pulso (Cotizador + Configuración):**
+    - En **Configuración → Emprendimiento → Máquinas → Cricut**, la sección **Impresora EPSON** ahora contempla sus propios valores de máquina (*tiempo de impresión min/hoja, tarifa $/min, desgaste $/h y consumo kW*).
+    - En el **Cotizador → Stickers EPSON**, el selector de corte ofrece **Cricut · Kiss-cut**, **Cricut · Die-cut** y **✂️ Corte a pulso**:
+      - Con **Cricut (troquelado)** suma el costo/desgaste/luz de **ambos equipos** (Impresora EPSON + Cricut).
+      - Con **✂️ Corte a pulso** elimina el costo y desgaste de Cricut (solo cobra Impresora EPSON + tu mano de obra) y amplía automáticamente el área útil de la hoja al no requerir marcas de registro Print Then Cut.
+
+
+## v5.57 — Especificación Fija de Color en Impresión 3D (1 Color · 2 · 3 · 4 · Multicolor, Sin Selector del Cliente)
+- **Respaldo:** `versiones/v5.57-especificacion-color-3d-admin/`
+- **Cambios:**
+  - En el alta/edición de productos de **Impresión 3D** ahora tú especificas exactamente si la pieza es **`1 Color`**, **`2 Colores`**, **`3 Colores`**, **`4 Colores`** o **`🎨 Multicolor`**.
+  - En el **Catálogo Público**, los productos de Impresión 3D muestran únicamente tu especificación fija (*Acabado de color: 2 Colores / Pieza Multicolor / etc.*) sin selector de colores para el cliente, enviando esa especificación en el pedido y mensaje de WhatsApp.
