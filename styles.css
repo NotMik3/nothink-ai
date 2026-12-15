@@ -4696,5 +4696,7 @@ body.pub .pp .ptr{
 .bp-ed-row .fd{min-height:36px!important;padding:5px 10px!important;font-size:12.5px}
 .sep-ed-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 32px;gap:6px;align-items:center}
 .sep-ed-row .fd{min-height:36px!important;padding:5px 9px!important;font-size:12.5px}
+.stk-tag.prov{background:rgba(249,115,22,.14);border-color:rgba(249,115,22,.32);color:#fb923c}
+[data-theme="light"] .stk-tag.prov{color:#c2410c;background:rgba(249,115,22,.14)}
 
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
