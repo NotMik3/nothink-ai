@@ -1,4 +1,4 @@
-/* Nothink AI — styles.css (v5.51) */
+/* Nothink AI — styles.css (v5.53) */
 :root{--a:#0f6f66;--ar:15,111,102;--a2:#77c8ba;--bg:#f6f6f4;--s:#fff;--soft:#ecece8;--sr:rgba(24,25,29,.055);--as:rgba(var(--ar),.11);--t:#18191d;--i:#18191d;--m:#70737b;--f:#a2a5ad;--l:rgba(24,25,29,.07);--g:#14805b;--w:#a96310;--b:#bd3e4d;--e:cubic-bezier(.16,1,.3,1);--sh:0 8px 28px rgba(18,20,28,.045)}
 /* MODO OSCURO UNIVERSAL COMPATIBLE CON TODOS LOS TEMAS v4.1 */
 body[data-mode=dark]{--bg:#0d1015;--s:#161a22;--soft:#222733;--sr:rgba(255,255,255,.065);--t:#f4f5f8;--i:#f4f5f8;--m:#9ea4b2;--f:#6f7685;--l:rgba(255,255,255,.075);--g:#27c48d;--w:#f0a93b;--b:#f06575;--sh:0 12px 36px rgba(0,0,0,.36)}
@@ -3046,14 +3046,37 @@ body.pub .pub-adm-bar{border-radius:26px;padding:16px 18px}
  width:100%;max-height:56vh;object-fit:contain;border-radius:20px;background:rgba(0,0,0,.22);display:block;margin-bottom:14px;
 }
 
-/* Botón flotante discreto de WhatsApp (solo en Catálogo Público) */
+/* Botones flotantes discretos: Compartir QR + WhatsApp (solo en Catálogo Público) */
+.pub-fab-dock{
+ position:fixed;right:18px;bottom:20px;z-index:55;display:none;align-items:center;gap:10px;
+ transition:bottom .22s var(--e);
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+body.pub .pub-fab-dock{display:inline-flex}
+body.dro .pub-fab-dock,body.pub-editing .pub-fab-dock{display:none!important}
+.pub-fab-dock.cmp-up{bottom:78px}
+.pub-share-fab{
+ width:48px;height:48px;border-radius:50%;border:1px solid var(--gb);
+ background:rgba(18,21,28,.84);color:#f3f5f9;
+ display:grid;place-items:center;cursor:pointer;flex-shrink:0;
+ box-shadow:0 12px 30px rgba(0,0,0,.28);
+ backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ transition:transform .2s var(--e),box-shadow .2s,background .2s,border-color .2s;
+}
+body[data-mode="light"] .pub-share-fab{
+ background:rgba(255,255,255,.92);color:#111827;border-color:rgba(15,23,42,.14);
+ box-shadow:0 10px 26px rgba(15,23,42,.14);
+}
+.pub-share-fab svg{width:19px;height:19px}
+.pub-share-fab:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.32)}
+.pub-share-fab:active{transform:scale(.94)}
 .pub-wa-fab{
- position:fixed;right:18px;bottom:20px;z-index:55;display:none;align-items:center;gap:8px;
+ position:static;display:none;align-items:center;gap:8px;
  padding:10px 16px 10px 12px;border-radius:999px;border:1px solid rgba(34,197,94,.38);
  background:rgba(16,24,20,.82);color:#ecfdf5;font-size:12.5px;font-weight:800;cursor:pointer;
  box-shadow:0 12px 30px rgba(0,0,0,.28);
  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
- transition:transform .2s var(--e),bottom .22s var(--e),box-shadow .2s,background .2s;
+ transition:transform .2s var(--e),box-shadow .2s,background .2s;
 }
 body[data-mode="light"] .pub-wa-fab{
  background:rgba(255,255,255,.92);color:#064e3b;border-color:rgba(16,185,129,.38);
@@ -3061,7 +3084,6 @@ body[data-mode="light"] .pub-wa-fab{
 }
 body.pub .pub-wa-fab.on{display:inline-flex}
 body.dro .pub-wa-fab{display:none!important}
-.pub-wa-fab.cmp-up{bottom:78px}
 .pub-wa-fab:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.32)}
 .pub-wa-fab:active{transform:scale(.95)}
 .pub-wa-dot{
@@ -3069,9 +3091,29 @@ body.dro .pub-wa-fab{display:none!important}
  display:grid;place-items:center;flex-shrink:0;
 }
 .pub-wa-dot svg{width:16px;height:16px}
+.pub-share-box{width:min(380px,94vw)!important}
+.pub-qr-card{
+ display:flex;flex-direction:column;align-items:center;gap:12px;
+ padding:18px 16px 14px;border-radius:22px;
+ background:var(--sr);border:1px solid var(--gb);
+}
+.pub-qr-frame{
+ width:212px;height:212px;padding:12px;border-radius:20px;
+ background:#ffffff;box-shadow:0 10px 28px rgba(0,0,0,.22);
+ display:grid;place-items:center;
+}
+.pub-qr-frame img{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:8px}
+.pub-qr-url{
+ font-size:12px;font-weight:700;color:var(--m);padding:6px 12px;
+ border-radius:999px;background:var(--s);border:1px solid var(--l);
+ max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
 @media(max-width:520px){
- .pub-wa-fab{right:14px;bottom:16px;padding:9px 13px 9px 10px;font-size:12px}
- .pub-wa-fab.cmp-up{bottom:76px}
+ .pub-fab-dock{right:14px;bottom:16px;gap:8px}
+ .pub-fab-dock.cmp-up{bottom:76px}
+ .pub-share-fab{width:44px;height:44px}
+ .pub-share-fab svg{width:18px;height:18px}
+ .pub-wa-fab{padding:9px 13px 9px 10px;font-size:12px}
  .port-card{flex:0 0 198px;height:224px}
  .port-add{flex:0 0 176px;height:224px}
 }

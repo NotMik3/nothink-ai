@@ -8,13 +8,13 @@
 <meta http-equiv="Expires" content="0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Nothink AI">
+<meta name="apple-mobile-web-app-title" content="Nothink">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="metaThemeColor" content="#0f6f66">
+<meta name="theme-color" id="metaThemeColor" content="#0b0d10">
 <link rel="manifest" id="appManifestLink" href="./manifest.json">
 <link rel="icon" id="appFaviconSvg" type="image/svg+xml" href="./icon.svg">
-<link rel="icon" id="appFavicon" type="image/png" sizes="192x192" href="https://nothink.cc/icon-192.png">
-<link rel="apple-touch-icon" id="appTouchIcon" href="./icon-192.png">
+<link rel="icon" id="appFavicon" type="image/png" sizes="192x192" href="./icon-192.png?v=3">
+<link rel="apple-touch-icon" id="appTouchIcon" sizes="192x192" href="./icon-192.png?v=3">
 <link rel="canonical" href="https://nothink.cc/">
 <title>Catálogo Nothink</title>
 <meta name="description" content="Ideas que toman forma, piezas hechas a tu medida. Grabado láser, impresión 3D, stickers y servicios. Cotiza al instante por WhatsApp.">
@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}</style>
-<link rel="stylesheet" href="./styles.css?v=5.51">
+<link rel="stylesheet" href="./styles.css?v=5.53">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(/[?&]p=[^&]+/.test(location.search))||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):{},lk=d&&d.look||{};var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";var sh=["none","soft","medium","deep"].indexOf(lk.shadow)>=0?lk.shadow:"soft";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-shadow",sh);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
@@ -1636,13 +1636,47 @@
 </main>
 </div>
 
-<!-- BOTÓN FLOTANTE DISCRETO WHATSAPP (SOLO CATÁLOGO PÚBLICO) -->
-<button class="pub-wa-fab" id="pubWaFab" type="button" onclick="waPubCustomIdea()" aria-label="Cotizar idea personalizada por WhatsApp">
-  <span class="pub-wa-dot" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.2c.2-.4.5-.4.8-.3l.9.4c.3.1.4.4.3.7l-.3.7c.5.9 1.3 1.7 2.2 2.2l.7-.3c.3-.1.6 0 .7.3l.4.9c.1.3.1.6-.3.8-.7.5-1.7.5-2.8 0-1.6-.7-3.1-2.2-3.8-3.8-.5-1.1-.5-2.1 0-2.8Z"/></svg>
-  </span>
-  <span>¿Idea personalizada?</span>
-</button>
+<!-- BOTONES FLOTANTES DISCRETOS: COMPARTIR QR + WHATSAPP (SOLO CATÁLOGO PÚBLICO) -->
+<div class="pub-fab-dock" id="pubFabDock">
+  <button class="pub-share-fab" id="pubShareFab" type="button" onclick="openPubShareModal()" title="Compartir catálogo y código QR" aria-label="Compartir catálogo y código QR">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+  </button>
+  <button class="pub-wa-fab" id="pubWaFab" type="button" onclick="waPubCustomIdea()" aria-label="Cotizar idea personalizada por WhatsApp">
+    <span class="pub-wa-dot" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.2c.2-.4.5-.4.8-.3l.9.4c.3.1.4.4.3.7l-.3.7c.5.9 1.3 1.7 2.2 2.2l.7-.3c.3-.1.6 0 .7.3l.4.9c.1.3.1.6-.3.8-.7.5-1.7.5-2.8 0-1.6-.7-3.1-2.2-3.8-3.8-.5-1.1-.5-2.1 0-2.8Z"/></svg>
+    </span>
+    <span>¿Idea personalizada?</span>
+  </button>
+</div>
+
+<!-- MODAL CENTRADO ONE UI: COMPARTIR CATÁLOGO + CÓDIGO QR (v5.52) -->
+<div class="modal" id="pubShareModal" style="z-index:96" onclick="if(event.target===this)closePubShareModal()">
+  <div class="mbox pub-share-box">
+    <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
+      <div>
+        <h3 id="pubShareTitle">Compartir catálogo</h3>
+        <div class="ss" id="pubShareSub">Escanea el código QR o comparte el enlace directo</div>
+      </div>
+      <button class="ic" type="button" onclick="closePubShareModal()">✕</button>
+    </div>
+
+    <div class="pub-qr-card">
+      <div class="pub-qr-frame">
+        <img id="pubShareQrImg" alt="Código QR del catálogo">
+      </div>
+      <div class="pub-qr-url mono" id="pubShareUrlTxt">https://nothink.cc</div>
+    </div>
+
+    <div class="fg" style="gap:9px;margin-top:14px">
+      <button class="p1" type="button" style="width:100%" onclick="nativeShareCatalog()">↗ Compartir catálogo</button>
+      <div class="respaldo-grid2" style="margin-top:0">
+        <button class="p2" id="pubShareCopyBtn" type="button" onclick="copyCatalogFromModal()">📋 Copiar link</button>
+        <button class="p2" type="button" onclick="downloadCatalogQrCard()">⬇ Guardar QR</button>
+      </div>
+      <button class="gh sm" id="pubShareInstallBtn" type="button" style="width:100%;color:var(--a-ink);margin-top:2px" onclick="closePubShareModal();triggerPwaInstall()">📲 Instalar app en pantalla de inicio</button>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL CENTRADO ONE UI: HERRAMIENTAS DE MODO ADMIN -->
 <div class="modal" id="pubAdminToolsModal" onclick="if(event.target===this)closePubAdminToolsModal()">
@@ -2494,7 +2528,7 @@
     <div class="sh-sheet-foot">
       <span id="sfText">v5.3 · Datos locales · Auto-guardado</span>
       <div style="display:flex;gap:6px;align-items:center">
-        <button class="gh sm" id="pwaInstallBtn" style="display:none;color:var(--a-ink)" type="button" onclick="triggerPwaInstall()">Instalar app</button>
+        <button class="gh sm" id="pwaInstallBtn" style="color:var(--a-ink)" type="button" onclick="closeMobQuickMenu();triggerPwaInstall()">📲 Instalar app</button>
         <button class="gh sm" id="sbLockBtn" style="display:none" type="button" onclick="closeMobQuickMenu();lockAdminNow()">🔒 Bloquear</button>
       </div>
     </div>
@@ -3663,9 +3697,26 @@
   </div>
 </div>
 
+<!-- MODAL CENTRADO ONE UI: GUÍA DE INSTALACIÓN PWA (iOS / ANDROID / PC) -->
+<div class="modal" id="pwaGuideModal" style="z-index:98" onclick="if(event.target===this)closePwaGuideModal()">
+  <div class="mbox pub-share-box">
+    <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
+      <div>
+        <h3>Instalar App en tu dispositivo</h3>
+        <div class="ss" id="pwaGuideSub">Funciona a pantalla completa como app nativa</div>
+      </div>
+      <button class="ic" type="button" onclick="closePwaGuideModal()">✕</button>
+    </div>
+    <div id="pwaGuideSteps" class="fg" style="gap:9px;margin-bottom:16px"></div>
+    <div class="mact">
+      <button class="p1" type="button" style="width:100%" onclick="closePwaGuideModal()">Entendido ✓</button>
+    </div>
+  </div>
+</div>
+
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.51"></script>
+<script src="./app.js?v=5.53"></script>
 </body>
 </html>

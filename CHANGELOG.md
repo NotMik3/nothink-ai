@@ -959,3 +959,28 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Eliminadas las categorías de insumos (`Categoría de insumo` en Inventario y lista de categorías en Máquinas).
   - **Banner de Anuncios editable debajo del Carrusel (`#pubAnnWrap` / `#pubBannerModal`):**
     - Actívalo o desactívalo en 1 toque, edita etiqueta, frase, color de fondo (con 6 presets rápidos), color de texto, estilo (*Sólido / Degradado / Glass*) y opción de abrir WhatsApp al tocarlo, con vista previa en vivo y lápiz directo en Modo Edición.
+
+
+## v5.52 — Botón Flotante Compartir Catálogo (Junto a WhatsApp) + Burbuja con Código QR y Tarjeta QR Descargable
+- **Respaldo:** `versiones/v5.52-boton-flotante-compartir-catalogo-qr/`
+- **Cambios:**
+  - **Nuevo botón flotante circular de Compartir (`#pubShareFab`) junto al de WhatsApp (`.pub-fab-dock`):** alineado a la par del botón *¿Idea personalizada?*, con estética glass adaptable a modo oscuro/claro y ocultado automático en Modo Edición o al abrir drawers.
+  - **Burbuja centrada One UI con Código QR (`#pubShareModal`):**
+    - Genera tu **código QR nítido 100% offline** apuntando a `https://nothink.cc` en tarjeta blanca de alto contraste lista para escanear al instante.
+    - **`↗ Compartir catálogo`**: abre el menú nativo del celular (WhatsApp, Instagram, Mensajes, AirDrop) y en PC copia el mensaje con enlace.
+    - **`📋 Copiar link`**: copia directo `https://nothink.cc` en 1 toque con confirmación visual.
+    - **`⬇ Guardar QR`**: descarga una tarjeta PNG elegante estilo Obsidiana (`720×920 px`) con tu código QR y dominio lista para imprimir en mostrador, empaques o historias.
+
+
+## v5.53 — PWA 100% Instalable con tu Logo Real + Bucket Privado de Tickets de Gastos (`nothink-private`) + WhatsApp con Datos Bancarios en Pedidos
+- **Respaldo:** `versiones/v5.53-pwa-instalable-real-y-storage-privado-gastos/`
+- **Cambios:**
+  - **PWA real 100% instalable (Android, iPhone y PC):**
+    - Corregido el bug en `syncAppIconWithLogo()` que sobrescribía `<link rel="manifest">` con una URL `blob:` (lo que impedía el aviso nativo de instalación en Android/Chrome).
+    - Generados `icon-192.png` y `icon-512.png` directamente desde tu logotipo real de **Nothink** sobre fondo Obsidiana, con `manifest.json` completo (`id`, `start_url: "/"`, `scope: "/"`, `display: "standalone"`, íconos `any` y `maskable` separados).
+    - `sw.js` actualizado con caché de respaldo offline (`Network-First`) para cumplir al 100% con los criterios de instalación PWA sin servir versiones viejas cuando tienes internet.
+    - Botón **`📲 Instalar app`** siempre disponible (mientras no esté ya instalada) en el menú **`⋮`** y dentro de la burbuja **Compartir QR**: lanza el instalador nativo en Android/PC o muestra una guía clara de 3 pasos para Safari en iPhone (`#pwaGuideModal`).
+  - **Bucket privado `nothink-private` en Supabase Storage para recibos de Gastos:**
+    - Migración `init_nothink_private_storage_bucket` aplicada con `public = false` y RLS estricto solo para tu cuenta autenticada (`0` alertas de seguridad).
+    - Las fotos de tickets de Gastos se optimizan a WebP y suben directo al bucket privado (`sbpriv://...`), visualizándose con tu token de sesión sin exponerse al público ni inflar tu base de datos Postgres.
+  - **Aviso WhatsApp en seguimiento de pedidos mejorado:** `waQuoteOrderUpdate` ahora incluye automáticamente tus datos de transferencia (**Banco / Titular / CLABE**) cuando solicitas anticipo o cobras saldo contra entrega.

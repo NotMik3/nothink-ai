@@ -1,5 +1,5 @@
-/* Nothink AI — app.js (v5.51) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.51";
+/* Nothink AI — app.js (v5.53) */
+var KEY="nothink_ai_v4",APP_VERSION="v5.53";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -3526,10 +3526,17 @@ function waQuoteOrderUpdate(id){
  var st=quoteOrderState(q);
  var depAmt=Math.round((+q.total||0)*((q.depPct!=null?+q.depPct:50)/100));
  var sal=Math.max(0,Math.round((+q.total||0)-depAmt));
+ var bankLines=[];
+ if(hasTicketBankInfo()){
+  if(db.settings.bank)bankLines.push("Banco: "+db.settings.bank);
+  if(db.settings.holder)bankLines.push("Titular: "+db.settings.holder);
+  if(db.settings.clabe)bankLines.push("CLABE: "+db.settings.clabe);
+ }
+ var bankTxt=bankLines.length?("\n\nDatos para transferencia:\n"+bankLines.join("\n")):"";
  var txt=st==="pending"
-  ?("Hola "+q.client+", confirmamos tu pedido "+q.folio+" ("+q.product+"). Para iniciar producción necesitamos el anticipo de "+mx(depAmt)+".")
+  ?("Hola "+q.client+", confirmamos tu pedido "+q.folio+" ("+q.product+"). Para iniciar producción necesitamos el anticipo de "+mx(depAmt)+"."+bankTxt)
   :(st==="deposit"
-   ?("Hola "+q.client+", ¡tu pedido "+q.folio+" ("+q.product+") ya está listo para entrega! Saldo restante: "+mx(sal)+".")
+   ?("Hola "+q.client+", ¡tu pedido "+q.folio+" ("+q.product+") ya está listo para entrega! Saldo restante: "+mx(sal)+"."+bankTxt)
    :("¡Gracias por tu compra "+q.client+"! Esperamos que disfrutes tu pedido "+q.folio+" ("+q.product+")."));
  window.open("https://wa.me/"+(num||"")+"?text="+encodeURIComponent(txt),"_blank");
 }
@@ -4239,8 +4246,11 @@ function saveBudgetModal(){
 function viewReceipt(id){
  var e=(db.expenses||[]).filter(function(x){return x.id===id})[0];
  if(!e||!e.receipt)return;
- $("receiptFullImg").src=e.receipt;
+ $("receiptFullImg").src="";
  $("receiptModal").classList.add("on");
+ sbResolvePrivateMediaUrl(e.receipt).then(function(src){
+  if($("receiptFullImg"))$("receiptFullImg").src=src||"";
+ });
 }
 function closeReceiptModal(){$("receiptModal").classList.remove("on")}
 
@@ -4286,12 +4296,21 @@ function uploadExpReceipt(ev){
  r.onload=function(e){
   var img=new Image();
   img.onload=function(){
-   var cv=document.createElement("canvas"),max=720,sc=Math.min(1,max/Math.max(img.width,img.height));
-   cv.width=img.width*sc;cv.height=img.height*sc;
+   var cv=document.createElement("canvas"),max=900,sc=Math.min(1,max/Math.max(img.width,img.height));
+   cv.width=Math.max(1,Math.round(img.width*sc));cv.height=Math.max(1,Math.round(img.height*sc));
    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-   var data=cv.toDataURL("image/jpeg",.8);
+   var data=(typeof sbEncodeCanvasDataUrl==="function")?sbEncodeCanvasDataUrl(cv,0.82):cv.toDataURL("image/jpeg",.82);
    $("expDrawer").setAttribute("data-rcpt",data);
    $("expImgPrev").innerHTML='<img src="'+data+'">';
+   if(typeof sbHasActiveSession==="function"&&sbHasActiveSession()&&typeof sbUploadPrivateDataUrl==="function"){
+    sbUploadPrivateDataUrl(data,"receipts").then(function(privRef){
+     if(privRef&&$("expDrawer").getAttribute("data-rcpt")===data){
+      $("expDrawer").setAttribute("data-rcpt",privRef);
+      _sbPrivUrlCache[privRef]=data;
+      toast("Ticket guardado en Storage privado 🔒");
+     }
+    });
+   }
   };
   img.src=e.target.result;
  };
@@ -4321,7 +4340,16 @@ function openExpense(id){
  fillExpInvOptions(e?e.invId:"");
  var rc=e&&e.receipt?e.receipt:"";
  $("expDrawer").setAttribute("data-rcpt",rc);
- $("expImgPrev").innerHTML=rc?'<img src="'+rc+'">':"Subir foto del ticket";
+ if(!rc){
+  $("expImgPrev").textContent="Subir foto del ticket";
+ }else if(rc.indexOf("sbpriv://")===0){
+  $("expImgPrev").textContent="Cargando ticket privado...";
+  sbResolvePrivateMediaUrl(rc).then(function(url){
+   if($("expDrawer").getAttribute("data-rcpt")===rc&&url)$("expImgPrev").innerHTML='<img src="'+url+'">';
+  });
+ }else{
+  $("expImgPrev").innerHTML='<img src="'+rc+'">';
+ }
  openDrawer("expDrawer");
 }
 function saveExpense(){
@@ -6891,8 +6919,8 @@ function syncAppIconWithLogo(){
  var av=(db&&db.settings&&db.settings.avatar)||"";
  if(!av){
   _lastIconSrc="";
-  if($("appFavicon"))$("appFavicon").href="https://nothink.cc/icon-192.png";
-  if($("appTouchIcon"))$("appTouchIcon").href="./icon-192.png";
+  if($("appFavicon"))$("appFavicon").href="./icon-192.png?v=3";
+  if($("appTouchIcon"))$("appTouchIcon").href="./icon-192.png?v=3";
   return;
  }
  if(av===_lastIconSrc)return;
@@ -6901,21 +6929,6 @@ function syncAppIconWithLogo(){
   if($("appFavicon"))$("appFavicon").href=pngUrl;
   if($("appFaviconSvg"))$("appFaviconSvg").href=pngUrl;
   if($("appTouchIcon"))$("appTouchIcon").href=pngUrl;
-  try{
-   var mf={
-    name:(db.settings.name||"Nothink")+" AI",
-    short_name:db.settings.name||"Nothink",
-    start_url:location.origin+location.pathname,
-    display:"standalone",
-    background_color:"#0b0d10",
-    theme_color:"#0b0d10",
-    icons:[{src:pngUrl,sizes:"192x192",type:"image/png",purpose:"any maskable"}]
-   };
-   var b=new Blob([JSON.stringify(mf)],{type:"application/manifest+json"});
-   if(_manifestBlobUrl)try{URL.revokeObjectURL(_manifestBlobUrl)}catch(e){}
-   _manifestBlobUrl=URL.createObjectURL(b);
-   if($("appManifestLink"))$("appManifestLink").href=_manifestBlobUrl;
-  }catch(e){}
  });
 }
 function downloadAppIconPng(){
@@ -8214,11 +8227,90 @@ function renderPublicAll(){
  renderPublicReviews();
 }
 function syncPubWaFab(){
- var fab=$("pubWaFab");if(!fab)return;
- var show=(db.look.showWaFab!==false)&&document.body.classList.contains("pub");
- fab.classList.toggle("on",show);
- fab.classList.toggle("cmp-up",pubCompare.length>0);
+ var fab=$("pubWaFab"),dock=$("pubFabDock");
+ var inPub=document.body.classList.contains("pub");
+ var showWa=(db.look.showWaFab!==false)&&inPub;
+ if(fab)fab.classList.toggle("on",showWa);
+ if(dock)dock.classList.toggle("cmp-up",pubCompare.length>0);
  syncPubAdminBar();
+}
+/* =========================================================================
+   v5.52 BURBUJA FLOTANTE COMPARTIR CATÁLOGO + QR + DESCARGA TARJETA QR
+   ========================================================================= */
+function openPubShareModal(){
+ var url=getCatalogQrUrl();
+ var brand=(db&&db.settings&&db.settings.name)||"Nothink";
+ if($("pubShareTitle"))$("pubShareTitle").textContent="Catálogo "+brand;
+ if($("pubShareSub"))$("pubShareSub").textContent="Escanea el código QR o comparte el enlace directo";
+ if($("pubShareUrlTxt"))$("pubShareUrlTxt").textContent=url;
+ if($("pubShareCopyBtn"))$("pubShareCopyBtn").textContent="📋 Copiar link";
+ if($("pubShareQrImg"))$("pubShareQrImg").src=qrDataUrl(url,260);
+ syncPwaInstallButtons();
+ if($("pubShareModal"))$("pubShareModal").classList.add("on");
+}
+function closePubShareModal(){
+ if($("pubShareModal"))$("pubShareModal").classList.remove("on");
+}
+function nativeShareCatalog(){
+ var url=getCatalogQrUrl();
+ var brand=(db&&db.settings&&db.settings.name)||"Nothink";
+ var title="Catálogo "+brand;
+ var text="Mira el catálogo de "+brand+" — piezas hechas a tu medida:";
+ if(typeof trackCatalogEvent==="function")trackCatalogEvent("share_product",{id:"catalog",name:"Catálogo completo"});
+ if(navigator.share){
+  navigator.share({title:title,text:text,url:url}).then(function(){
+   toast("Catálogo compartido ✓");
+  }).catch(function(err){
+   if(err&&err.name==="AbortError")return;
+   copyTextSafe(text+" "+url,"Enlace copiado ✓");
+  });
+  return;
+ }
+ copyTextSafe(text+" "+url,"Enlace copiado ✓");
+}
+function copyCatalogFromModal(){
+ var url=getCatalogQrUrl();
+ copyTextSafe(url,"Enlace del catálogo copiado ✓");
+ if($("pubShareCopyBtn")){
+  $("pubShareCopyBtn").textContent="✓ ¡Copiado!";
+  setTimeout(function(){if($("pubShareCopyBtn"))$("pubShareCopyBtn").textContent="📋 Copiar link"},1800);
+ }
+}
+function downloadCatalogQrCard(){
+ var url=getCatalogQrUrl();
+ var brand=(db&&db.settings&&db.settings.name)||"Nothink";
+ var cv=document.createElement("canvas");
+ cv.width=720;cv.height=920;
+ var ctx=cv.getContext("2d");
+ var bg=ctx.createLinearGradient(0,0,720,920);
+ bg.addColorStop(0,"#0a0c10");bg.addColorStop(1,"#141720");
+ ctx.fillStyle=bg;ctx.fillRect(0,0,720,920);
+ // Marco sutil obsidiana
+ ctx.strokeStyle="rgba(255,255,255,0.14)";ctx.lineWidth=2;
+ ctx.beginPath();ctx.roundRect(36,36,648,848,44);ctx.stroke();
+ // Título
+ ctx.fillStyle="#f8fafc";ctx.textAlign="center";
+ ctx.font="800 42px Inter,Segoe UI,sans-serif";
+ ctx.fillText("Catálogo "+brand,360,128);
+ ctx.fillStyle="rgba(203,213,225,0.75)";
+ ctx.font="500 22px Inter,Segoe UI,sans-serif";
+ ctx.fillText("Escanea para ver productos y cotizar",360,168);
+ // Cuadro blanco para QR
+ ctx.fillStyle="#ffffff";
+ ctx.beginPath();ctx.roundRect(120,215,480,480,36);ctx.fill();
+ drawQrOnCtx(ctx,url,156,251,408,"#0b0d10");
+ // Dominio inferior
+ ctx.fillStyle="#f1f5f9";
+ ctx.font="700 28px Inter,Segoe UI,sans-serif";
+ ctx.fillText(url.replace(/^https?:\/\//i,""),360,770);
+ ctx.fillStyle="rgba(148,163,184,0.72)";
+ ctx.font="500 18px Inter,Segoe UI,sans-serif";
+ ctx.fillText("Grabado Láser · Impresión 3D · Stickers · Servicios",360,818);
+ var a=document.createElement("a");
+ a.href=cv.toDataURL("image/png");
+ a.download="QR-Catalogo-"+brand.replace(/[^a-z0-9]/gi,"")+".png";
+ a.click();
+ toast("Tarjeta QR descargada ✓");
 }
 function waPubCustomIdea(){
  var txt="Hola "+db.settings.name+", tengo una idea personalizada que me gustaría cotizar contigo. ¿Me puedes orientar?";
@@ -9313,18 +9405,69 @@ function lockAdminNow(){
  openPublic(false);
  toast("Panel bloqueado con contraseña");
 }
+function isPwaStandalone(){
+ try{return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}catch(e){return false}
+}
+function syncPwaInstallButtons(){
+ var installed=isPwaStandalone();
+ if($("pwaInstallBtn"))$("pwaInstallBtn").style.display=installed?"none":"inline-flex";
+ if($("pubShareInstallBtn"))$("pubShareInstallBtn").style.display=installed?"none":"inline-flex";
+}
+function openPwaGuideModal(){
+ var ua=navigator.userAgent||"";
+ var isIos=/iPad|iPhone|iPod/i.test(ua)&&!window.MSStream;
+ var isAndroid=/Android/i.test(ua);
+ var steps=[];
+ if(isIos){
+  if($("pwaGuideSub"))$("pwaGuideSub").textContent="Instalación en iPhone / iPad (Safari)";
+  steps=[
+   "Abre <b>nothink.cc</b> en <b>Safari</b> (si estás en Instagram o WhatsApp, elige primero <i>Abrir en Safari</i>).",
+   "Toca el botón de <b>Compartir</b> (cuadro con flecha hacia arriba) en la barra inferior.",
+   "Desliza y toca <b>Agregar a pantalla de inicio</b> → <b>Agregar</b>. Quedará instalada con tu logo."
+  ];
+ }else if(isAndroid){
+  if($("pwaGuideSub"))$("pwaGuideSub").textContent="Instalación en Android (Chrome / Samsung Internet)";
+  steps=[
+   "Abre <b>nothink.cc</b> en <b>Chrome</b> o <b>Samsung Internet</b>.",
+   "Toca el menú <b>⋮</b> (arriba a la derecha).",
+   "Selecciona <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b> → <b>Instalar</b>."
+  ];
+ }else{
+  if($("pwaGuideSub"))$("pwaGuideSub").textContent="Instalación en computadora (Chrome / Edge)";
+  steps=[
+   "Abre <b>nothink.cc</b> en <b>Chrome</b> o <b>Edge</b>.",
+   "Haz clic en el ícono de <b>Instalar</b> (pantalla con flecha) al final de la barra de direcciones, o en el menú <b>⋮ → Guardar y compartir → Instalar página como app</b>."
+  ];
+ }
+ if($("pwaGuideSteps"))$("pwaGuideSteps").innerHTML=steps.map(function(s,idx){
+  return '<div class="cloud-step"><span class="cloud-num">'+(idx+1)+'</span><div>'+s+'</div></div>';
+ }).join("");
+ if($("pwaGuideModal"))$("pwaGuideModal").classList.add("on");
+}
+function closePwaGuideModal(){
+ if($("pwaGuideModal"))$("pwaGuideModal").classList.remove("on");
+}
 function triggerPwaInstall(){
- if(!deferredPwaPrompt)return toast("Usa el menú de tu navegador → Agregar a pantalla de inicio");
+ if(isPwaStandalone())return toast("La app ya está instalada ✓");
+ if(!deferredPwaPrompt){
+  openPwaGuideModal();
+  return;
+ }
  deferredPwaPrompt.prompt();
- deferredPwaPrompt.userChoice.then(function(){
+ deferredPwaPrompt.userChoice.then(function(choice){
   deferredPwaPrompt=null;
-  if($("pwaInstallBtn"))$("pwaInstallBtn").style.display="none";
-  if($("pwaInstallBtn"))$("pwaInstallBtn").style.display="none";
- });
+  if(choice&&choice.outcome==="accepted")toast("¡App instalada con éxito! ✓");
+  syncPwaInstallButtons();
+ }).catch(function(){openPwaGuideModal()});
 }
 window.addEventListener("beforeinstallprompt",function(e){
  e.preventDefault();deferredPwaPrompt=e;
- if($("pwaInstallBtn"))$("pwaInstallBtn").style.display="inline-flex";
+ syncPwaInstallButtons();
+});
+window.addEventListener("appinstalled",function(){
+ deferredPwaPrompt=null;
+ syncPwaInstallButtons();
+ toast("App instalada en tu dispositivo ✓");
 });
 function forceRefreshApp(){
  toast("Buscando versión más reciente...");
@@ -9720,7 +9863,77 @@ function sbFetchPublicCatalog(cfg){
 /* =========================================================================
    v5.45 SUPABASE STORAGE MEDIA CDN (WEBP + AUTO-MIGRACIÓN DE FOTOS)
    ========================================================================= */
-var SB_MEDIA_BUCKET="nothink-media",_sbWebpOk=null,sbMediaMigrating=false;
+var SB_MEDIA_BUCKET="nothink-media",SB_PRIVATE_BUCKET="nothink-private",_sbWebpOk=null,sbMediaMigrating=false,_sbPrivUrlCache={};
+function sbUploadPrivateDataUrl(dataUrl,folder){
+ if(!dataUrl||String(dataUrl).indexOf("data:image/")!==0)return Promise.resolve(null);
+ return sbEnsureFreshSession().then(function(sess){
+  if(!sess||!sess.access_token||!sess.user||!sess.user.id)return null;
+  var c=loadCloudCfg();
+  return sbOptimizeDataUrlForStorage(dataUrl,900).then(function(optData){
+   var blob=sbDataUrlToBlob(optData);
+   var ext=(blob.type==="image/webp")?"webp":(blob.type==="image/png"?"png":"jpg");
+   var cleanFolder=String(folder||"receipts").replace(/[^a-z0-9_-]/gi,"")||"receipts";
+   var hash=ntHashStr(optData)+"_"+optData.length.toString(36);
+   var objPath=sess.user.id+"/"+cleanFolder+"/"+hash+"."+ext;
+   var endpoint=c.url+"/storage/v1/object/"+SB_PRIVATE_BUCKET+"/"+objPath;
+   return fetch(endpoint,{
+    method:"POST",
+    headers:{
+     "apikey":c.publishableKey,
+     "Authorization":"Bearer "+sess.access_token,
+     "Content-Type":blob.type,
+     "x-upsert":"true"
+    },
+    body:blob
+   }).then(function(r){
+    if(!r.ok)throw new Error("Private Storage HTTP "+r.status);
+    return "sbpriv://"+objPath;
+   });
+  });
+ }).catch(function(err){
+  logAppError("sbPrivUpload",err&&err.message?err.message:String(err));
+  return null;
+ });
+}
+function sbResolvePrivateMediaUrl(val){
+ if(!val)return Promise.resolve("");
+ if(String(val).indexOf("sbpriv://")!==0)return Promise.resolve(val);
+ if(_sbPrivUrlCache[val])return Promise.resolve(_sbPrivUrlCache[val]);
+ var objPath=String(val).slice("sbpriv://".length);
+ return sbEnsureFreshSession().then(function(sess){
+  if(!sess||!sess.access_token)return "";
+  var c=loadCloudCfg();
+  return fetch(c.url+"/storage/v1/object/authenticated/"+SB_PRIVATE_BUCKET+"/"+objPath,{
+   headers:{"apikey":c.publishableKey,"Authorization":"Bearer "+sess.access_token}
+  }).then(function(r){
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   return r.blob();
+  }).then(function(blob){
+   var u=URL.createObjectURL(blob);
+   _sbPrivUrlCache[val]=u;
+   return u;
+  });
+ }).catch(function(){return ""});
+}
+function sbMigratePrivateReceiptsToStorage(){
+ var exps=(db.expenses||[]).filter(function(ex){
+  if(!ex||!ex.receipt)return false;
+  var raw=(ex.receipt.indexOf("idb://")===0&&ntMediaCache[ex.receipt])?ntMediaCache[ex.receipt]:ex.receipt;
+  return raw.indexOf("data:image/")===0;
+ });
+ if(!exps.length)return Promise.resolve(0);
+ var idx=0,migrated=0;
+ function step(){
+  if(idx>=exps.length)return Promise.resolve(migrated);
+  var ex=exps[idx++];
+  var raw=(ex.receipt.indexOf("idb://")===0&&ntMediaCache[ex.receipt])?ntMediaCache[ex.receipt]:ex.receipt;
+  return sbUploadPrivateDataUrl(raw,"receipts").then(function(ref){
+   if(ref){ex.receipt=ref;_sbPrivUrlCache[ref]=raw;migrated++}
+   return step();
+  });
+ }
+ return step();
+}
 function sbSupportsWebp(){
  if(_sbWebpOk!==null)return _sbWebpOk;
  try{
@@ -9920,6 +10133,8 @@ function cloudPushAll(silent){
   cloudSyncBusy=true;
   if($("cloudStatusBadge"))$("cloudStatusBadge").textContent="Subiendo...";
   return sbMigratePublicMediaToStorage({silent:silent}).then(function(mig){
+  return sbMigratePrivateReceiptsToStorage().then(function(){return mig});
+ }).then(function(mig){
    var nowIso=new Date().toISOString();
    var pubPayload=buildPublicCatalogPayload();
    var h=Object.assign({"Prefer":"resolution=merge-duplicates,return=minimal"},sbHeaders(c.publishableKey,sess.access_token));
@@ -10218,7 +10433,7 @@ function boot(){
  if(Date.now()-((db.settings&&db.settings.fxLastTs)||0)>12*3600*1000)fetchAutoFxRates(true);applyQuoteCostDefaults(true);syncQuoteDefaults();syncWizardUI();initQuoteAccFocus();goStep(1);calc();renderQuotes();
  if($("sfText"))$("sfText").textContent=APP_VERSION+" · Datos locales · Auto-guardado";
  if($("appVerBadge"))$("appVerBadge").textContent=APP_VERSION;
- renderSysHealth();renderBackupReminder();hydrateMediaFromIdb();initRemoteCatalogOrCloud();
+ renderSysHealth();renderBackupReminder();hydrateMediaFromIdb();initRemoteCatalogOrCloud();syncPwaInstallButtons();
  if(!booted){
   booted=true;
   initPubLogoHold();
@@ -10261,6 +10476,6 @@ document.addEventListener("keydown",function(e){
   return;
  }
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==="E"||e.key==="e")){e.preventDefault();triggerSecretPubAdmin();return}
- if(e.key==="Escape"){closeServiceWizard();closePubContractView();closePubBannerModal();cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closePwaGuideModal();closePubShareModal();closeServiceWizard();closePubContractView();closePubBannerModal();cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();
