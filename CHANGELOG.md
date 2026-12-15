@@ -984,3 +984,17 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
     - Migración `init_nothink_private_storage_bucket` aplicada con `public = false` y RLS estricto solo para tu cuenta autenticada (`0` alertas de seguridad).
     - Las fotos de tickets de Gastos se optimizan a WebP y suben directo al bucket privado (`sbpriv://...`), visualizándose con tu token de sesión sin exponerse al público ni inflar tu base de datos Postgres.
   - **Aviso WhatsApp en seguimiento de pedidos mejorado:** `waQuoteOrderUpdate` ahora incluye automáticamente tus datos de transferencia (**Banco / Titular / CLABE**) cuando solicitas anticipo o cobras saldo contra entrega.
+
+
+## v5.54 — Plantillas Rápidas del Asistente de Servicio Más Limpias (Sin Descripciones)
+- **Respaldo:** `versiones/v5.54-plantillas-asistente-servicio-limpias/`
+- **Cambios:**
+  - Se retiraron las descripciones de los botones de **Plantilla rápida** en `#svcWizModal`, dejando únicamente **`🪞 Renta de Espejo`**, **`💡 Renta de Letrero Neón`** y **`✨ Desde cero`** centrados y compactos.
+
+
+## v5.55 — Cero Textos de Ejemplo en Formularios + Distintivos en 3 Columnas Editables + Menú del Engrane One UI
+- **Respaldo:** `versiones/v5.55-sin-ejemplos-distintivos-3col-menu-engrane-oneui/`
+- **Cambios:**
+  - **Eliminados todos los textos de ejemplo (`placeholder`) en toda la app:** ningún campo de productos, servicios, stock, insumos, gastos, clientes, cotizador ni catálogo muestra textos de ejemplo (*"Ej. Termo 20 oz..."*, *"Ej. Ana G."*, etc.), conservando únicamente `"Buscar..."` en las barras de búsqueda.
+  - **Distintivos del catálogo en filas de 3 columnas + botón `✎ Editar` (`#pBadgesGrid` / `#badgeEditModal`):** se retiró *Limitado* para dejar 5 distintivos + el botón **`✎ Editar`** (2 filas × 3 columnas) desde donde puedes renombrar cualquiera, agregar distintivos propios o restaurar los originales.
+  - **Menú del engrane (`#pubAdminToolsModal`) rediseñado en 1 columna One UI con emojis:** reemplazó la cuadrícula de 2 columnas por 4 grupos limpios (*Contenido · Diseño y anuncios · Políticas y clientes · Nube y enlace*) con ícono emoji en cuadro redondeado, título, subtítulo corto y flecha/badge a la derecha.

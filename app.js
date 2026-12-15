@@ -1,5 +1,5 @@
-/* Nothink AI — app.js (v5.53) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.53";
+/* Nothink AI — app.js (v5.55) */
+var KEY="nothink_ai_v4",APP_VERSION="v5.55";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -15,9 +15,12 @@ var PROD_BADGES=[
  {k:"promocion",lbl:"🔥 Promoción",cls:"promo"},
  {k:"descuento",lbl:"% Descuento",cls:"disc"},
  {k:"entrega_rapida",lbl:"⚡ Entrega rápida",cls:"fast"},
- {k:"nuevo",lbl:"✨ Nuevo",cls:"new"},
- {k:"limitado",lbl:"⏳ Limitado",cls:"lim"}
+ {k:"nuevo",lbl:"✨ Nuevo",cls:"new"}
 ];
+function activeProdBadges(){
+ var custom=db&&db.look&&Array.isArray(db.look.customBadges)&&db.look.customBadges.length?db.look.customBadges:null;
+ return custom||PROD_BADGES;
+}
 function monthOffsetIso(mAgo,day){
  var d=new Date();d.setDate(1);d.setMonth(d.getMonth()-mAgo);
  d.setDate(Math.min(day||12,28));
@@ -2324,7 +2327,7 @@ function renderAmsSlots(){
   return '<div class="ams-row">'+
    '<span class="ams-dot" style="background:'+esc(dotCol)+'"></span>'+
    '<select class="fd" onchange="updateAmsSlot('+idx+',\'invId\',this.value)">'+opts+'</select>'+
-   '<input class="fd mono" type="number" step="0.5" min="0" value="'+gUsed+'" placeholder="g" oninput="updateAmsSlot('+idx+',\'grams\',this.value)">'+
+   '<input class="fd mono" type="number" step="0.5" min="0" value="'+gUsed+'" oninput="updateAmsSlot('+idx+',\'grams\',this.value)">'+
    (amsSlots.length>2?'<button class="ams-del" type="button" title="Quitar color" onclick="remAmsSlot('+idx+')">×</button>':'<span style="font-size:10.5px;color:var(--m);text-align:center;font-weight:700">g</span>')+
    '<div class="ams-meta'+(rem!==null&&rem<0?' bad':'')+'"><span>'+esc(metaTxt)+'</span><span class="mono">$'+slotCost.toFixed(2)+'</span></div>'+
   '</div>';
@@ -3453,7 +3456,7 @@ function renderServices(){
  var box=$("dtfSheetList");if(!box)return;
  box.innerHTML=sheets.map(function(sh,idx){
   return '<div style="display:grid;grid-template-columns:minmax(0,1.4fr) 82px 70px auto;gap:6px;align-items:center">'+
-  '<input class="fd" value="'+esc(sh.name)+'" placeholder="Formato" oninput="updateDtfSheet('+idx+',\'name\',this.value)">'+
+  '<input class="fd" value="'+esc(sh.name)+'" oninput="updateDtfSheet('+idx+',\'name\',this.value)">'+
   '<input class="fd" type="number" step="1" min="0" value="'+sh.price+'" title="Precio proveedor $" oninput="updateDtfSheet('+idx+',\'price\',+this.value||0)">'+
   '<input class="fd" type="number" min="1" value="'+(sh.fit||12)+'" title="Stickers por hoja" oninput="updateDtfSheet('+idx+',\'fit\',Math.max(1,+this.value||1))">'+
   '<button class="gh sm" style="color:var(--b)" onclick="delDtfSheet('+idx+')">×</button></div>';
@@ -5636,9 +5639,9 @@ function renderSegList(){
  var segs=db.segments||[];
  $("segList").innerHTML=segs.map(function(s,idx){
   return '<div class="pn" style="padding:14px"><div class="qrow" style="margin-bottom:8px">'+
-  '<input class="fd" value="'+esc(s.name)+'" placeholder="Nombre del segmento" oninput="updateSegment('+idx+',\'name\',this.value)">'+
+  '<input class="fd" value="'+esc(s.name)+'" oninput="updateSegment('+idx+',\'name\',this.value)">'+
   '<button class="gh sm" style="color:var(--b)" onclick="delSegment('+idx+')">×</button></div>'+
-  '<input class="fd" value="'+esc(s.benefit||"")+'" placeholder="Beneficio / promoción (ej. 10% descuento, envío gratis...)" oninput="updateSegment('+idx+',\'benefit\',this.value)"></div>';
+  '<input class="fd" value="'+esc(s.benefit||"")+'" oninput="updateSegment('+idx+',\'benefit\',this.value)"></div>';
  }).join("");
 }
 function addSegment(){
@@ -5817,7 +5820,10 @@ function productBadges(p){
  return p.feat?["mas_pedido"]:[];
 }
 function badgeDef(k){
- for(var i=0;i<PROD_BADGES.length;i++)if(PROD_BADGES[i].k===k)return PROD_BADGES[i];
+ var list=activeProdBadges();
+ for(var i=0;i<list.length;i++)if(list[i].k===k)return list[i];
+ for(var j=0;j<PROD_BADGES.length;j++)if(PROD_BADGES[j].k===k)return PROD_BADGES[j];
+ if(k==="limitado")return {k:"limitado",lbl:"⏳ Limitado",cls:"lim"};
  return null;
 }
 function prodDiscountPct(p){
@@ -5893,14 +5899,57 @@ function setMainProdImg(idx){
  renderProdImgsStrip();
 }
 function remProdImg(idx){prodDraftImgs.splice(idx,1);renderProdImgsStrip()}
+var badgeDraftEdit=[];
 function renderProdBadgesPicker(){
  var box=$("pBadgesGrid");if(!box)return;
- box.innerHTML=PROD_BADGES.map(function(b){
+ var list=activeProdBadges();
+ box.innerHTML=list.map(function(b){
   var on=prodDraftBadges.indexOf(b.k)>=0;
-  return '<button type="button" class="perk-pill'+(on?' on':'')+'" onclick="toggleProdBadge(\''+b.k+'\')">'+(on?'✓ ':'+ ')+b.lbl+'</button>';
- }).join("");
+  return '<button type="button" class="perk-pill'+(on?' on':'')+'" onclick="toggleProdBadge(\''+esc(b.k)+'\')">'+(on?'✓ ':'')+esc(b.lbl)+'</button>';
+ }).join("")+'<button type="button" class="perk-pill is-edit" onclick="openBadgeEditModal()">✎ Editar</button>';
  var showOld=prodDraftBadges.indexOf("promocion")>=0||prodDraftBadges.indexOf("descuento")>=0||($("pOldPrice")&&+$("pOldPrice").value>0);
  if($("pOldPriceWrap"))$("pOldPriceWrap").style.display=showOld?"block":"none";
+}
+function openBadgeEditModal(){
+ badgeDraftEdit=JSON.parse(JSON.stringify(activeProdBadges()));
+ renderBadgeEditList();
+ if($("badgeEditModal"))$("badgeEditModal").classList.add("on");
+}
+function closeBadgeEditModal(){
+ if($("badgeEditModal"))$("badgeEditModal").classList.remove("on");
+}
+function renderBadgeEditList(){
+ var box=$("badgeEditList");if(!box)return;
+ box.innerHTML=badgeDraftEdit.map(function(b,idx){
+  return '<div class="bdg-ed-row">'+
+   '<input class="fd" value="'+esc(b.lbl||"")+'" oninput="badgeDraftEdit['+idx+'].lbl=this.value">'+
+   '<button class="svc-ex-del" type="button" title="Quitar" onclick="delBadgeEditRow('+idx+')">×</button>'+
+  '</div>';
+ }).join("");
+}
+function addCustomBadgeRow(){
+ badgeDraftEdit.push({k:"custom_"+uid(),lbl:"",cls:"new"});
+ renderBadgeEditList();
+}
+function delBadgeEditRow(idx){
+ if(badgeDraftEdit.length<=1)return toast("Deja al menos 1 distintivo");
+ badgeDraftEdit.splice(idx,1);
+ renderBadgeEditList();
+}
+function resetBadgesDefaults(){
+ badgeDraftEdit=JSON.parse(JSON.stringify(PROD_BADGES));
+ renderBadgeEditList();
+ toast("Distintivos originales restaurados");
+}
+function saveBadgesEditor(){
+ var clean=badgeDraftEdit.filter(function(b){return String(b.lbl||"").trim()}).map(function(b){
+  return {k:b.k||("custom_"+uid()),lbl:String(b.lbl).trim(),cls:b.cls||""};
+ });
+ if(!clean.length)return toast("Escribe al menos un distintivo");
+ db.look.customBadges=clean;
+ save();closeBadgeEditModal();renderProdBadgesPicker();renderProducts();
+ if(document.body.classList.contains("pub"))renderPublicAll();
+ toast("Distintivos actualizados ✓");
 }
 function toggleProdBadge(k){
  var i=prodDraftBadges.indexOf(k);
@@ -7326,8 +7375,8 @@ function renderSvcWizExtras(){
  }
  box.innerHTML=svcWizExtras.map(function(ex,idx){
   return '<div class="svc-ex-row">'+
-   '<input class="fd" value="'+esc(ex.name||"")+'" placeholder="Nombre del adicional" oninput="updateSvcWizExtra('+idx+',\'name\',this.value)">'+
-   '<input class="fd mono" type="number" min="0" step="10" value="'+(ex.price!=null?ex.price:0)+'" placeholder="$" oninput="updateSvcWizExtra('+idx+',\'price\',+this.value||0)">'+
+   '<input class="fd" value="'+esc(ex.name||"")+'" oninput="updateSvcWizExtra('+idx+',\'name\',this.value)">'+
+   '<input class="fd mono" type="number" min="0" step="10" value="'+(ex.price!=null?ex.price:0)+'" oninput="updateSvcWizExtra('+idx+',\'price\',+this.value||0)">'+
    '<button class="svc-ex-del" type="button" title="Quitar adicional" onclick="delSvcWizExtra('+idx+')">×</button>'+
   '</div>';
  }).join("");
@@ -7640,7 +7689,7 @@ function renderMachineSupplyTypesHtml(m,idx){
  return '<div class="mac-sub-blk">'+
   '<div class="mac-sub-t"><span>Insumos de esta máquina</span><span style="font-size:10px;color:var(--m)">Se enlazan al agregar en Inventario</span></div>'+
   '<div class="sup-chips">'+chips+'</div>'+
-  '<div class="qrow"><input class="fd" data-sup-in="'+idx+'" placeholder="Nuevo insumo (ej. Vaso térmico, Vinil holográfico...)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addMachineSupplyType('+idx+')}"><button class="p2 sm" type="button" onclick="addMachineSupplyType('+idx+')">+ Agregar</button></div>'+
+  '<div class="qrow"><input class="fd" data-sup-in="'+idx+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addMachineSupplyType('+idx+')}"><button class="p2 sm" type="button" onclick="addMachineSupplyType('+idx+')">+ Agregar</button></div>'+
   '</div>';
 }
 function addMachineSupplyType(idx){
@@ -8325,7 +8374,7 @@ function toggleSwEl(id){
 /* EDICIÓN EN VIVO EN MODO ADMIN (SIN SALIR DEL CATÁLOGO) */
 function openPubLookModal(){
  var rawK=String(db.look.pubKicker||"").trim();
- if($("plKicker")){$("plKicker").value=(rawK==="Catálogo personalizado")?"":rawK;$("plKicker").placeholder="Automático ("+pubCurrentMonthKicker()+")"}
+ if($("plKicker")){$("plKicker").value=(rawK==="Catálogo personalizado")?"":rawK;+pubCurrentMonthKicker()+")"}
  if($("plSub"))$("plSub").value=db.look.pubSub||"";
  if($("plPhraseMode"))$("plPhraseMode").value=db.look.pubPhraseMode||"auto";
  if($("plPhrases"))$("plPhrases").value=db.look.pubPhrases||"";
@@ -8388,8 +8437,8 @@ function renderPubFaqEdList(){
  box.innerHTML=faqDraft.map(function(f,idx){
   return '<div class="faq-ed-row">'+
    '<div class="faq-ed-top"><span>Pregunta '+(idx+1)+'</span><button class="alnk" style="color:#f87171" type="button" onclick="delPubFaqDraft('+idx+')">Eliminar</button></div>'+
-   '<input class="fd" value="'+esc(f.q)+'" placeholder="Escribe la pregunta..." oninput="faqDraft['+idx+'].q=this.value">'+
-   '<textarea class="fd" style="min-height:60px" placeholder="Escribe la respuesta..." oninput="faqDraft['+idx+'].a=this.value">'+esc(f.a)+'</textarea>'+
+   '<input class="fd" value="'+esc(f.q)+'" oninput="faqDraft['+idx+'].q=this.value">'+
+   '<textarea class="fd" style="min-height:60px" oninput="faqDraft['+idx+'].a=this.value">'+esc(f.a)+'</textarea>'+
   '</div>';
  }).join("")||'<div class="ss">Aún no hay preguntas. Toca "+ Agregar pregunta".</div>';
 }
@@ -9103,10 +9152,10 @@ function openDetail(id){
  colorPickerHtml+sizePickerHtml+svcOptHtml+svcExtrasHtml+
  '<div class="ds fg"><div class="fg two"><div><label class="lb">'+(isSvc?'Cantidad / días':('Cantidad'+((db.look.saleMode==="wholesale")?' (mín. '+(db.look.whMinQty||6)+')':'')))+'</label>'+
  '<input id="dQty" class="fd" type="number" min="'+((!isSvc&&db.look.saleMode==="wholesale")?(db.look.whMinQty||6):1)+'" value="'+((!isSvc&&db.look.saleMode==="wholesale")?(db.look.whMinQty||6):1)+'" oninput="'+(isSvc?('updateDetailServiceTotal(\''+p.id+'\')'):('updateDetailBulk(\''+p.id+'\')'))+'"></div>'+
- '<div><label class="lb">Tu nombre</label><input id="dName" class="fd" placeholder="Nombre"></div></div>'+
+ '<div><label class="lb">Tu nombre</label><input id="dName" class="fd"></div></div>'+
  '<div class="info-pill" id="dBulkBox" style="display:none;margin-top:0"></div>'+
- '<div><label class="lb">Tu WhatsApp / teléfono'+(isSvc?'':' (opcional)')+'</label><input id="dPhone" class="fd" placeholder="Ej. 8441234567"></div>'+
- '<div><label class="lb">'+(isSvc?'Fecha del evento, ubicación o notas':'Notas de personalización')+'</label><textarea id="dNotes" class="fd" style="min-height:70px" placeholder="'+(isSvc?'Fecha de tu evento, frase deseada, dirección o dudas...':'Nombre a grabar, color, logotipo, fecha deseada...')+'"></textarea></div></div>'+
+ '<div><label class="lb">Tu WhatsApp / teléfono'+(isSvc?'':' (opcional)')+'</label><input id="dPhone" class="fd"></div>'+
+ '<div><label class="lb">'+(isSvc?'Fecha del evento, ubicación o notas':'Notas de personalización')+'</label><textarea id="dNotes" class="fd" style="min-height:70px"></textarea></div></div>'+
  '<div class="fg" style="gap:9px">'+
  contractBtnHtml+
  '<button class="p1" style="width:100%" onclick="addToCart(\''+p.id+'\')">+ Agregar a tu pedido</button>'+
@@ -9171,9 +9220,9 @@ function renderCart(){
  (db.look.dep&&estDep>0?'<div class="drw"><span>Anticipo estimado</span><b class="mono">'+mx(estDep)+'</b></div>':'')+
  '<div class="drw" style="border:0"><span>Entrega estimada</span><b>Hasta '+maxDays+' días hábiles</b></div></div>'+
  '<div class="ds fg">'+
- '<div class="fg two"><div><label class="lb">Tu nombre</label><input id="cCustName" class="fd" placeholder="Nombre"></div>'+
- '<div><label class="lb">Tu WhatsApp / teléfono</label><input id="cCustPhone" class="fd" placeholder="Ej. 8441234567"></div></div>'+
- '<div><label class="lb">Notas generales</label><textarea id="cCustNotes" class="fd" style="min-height:68px" placeholder="Fecha de evento, envío, comentarios..."></textarea></div>'+
+ '<div class="fg two"><div><label class="lb">Tu nombre</label><input id="cCustName" class="fd"></div>'+
+ '<div><label class="lb">Tu WhatsApp / teléfono</label><input id="cCustPhone" class="fd"></div></div>'+
+ '<div><label class="lb">Notas generales</label><textarea id="cCustNotes" class="fd" style="min-height:68px"></textarea></div>'+
  '<button class="wa" onclick="sendCartWhats()">Enviar pedido completo por WhatsApp</button>'+
  '<button class="gh" style="width:100%;color:var(--b)" onclick="clearCart()">Vaciar pedido</button></div>';
 }
@@ -10476,6 +10525,6 @@ document.addEventListener("keydown",function(e){
   return;
  }
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==="E"||e.key==="e")){e.preventDefault();triggerSecretPubAdmin();return}
- if(e.key==="Escape"){closePwaGuideModal();closePubShareModal();closeServiceWizard();closePubContractView();closePubBannerModal();cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closeBadgeEditModal();closePwaGuideModal();closePubShareModal();closeServiceWizard();closePubContractView();closePubBannerModal();cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();

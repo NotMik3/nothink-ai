@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}</style>
-<link rel="stylesheet" href="./styles.css?v=5.53">
+<link rel="stylesheet" href="./styles.css?v=5.55">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <script id="prePaint">(function(){try{var isHost=(location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname));var hasSb=false;try{var ss=JSON.parse(localStorage.getItem("nothink_sb_session_v1")||"null");hasSb=!!(ss&&ss.access_token&&ss.user&&ss.user.id)}catch(e2){}var isP=(location.search.indexOf("catalogo=1")>=0)||(/[?&]p=[^&]+/.test(location.search))||(isHost&&!hasSb);if(isP)document.body.classList.add("pub");var r=localStorage.getItem("nothink_ai_v4");var d=r?JSON.parse(r):{},lk=d&&d.look||{};var src=(isP&&lk.pubVisual&&lk.pubVisual.useOwn)?lk.pubVisual:lk;var m=(isP&&(lk.pubMode==="light"||lk.pubMode==="dark"))?lk.pubMode:(lk.mode==="light"?"light":"dark");var t=src.theme||"midnight";var sf=["glass","solid","crystal","outline","soft"].indexOf(lk.surface)>=0?lk.surface:"glass";var sh=["none","soft","medium","deep"].indexOf(lk.shadow)>=0?lk.shadow:"soft";document.body.setAttribute("data-mode",m);document.body.setAttribute("data-theme",t);document.body.setAttribute("data-surface",sf);document.body.setAttribute("data-shadow",sh);document.body.setAttribute("data-bg",src.bg||"meshglow");document.body.setAttribute("data-bg-int",src.bgIntensity||"normal");document.documentElement.style.backgroundColor=(m==="light"?"#f2f4f8":"#0b0d10");}catch(e){}})();</script>
@@ -431,8 +431,8 @@
               <div class="q-scrap-save" id="qSaveScrapBox">
                 <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t);font-weight:700"><input id="qSaveScrapChk" type="checkbox" onchange="toggleSaveScrapInputs()"> <span>♻️ Guardar sobrante de este corte como retazo reciclable</span></label>
                 <div id="qSaveScrapFields" class="fg two" style="display:none;gap:8px">
-                  <div><label class="lb">Ancho retazo (cm)</label><input id="qSaveScrapW" class="fd mono" type="number" min="1" step="0.5" placeholder="20"></div>
-                  <div><label class="lb">Alto retazo (cm)</label><input id="qSaveScrapH" class="fd mono" type="number" min="1" step="0.5" placeholder="15"></div>
+                  <div><label class="lb">Ancho retazo (cm)</label><input id="qSaveScrapW" class="fd mono" type="number" min="1" step="0.5"></div>
+                  <div><label class="lb">Alto retazo (cm)</label><input id="qSaveScrapH" class="fd mono" type="number" min="1" step="0.5"></div>
                 </div>
               </div>
             </div>
@@ -512,8 +512,8 @@
                 </div>
               </div>
               <div class="fg two">
-                <div><label class="lb">Ancho del diseño (cm)</label><input id="qVrW" class="fd mono" type="number" step="0.5" min="0" placeholder="Ej. 12" oninput="calcVinylRollFromSize()"></div>
-                <div><label class="lb">Alto del diseño (cm)</label><input id="qVrH" class="fd mono" type="number" step="0.5" min="0" placeholder="Ej. 8" oninput="calcVinylRollFromSize()"></div>
+                <div><label class="lb">Ancho del diseño (cm)</label><input id="qVrW" class="fd mono" type="number" step="0.5" min="0" oninput="calcVinylRollFromSize()"></div>
+                <div><label class="lb">Alto del diseño (cm)</label><input id="qVrH" class="fd mono" type="number" step="0.5" min="0" oninput="calcVinylRollFromSize()"></div>
               </div>
               <div class="fg two" style="align-items:end">
                 <div>
@@ -616,7 +616,7 @@
               <div class="chk-card">
                 <label class="chkh"><span>Personalizado con vinil (frase / adorno)</span><input id="qMirVinyl" type="checkbox" onchange="calc()"></label>
                 <div id="qMirVinylBox" style="display:none" class="fg two">
-                  <div><label class="lb">Texto / frase personalizada</label><input id="qMirVinylText" class="fd" placeholder="Ej. Bienvenidos a nuestra boda" oninput="calc()"></div>
+                  <div><label class="lb">Texto / frase personalizada</label><input id="qMirVinylText" class="fd" oninput="calc()"></div>
                   <div><label class="lb">Costo uso de vinil ($)</label><div class="qrow"><input id="qMirVinylCost" class="fd" type="number" step="5" min="0" value="140" oninput="calc()"><button class="alnk" type="button" onclick="openMirVinylAssist()">Asistente</button></div></div>
                   <div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
                     <span class="ss">Mano de obra por depilar y pegar frase:</span>
@@ -717,7 +717,7 @@
                   <button class="alnk" type="button" title="Dar de alta nuevo cliente" onclick="openClient(null,true)">+ Alta</button>
                 </div>
                 <div id="qCliTempWrap" style="margin-top:10px">
-                  <input id="qCliTemp" class="fd" placeholder="Nombre rápido para ticket (opcional, sin registrar)" oninput="calc()">
+                  <input id="qCliTemp" class="fd" oninput="calc()">
                 </div>
               </div>
               <div class="fg two" style="gap:12px">
@@ -791,7 +791,7 @@
 <section class="v" id="v-production">
   <div class="ztop">
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex:1;min-width:240px">
-      <input id="jobSearch" class="fd" style="max-width:260px;min-height:36px;padding:5px 2px;font-size:13px" placeholder="Buscar folio, cliente o producto..." oninput="renderBoard()">
+      <input id="jobSearch" class="fd" style="max-width:260px;min-height:36px;padding:5px 2px;font-size:13px" placeholder="Buscar..." oninput="renderBoard()">
       <select id="jobTechFilter" class="fd" style="width:auto;min-height:36px;padding:5px 2px;font-size:12.5px" onchange="renderBoard()">
         <option value="all">Todas las máquinas</option>
       </select>
@@ -901,7 +901,7 @@
     <div class="inv-tray" id="invSearchTray">
       <div class="inv-tray-search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="invSearch" class="fd" placeholder="Buscar insumo, color o material..." oninput="renderInv()">
+        <input id="invSearch" class="fd" placeholder="Buscar..." oninput="renderInv()">
         <button class="gh sm" type="button" onclick="clearInvSearch()">✕</button>
       </div>
     </div>
@@ -1021,7 +1021,7 @@
       <div class="mac-pills-bar" id="expMacPills"></div>
 
       <div class="flt" style="margin-bottom:18px;gap:12px">
-        <input id="expSearch" class="fd" placeholder="Buscar concepto, proveedor o nota..." oninput="renderExpenses()">
+        <input id="expSearch" class="fd" placeholder="Buscar..." oninput="renderExpenses()">
         <select id="expFilter" class="fd" style="flex:0 0 155px" onchange="renderExpenses()">
           <option value="all">Todas las categorías</option>
           <option value="Materiales">Materiales</option>
@@ -1121,7 +1121,7 @@
     <div class="inv-tray" id="cliSearchTray">
       <div class="inv-tray-search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="cliSearch" class="fd" placeholder="Buscar por nombre, teléfono o nota..." oninput="renderClients()">
+        <input id="cliSearch" class="fd" placeholder="Buscar..." oninput="renderClients()">
         <button class="gh sm" type="button" onclick="clearCliSearch()">✕</button>
       </div>
     </div>
@@ -1488,7 +1488,7 @@
     <div class="pub-div-search">
       <div class="pub-sbar">
         <svg class="pub-sbar-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="pubSearch" class="pub-sbar-in" placeholder="Buscar producto, material o color..." oninput="onPubSearchInput()">
+        <input id="pubSearch" class="pub-sbar-in" placeholder="Buscar..." oninput="onPubSearchInput()">
         <button class="pub-sbar-clr" id="pubSearchClr" type="button" style="display:none" onclick="clearPubSearch()" aria-label="Limpiar búsqueda">✕</button>
       </div>
       <button class="pub-ico-btn" id="pubSearchBtn" type="button" title="Filtrar y ordenar" onclick="togglePubSearchTray()">
@@ -1613,8 +1613,8 @@
           <button class="stbtn on" type="button" onclick="pickStar(5)">★</button>
         </div>
         <div class="fg" style="margin-top:14px;gap:18px">
-          <div><label class="lb">Tu nombre</label><input id="rvName" class="fd" placeholder="Ej. Ana G."></div>
-          <div><label class="lb">Tu comentario</label><textarea id="rvText" class="fd" style="min-height:74px" placeholder="Cuéntanos cómo fue tu experiencia..."></textarea></div>
+          <div><label class="lb">Tu nombre</label><input id="rvName" class="fd"></div>
+          <div><label class="lb">Tu comentario</label><textarea id="rvText" class="fd" style="min-height:74px"></textarea></div>
           <div><button class="p1" onclick="submitReview()">Enviar calificación</button></div>
         </div>
       </div>
@@ -1678,33 +1678,114 @@
   </div>
 </div>
 
-<!-- MODAL CENTRADO ONE UI: HERRAMIENTAS DE MODO ADMIN -->
+<!-- MODAL CENTRADO ONE UI: HERRAMIENTAS DE MODO ADMIN (1 COLUMNA AGRUPADA CON EMOJIS) -->
 <div class="modal" id="pubAdminToolsModal" onclick="if(event.target===this)closePubAdminToolsModal()">
-  <div class="mbox">
-    <h3>Modo Admin · Catálogo</h3>
-    <p>Administra todo tu catálogo público sin salir de aquí.</p>
-    <div class="set-row" style="padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:14px">
-      <div><b style="font-size:13px">Edición en vivo en pantalla</b><div class="ss">Muestra botones ✎ y + Agregar en las tarjetas</div></div>
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
+      <div>
+        <h3>Configuración del catálogo</h3>
+        <div class="ss">Administra tu escaparate en vivo sin salir de aquí</div>
+      </div>
+      <button class="ic" type="button" onclick="closePubAdminToolsModal()">✕</button>
+    </div>
+
+    <div class="set-row" style="padding:11px 14px;border-radius:18px;border:1px solid var(--gb);background:var(--sr);margin-bottom:14px">
+      <div><b style="font-size:13px">✏️ Edición en vivo en pantalla</b><div class="ss">Muestra botones ✎ y + Agregar sobre las tarjetas</div></div>
       <button class="sw" id="swPubEditModal" type="button" onclick="togglePubAdminEdit()"></button>
     </div>
-    <div class="adm-tools-grid">
-      <button class="adm-tool-btn pri" type="button" onclick="closePubAdminToolsModal();openProduct()"><span>+ Producto</span><span>›</span></button>
-      <button class="adm-tool-btn pri" type="button" onclick="closePubAdminToolsModal();openServiceWizard()"><span>✨ + Servicio</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openCombo()"><span>+ Combo especial</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPortAddModal()"><span>+ Trabajo (carrusel)</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubBannerModal()"><span>📢 Banner de anuncios</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubLookModal()"><span>Portada y frases</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubVisualModal('theme')"><span>Apariencia catálogo</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubPricesModal()"><span>Precios vigentes</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubFaqModal()"><span>Preguntas frecuentes</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubTermsModal(true)"><span>Términos y condiciones</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubPodiumModal()"><span>Beneficios Top 3</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('reqs')"><span>Solicitudes</span><span class="bg ac" id="pubReqBdg" style="display:none">0</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('revs')"><span>Reseñas</span><span class="bg wn" id="pubRevBdg" style="display:none">0</span></button>
-      <button class="adm-tool-btn pri" type="button" onclick="closePubAdminToolsModal();openCloudModal('github')"><span>☁ Publicar / Nube</span><span>›</span></button>
-      <button class="adm-tool-btn" type="button" onclick="closePubAdminToolsModal();copyPublicLink()"><span>Copiar enlace</span><span>›</span></button>
+
+    <div class="adm-sec-lbl">Contenido</div>
+    <div class="adm-list-grp">
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openProduct()">
+        <span class="adm-row-ico">📦</span>
+        <span class="adm-row-txt"><b>Nuevo producto</b><small>Agregar artículo con fotos y precio</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openServiceWizard()">
+        <span class="adm-row-ico">✨</span>
+        <span class="adm-row-txt"><b>Nuevo servicio</b><small>Asistente con extras editables y contrato</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openCombo()">
+        <span class="adm-row-ico">🎁</span>
+        <span class="adm-row-txt"><b>Combo especial</b><small>Armar paquete con precio preferencial</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPortAddModal()">
+        <span class="adm-row-ico">🖼️</span>
+        <span class="adm-row-txt"><b>Foto del carrusel</b><small>Subir trabajo realizado a la portada</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
     </div>
-    <div class="mact">
+
+    <div class="adm-sec-lbl">Diseño y anuncios</div>
+    <div class="adm-list-grp">
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubBannerModal()">
+        <span class="adm-row-ico">📢</span>
+        <span class="adm-row-txt"><b>Banner de anuncios</b><small>Frase, colores y estilo debajo del carrusel</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubLookModal()">
+        <span class="adm-row-ico">✍️</span>
+        <span class="adm-row-txt"><b>Portada y frases</b><small>Etiqueta superior, subtítulo y frases animadas</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubVisualModal('theme')">
+        <span class="adm-row-ico">🎨</span>
+        <span class="adm-row-txt"><b>Apariencia del catálogo</b><small>Paleta, fondo atmosférico y partículas</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+    </div>
+
+    <div class="adm-sec-lbl">Políticas y clientes</div>
+    <div class="adm-list-grp">
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubPricesModal()">
+        <span class="adm-row-ico">🏷️</span>
+        <span class="adm-row-txt"><b>Precios vigentes</b><small>Fecha de actualización y meses de vigencia</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubFaqModal()">
+        <span class="adm-row-ico">❓</span>
+        <span class="adm-row-txt"><b>Preguntas frecuentes</b><small>Respuestas visibles para tus clientes</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubTermsModal(true)">
+        <span class="adm-row-ico">📜</span>
+        <span class="adm-row-txt"><b>Términos y condiciones</b><small>Reglas de anticipo, entrega y cancelación</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubPodiumModal()">
+        <span class="adm-row-ico">🏆</span>
+        <span class="adm-row-txt"><b>Beneficios Top 3</b><small>Premios para tus mejores clientes</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('reqs')">
+        <span class="adm-row-ico">📩</span>
+        <span class="adm-row-txt"><b>Solicitudes</b><small>Pedidos y consultas recibidas</small></span>
+        <span class="adm-row-r"><span class="bg ac" id="pubReqBdg" style="display:none">0</span> ›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('revs')">
+        <span class="adm-row-ico">⭐</span>
+        <span class="adm-row-txt"><b>Reseñas</b><small>Opiniones de clientes por aprobar</small></span>
+        <span class="adm-row-r"><span class="bg wn" id="pubRevBdg" style="display:none">0</span> ›</span>
+      </button>
+    </div>
+
+    <div class="adm-sec-lbl">Nube y enlace</div>
+    <div class="adm-list-grp">
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openCloudModal('supabase')">
+        <span class="adm-row-ico">☁️</span>
+        <span class="adm-row-txt"><b>Publicar y Nube</b><small>Sincronizar catálogo y fotos CDN</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubShareModal()">
+        <span class="adm-row-ico">🔗</span>
+        <span class="adm-row-txt"><b>Compartir y QR</b><small>Copiar enlace o guardar código QR</small></span>
+        <span class="adm-row-r">›</span>
+      </button>
+    </div>
+
+    <div class="mact" style="margin-top:16px">
       <button class="p2" type="button" onclick="closePubAdminToolsModal()">Cerrar</button>
       <button class="p1" type="button" onclick="closePubAdminToolsModal();requestClosePublic()">← Ir al Panel Admin</button>
     </div>
@@ -1720,7 +1801,7 @@
   <div class="pimg-strip" id="prodImgsStrip"></div>
   <div class="ds fg">
     <div><label class="lb">Máquina donde se produce</label><select id="pTech" class="fd" onchange="fillProdInvOptions()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
-    <div><label class="lb">Nombre del producto</label><input id="pName" class="fd" placeholder="Ej. Termo 20 oz grabado"></div>
+    <div><label class="lb">Nombre del producto</label><input id="pName" class="fd"></div>
     <div><label class="lb">Insumo de inventario vinculado (opcional)</label><select id="pInv" class="fd"></select></div>
     <div><label class="lb">Descripción</label><textarea id="pDesc" class="fd"></textarea></div>
     <div class="fg two">
@@ -1729,15 +1810,15 @@
       <div><label class="lb">Entrega (días)</label><input id="pDays" class="fd" type="number"></div>
       <div><label class="lb">Anticipo %</label><input id="pDep" class="fd" type="number"></div>
     </div>
-    <div><label class="lb">Colores disponibles (opcional, separados por coma · también toma tus colores en stock)</label><input id="pVar" class="fd" placeholder="Ej. Negro, Blanco, Rosa, Azul"></div>
+    <div><label class="lb">Colores disponibles (opcional, separados por coma · también toma tus colores en stock)</label><input id="pVar" class="fd"></div>
     <div style="padding-top:10px;border-top:1px solid var(--l)">
       <div class="st" style="font-size:12px;margin-bottom:4px">Parámetros para el Cotizador (opcional)</div>
       <div class="ss" style="margin-bottom:10px">Se prellenan automáticamente al elegir este producto en el Cotizador.</div>
       <div class="fg two">
-        <div><label class="lb">Tiempo máquina (min c/u)</label><input id="pMacMin" class="fd" type="number" step="0.5" min="0" placeholder="Ej. 8"></div>
-        <div><label class="lb">Mano de obra (min c/u)</label><input id="pLabMin" class="fd" type="number" step="0.5" min="0" placeholder="Ej. 5"></div>
-        <div><label class="lb">Costo base / material ($ c/u)</label><input id="pBaseCost" class="fd" type="number" step="0.5" min="0" placeholder="Opcional si usa inventario"></div>
-        <div><label class="lb">Consumibles extra ($ c/u)</label><input id="pConCost" class="fd" type="number" step="0.5" min="0" placeholder="Ej. 8"></div>
+        <div><label class="lb">Tiempo máquina (min c/u)</label><input id="pMacMin" class="fd" type="number" step="0.5" min="0"></div>
+        <div><label class="lb">Mano de obra (min c/u)</label><input id="pLabMin" class="fd" type="number" step="0.5" min="0"></div>
+        <div><label class="lb">Costo base / material ($ c/u)</label><input id="pBaseCost" class="fd" type="number" step="0.5" min="0"></div>
+        <div><label class="lb">Consumibles extra ($ c/u)</label><input id="pConCost" class="fd" type="number" step="0.5" min="0"></div>
       </div>
     </div>
     <div style="padding-top:10px">
@@ -1745,7 +1826,7 @@
       <div class="perk-pills" id="pBadgesGrid"></div>
       <div id="pOldPriceWrap" style="display:none;margin-top:8px">
         <label class="lb">Precio anterior / tachado MXN (opcional para mostrar ahorro)</label>
-        <input id="pOldPrice" class="fd" type="number" min="0" step="1" placeholder="Ej. 320">
+        <input id="pOldPrice" class="fd" type="number" min="0" step="1">
       </div>
     </div>
     <label><input id="pVis" type="checkbox"> Visible en catálogo</label>
@@ -1765,7 +1846,7 @@
       </div>
     </div>
     <div><label class="lb">Máquina donde se usa / produce</label><select id="iTech" class="fd" onchange="onInvTechChange()"><option value="laser">Grabado láser (Atomstack)</option><option value="vinyl">Stickers y Vinil (Cricut / EPSON)</option><option value="3d">Impresión 3D (Bambu Lab)</option><option value="service">Servicios</option></select></div>
-    <div><label class="lb" id="iNameLbl">Nombre del artículo</label><input id="iName" class="fd" placeholder="Ej. Termo 20oz / Playera / PLA Negro / Hojas Carta"></div>
+    <div><label class="lb" id="iNameLbl">Nombre del artículo</label><input id="iName" class="fd"></div>
     <div id="invMatPillsWrap">
       <label class="lb">Formato de medición</label>
       <div class="pill-grp" id="invMatPills">
@@ -1778,8 +1859,8 @@
 
     <!-- ESTÁNDAR -->
     <div id="invStdBox" class="fg two">
-      <div style="grid-column:1/-1"><label class="lb">Color disponible (aparece como círculo en catálogo y cotizador)</label><div class="qrow"><input id="iStdColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iStdColor" class="fd" placeholder="Ej. Negro, Blanco, Rosa, Acero..."></div></div>
-      <div style="grid-column:1/-1" id="invStdSizeWrap"><label class="lb">Tamaño / medida disponible (opcional, ej. 20 oz, 30 oz, Ch / M / G)</label><input id="iStdSize" class="fd" placeholder="Ej. 20 oz · o varios separados por coma: Ch, M, G"></div>
+      <div style="grid-column:1/-1"><label class="lb">Color disponible (aparece como círculo en catálogo y cotizador)</label><div class="qrow"><input id="iStdColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iStdColor" class="fd"></div></div>
+      <div style="grid-column:1/-1" id="invStdSizeWrap"><label class="lb">Tamaño / medida disponible (opcional)</label><input id="iStdSize" class="fd"></div>
       <div><label class="lb">Existencia</label><input id="iStock" class="fd" type="number" step="any" min="0"></div>
       <div><label class="lb">Mínimo alerta</label><input id="iMin" class="fd" type="number" step="any" min="0"></div>
       <div><label class="lb">Unidad</label><input id="iUnit" class="fd" value="pz"></div>
@@ -1788,7 +1869,7 @@
         <div class="st" style="font-size:12px;margin-bottom:4px">Conexión con Catálogo Público</div>
         <div class="ss" style="margin-bottom:10px">Si tiene existencia, sus colores y tamaños se muestran en vivo en tu catálogo (sin mostrar nombres de máquinas ni tus costos).</div>
         <div class="fg two" style="margin-bottom:10px">
-          <div><label class="lb">Precio de venta en catálogo ($)</label><input id="iSalePrice" class="fd" type="number" step="1" min="0" placeholder="Opcional · 0 = A cotizar"></div>
+          <div><label class="lb">Precio de venta en catálogo ($)</label><input id="iSalePrice" class="fd" type="number" step="1" min="0"></div>
           <div><label class="lb">Entrega estimada (días)</label><input id="iSaleDays" class="fd" type="number" min="1" value="3"></div>
         </div>
         <label class="up" style="min-height:76px"><span id="iStockImgPrev">+ Agregar foto del artículo (opcional)</span><input type="file" accept="image/*" hidden onchange="uploadInvStockImg(event)"></label>
@@ -1821,7 +1902,7 @@
             <option>Laminado protector</option>
           </select>
         </div>
-        <div style="grid-column:1/-1"><label class="lb">Color / acabado</label><div class="qrow"><input id="iShColorHex" type="color" value="#f8fafc" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iShColor" class="fd" placeholder="Ej. Blanco brillante, Transparente, Holográfico..."></div></div>
+        <div style="grid-column:1/-1"><label class="lb">Color / acabado</label><div class="qrow"><input id="iShColorHex" type="color" value="#f8fafc" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iShColor" class="fd"></div></div>
         <div><label class="lb">¿Cuánto costó el paquete? ($)</label><input id="iShPackPrice" class="fd mono" type="number" step="1" min="0" value="180" oninput="syncInvSheetsCalc()"></div>
         <div><label class="lb">¿Cuántas hojas trae el paquete?</label><input id="iShPackQty" class="fd mono" type="number" min="1" value="20" oninput="syncInvSheetsCalc(true)"></div>
         <div><label class="lb">Hojas disponibles ahora</label><input id="iShStock" class="fd mono" type="number" min="0" value="20" oninput="syncInvSheetsCalc()"></div>
@@ -1850,7 +1931,7 @@
       </div>
       <div class="fg two">
         <div><label class="lb">Material</label><select id="iFilMat" class="fd" onchange="syncInvFilCalc()"><option>PLA</option><option>PLA+</option><option>PLA Silk</option><option>PETG</option><option>TPU</option><option>ABS</option><option>ASA</option><option>Otro</option></select></div>
-        <div><label class="lb">Color</label><div class="qrow"><input id="iFilColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iFilColor" class="fd" placeholder="Ej. Negro mate"></div></div>
+        <div><label class="lb">Color</label><div class="qrow"><input id="iFilColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iFilColor" class="fd"></div></div>
         <div><label class="lb">Precio por kilo ($/kg)</label><input id="iFilKgPrice" class="fd" type="number" step="1" min="0" value="420" oninput="syncInvFilCalc('kg')"></div>
         <div><label class="lb">Costo de este carrete ($)</label><input id="iFilSpoolPrice" class="fd" type="number" step="1" min="0" value="420" oninput="syncInvFilCalc('spool')"></div>
         <div><label class="lb" id="iFilStockLbl">Disponible actual (g)</label><input id="iFilStock" class="fd" type="number" step="any" min="0" value="1000" oninput="syncInvFilCalc()"></div>
@@ -1869,7 +1950,7 @@
         </div>
       </div>
       <div class="fg two">
-        <div><label class="lb">Color del vinil</label><div class="qrow"><input id="iVinColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iVinColor" class="fd" placeholder="Ej. Negro mate, Dorado..."></div></div>
+        <div><label class="lb">Color del vinil</label><div class="qrow"><input id="iVinColorHex" type="color" value="#18181b" style="width:36px;height:32px;border:0;background:transparent;cursor:pointer;padding:0"><input id="iVinColor" class="fd"></div></div>
         <div><label class="lb">Ancho del rollo (cm)</label><input id="iVinWidth" class="fd" type="number" step="1" min="1" value="30" oninput="syncInvVinCalc()"></div>
         <div><label class="lb">Precio por metro ($/m)</label><input id="iVinPriceM" class="fd" type="number" step="1" min="0" value="95" oninput="syncInvVinCalc('m')"></div>
         <div><label class="lb">Costo total comprado ($)</label><input id="iVinTotalCost" class="fd" type="number" step="1" min="0" value="285" oninput="syncInvVinCalc('total')"></div>
@@ -1882,10 +1963,10 @@
         <label class="lb">♻️ Retazos reciclables (medidas en cm)</label>
         <div class="ss" style="margin-bottom:8px">Guarda pedazos sobrantes aprovechables para reutilizarlos directo desde el Cotizador.</div>
         <div class="qrow" style="gap:8px;flex-wrap:wrap">
-          <input id="iScrapW" class="fd" type="number" min="1" placeholder="Ancho cm" style="max-width:96px">
+          <input id="iScrapW" class="fd" type="number" min="1" style="max-width:96px">
           <span style="color:var(--m);font-size:12px">×</span>
-          <input id="iScrapH" class="fd" type="number" min="1" placeholder="Alto cm" style="max-width:96px">
-          <input id="iScrapNote" class="fd" placeholder="Nota (opc.)" style="flex:1;min-width:90px">
+          <input id="iScrapH" class="fd" type="number" min="1" style="max-width:96px">
+          <input id="iScrapNote" class="fd" style="flex:1;min-width:90px">
           <button class="p2 sm" type="button" onclick="addInvScrap()">+ Retazo</button>
         </div>
         <div class="scrap-list" id="iScrapList"></div>
@@ -2188,12 +2269,12 @@
       <div><label class="lb">Fecha</label><input id="eDate" class="fd" type="date"></div>
       <div><label class="lb">Monto MXN</label><input id="eAmount" class="fd" type="number" step="0.01" min="0" oninput="previewExpInv()"></div>
     </div>
-    <div><label class="lb">Concepto</label><input id="eConcept" class="fd" placeholder="Ej. Recibo CFE, 20 termos 20oz, boquilla 3D..."></div>
+    <div><label class="lb">Concepto</label><input id="eConcept" class="fd"></div>
     <div class="fg two">
       <div><label class="lb">Categoría</label><select id="eCat" class="fd" onchange="toggleExpInvHint()"><option>Materiales</option><option>Mantenimiento</option><option>Servicios / Luz</option><option>Envíos</option><option>Marketing</option><option>Otros</option></select></div>
       <div><label class="lb">Máquina / área</label><select id="eTech" class="fd" onchange="fillExpInvOptions()"></select></div>
       <div><label class="lb">Método de pago</label><select id="ePay" class="fd"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option></select></div>
-      <div><label class="lb">Proveedor (opcional)</label><input id="eProv" class="fd" placeholder="Ej. CFE, Mercado Libre, Proveedor DTF"></div>
+      <div><label class="lb">Proveedor (opcional)</label><input id="eProv" class="fd"></div>
     </div>
 
     <div style="padding-top:10px;border-top:1px solid var(--l)">
@@ -2216,7 +2297,7 @@
       <label class="up" style="min-height:110px"><span id="expImgPrev">Subir foto del ticket</span><input type="file" accept="image/*" hidden onchange="uploadExpReceipt(event)"></label>
     </div>
 
-    <div><label class="lb">Notas</label><textarea id="eNotes" class="fd" style="min-height:66px" placeholder="Referencia, folio, detalles..."></textarea></div>
+    <div><label class="lb">Notas</label><textarea id="eNotes" class="fd" style="min-height:66px"></textarea></div>
   </div>
   <button class="p1" style="width:100%" onclick="saveExpense()">Guardar gasto</button>
 </aside>
@@ -2225,14 +2306,14 @@
   <button class="ic dcl" onclick="closeDrawers()">×</button>
   <h2 id="recTitle">Nuevo gasto fijo</h2><p class="dd">Guarda pagos repetitivos para registrarlos cada mes en 1 clic.</p>
   <div class="ds fg">
-    <div><label class="lb">Concepto</label><input id="rcConcept" class="fd" placeholder="Ej. Recibo de luz, Internet, Renta..."></div>
+    <div><label class="lb">Concepto</label><input id="rcConcept" class="fd"></div>
     <div class="fg two">
       <div><label class="lb">Monto estimado MXN</label><input id="rcAmount" class="fd" type="number" step="0.01" min="0"></div>
       <div><label class="lb">Día de pago (1-31)</label><input id="rcDay" class="fd" type="number" min="1" max="31" value="15"></div>
       <div><label class="lb">Categoría</label><select id="rcCat" class="fd"><option>Servicios / Luz</option><option>Mantenimiento</option><option>Materiales</option><option>Envíos</option><option>Marketing</option><option>Otros</option></select></div>
       <div><label class="lb">Máquina / área</label><select id="rcTech" class="fd"></select></div>
       <div><label class="lb">Método de pago</label><select id="rcPay" class="fd"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option></select></div>
-      <div><label class="lb">Proveedor</label><input id="rcProv" class="fd" placeholder="Ej. CFE, Telmex..."></div>
+      <div><label class="lb">Proveedor</label><input id="rcProv" class="fd"></div>
     </div>
   </div>
   <button class="p1" style="width:100%" onclick="saveRecExpense()">Guardar gasto fijo</button>
@@ -2253,9 +2334,9 @@
   <h2 id="cliTitle">Nuevo cliente</h2><p class="dd">Se sincroniza con el directorio y el cotizador.</p>
   <div class="ds fg">
     <div><label class="lb">Nombre</label><input id="clName" class="fd"></div>
-    <div><label class="lb">WhatsApp</label><input id="clPhone" class="fd" placeholder="10 dígitos o con lada (ej. 52...)"></div>
+    <div><label class="lb">WhatsApp</label><input id="clPhone" class="fd"></div>
     <div><label class="lb">Segmento</label><select id="clTier" class="fd"><option>Frecuente</option><option>VIP / Revendedor</option><option>Empresa</option></select></div>
-    <div><label class="lb">Notas</label><textarea id="clNotes" class="fd" placeholder="Preferencias, facturación, dirección..."></textarea></div>
+    <div><label class="lb">Notas</label><textarea id="clNotes" class="fd"></textarea></div>
   </div>
   <button class="p1" style="width:100%" onclick="saveClient()">Guardar cliente</button>
 </aside>
@@ -2265,11 +2346,11 @@
   <h2 id="jobTitle">Nuevo pedido</h2><p class="dd">Control de producción, checklist, diseño aprobado, pago y entrega.</p>
   <div class="ds fg">
     <div class="fg two">
-      <div><label class="lb">Folio</label><input id="jFolio" class="fd" placeholder="NT-1046"></div>
+      <div><label class="lb">Folio</label><input id="jFolio" class="fd"></div>
       <div><label class="lb">Etapa</label><select id="jStage" class="fd"><option value="queue">En cola</option><option value="production">Producción</option><option value="review">Revisión</option><option value="ready">Listo</option><option value="delivered">Entregado</option></select></div>
     </div>
-    <div><label class="lb">Cliente</label><input id="jClient" class="fd" list="cliDatalist" placeholder="Selecciona o escribe un cliente"><datalist id="cliDatalist"></datalist></div>
-    <div><label class="lb">Producto / descripción</label><input id="jProd" class="fd" placeholder="Ej. 10 termos grabados"></div>
+    <div><label class="lb">Cliente</label><input id="jClient" class="fd" list="cliDatalist"><datalist id="cliDatalist"></datalist></div>
+    <div><label class="lb">Producto / descripción</label><input id="jProd" class="fd"></div>
     <div class="fg two">
       <div><label class="lb">Máquina / área</label><select id="jTech" class="fd"></select></div>
       <div><label class="lb">Horas estimadas</label><input id="jHours" class="fd" type="number" step="0.1" min="0"></div>
@@ -2286,7 +2367,7 @@
       </div>
       <div id="jChkList"></div>
       <div class="qrow" style="margin-top:8px">
-        <input id="jChkNew" class="fd" placeholder="Agregar paso (ej. Depilar vinil...)" onkeydown="if(event.key==='Enter'){event.preventDefault();addJobChkItem()}">
+        <input id="jChkNew" class="fd" onkeydown="if(event.key==='Enter'){event.preventDefault();addJobChkItem()}">
         <button class="alnk" type="button" onclick="addJobChkItem()">+ Paso</button>
       </div>
     </div>
@@ -2299,7 +2380,7 @@
       <label class="up" style="min-height:105px"><span id="jobRefPrev">Subir mockup o referencia</span><input type="file" accept="image/*" hidden onchange="uploadJobRef(event)"></label>
     </div>
 
-    <div><label class="lb">Notas de taller</label><textarea id="jNotes" class="fd" style="min-height:66px" placeholder="Colores, archivos, instrucciones especiales..."></textarea></div>
+    <div><label class="lb">Notas de taller</label><textarea id="jNotes" class="fd" style="min-height:66px"></textarea></div>
   </div>
   <div class="fg two">
     <button class="p2" id="btnPrintJobDr" type="button" style="display:none" onclick="printJobOrder(editJob)">Orden PDF</button>
@@ -2313,8 +2394,8 @@
   <h2 id="comboTitle">Nuevo combo</h2><p class="dd">Arma un paquete de productos con descuento especial para tu catálogo público.</p>
   <label class="up" style="min-height:110px"><span id="comboImgPrev">Seleccionar imagen del combo (opcional)</span><input type="file" accept="image/*" hidden onchange="uploadComboImg(event)"></label>
   <div class="ds fg">
-    <div><label class="lb">Nombre del combo / kit</label><input id="cbName" class="fd" placeholder="Ej. Kit Regalo: Termo + Llavero"></div>
-    <div><label class="lb">Descripción breve</label><textarea id="cbDesc" class="fd" style="min-height:60px" placeholder="Ideal para cumpleaños, graduaciones o regalos corporativos..."></textarea></div>
+    <div><label class="lb">Nombre del combo / kit</label><input id="cbName" class="fd"></div>
+    <div><label class="lb">Descripción breve</label><textarea id="cbDesc" class="fd" style="min-height:60px"></textarea></div>
     <div>
       <label class="lb">Productos incluidos (toca para elegir)</label>
       <div class="perk-pills" id="cbProdPicker"></div>
@@ -2342,7 +2423,7 @@
   <button class="ic dcl" onclick="closeDrawers()">×</button>
   <h2 id="macDrTitle">Nueva máquina</h2><p class="dd">Se agregará automáticamente al Cotizador, Productos, Inventario, Gastos y Dashboard.</p>
   <div class="ds fg">
-    <div><label class="lb">Nombre de la máquina</label><input id="mName" class="fd" placeholder="Ej. Plancha Sublimación, Router CNC, Bordadora..."></div>
+    <div><label class="lb">Nombre de la máquina</label><input id="mName" class="fd"></div>
     <div>
       <label class="lb">Tipo de cotización / cálculo</label>
       <select id="mCalcType" class="fd">
@@ -2551,8 +2632,8 @@
     <h3>Portada y avisos del catálogo</h3>
     <p>Edita lo que ven tus clientes directamente aquí sin salir del catálogo.</p>
     <div class="fg" style="gap:13px;margin-bottom:18px">
-      <div><label class="lb">Etiqueta superior</label><input id="plKicker" class="fd" placeholder="Catálogo personalizado"></div>
-      <div><label class="lb">Subtítulo de portada</label><textarea id="plSub" class="fd" style="min-height:62px" placeholder="Explora nuestros productos..."></textarea></div>
+      <div><label class="lb">Etiqueta superior</label><input id="plKicker" class="fd"></div>
+      <div><label class="lb">Subtítulo de portada</label><textarea id="plSub" class="fd" style="min-height:62px"></textarea></div>
       <div>
         <label class="lb">Frases animadas del título</label>
         <select id="plPhraseMode" class="fd">
@@ -2563,9 +2644,9 @@
       </div>
       <div>
         <label class="lb">Mis frases personales (una por línea)</label>
-        <textarea id="plPhrases" class="fd" style="min-height:76px" placeholder="Piezas hechas a tu medida&#10;Tu idea, fabricada con precisión"></textarea>
+        <textarea id="plPhrases" class="fd" style="min-height:76px"></textarea>
       </div>
-      <div><label class="lb">Aviso promocional (debajo de productos · vacío = oculto)</label><input id="plPromo" class="fd" placeholder="✨ Envíos y entrega local · Personalizamos desde 1 pieza"></div>
+      <div><label class="lb">Aviso promocional (debajo de productos · vacío = oculto)</label><input id="plPromo" class="fd"></div>
       <div class="oui-grp" style="margin:0;padding:4px 14px">
         <div class="oui-row"><div class="oui-row-t"><b>Mostrar anticipos en tarjetas</b><span>Indica el monto o % de anticipo</span></div><button class="sw" id="swPlDep" type="button" onclick="toggleSwEl('swPlDep')"></button></div>
         <div class="oui-row"><div class="oui-row-t"><b>Mostrar Top 3 Clientes</b><span>Podio y beneficios de temporada</span></div><button class="sw" id="swPlPod" type="button" onclick="toggleSwEl('swPlPod')"></button></div>
@@ -2603,14 +2684,14 @@
     <p>Define el requisito y los premios activos para tus clientes destacados esta temporada.</p>
     <div class="fg" style="gap:13px;margin-bottom:18px">
       <div class="fg two">
-        <div><label class="lb">Temporada</label><input id="pmSeason" class="fd" placeholder="Temporada Primavera"></div>
-        <div><label class="lb">Pedido mínimo ($ MXN)</label><input id="pmMinOrder" class="fd mono" type="number" min="0" step="10" placeholder="200"></div>
+        <div><label class="lb">Temporada</label><input id="pmSeason" class="fd"></div>
+        <div><label class="lb">Pedido mínimo ($ MXN)</label><input id="pmMinOrder" class="fd mono" type="number" min="0" step="10"></div>
       </div>
       <div>
         <label class="lb">Beneficios activos (toca para activar)</label>
         <div class="perk-grid" id="pmPerkGrid"></div>
       </div>
-      <div><label class="lb">Mensaje de beneficios</label><textarea id="pmBenefit" class="fd" style="min-height:70px" placeholder="Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp."></textarea></div>
+      <div><label class="lb">Mensaje de beneficios</label><textarea id="pmBenefit" class="fd" style="min-height:70px"></textarea></div>
     </div>
     <div class="mact">
       <button class="p2" type="button" onclick="closePubPodiumModal()">Cancelar</button>
@@ -2647,7 +2728,7 @@
         <span style="font-size:12.5px;font-weight:700;color:var(--m)">+ Toca para elegir foto</span>
       </div>
       <input id="portFileIn" type="file" accept="image/*" style="display:none" onchange="handlePortImgUpload(event)">
-      <div><label class="lb">Título corto del trabajo</label><input id="paTitle" class="fd" placeholder="Ej. Termos 20 oz para boda · Grabado personalizado"></div>
+      <div><label class="lb">Título corto del trabajo</label><input id="paTitle" class="fd"></div>
       <div>
         <label class="lb">Sección del catálogo</label>
         <select id="paSec" class="fd">
@@ -2783,8 +2864,8 @@
       <div class="fg two" style="gap:16px 20px">
         <div><label class="lb">Nombre público</label><input id="sName" class="fd" oninput="saveSet()"></div>
         <div><label class="lb">WhatsApp con lada</label><input id="sWa" class="fd" oninput="saveSet()"></div>
-        <div><label class="lb">Instagram / TikTok</label><input id="sSocial" class="fd" placeholder="Ej. @nothink.studio" oninput="saveSet()"></div>
-        <div><label class="lb">Enlace de tu Catálogo Público (QR)</label><input id="sCatalogUrl" class="fd" placeholder="Automático desde tu URL actual" oninput="saveSet()"></div>
+        <div><label class="lb">Instagram / TikTok</label><input id="sSocial" class="fd" oninput="saveSet()"></div>
+        <div><label class="lb">Enlace de tu Catálogo Público (QR)</label><input id="sCatalogUrl" class="fd" oninput="saveSet()"></div>
       </div>
     </div>
 
@@ -2793,9 +2874,9 @@
       <div class="set-row"><span>Mostrar datos de transferencia / CLABE en cotización</span><button class="sw" id="swTicketBank" type="button" onclick="toggleTicketBank()"></button></div>
       <div class="set-row"><span>Mostrar código QR del catálogo público en cotización</span><button class="sw" id="swTicketQr" type="button" onclick="toggleTicketQr()"></button></div>
       <div class="fg two" style="gap:16px 20px;margin-top:14px">
-        <div><label class="lb">Banco / Institución</label><input id="sBank" class="fd" placeholder="Ej. BBVA / Nu / Mercado Pago" oninput="saveSet()"></div>
-        <div><label class="lb">Titular de la cuenta</label><input id="sHolder" class="fd" placeholder="Nombre del titular" oninput="saveSet()"></div>
-        <div style="grid-column:1/-1"><label class="lb">CLABE o número de tarjeta para anticipos</label><input id="sClabe" class="fd mono" placeholder="Ej. 0123 4567 8901 2345 67" oninput="saveSet()"></div>
+        <div><label class="lb">Banco / Institución</label><input id="sBank" class="fd" oninput="saveSet()"></div>
+        <div><label class="lb">Titular de la cuenta</label><input id="sHolder" class="fd" oninput="saveSet()"></div>
+        <div style="grid-column:1/-1"><label class="lb">CLABE o número de tarjeta para anticipos</label><input id="sClabe" class="fd mono" oninput="saveSet()"></div>
       </div>
     </div>
 
@@ -3000,7 +3081,7 @@
             </div>
             <div id="parCustomWrap" style="display:none;grid-column:1/-1">
               <label class="lb">Tus símbolos o emojis (separados por coma)</label>
-              <input id="parChars" class="fd" placeholder="Ej. ✦, ★, •, ✨" oninput="saveParCfg()">
+              <input id="parChars" class="fd" oninput="saveParCfg()">
             </div>
             <div>
               <label class="lb">Color de las partículas</label>
@@ -3067,12 +3148,12 @@
         <div class="fg" style="gap:12px;margin-bottom:12px">
           <div>
             <label class="lb">Tu correo de administrador</label>
-            <input id="sbEmail" class="fd" type="email" autocomplete="email" placeholder="tu@correo.com">
+            <input id="sbEmail" class="fd" type="email" autocomplete="email">
           </div>
           <div>
             <label class="lb">Contraseña (mínimo 6 caracteres)</label>
             <div class="pwd-wrap">
-              <input id="sbPass" class="fd mono" type="password" autocomplete="current-password" placeholder="Tu contraseña segura" onkeydown="if(event.key==='Enter')sbSignIn()">
+              <input id="sbPass" class="fd mono" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')sbSignIn()">
               <button class="pwd-eye" type="button" onclick="togglePwdVis('sbPass')" title="Mostrar / ocultar">👁</button>
             </div>
           </div>
@@ -3129,8 +3210,8 @@
         <summary><span>Conexión avanzada del proyecto</span><span>Ver URL ▾</span></summary>
         <div class="q-sub-body">
           <div class="fg" style="gap:10px">
-            <div><label class="lb">Project URL</label><input id="clUrl" class="fd mono" placeholder="https://algktlkhcmgwffjfmqwb.supabase.co" oninput="saveCloudCfg()"></div>
-            <div><label class="lb">Publishable Key</label><input id="clAnon" class="fd mono" placeholder="sb_publishable_..." oninput="saveCloudCfg()"></div>
+            <div><label class="lb">Project URL</label><input id="clUrl" class="fd mono" oninput="saveCloudCfg()"></div>
+            <div><label class="lb">Publishable Key</label><input id="clAnon" class="fd mono" oninput="saveCloudCfg()"></div>
           </div>
         </div>
       </details>
@@ -3205,9 +3286,9 @@
     <h3 style="margin:0 0 6px">Iniciar sesión · Admin</h3>
     <p style="margin:0 0 14px">Rutas privadas protegidas con Supabase Auth.</p>
     <div class="fg" style="gap:10px;margin-bottom:8px;text-align:left">
-      <input id="sbGateEmail" class="fd" type="email" autocomplete="email" placeholder="Tu correo de administrador">
+      <input id="sbGateEmail" class="fd" type="email" autocomplete="email">
       <div class="pwd-wrap">
-        <input id="sbGatePass" class="fd mono" type="password" autocomplete="current-password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')submitSbGateLogin()">
+        <input id="sbGatePass" class="fd mono" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitSbGateLogin()">
         <button class="pwd-eye" type="button" onclick="togglePwdVis('sbGatePass')" title="Mostrar / ocultar">👁</button>
       </div>
     </div>
@@ -3336,12 +3417,12 @@
     <h3 id="ctModalHdr">Contrato de servicio</h3>
     <p id="ctModalSub">Edita los montos de protección y las cláusulas para este servicio.</p>
     <div class="fg" style="gap:13px;margin-bottom:18px">
-      <div><label class="lb">Título del contrato</label><input id="ctTitle" class="fd" placeholder="Contrato de Responsabilidad y Renta de Equipo"></div>
+      <div><label class="lb">Título del contrato</label><input id="ctTitle" class="fd"></div>
       <div class="fg two">
-        <div><label class="lb">Valor de reposición ($ MXN)</label><input id="ctRepVal" class="fd mono" type="number" min="0" step="50" placeholder="2800"></div>
-        <div><label class="lb">Depósito en garantía ($ MXN · 0 = sin depósito)</label><input id="ctGuarVal" class="fd mono" type="number" min="0" step="50" placeholder="500"></div>
+        <div><label class="lb">Valor de reposición ($ MXN)</label><input id="ctRepVal" class="fd mono" type="number" min="0" step="50"></div>
+        <div><label class="lb">Depósito en garantía ($ MXN · 0 = sin depósito)</label><input id="ctGuarVal" class="fd mono" type="number" min="0" step="50"></div>
       </div>
-      <div><label class="lb">Cancelación sin reembolso si avisa con menos de (horas)</label><input id="ctCancelHrs" class="fd mono" type="number" min="0" step="12" placeholder="72"></div>
+      <div><label class="lb">Cancelación sin reembolso si avisa con menos de (horas)</label><input id="ctCancelHrs" class="fd mono" type="number" min="0" step="12"></div>
       <div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
           <label class="lb" style="margin:0">Cláusulas del contrato</label>
@@ -3364,7 +3445,7 @@
     <h3 id="planModalTitle">Nueva compra o inversión</h3>
     <p>Planea equipo, insumos o mejoras futuras y lleva el avance de tu ahorro.</p>
     <div class="fg" style="gap:14px;margin-bottom:18px">
-      <div><label class="lb">¿Qué planeas comprar o invertir?</label><input id="plName" class="fd" placeholder="Ej. Láser CO2, rollos de vinil, stock de termos 40 oz"></div>
+      <div><label class="lb">¿Qué planeas comprar o invertir?</label><input id="plName" class="fd"></div>
       <div class="fg two">
         <div>
           <label class="lb">Categoría</label>
@@ -3386,10 +3467,10 @@
         </div>
       </div>
       <div class="fg two">
-        <div><label class="lb">Costo estimado ($ MXN)</label><input id="plCost" class="fd mono" type="number" min="0" step="10" placeholder="0"></div>
-        <div><label class="lb">Ahorrado / apartado ($ MXN)</label><input id="plSaved" class="fd mono" type="number" min="0" step="10" placeholder="0"></div>
+        <div><label class="lb">Costo estimado ($ MXN)</label><input id="plCost" class="fd mono" type="number" min="0" step="10"></div>
+        <div><label class="lb">Ahorrado / apartado ($ MXN)</label><input id="plSaved" class="fd mono" type="number" min="0" step="10"></div>
       </div>
-      <div><label class="lb">Proveedor o nota (opcional)</label><input id="plNote" class="fd" placeholder="Ej. En Mercado Libre / proveedor local"></div>
+      <div><label class="lb">Proveedor o nota (opcional)</label><input id="plNote" class="fd"></div>
     </div>
     <div class="mact">
       <button class="p2" type="button" onclick="closePlanModal()">Cancelar</button>
@@ -3407,7 +3488,7 @@
         <div><label class="lb">Monto recibido (MXN)</label><input id="payAmt" class="fd" type="number" min="1" step="1"></div>
         <div><label class="lb">Método de pago</label><select id="payMethod" class="fd"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option><option>Depósito</option></select></div>
       </div>
-      <div><label class="lb">Nota (opcional)</label><input id="payNote" class="fd" placeholder="Ej. Segundo abono / Liquidación contra entrega"></div>
+      <div><label class="lb">Nota (opcional)</label><input id="payNote" class="fd"></div>
     </div>
     <div class="mact">
       <button class="p2" type="button" onclick="closePayModal()">Cancelar</button>
@@ -3430,7 +3511,7 @@
       </div>
       <div>
         <label class="lb">Mensaje de agradecimiento</label>
-        <textarea id="lblMsgInput" class="fd" style="min-height:62px" placeholder="¡Gracias por apoyar nuestro emprendimiento! Etiquétanos cuando lo estrenes."></textarea>
+        <textarea id="lblMsgInput" class="fd" style="min-height:62px"></textarea>
       </div>
       <label style="font-size:12.5px;color:var(--m);display:flex;align-items:center;gap:8px"><input id="lblShowBal" type="checkbox" checked> Mostrar estado de pago / saldo en la etiqueta</label>
     </div>
@@ -3447,7 +3528,7 @@
     <h3 id="pinTitle" style="margin:0 0 6px">Acceso de administrador</h3>
     <p id="pinDesc" style="margin:0 0 14px">Ingresa tu contraseña o PIN para continuar.</p>
     <div class="pwd-wrap" style="margin-bottom:8px">
-      <input id="pinPassIn" class="fd mono" type="password" autocomplete="current-password" placeholder="Contraseña o PIN" onkeydown="if(event.key==='Enter')submitAdminPass()">
+      <input id="pinPassIn" class="fd mono" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitAdminPass()">
       <button class="pwd-eye" type="button" onclick="togglePwdVis('pinPassIn')" title="Mostrar / ocultar">👁</button>
     </div>
     <div class="pin-err" id="pinErr" style="min-height:18px;margin-bottom:10px"></div>
@@ -3525,20 +3606,11 @@
     </div>
 
     <div id="svcWizTplWrap" style="margin-bottom:14px">
-      <label class="lb">Elige una plantilla rápida o empieza desde cero</label>
+      <label class="lb">Plantilla rápida</label>
       <div class="svc-tpl-grid">
-        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('mirror')">
-          <b>🪞 Renta de Espejo</b>
-          <small>1.85 m × 85 cm + extras LED, vinil, neón y MDF</small>
-        </button>
-        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('neon')">
-          <b>💡 Renta de Letrero Neón</b>
-          <small>Múltiples frases elegibles + base e instalación</small>
-        </button>
-        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('blank')">
-          <b>✨ Desde cero</b>
-          <small>Configura cualquier otro servicio o renta</small>
-        </button>
+        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('mirror')"><b>🪞 Renta de Espejo</b></button>
+        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('neon')"><b>💡 Renta de Letrero Neón</b></button>
+        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('blank')"><b>✨ Desde cero</b></button>
       </div>
     </div>
 
@@ -3547,20 +3619,20 @@
         <label class="up" style="min-height:84px"><span id="svcWizImgPrev">+ Agregar foto del servicio (opcional)</span><input type="file" accept="image/*" hidden onchange="uploadSvcWizImg(event)"></label>
         <button class="gh sm" id="svcWizImgDel" type="button" style="display:none;color:var(--b);margin-top:6px" onclick="removeSvcWizImg()">Quitar foto</button>
       </div>
-      <div><label class="lb">Nombre del servicio</label><input id="swName" class="fd" placeholder="Ej. Renta de Espejo / Renta de Letrero Neón"></div>
-      <div><label class="lb">Descripción visible para el cliente</label><textarea id="swDesc" class="fd" style="min-height:66px" placeholder="Medidas, qué incluye, duración de renta o detalles clave..."></textarea></div>
+      <div><label class="lb">Nombre del servicio</label><input id="swName" class="fd"></div>
+      <div><label class="lb">Descripción visible para el cliente</label><textarea id="swDesc" class="fd" style="min-height:66px"></textarea></div>
       <div class="fg two">
         <div>
           <label class="lb">Tipo de precio</label>
           <select id="swMode" class="fd"><option value="from">Desde</option><option value="exact">Precio exacto</option><option value="quote">A cotizar</option></select>
         </div>
-        <div><label class="lb">Precio base ($ MXN)</label><input id="swPrice" class="fd mono" type="number" min="0" step="10" placeholder="450"></div>
+        <div><label class="lb">Precio base ($ MXN)</label><input id="swPrice" class="fd mono" type="number" min="0" step="10"></div>
         <div><label class="lb">Anticipo (%)</label><input id="swDep" class="fd mono" type="number" min="0" max="100" value="50"></div>
-        <div><label class="lb">Modalidad / unidad</label><input id="swUnit" class="fd" value="Por evento" placeholder="Por evento / Por día"></div>
+        <div><label class="lb">Modalidad / unidad</label><input id="swUnit" class="fd" value="Por evento"></div>
       </div>
       <div>
         <label class="lb">Opciones o frases disponibles (opcional, separadas por coma)</label>
-        <input id="swVars" class="fd" placeholder="Ej. Better Together, Mis XV, Feliz Cumpleaños, Recién Casados">
+        <input id="swVars" class="fd">
       </div>
 
       <!-- EXTRAS / SERVICIOS ADICIONALES CONFIGURABLES -->
@@ -3642,7 +3714,7 @@
       </div>
 
       <div class="fg two">
-        <div><label class="lb">Etiqueta corta (opcional)</label><input id="banBadge" class="fd" placeholder="Ej. Promo, Aviso, Nuevo" oninput="updatePubBannerPreview()"></div>
+        <div><label class="lb">Etiqueta corta (opcional)</label><input id="banBadge" class="fd" oninput="updatePubBannerPreview()"></div>
         <div>
           <label class="lb">Estilo del banner</label>
           <select id="banStyle" class="fd" onchange="updatePubBannerPreview()">
@@ -3653,7 +3725,7 @@
         </div>
       </div>
 
-      <div><label class="lb">Frase del anuncio</label><input id="banText" class="fd" placeholder="Ej. Envíos gratis en pedidos mayores a $800 · Pedidos de temporada abiertos" oninput="updatePubBannerPreview()"></div>
+      <div><label class="lb">Frase del anuncio</label><input id="banText" class="fd" oninput="updatePubBannerPreview()"></div>
 
       <div class="fg two">
         <div>
@@ -3714,9 +3786,29 @@
   </div>
 </div>
 
+<!-- MODAL CENTRADO ONE UI: EDITAR DISTINTIVOS DEL CATÁLOGO (v5.55) -->
+<div class="modal" id="badgeEditModal" style="z-index:97" onclick="if(event.target===this)closeBadgeEditModal()">
+  <div class="mbox emp-modal-box">
+    <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
+      <div>
+        <h3>Editar distintivos</h3>
+        <div class="ss">Personaliza los textos o agrega tus propios distintivos</div>
+      </div>
+      <button class="ic" type="button" onclick="closeBadgeEditModal()">✕</button>
+    </div>
+    <div id="badgeEditList" class="fg" style="gap:8px;margin-bottom:12px"></div>
+    <button class="p2 sm" type="button" style="width:100%;margin-bottom:14px" onclick="addCustomBadgeRow()">+ Agregar distintivo</button>
+    <div class="mact">
+      <button class="gh sm" type="button" onclick="resetBadgesDefaults()">Restaurar</button>
+      <button class="p2" type="button" onclick="closeBadgeEditModal()">Cancelar</button>
+      <button class="p1" type="button" onclick="saveBadgesEditor()">Guardar ✓</button>
+    </div>
+  </div>
+</div>
+
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.53"></script>
+<script src="./app.js?v=5.55"></script>
 </body>
 </html>
