@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}#pubBootCurtain{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#0b0d10;transition:opacity .24s ease;pointer-events:none}body.pub-booting #pubBootCurtain{display:flex;opacity:1;pointer-events:auto}body.pub-booting #bgFx,body.pub-booting #par,body.pub-booting .shell{opacity:0!important}body.pub-boot-out #pubBootCurtain{display:flex;opacity:0}#pubBootCurtain .pbc-mark{width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);display:grid;place-items:center;color:#f8fafc;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.06);opacity:1}}</style>
-<link rel="stylesheet" href="./styles.css?v=5.64">
+<link rel="stylesheet" href="./styles.css?v=5.65">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
@@ -57,6 +57,9 @@
         </div>
       </div>
       <div class="sh-top-r">
+        <button class="sh-sync-btn" id="shSyncBtn" type="button" title="Sincronizar con la nube" aria-label="Sincronizar" onclick="manualCloudSync()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
         <button class="sh-pub-btn" id="shPubBtn" type="button" title="Abrir Catálogo Público" onclick="openPublic(false)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
           <span class="sh-pbtn-cnt" id="catCount">0</span>
@@ -81,6 +84,9 @@
     <button class="ic" id="pubDarkBtn" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button>
     <button class="ic pub-adm-edit-ico" id="pubAdmEditBtn" type="button" title="Activar / pausar edición del catálogo" onclick="togglePubAdminEdit()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </button>
+    <button class="ic pub-adm-sync" id="pubAdmSyncBtn" type="button" title="Sincronizar catálogo y datos" aria-label="Sincronizar" onclick="manualCloudSync()" style="display:none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
     </button>
     <button class="ic pub-adm-gear" id="pubAdmGearBtn" type="button" title="Opciones de Modo Admin" onclick="openPubAdminToolsModal()">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
@@ -296,9 +302,13 @@
           <div class="zstep-num">Paso 1 · Estaciones</div>
           <h1 class="ztitle">¿En qué máquina vas a trabajar?</h1>
           <p class="zdesc">Elige una estación para ver sus productos disponibles y cotizar con tus tarifas base.</p>
+          <button class="gh sm q-maestro-lnk" type="button" onclick="route('settings');openEmpModal('machines')">⚙️ Apartado Maestro</button>
         </div>
 
         <div class="st-grid" id="macStrip"></div>
+
+        <div class="q-sec-sep"><span>Otros módulos</span></div>
+        <div class="st-grid q-other-grid" id="otherStrip"></div>
 
         <!-- CONTROL LIGERO DE PEDIDOS (1 TOQUE: ANTICIPO PAGADO -> ENTREGADO / LIQUIDADO) -->
         <div class="q-orders-dock" id="qOrdersDock" style="display:none">
@@ -372,7 +382,7 @@
                     <label class="lb" id="qQtyLbl">Cantidad (pzs)</label>
                     <div class="q-step-qty">
                       <button type="button" onclick="stepQty(-1)">−</button>
-                      <input id="qQty" class="fd mono" type="number" min="1" value="10" oninput="onQuoteQtyChange()">
+                      <input id="qQty" class="fd mono" type="number" min="0" value="0" oninput="onQuoteQtyChange()">
                       <button type="button" onclick="stepQty(1)">+</button>
                     </div>
                   </div>
@@ -438,11 +448,11 @@
               </div>
             </div>
 
-            <!-- LÁSER / POR PIEZA / PROVEEDOR -->
+            <!-- LÁSER / POR PIEZA -->
             <div id="blk-laser" class="fg">
               <div class="fg two">
-                <div><label class="lb" id="qMatLbl">Materia prima / artículo (c/u)</label><input id="qMat" class="fd" type="number" step="0.01" min="0" value="115" oninput="calc()"></div>
-                <div><label class="lb" id="qConLbl">Consumibles extra (c/u)</label><div class="qrow"><input id="qCon" class="fd" type="number" step="0.01" min="0" value="8" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qCon')">Asistente</button></div></div>
+                <div><label class="lb">Materia prima / artículo (c/u)</label><input id="qMat" class="fd" type="number" step="0.01" min="0" value="115" oninput="calc()"></div>
+                <div><label class="lb">Consumibles extra (c/u)</label><div class="qrow"><input id="qCon" class="fd" type="number" step="0.01" min="0" value="8" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qCon')">Asistente</button></div></div>
               </div>
               <div id="qLaserSidesWrap">
                 <label class="lb">Caras a grabar</label>
@@ -450,6 +460,18 @@
                   <button class="pill-opt sm on" type="button" id="qLaserS1" onclick="setLaserSides(1)">1 cara</button>
                   <button class="pill-opt sm" type="button" id="qLaserS2" onclick="setLaserSides(2)">2 caras (frente y reverso ×2 tiempo)</button>
                 </div>
+              </div>
+            </div>
+
+            <!-- MÓDULO PROVEEDOR (ULTRA LIMPIO: COSTO, DISTANCIA, GASOLINA) -->
+            <div id="blk-prov" style="display:none" class="fg">
+              <div class="fg two">
+                <div><label class="lb">Costo de compra al proveedor ($ c/u)</label><input id="qProvCost" class="fd mono" type="number" step="0.5" min="0" value="0" oninput="calc()"></div>
+                <div><label class="lb">Distancia ida y vuelta (km)</label><input id="qProvKm" class="fd mono" type="number" step="0.5" min="0" value="0" oninput="calcProvGasFromKm()"></div>
+              </div>
+              <div class="fg two">
+                <div><label class="lb">Gasolina total ($ MXN)</label><input id="qProvGas" class="fd mono" type="number" step="0.5" min="0" value="0" oninput="calc()"></div>
+                <div style="display:flex;align-items:flex-end"><div class="ss" id="qProvGasHint" style="padding-bottom:9px">Calculado según rendimiento y precio/L en Configuración.</div></div>
               </div>
             </div>
 
@@ -702,6 +724,37 @@
               <div id="qDesignWrap"><label class="lb" id="qDesignLbl">Diseño / preparación (monto único $)</label><input id="qDesignFee" class="fd mono" type="number" step="5" min="0" value="0" oninput="calc()"></div>
               <div id="qWearWrap"><label class="lb">Desgaste máquina ($/hora)</label><div class="qrow"><input id="qWearHr" class="fd" type="number" step="0.5" min="0" value="12" oninput="this.dataset.edited='1';calc()"><button class="alnk" type="button" onclick="openWearAssist()">Asistente</button></div></div>
               <div id="qKwhWrap"><label class="lb">Precio de luz ($/kWh)</label><input id="qKwh" class="fd" type="number" step="0.01" min="0" value="1.35" oninput="this.dataset.edited='1';calc()"></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- ACORDEÓN 2B: AJUSTES FINANCIEROS DINÁMICOS (MAESTRO) -->
+        <details class="acc" id="accQFin">
+          <summary>
+            <div><div class="acc-t">Ajustes financieros y extras</div><div class="acc-s">Empaque, merma, gastos fijos, descuentos, urgencia, SAT y terminal</div></div>
+            <span class="acc-r"><span class="q-acc-val mono" id="accQFinVal">Estándar</span><span class="acc-chev">›</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="fg two" style="gap:14px 20px">
+              <div><label class="lb">Empaque y entrega ($ total)</label><input id="qPackCost" class="fd mono" type="number" step="1" min="0" value="0" oninput="calc()"></div>
+              <div><label class="lb">Merma / desperdicio (%)</label><input id="qWastePct" class="fd mono" type="number" step="0.5" min="0" max="100" value="0" oninput="calc()"></div>
+              <div><label class="lb">Descuento / promoción (%)</label><input id="qDiscPct" class="fd mono" type="number" step="0.5" min="0" max="90" value="0" oninput="calc()"></div>
+              <div>
+                <div class="opt-hd-row"><label class="lb" style="margin:0">Urgencia (%)</label><label class="q-mini-chk"><input id="qUseUrg" type="checkbox" onchange="calc()"> Activar</label></div>
+                <input id="qUrgPct" class="fd mono" type="number" step="1" min="0" max="200" value="25" oninput="calc()">
+              </div>
+              <div>
+                <div class="opt-hd-row"><label class="lb" style="margin:0">Impuestos SAT (%)</label><label class="q-mini-chk"><input id="qUseTax" type="checkbox" onchange="calc()"> Activar</label></div>
+                <input id="qTaxPct" class="fd mono" type="number" step="0.1" min="0" max="50" value="0" oninput="calc()">
+              </div>
+              <div>
+                <div class="opt-hd-row"><label class="lb" style="margin:0">Comisión terminal (%)</label><label class="q-mini-chk"><input id="qUseTerm" type="checkbox" onchange="calc()"> Activar</label></div>
+                <input id="qTermPct" class="fd mono" type="number" step="0.01" min="0" max="30" value="4.06" oninput="calc()">
+              </div>
+            </div>
+            <div class="set-row" id="qFixedRow" style="margin-top:12px;padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+              <div><b style="font-size:12.5px">Prorratear gastos fijos del mes</b><div class="ss" id="qFixedHint">$0.00/hora × tiempo del trabajo</div></div>
+              <input id="qUseFixed" type="checkbox" checked onchange="calc()">
             </div>
           </div>
         </details>
@@ -1293,7 +1346,7 @@
         <button class="emp-row" type="button" onclick="openEmpModal('machines')">
           <div class="emp-row-l">
             <span class="oui-acc-ico is-em">⚙️</span>
-            <div class="emp-row-t"><b>Máquinas</b><span id="wsGenSummary">Estaciones, tarifas por máquina, luz, mano de obra y costos compartidos</span></div>
+            <div class="emp-row-t"><b>Apartado Maestro</b><span id="wsGenSummary">Parámetros globales, máquinas, depreciación, gastos fijos, SAT y terminal</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
@@ -1492,7 +1545,7 @@
         <span>🕒 Regresamos aprox.:</span>
         <b id="pubMaintEtaVal"></b>
       </div>
-      <button class="wa pub-maint-wa" id="pubMaintWaBtn" type="button" onclick="openMaintWhatsApp()">💬 Escribir por WhatsApp</button>
+      <button class="pub-maint-wa" id="pubMaintWaBtn" type="button" onclick="openMaintWhatsApp()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.3-1.3-1.8-1-.8.7a3.6 3.6 0 0 1-1.6-1.6l.7-.8-1-1.8L9 9.5Z" fill="currentColor" stroke="none"/></svg><span>Escribir por WhatsApp</span></button>
     </div>
   </div>
 
@@ -2549,11 +2602,14 @@
       <div class="ico-grid" id="mIconGrid"></div>
     </div>
     <div class="fg two">
+      <div><label class="lb">Costo de compra ($ MXN)</label><input id="mPurchase" class="fd mono" type="number" step="100" min="0" value="0" oninput="syncMachineDrDep()"></div>
+      <div><label class="lb">Vida útil (horas)</label><input id="mLifeHrs" class="fd mono" type="number" step="50" min="1" value="2000" oninput="syncMachineDrDep()"></div>
       <div><label class="lb">Tarifa uso máquina ($/min)</label><input id="mRateMin" class="fd" type="number" step="0.1" min="0" value="1.5"></div>
       <div><label class="lb">Consumo eléctrico (kW)</label><input id="mKw" class="fd" type="number" step="0.01" min="0" value="0.5"></div>
-      <div><label class="lb">Desgaste máquina ($/hora)</label><input id="mWearHr" class="fd" type="number" step="0.5" min="0" value="10"></div>
+      <div><label class="lb">Desgaste manual ($/h)</label><input id="mWearHr" class="fd" type="number" step="0.5" min="0" value="10"></div>
       <div><label class="lb">Intervalo mantenimiento (h)</label><input id="mService" class="fd" type="number" min="1" value="1500"></div>
     </div>
+    <div class="info-pill" id="mDepPreview" style="margin-top:0">Depreciación automática: $0.00/h</div>
   </div>
   <button class="p1" style="width:100%" onclick="saveMachine()">Guardar máquina</button>
 </aside>
@@ -2884,11 +2940,11 @@
       <button class="ic" type="button" onclick="closeEmpModal()">✕</button>
     </div>
 
-    <!-- 1. MÁQUINAS -->
+    <!-- 1. APARTADO MAESTRO (PARÁMETROS GLOBALES + MIS MÁQUINAS) -->
     <div class="emp-sec" id="empSec-machines" style="display:none">
       <div class="set-sub-card" id="accWsGeneral">
         <div class="set-sub-hd">
-          <div><strong>Costos compartidos</strong><br><span>Luz, mano de obra, gasolina y márgenes que aplican a todas tus máquinas</span></div>
+          <div><strong>Parámetros globales del Cotizador</strong><br><span>Valores base editables que aplican a tus cotizaciones y puedes ajustar en cada pedido</span></div>
         </div>
         <div class="fg two" style="gap:14px 20px">
           <div>
@@ -2904,14 +2960,57 @@
             <label class="lb">Rendimiento vehículo (km/L)</label>
             <div class="qrow"><input id="sKmPerL" class="fd" type="number" step=".5" min="1" oninput="saveSet()"><span class="mono" id="sGasKmLbl" style="font-size:11.5px;font-weight:700;color:var(--a-ink);white-space:nowrap">$2.04/km</span></div>
           </div>
-          <div><label class="lb">Margen de ganancia habitual (%)</label><input id="scDefMar" class="fd" type="number" min="1" max="89" value="42" oninput="saveQuoteDefaults()"></div>
+          <div><label class="lb">Margen de ganancia base (%)</label><input id="scDefMar" class="fd" type="number" min="1" max="89" value="42" oninput="saveQuoteDefaults()"></div>
           <div><label class="lb">Anticipo habitual (%)</label><input id="scDefDep" class="fd" type="number" min="0" max="100" value="50" oninput="saveQuoteDefaults()"></div>
+          <div><label class="lb">Merma / desperdicio base (%)</label><input id="maWastePct" class="fd mono" type="number" step="0.5" min="0" max="100" value="5" oninput="saveMaestro()"></div>
+          <div><label class="lb">Empaque y entrega base ($)</label><input id="maPackCost" class="fd mono" type="number" step="1" min="0" value="0" oninput="saveMaestro()"></div>
+          <div><label class="lb">Recargo urgencia (%)</label><input id="maUrgPct" class="fd mono" type="number" step="1" min="0" max="200" value="25" oninput="saveMaestro()"></div>
           <div><label class="lb">Vigencia cotización (días)</label><input id="sDays" class="fd" type="number" min="1" oninput="saveSet()"></div>
+        </div>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l)">
+          <div class="opt-hd-row" style="margin-bottom:8px">
+            <label class="lb" style="margin:0">Gastos fijos prorrateados</label>
+            <button class="p2 sm opt-add-btn" type="button" onclick="pullFixedSumIntoMaestro()">Usar suma de Fijos</button>
+          </div>
+          <div class="fg two" style="gap:12px 18px">
+            <div><label class="lb">Gastos fijos mensuales ($)</label><input id="maFixedMo" class="fd mono" type="number" step="50" min="0" value="0" oninput="saveMaestro()"></div>
+            <div><label class="lb">Horas productivas / mes</label><input id="maProdHrs" class="fd mono" type="number" step="5" min="1" value="160" oninput="saveMaestro()"></div>
+          </div>
+          <div class="info-pill" id="maFixedRatePill" style="margin-top:8px">Gastos fijos: $0.00/hora</div>
+        </div>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l)">
+          <label class="lb" style="margin-bottom:8px">Impuestos (SAT) y comisión de terminal</label>
+          <div class="fg two" style="gap:12px 18px">
+            <div>
+              <label class="lb">Régimen SAT</label>
+              <select id="maTaxRegime" class="fd" onchange="onMaestroTaxRegimeChange()">
+                <option value="none">Sin impuestos (0%)</option>
+                <option value="resico">RESICO (2%)</option>
+                <option value="iva">IVA (16%)</option>
+                <option value="resico_iva">RESICO + IVA (18%)</option>
+                <option value="custom">Personalizado</option>
+              </select>
+            </div>
+            <div><label class="lb">Porcentaje impuestos (%)</label><input id="maTaxPct" class="fd mono" type="number" step="0.1" min="0" max="50" value="0" oninput="saveMaestro()"></div>
+            <div><label class="lb">Comisión terminal bancaria (%)</label><input id="maTermPct" class="fd mono" type="number" step="0.01" min="0" max="30" value="4.06" oninput="saveMaestro()"></div>
+          </div>
+          <div class="fg" style="gap:8px;margin-top:10px">
+            <div class="set-row" style="padding:9px 12px;border-radius:14px;border:1px solid var(--gb);background:var(--sr)">
+              <div><b style="font-size:12.5px">Activar impuestos por defecto</b><div class="ss">Puedes encenderlo o apagarlo en cada cotización</div></div>
+              <button class="sw" id="swMaTaxDef" type="button" onclick="toggleMaestroFlag('taxDefaultOn')"></button>
+            </div>
+            <div class="set-row" style="padding:9px 12px;border-radius:14px;border:1px solid var(--gb);background:var(--sr)">
+              <div><b style="font-size:12.5px">Activar comisión terminal por defecto</b><div class="ss">Se suma internamente al precio sin desglosar al cliente</div></div>
+              <button class="sw" id="swMaTermDef" type="button" onclick="toggleMaestroFlag('termDefaultOn')"></button>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="set-sub-hd" style="margin-bottom:10px">
-        <div><strong>Mis máquinas</strong><br><span>Toca una máquina para editar sus tarifas, kW e insumos</span></div>
+        <div><strong>Mis máquinas</strong><br><span>Activa, desactiva, edita depreciación, kW, tarifas e insumos</span></div>
         <button class="p1 sm" type="button" onclick="openMachineDrawer()">+ Agregar</button>
       </div>
       <div id="machineSettings" class="fg" style="gap:10px"></div>
@@ -3688,13 +3787,19 @@
         </summary>
         <div class="acc-body">
           <div class="sr"><span>Materia prima / servicio base</span><b class="mono" id="oMat">$0</b></div>
+          <div class="sr"><span>Merma / desperdicio</span><b class="mono" id="oWaste">$0</b></div>
+          <div class="sr"><span>Empaque y entrega</span><b class="mono" id="oPack">$0</b></div>
           <div class="sr"><span>Uso de máquina</span><b class="mono" id="oMac">$0</b></div>
-          <div class="sr"><span>Desgaste de máquina</span><b class="mono" id="oWear">$0</b></div>
+          <div class="sr"><span>Depreciación / desgaste</span><b class="mono" id="oWear">$0</b></div>
           <div class="sr"><span>Luz (<span id="oKwhInfo">0.08 kW</span>)</span><b class="mono" id="oElec">$0</b></div>
           <div class="sr"><span>Mano de obra</span><b class="mono" id="oLab">$0</b></div>
+          <div class="sr"><span>Gastos fijos prorrateados</span><b class="mono" id="oFixed">$0</b></div>
           <div class="sr"><span>Traslado / logística</span><b class="mono" id="oTrip">$0</b></div>
           <div class="sr"><span>Gasolina</span><b class="mono" id="oGas">$0</b></div>
           <div class="sr" style="margin-top:8px;padding-top:8px"><span><b>Costo total real</b></span><b class="mono" id="oCost">$0</b></div>
+          <div class="sr"><span>Ajuste desc. / urgencia</span><b class="mono" id="oAdj">$0</b></div>
+          <div class="sr"><span>Impuestos SAT</span><b class="mono" id="oTax">$0</b></div>
+          <div class="sr"><span>Comisión terminal</span><b class="mono" id="oTerm">$0</b></div>
           <div class="sr"><span>Utilidad neta estimada</span><b class="mono" style="color:var(--g)" id="oProf">$0</b></div>
         </div>
       </details>
@@ -3715,15 +3820,6 @@
         <div class="ss" id="svcWizSub">Crea un servicio con extras editables y contrato listo para tu catálogo</div>
       </div>
       <button class="ic" type="button" onclick="closeServiceWizard()">✕</button>
-    </div>
-
-    <div id="svcWizTplWrap" style="margin-bottom:14px">
-      <label class="lb">Plantilla rápida</label>
-      <div class="svc-tpl-grid">
-        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('mirror')"><b>🪞 Renta de Espejo</b></button>
-        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('neon')"><b>💡 Renta de Letrero Neón</b></button>
-        <button class="svc-tpl-btn" type="button" onclick="applySvcWizardTemplate('blank')"><b>✨ Desde cero</b></button>
-      </div>
     </div>
 
     <div class="fg" style="gap:12px">
@@ -4023,14 +4119,6 @@
         <button class="sw" id="swMaintEnabled" type="button" onclick="toggleMaintDraft('enabled')"></button>
       </div>
 
-      <div>
-        <div class="opt-hd-row">
-          <label class="lb" style="margin:0">Imagen de mantenimiento (opcional)</label>
-          <button class="gh sm" id="mtImgDelBtn" type="button" style="display:none;color:var(--b);min-height:24px;padding:2px 8px" onclick="removeMaintImg()">Quitar imagen</button>
-        </div>
-        <label class="up" style="min-height:92px"><span id="mtImgPrev">+ Subir imagen de mantenimiento</span><input type="file" accept="image/*" hidden onchange="uploadMaintImg(event)"></label>
-      </div>
-
       <div><label class="lb">Título principal</label><input id="mtTitle" class="fd"></div>
       <div><label class="lb">Mensaje para tus clientes</label><textarea id="mtMsg" class="fd" style="min-height:72px"></textarea></div>
       <div><label class="lb">¿Cuándo vuelve a estar disponible aprox.?</label><input id="mtEta" class="fd"></div>
@@ -4115,6 +4203,6 @@
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.64"></script>
+<script src="./app.js?v=5.65"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-/* Nothink AI PWA Service Worker — v5.64 (Instalable 100% + Network-First con respaldo offline) */
-const SHELL_CACHE = "nothink-shell-v564";
+/* Nothink AI PWA Service Worker — v5.65 (Network-only con respaldo offline, Supabase manda) */
+const SHELL_CACHE = "nothink-shell-v565";
 const CORE_FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png?v=3", "./icon-512.png?v=3"];
 
 self.addEventListener("install", (e) => {
@@ -21,11 +21,11 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  const isVersionedAsset = url.searchParams.has("v") && /\.(css|js|png|svg|webp)$/i.test(url.pathname);
+  const isOwnAsset = e.request.mode === "navigate" || /\.(html|css|js|json|png|svg|webp)$/i.test(url.pathname);
   e.respondWith(
-    fetch(e.request, { cache: isVersionedAsset ? "default" : "no-store" })
+    fetch(e.request, { cache: "no-store" })
       .then((res) => {
-        if (res && res.ok && (e.request.mode === "navigate" || isVersionedAsset)) {
+        if (res && res.ok && isOwnAsset) {
           const copy = res.clone();
           caches.open(SHELL_CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
         }

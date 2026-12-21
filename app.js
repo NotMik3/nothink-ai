@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.64";
+var KEY="nothink_ai_v4",APP_VERSION="v5.65";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -172,6 +172,35 @@ function guessProdTech(p,cats){
  if(/espejo|renta|servicio|evento/.test(s))return "service";
  return "laser";
 }
+function defaultMaestro(){
+ return {
+  laborHr:120,kwh:3.5,
+  fixedMonthly:0,prodHoursMonth:160,
+  wastePct:5,packCost:0,
+  defaultMargin:42,urgencyPct:25,
+  taxRegime:"none",taxPct:0,taxDefaultOn:false,
+  termPct:4.06,termDefaultOn:false
+ };
+}
+function getMaestro(){
+ if(!db.maestro||typeof db.maestro!=="object")db.maestro=defaultMaestro();
+ var m=Object.assign(defaultMaestro(),db.maestro);
+ if(db.settings){
+  if(m.laborHr==null)m.laborHr=+db.settings.labor||0;
+  if(m.kwh==null)m.kwh=+db.settings.kwh||0;
+ }
+ return m;
+}
+function maestroFixedRateHr(){
+ var m=getMaestro();
+ return Math.max(0,+m.fixedMonthly||0)/Math.max(1,+m.prodHoursMonth||160);
+}
+function machineDepHr(m){
+ if(!m)return 0;
+ var pc=+m.purchaseCost||0,lh=+m.lifeHours||0;
+ if(pc>0&&lh>0)return pc/lh;
+ return Math.max(0,+m.wearHr||0);
+}
 function migrateDb(d){
  var base=JSON.parse(JSON.stringify(seed));
  if(!d||typeof d!=="object")return base;
@@ -180,6 +209,13 @@ function migrateDb(d){
  }
  d.settings=Object.assign({},base.settings,d.settings||{});
  d.settings.quoteDefaults=Object.assign(defaultQuoteDefaults(),d.settings.quoteDefaults||{});
+ d.maestro=Object.assign(defaultMaestro(),d.maestro||{});
+ if(d.settings.labor!=null&&!(d.maestro.laborHr>0))d.maestro.laborHr=+d.settings.labor||0;
+ if(d.settings.kwh!=null&&!(d.maestro.kwh>0))d.maestro.kwh=+d.settings.kwh||0;
+ if(d.settings.quoteDefaults&&d.settings.quoteDefaults.mar!=null&&!d._v565Maestro){
+  d._v565Maestro=true;
+  d.maestro.defaultMargin=+d.settings.quoteDefaults.mar||42;
+ }
  d.look=Object.assign({},base.look,d.look||{});
  d.look.pubVisual=Object.assign({},base.look.pubVisual,d.look.pubVisual||{});
  d.look.pubVisual.custom=Object.assign({},base.look.pubVisual.custom,d.look.pubVisual.custom||{});
@@ -223,8 +259,11 @@ function migrateDb(d){
    icon:defIcon[tk]||"spark",
    rateMin:defRate[tk]!=null?defRate[tk]:1.5,
    wearHr:defWear[tk]||10,
+   purchaseCost:0,
+   lifeHours:m.service||2000,
+   active:true,
    supplyTypes:sup
-  },m,{supplyTypes:sup});
+  },m,{active:m.active!==false,supplyTypes:sup});
  });
  if(!Array.isArray(d.quotes))d.quotes=[];
  if(!Array.isArray(d.expenses))d.expenses=[];
@@ -881,6 +920,7 @@ function route(n){
  }
  if(n==="clients")renderClients();
  if(n==="settings")fillSettings();
+ if(typeof revalidateFromCloud==="function")revalidateFromCloud(false);
 }
 function openPublic(startEdit){
  stopDashAnim();
@@ -893,6 +933,7 @@ function openPublic(startEdit){
  pubAdminEditMode=!!(startEdit&&pubAdminUnlockedSession);
  var v=document.querySelectorAll(".v");for(var i=0;i<v.length;i++)v[i].classList.remove("on");
  $("pubView").classList.add("on");sidebar(false);window.scrollTo(0,0);applyThemeVisuals();syncPublicAdminBtn();syncPubAdminBar();syncCurrencyUI();renderPublicAll();startPubPhraseCycle();
+ if(typeof revalidateFromCloud==="function")revalidateFromCloud(false);
  if(typeof trackCatalogVisitOnce==="function")trackCatalogVisitOnce();
  if(typeof tryOpenPendingDeepProduct==="function")setTimeout(tryOpenPendingDeepProduct,90);
 }
@@ -936,6 +977,7 @@ function syncPubAdminBar(){
   edBtn.classList.toggle("editing",editingNow);
   edBtn.title=editingNow?"Salir de edición (ver como cliente)":"Editar catálogo en vivo";
  }
+ if($("pubAdmSyncBtn"))$("pubAdmSyncBtn").classList.toggle("is-on",allowed&&inPub&&sbHasActiveSession());
  if($("swPubEditModal"))$("swPubEditModal").classList.toggle("on",allowed&&pubAdminEditMode);
  var newReqs=(db.requests||[]).filter(function(r){return r.status==="Nueva"}).length;
  var pendRev=(db.reviews||[]).filter(function(r){return r.status==="Pendiente"}).length;
@@ -1752,7 +1794,7 @@ function onQuoteQtyChange(){
 }
 function stepQty(d){
  var el=$("qQty");if(!el)return;
- el.value=Math.max(1,(+el.value||1)+d);
+ el.value=Math.max(0,(+el.value||0)+d);
  onQuoteQtyChange();
 }
 function syncMarSlider(src){
@@ -1773,7 +1815,7 @@ function playStepAnim(el,isBack){
 }
 function openQuoteSummaryModal(){
  calc();
- var qty=Math.max(1,+$("qQty").value||1);
+ var qty=Math.max(0,+$("qQty").value||0);
  var prod=($("qProd")?$("qProd").value.trim():"")||"Pedido personalizado";
  var lbl=prod+" · "+qty+(isMirrorMode()?" evento(s)":" pz")+(selectedColor?" · "+selectedColor:"");
  if($("qSumProdLbl"))$("qSumProdLbl").textContent=lbl;
@@ -1990,32 +2032,34 @@ function stationPastelClass(m){
  return "st-pastel-lav";
 }
 function renderStep1Machines(){
- var strip=$("macStrip");if(!strip)return;
- var macs=db.machines||[];
- var html=macs.map(function(m){
+ var strip=$("macStrip"),other=$("otherStrip");
+ if(!strip)return;
+ var macs=(db.machines||[]).filter(function(m){return m.active!==false});
+ strip.innerHTML=macs.length?macs.map(function(m){
   var prods=(db.products||[]).filter(function(p){return (p.tech||"laser")===m.tech});
-  var rate=(m.rateMin!=null?m.rateMin:1.5),wear=(m.wearHr!=null?m.wearHr:10);
+  var rate=(m.rateMin!=null?m.rateMin:1.5),dep=machineDepHr(m);
   var pCls=stationPastelClass(m);
   return '<button class="st-card '+pCls+'" data-t="'+esc(m.tech)+'" type="button" onclick="openStation(\''+esc(m.tech)+'\')">'+
    '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg(m.icon)+'</span>'+
    '<div style="min-width:0"><div class="st-tag">'+esc(stationTagLabel(m))+'</div><div class="st-name">'+esc(m.name)+'</div></div></div>'+
    '<span class="st-cnt">'+prods.length+' prod.</span></div>'+
-   '<div class="st-foot"><span class="st-spec mono">$'+rate+'/min · '+(m.kw||0)+' kW · $'+wear+'/h</span><span class="st-go">Abrir →</span></div></button>';
- }).join("");
- var provProds=(db.products||[]).filter(function(p){return (p.tech||"")==="provider"}).length+(db.inv||[]).filter(function(i){return invItemKind(i)==="stock"&&(i.tech||"")==="provider"}).length;
- html+='<button class="st-card st-pastel-peach" data-t="provider" type="button" onclick="openStation(\'provider\')">'+
-  '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg("bag")+'</span>'+
-  '<div style="min-width:0"><div class="st-tag">Reventa · DTF · Sin máquina</div><div class="st-name">Proveedor / Sin máquina</div></div></div>'+
-  '<span class="st-cnt">'+provProds+' art.</span></div>'+
-  '<div class="st-foot"><span class="st-spec mono">$0 máquina · $0 luz · $0 desgaste</span><span class="st-go">Abrir →</span></div></button>';
- var svcProds=(db.products||[]).filter(function(p){return (p.tech||"laser")==="service"});
- var svcCnt=1+svcProds.length;
- html+='<button class="st-card st-pastel-yellow" data-t="service" type="button" onclick="openStation(\'service\')">'+
-  '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg("spark")+'</span>'+
-  '<div style="min-width:0"><div class="st-tag">Servicios y eventos</div><div class="st-name">Servicios</div></div></div>'+
-  '<span class="st-cnt">'+svcCnt+' serv.</span></div>'+
-  '<div class="st-foot"><span class="st-spec mono">Desde '+mx((db.services&&db.services.mirrorBase)||450)+' · Por evento</span><span class="st-go">Abrir →</span></div></button>';
- strip.innerHTML=html;
+   '<div class="st-foot"><span class="st-spec mono">$'+rate+'/min · '+(m.kw||0)+' kW · Dep. $'+dep.toFixed(1)+'/h</span><span class="st-go">Abrir →</span></div></button>';
+ }).join(""):'<div class="emp" style="grid-column:1/-1;background:none">No tienes máquinas activas. Actívalas o agrega una en el Apartado Maestro.</div>';
+ if(other){
+  var provCnt=(db.products||[]).filter(function(p){return (p.tech||"")==="provider"}).length;
+  var svcCnt=(db.products||[]).filter(function(p){return (p.tech||"")==="service"}).length;
+  other.innerHTML=
+   '<button class="st-card st-pastel-peach" data-t="provider" type="button" onclick="openStation(\'provider\')">'+
+    '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg("bag")+'</span>'+
+    '<div style="min-width:0"><div class="st-tag">Compra directa</div><div class="st-name">Proveedor</div></div></div>'+
+    '<span class="st-cnt">'+provCnt+' prod.</span></div>'+
+    '<div class="st-foot"><span class="st-spec mono">Costo · Distancia · Gasolina · Margen</span><span class="st-go">Abrir →</span></div></button>'+
+   '<button class="st-card st-pastel-yellow" data-t="service" type="button" onclick="openStation(\'service\')">'+
+    '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg("spark")+'</span>'+
+    '<div style="min-width:0"><div class="st-tag">Rentas y eventos</div><div class="st-name">Servicios</div></div></div>'+
+    '<span class="st-cnt">'+svcCnt+' serv.</span></div>'+
+    '<div class="st-foot"><span class="st-spec mono">Extras configurables y contrato</span><span class="st-go">Abrir →</span></div></button>';
+ }
 }
 function openStation(t){
  activeStationTech=t;
@@ -2023,6 +2067,8 @@ function openStation(t){
  step1Open=true;
  selectedProdId="";
  selectedColor="";
+ if($("qQty"))$("qQty").value=0;
+ applyMaestroDefaultsToQuote(true);
  if(t==="service"){
   setTech("service");
   setServiceType("mirror");
@@ -2030,6 +2076,7 @@ function openStation(t){
   setTech(t);
   if(machineCalcType(t)==="vinyl")setVinylMode(vinylMode);
  }
+ if($("qQty"))$("qQty").value=0;
  renderStep1Products();
  goStep(2);
 }
@@ -2105,45 +2152,23 @@ function renderStep1Products(){
  if(!grid)return;
  var cards=[];
  if(stTech==="service"){
-  var svcProds=(db.products||[]).filter(function(p){return (p.tech||"laser")==="service"});
+  var svcProds=(db.products||[]).filter(function(p){return (p.tech||"")==="service"});
   for(var s=0;s<svcProds.length;s++)cards.push(renderStationProdCard(svcProds[s],mObj));
-  cards.push('<div class="st-card st-prod-card st-free" role="button" tabindex="0" onclick="pickStep1Product(\'custom\')">'+
-   '<div class="stp-media"><span class="stp-bdg">Personalizado</span><span class="stp-ph">Cotización abierta</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Servicio libre</div><div class="stp-meta"><span>Fuera de catálogo</span><span>A medida</span></div></div></div>');
   cards.push('<div class="st-card st-prod-card st-add-prod" role="button" tabindex="0" onclick="openServiceWizard()">'+
    '<div class="stp-media"><span class="st-add-plus">+</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Asistente de servicio</div><div class="stp-meta"><span>Crear renta o servicio</span></div></div></div>');
+   '<div class="stp-body"><div class="stp-title">Agregar servicio</div><div class="stp-meta"><span>Asistente de servicio</span></div></div></div>');
  }else if(stTech==="provider"){
   var pList=(db.products||[]).filter(function(p){return (p.tech||"")==="provider"});
   for(var pi=0;pi<pList.length;pi++)cards.push(renderStationProdCard(pList[pi],null));
-  var pStock=(db.inv||[]).filter(function(i){return invItemKind(i)==="stock"&&(i.tech||"")==="provider"});
-  pStock.forEach(function(it){
-   var dup=pList.some(function(p){return p.invId===it.id||String(p.name||"").toLowerCase()===String(it.name||"").toLowerCase()});
-   if(dup)return;
-   var media=it.img?('<img src="'+it.img+'" alt="'+esc(it.name)+'" loading="lazy">'):('<span class="stp-ph">'+esc((it.name||"P").slice(0,1).toUpperCase())+'</span>');
-   cards.push('<div class="st-card st-prod-card" role="button" tabindex="0" onclick="pickStep1StockItem(\''+it.id+'\')">'+
-    '<div class="stp-media">'+media+'<span class="stp-bdg">'+it.stock+' '+esc(it.unit||"pz")+'</span></div>'+
-    '<div class="stp-body"><div class="stp-title">'+esc(it.name)+'</div><div class="stp-meta"><span>Stock proveedor</span><span>Costo '+mx(+it.cost||0)+'</span></div></div></div>');
-  });
-  cards.push('<div class="st-card st-prod-card st-free" role="button" tabindex="0" onclick="pickProviderDtf()">'+
-   '<div class="stp-media"><span class="stp-bdg">DTF</span><span class="stp-ph">🎨</span></div>'+
-   '<div class="stp-body"><div class="stp-title">DTF con proveedor</div><div class="stp-meta"><span>Hoja o por sticker</span><span>Traslado y planchado</span></div></div></div>');
-  cards.push('<div class="st-card st-prod-card st-free" role="button" tabindex="0" onclick="pickStep1Product(\'custom\')">'+
-   '<div class="stp-media"><span class="stp-bdg">Sin máquina</span><span class="stp-ph">🛍️</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Artículo de proveedor libre</div><div class="stp-meta"><span>Compra + armado</span><span>$0 máquina</span></div></div></div>');
   cards.push('<div class="st-card st-prod-card st-add-prod" role="button" tabindex="0" onclick="openProduct(null,\'provider\')">'+
    '<div class="stp-media"><span class="st-add-plus">+</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Agregar producto</div><div class="stp-meta"><span>Sin máquina / Proveedor</span></div></div></div>');
+   '<div class="stp-body"><div class="stp-title">Agregar producto</div><div class="stp-meta"><span>Compra con proveedor</span></div></div></div>');
  }else{
   var list=(db.products||[]).filter(function(p){return (p.tech||"laser")===stTech});
   for(var i=0;i<list.length;i++)cards.push(renderStationProdCard(list[i],mObj));
-  var modeLbl=isVin?(vinylMode==="epson"?"Impresión EPSON":(vinylMode==="dtf"?"Impresión DTF":"Vinil de corte")):machineDisplayName(stTech);
-  cards.push('<div class="st-card st-prod-card st-free" role="button" tabindex="0" onclick="pickStep1Product(\'custom\')">'+
-   '<div class="stp-media"><span class="stp-bdg">Personalizado</span><span class="stp-ph">Trabajo a medida</span></div>'+
-   '<div class="stp-body"><div class="stp-title">'+esc(modeLbl)+' libre</div><div class="stp-meta"><span>Fuera de catálogo</span><span>A medida</span></div></div></div>');
   cards.push('<div class="st-card st-prod-card st-add-prod" role="button" tabindex="0" onclick="openProduct(null,\''+esc(stTech)+'\')">'+
    '<div class="stp-media"><span class="st-add-plus">+</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Agregar producto</div><div class="stp-meta"><span>Nuevo en esta máquina</span></div></div></div>');
+   '<div class="stp-body"><div class="stp-title">Agregar producto</div><div class="stp-meta"><span>Asignar a esta máquina</span></div></div></div>');
  }
  grid.innerHTML=cards.join("");
 }
@@ -2201,16 +2226,6 @@ function pickStep1Service(s,stayHere){
  setServiceType(s);
  if(!stayHere)goStep(3);
 }
-function pickProviderDtf(){
- step1Open=true;
- selectedProdId="dtf";
- selectedColor="";
- tech="service";
- activeStationTech="provider";
- setServiceType("dtf");
- $("qProd").value="Impresión DTF (Proveedor)";
- goStep(3);
-}
 function pickStep1StockItem(invId){
  var it=(db.inv||[]).filter(function(i){return i.id===invId})[0];if(!it)return;
  selectedProdId="stk_"+it.id;
@@ -2252,11 +2267,30 @@ function pickStep1Product(id,stayHere){
  }
  var p=db.products.filter(function(x){return x.id===id})[0];
  if(!p)return;
+ if(p.tech==="provider"){
+  setTech("provider",null,true);
+  if($("qInv"))$("qInv").value="";
+  if($("qDeductWrap"))$("qDeductWrap").style.display="none";
+  $("qProd").value=p.name;
+  if($("qProvCost"))$("qProvCost").value=(p.baseCost!=null&&p.baseCost!=="")?(+p.baseCost||0):0;
+  if($("qProvKm"))$("qProvKm").value=0;
+  if($("qProvGas"))$("qProvGas").value=0;
+  if($("qQty"))$("qQty").value=0;
+  if(p.dep!=null)$("qDepPct").value=p.dep;
+  if(p.days>0){
+   var dDueP=new Date();dDueP.setDate(dDueP.getDate()+(+p.days||3));
+   $("qDue").value=dDueP.toISOString().slice(0,10);
+  }
+  applyMaestroDefaultsToQuote(true);
+  calc();
+  if(!stayHere)goStep(3);
+  return;
+ }
  if(p.tech==="service"){
   var fp=(db.machines||[]).filter(function(m){return m.calcType==="piece"})[0];
   setTech(fp?fp.tech:"laser",null,true);
   $("qProd").value=p.name;
-  $("qQty").value=1;$("qMin").value=0;$("qCon").value=0;
+  $("qQty").value=0;$("qMin").value=0;$("qCon").value=0;
   if(p.baseCost>0)$("qMat").value=p.baseCost;
   else if(p.price>0)$("qMat").value=Math.round(p.price*0.5);
  }else{
@@ -2274,7 +2308,9 @@ function pickStep1Product(id,stayHere){
    if(p.baseCost!=null&&p.baseCost!=="")$("qMat").value=+p.baseCost||0;
   }
   $("qProd").value=p.name;
+  if($("qQty"))$("qQty").value=0;
  }
+ applyMaestroDefaultsToQuote(true);
  if(p.macMin!=null&&p.macMin!=="")$("qMin").value=+p.macMin||0;
  if(p.labMin!=null&&p.labMin!=="")$("qLab").value=+p.labMin||0;
  if(p.conCost!=null&&p.conCost!=="")$("qCon").value=+p.conCost||0;
@@ -2483,35 +2519,46 @@ function renderQuoteInvHealth(item,needed,scObj){
  if($("qInvHlthUse"))$("qInvHlthUse").textContent=scObj?("♻️ Retazo "+scObj.w+"×"+scObj.h+" cm"):("Consumo pedido: "+needed+" "+uLbl);
  if($("qInvHlthAfter"))$("qInvHlthAfter").textContent=scObj?("Rollo intacto: "+item.stock+" "+uLbl):("Quedarán: "+afterStock+" "+uLbl+" ("+afterPct+"%)");
 }
+function calcProvGasFromKm(){
+ var km=Math.max(0,+($("qProvKm")?$("qProvKm").value:0)||0);
+ var kmPerL=Math.max(1,+db.settings.kmPerL||12);
+ var gasPrice=Math.max(0,+db.settings.gasPrice||24.5);
+ var cost=(km/kmPerL)*gasPrice;
+ if($("qProvGas"))$("qProvGas").value=km>0?+cost.toFixed(2):0;
+ calc();
+}
 function syncWizardUI(){
  var ct=machineCalcType(tech),isMirror=isMirrorMode(),isDtf=isDtfMode(),isProv=(ct==="provider"&&!isMirror&&!isDtf),isEpson=(ct==="vinyl"&&vinylMode==="epson"),isRoll=(ct==="vinyl"&&vinylMode==="roll"),is3d=(ct==="3d");
  renderStep1Products();
- $("blk-laser").style.display=(ct==="piece"||isProv)?"grid":"none";
- if($("qMatLbl"))$("qMatLbl").textContent=isProv?"Costo del artículo / compra con proveedor (c/u)":"Materia prima / artículo (c/u)";
- if($("qConLbl"))$("qConLbl").textContent=isProv?"Personalización externa / DTF / empaque (c/u)":"Consumibles extra (c/u)";
- if($("qLaserSidesWrap"))$("qLaserSidesWrap").style.display=(ct==="piece"&&!isProv)?"block":"none";
+ $("blk-laser").style.display=ct==="piece"?"grid":"none";
+ if($("qLaserSidesWrap"))$("qLaserSidesWrap").style.display=ct==="piece"?"block":"none";
+ if($("blk-prov"))$("blk-prov").style.display=isProv?"grid":"none";
  $("blk-epson").style.display=isEpson?"grid":"none";
  $("blk-roll").style.display=isRoll?"grid":"none";
  $("blk-3d").style.display=is3d?"grid":"none";
  $("blk-mirror").style.display=isMirror?"grid":"none";
  $("blk-dtf").style.display=isDtf?"grid":"none";
- $("qInvWrap").style.display=(isMirror||isDtf||(is3d&&tdAmsMode==="multi"))?"none":"block";
+ if($("accQMac"))$("accQMac").style.display=isProv?"none":"block";
+ if($("qFixedRow"))$("qFixedRow").style.display=isProv?"none":"flex";
+ $("qInvWrap").style.display=(isMirror||isDtf||isProv||(is3d&&tdAmsMode==="multi"))?"none":"block";
  $("qQtyLbl").textContent=isMirror?"Eventos / cantidad":((isEpson||(isDtf&&dtfCharge==="sticker"))?"Stickers que venderás (pzs)":"Cantidad (pzs)");
  if($("q3dTimeWrap"))$("q3dTimeWrap").style.display=is3d?"block":"none";
  $("qMinWrap").style.display=(isMirror||isDtf||is3d||isProv)?"none":"block";
  if($("qMinLbl"))$("qMinLbl").textContent=isEpson?"Tiempo corte Cricut (min por hoja)":(isRoll?"Tiempo total de corte (min)":"Tiempo uso máquina (min c/u)");
  $("qWearWrap").style.display=(isMirror||isDtf||isProv)?"none":"block";
  $("qKwhWrap").style.display=(isMirror||isProv||(isDtf&&dtfApplyMode==="only"))?"none":"block";
- if($("qDesignWrap"))$("qDesignWrap").style.display=isMirror?"none":"block";
- if($("qDesignLbl"))$("qDesignLbl").textContent=is3d?"Modelado / diseño 3D (monto único $)":(isProv?"Diseño / personalización extra (monto único $)":(ct==="piece"?"Diseño / vectorización (monto único $)":"Diseño / preparación (monto único $)"));
- $("blkMacTitle").textContent=isProv?"Mano de obra y diseño (sin máquina)":"Uso de máquina";
- $("qLabLbl").textContent=isMirror?"Mano de obra total (min)":(isProv?"Armado, personalización o empaque (min c/u)":(isRoll?"Depilado y transfer total (min)":(isDtf?(dtfApplyMode==="only"?"Empaque / entrega (min totales)":"Planchado / aplicación (min c/u)"):(isEpson?"Armado / empaque total (min)":"Mano de obra (min c/u)"))));
+ if($("qDesignWrap"))$("qDesignWrap").style.display=(isMirror||isProv)?"none":"block";
+ if($("qDesignLbl"))$("qDesignLbl").textContent=is3d?"Modelado / diseño 3D (monto único $)":(ct==="piece"?"Diseño / vectorización (monto único $)":"Diseño / preparación (monto único $)");
+ $("blkMacTitle").textContent="Uso de máquina";
+ $("qLabLbl").textContent=isMirror?"Mano de obra total (min)":(isRoll?"Depilado y transfer total (min)":(isDtf?(dtfApplyMode==="only"?"Empaque / entrega (min totales)":"Planchado / aplicación (min c/u)"):(isEpson?"Armado / empaque total (min)":"Mano de obra (min c/u)")));
  if($("qLabAssistBtn"))$("qLabAssistBtn").style.display=isMirror?"inline-flex":"none";
  if($("qDtfSheetsWrap"))$("qDtfSheetsWrap").style.display=dtfCharge==="full"?"block":"none";
  if($("qDtfFitWrap"))$("qDtfFitWrap").style.display=dtfCharge==="sticker"?"block":"none";
  if($("qMirVinylBox"))$("qMirVinylBox").style.display=$("qMirVinyl").checked?"grid":"none";
  if($("qMirLedBox"))$("qMirLedBox").style.display=$("qMirLed").checked?"grid":"none";
  if($("qEpLamBox"))$("qEpLamBox").style.display=($("qEpLam")&&$("qEpLam").checked)?"grid":"none";
+ var logWrap=$("qLogTitle")?$("qLogTitle").parentElement:null;
+ if(logWrap)logWrap.style.display=isProv?"none":"block";
  // Logistics labels adapt for Mirror vs DTF vs Machine
  if(isMirror){
   $("qLogTitle").textContent="Entrega y recolección del espejo";
@@ -2773,7 +2820,7 @@ function calcGasFromKm(silent){
 function techWearHr(t){
  var tk=t||tech;
  var m=(db.machines||[]).filter(function(x){return x.tech===tk})[0];
- if(m&&m.wearHr!=null)return +m.wearHr;
+ if(m)return machineDepHr(m);
  return tk==="laser"?12:(tk==="vinyl"?8:15);
 }
 function setTech(t,btn,keepWear){
@@ -2841,7 +2888,7 @@ function syncQuoteDefaults(){
  if($("qGasHint"))$("qGasHint").textContent="Tarifa actual: $"+Number(db.settings.gasPrice||24.5).toFixed(2)+"/L · "+(db.settings.kmPerL||12)+" km/L";
 }
 function calc(){
- var qty=Math.max(1,+$("qQty").value||1);
+ var qty=Math.max(0,+$("qQty").value||0);
  var min=Math.max(0,+$("qMin").value||0),lab=Math.max(0,+$("qLab").value||0);
  var wearHr=Math.max(0,$("qWearHr")?+$("qWearHr").value:techWearHr());
  var kwhPrice=Math.max(0,$("qKwh")?+$("qKwh").value:(+db.settings.kwh||0));
@@ -2860,11 +2907,20 @@ function calc(){
  var materials=0,gramsUsed=0,remainingG=0,sheetsPrinted=0,vinylUsedCm=0,usedScrapId="",usedScrapObj=null,summaryNote="",ct=machineCalcType(tech);
  var isProv=(ct==="provider"&&!isMirror&&!isDtf);
  var isEpson=(ct==="vinyl"&&vinylMode==="epson"),isRoll=(ct==="vinyl"&&vinylMode==="roll"),is3d=(ct==="3d");
- if(ct==="piece"||isProv){
+ if(isProv){
+  var pCost=Math.max(0,+($("qProvCost")?$("qProvCost").value:0)||0);
+  var pGas=Math.max(0,+($("qProvGas")?$("qProvGas").value:0)||0);
+  distKm=Math.max(0,+($("qProvKm")?$("qProvKm").value:0)||0);
+  gas=pGas;
+  tripMin=0;
+  designFee=0;
+  materials=pCost*qty;
+  if($("qProvGasHint"))$("qProvGasHint").textContent="Tarifa: $"+Number(db.settings.gasPrice||24.5).toFixed(2)+"/L · "+(db.settings.kmPerL||12)+" km/L"+(distKm>0?" ("+distKm+" km)":"");
+  summaryNote="";
+ }else if(ct==="piece"){
   var mat=Math.max(0,+$("qMat").value||0),con=Math.max(0,+$("qCon").value||0);
   materials=(mat+con)*qty;
-  if(!isProv&&laserSides===2)summaryNote="Grabado a 2 caras (frente y reverso)";
-  if(isProv)summaryNote="Artículo de proveedor / sin uso de máquina";
+  if(laserSides===2)summaryNote="Grabado a 2 caras (frente y reverso)";
  }else if(isEpson){
   var pp=Math.max(0,+$("qEpPackPrice").value||0),pq=Math.max(1,+$("qEpPackQty").value||1);
   var fitEp=Math.max(1,+$("qEpFit").value||1),ink=Math.max(0,+$("qEpInk").value||0);
@@ -2999,33 +3055,75 @@ function calc(){
  var wear=(isMirror||isDtf||isProv)?0:((hours*wearHr)+epWearCost);
  var elec=(isMirror||isProv||(isDtf&&dtfApplyMode==="only"))?0:((hours*kw*kwhPrice)+epElecCost);
  var laborTotalMin=(isMirror||isRoll||isEpson||(isDtf&&dtfApplyMode==="only"))?lab:(lab*qty);
- var labor=((laborTotalMin/60)*(+db.settings.labor||0))+designFee;
+ var labor=isProv?0:(((laborTotalMin/60)*(+db.settings.labor||0))+designFee);
  var risk3d=(is3d&&tdRiskPct>0)?((materials+machine+wear+elec)*(tdRiskPct/100)):0;
- var trip=(tripMin/60)*(+db.settings.labor||0);
- var cost=materials+machine+wear+elec+labor+risk3d+trip+gas;
- var total=cost/(1-mar/100);
- var profit=total-cost,unit=total/qty,dep=total*(depPct/100),bal=total-dep;
- if(designFee>0)summaryNote=(summaryNote?summaryNote+" · ":"")+"Incluye diseño "+mx(designFee);
+ var trip=isProv?0:((tripMin/60)*(+db.settings.labor||0));
+ // Ajustes dinámicos del Apartado Maestro
+ var wastePct=Math.max(0,Math.min(100,+($("qWastePct")?$("qWastePct").value:0)||0));
+ var packCost=Math.max(0,+($("qPackCost")?$("qPackCost").value:0)||0);
+ var useFixed=(!isProv&&$("qUseFixed")&&$("qUseFixed").checked);
+ var fixedHr=maestroFixedRateHr();
+ var fixedHoursTotal=hours+(laborTotalMin/60);
+ var fixedCost=(useFixed&&qty>0)?(fixedHr*fixedHoursTotal):0;
+ var wasteAmt=(qty>0&&wastePct>0)?(materials*(wastePct/100)):0;
+ var effPack=(qty>0)?packCost:0;
+ var cost=(qty>0)?(materials+wasteAmt+effPack+machine+wear+elec+labor+fixedCost+risk3d+trip+gas):0;
+ var baseTotal=(qty>0)?(cost/Math.max(0.05,(1-mar/100))):0;
+ var urgOn=!!($("qUseUrg")&&$("qUseUrg").checked);
+ var urgPct=urgOn?Math.max(0,+($("qUrgPct")?$("qUrgPct").value:0)||0):0;
+ var discPct=Math.max(0,Math.min(90,+($("qDiscPct")?$("qDiscPct").value:0)||0));
+ var afterUrg=baseTotal*(1+(urgPct/100));
+ var afterDisc=afterUrg*(1-(discPct/100));
+ var adjAmt=afterDisc-baseTotal;
+ var taxOn=!!($("qUseTax")&&$("qUseTax").checked);
+ var taxPct=taxOn?Math.max(0,+($("qTaxPct")?$("qTaxPct").value:0)||0):0;
+ var taxAmt=afterDisc*(taxPct/100);
+ var subWithTax=afterDisc+taxAmt;
+ var termOn=!!($("qUseTerm")&&$("qUseTerm").checked);
+ var termPct=termOn?Math.max(0,Math.min(30,+($("qTermPct")?$("qTermPct").value:0)||0)):0;
+ var total=(termPct>0&&termPct<99)?(subWithTax/(1-(termPct/100))):subWithTax;
+ var termAmt=total-subWithTax;
+ var profit=total-cost-taxAmt-termAmt;
+ var unit=(qty>0)?(total/qty):0;
+ var dep=total*(depPct/100),bal=total-dep;
+ if(designFee>0&&!isProv)summaryNote=(summaryNote?summaryNote+" · ":"")+"Incluye diseño "+mx(designFee);
+ if($("qFixedHint"))$("qFixedHint").textContent="$"+fixedHr.toFixed(2)+"/h × "+fixedHoursTotal.toFixed(2)+" h = "+mx(fixedCost);
+ var finFlags=[];
+ if(effPack>0)finFlags.push("Emp "+mx(effPack));
+ if(wastePct>0)finFlags.push("Merma "+wastePct+"%");
+ if(urgOn)finFlags.push("+"+urgPct+"% urg.");
+ if(discPct>0)finFlags.push("-"+discPct+"%");
+ if(taxOn)finFlags.push("SAT "+taxPct+"%");
+ if(termOn)finFlags.push("Term "+termPct+"%");
+ if($("accQFinVal"))$("accQFinVal").textContent=finFlags.length?finFlags.join(" · "):"Estándar";
 
  lastCalc={cost:cost,total:total,profit:profit,unit:unit,dep:dep,bal:bal,hours:hours,qty:qty,depPct:depPct,
-  mat:materials,mac:machine,wear:wear,elec:elec,lab:labor,trip:trip,gas:gas,tripMin:tripMin,distKm:distKm,wearHr:wearHr,kwhPrice:kwhPrice,gramsUsed:gramsUsed,remainingG:remainingG,sheetsPrinted:sheetsPrinted,vinylUsedCm:vinylUsedCm,usedScrapId:usedScrapId,summaryNote:summaryNote};
+  mat:materials,mac:machine,wear:wear,elec:elec,lab:labor,trip:trip,gas:gas,waste:wasteAmt,pack:effPack,fixed:fixedCost,adj:adjAmt,tax:taxAmt,term:termAmt,tripMin:tripMin,distKm:distKm,wearHr:wearHr,kwhPrice:kwhPrice,gramsUsed:gramsUsed,remainingG:remainingG,sheetsPrinted:sheetsPrinted,vinylUsedCm:vinylUsedCm,usedScrapId:usedScrapId,summaryNote:summaryNote};
 
- $("oMat").textContent=mx(materials+risk3d);$("oMac").textContent=mx(machine);
+ $("oMat").textContent=mx(materials+risk3d);
+ if($("oWaste"))$("oWaste").textContent=mx(wasteAmt);
+ if($("oPack"))$("oPack").textContent=mx(effPack);
+ $("oMac").textContent=mx(machine);
  $("oWear").textContent="$"+wear.toFixed(2);
  $("oKwhInfo").textContent=kw+" kW · $"+kwhPrice.toFixed(2);
  $("oElec").textContent="$"+elec.toFixed(2);$("oLab").textContent=mx(labor);
+ if($("oFixed"))$("oFixed").textContent=mx(fixedCost);
  $("oTrip").textContent=mx(trip);$("oGas").textContent="$"+gas.toFixed(2);
  $("oCost").textContent=mx(cost);$("oTot").textContent=mx(total);
+ if($("oAdj"))$("oAdj").textContent=(adjAmt>=0?"+":"")+mx(adjAmt);
+ if($("oTax"))$("oTax").textContent=mx(taxAmt);
+ if($("oTerm"))$("oTerm").textContent=mx(termAmt);
  $("oProf").textContent=mx(profit);$("oUni").textContent=mx(unit);
  $("oDep").textContent=mx(dep);$("oDepLbl").textContent=depPct+"%";
  $("oBal").textContent=mx(bal);
  $("oHrs").textContent=(hours>0?hours.toFixed(1):"0.0")+" h"+(tripMin>0?" +"+tripMin+"m":"");
- if($("oExtraNote"))$("oExtraNote").innerHTML=(summaryNote||selectedColor)?'<div class="note">'+esc((selectedColor?"Color: "+selectedColor+(summaryNote?" · ":""):"")+summaryNote)+'</div>':"";
+ var safePubNote=publicSummaryNote({color:selectedColor,summaryNote:summaryNote});
+ if($("oExtraNote"))$("oExtraNote").innerHTML=safePubNote?'<div class="note">'+esc(safePubNote)+'</div>':"";
  if($("accQEssVal"))$("accQEssVal").textContent=qty+" "+(isMirror?"ev.":"pz")+" · "+mar+"%";
  if($("qEssUnit"))$("qEssUnit").textContent=mx(unit);
  if($("qEssCost"))$("qEssCost").textContent=mx(cost);
  if($("qEssProf"))$("qEssProf").textContent=mx(profit);
- if($("accQMatVal"))$("accQMatVal").textContent=mx(materials+risk3d);
+ if($("accQMatVal"))$("accQMatVal").textContent=mx(materials+risk3d+wasteAmt);
  if($("accQMacVal"))$("accQMacVal").textContent=mx(machine+wear+elec+labor);
  if($("qBarTot"))$("qBarTot").textContent=mx(total);
  if($("qDockTot"))$("qDockTot").textContent=mx(total);
@@ -3068,8 +3166,12 @@ function resetQuote(){
  if($("qCli"))$("qCli").value="";
  if($("qCliTemp"))$("qCliTemp").value="";
  onQuoteClientChange(true);
- $("qProd").value="Termo acero 20 oz";$("qQty").value=10;$("qMat").value=115;
+ $("qProd").value="";$("qQty").value=0;$("qMat").value=0;
+ if($("qProvCost"))$("qProvCost").value=0;
+ if($("qProvKm"))$("qProvKm").value=0;
+ if($("qProvGas"))$("qProvGas").value=0;
  applyQuoteCostDefaults(true);
+ applyMaestroDefaultsToQuote(true);
  var firstTech=(db.machines&&db.machines[0]?db.machines[0].tech:"service");
  $("qWearHr").value=techWearHr(firstTech);delete $("qWearHr").dataset.edited;
  $("qKwh").value=db.settings.kwh;delete $("qKwh").dataset.edited;
@@ -3116,6 +3218,12 @@ function currentQuoteSnapshot(){
   qty:lastCalc.qty,mat:+$("qMat").value||0,con:+$("qCon").value||0,
   min:+$("qMin").value||0,lab:+$("qLab").value||0,wearHr:lastCalc.wearHr,kwhPrice:lastCalc.kwhPrice,
   supply:supplyMode,tripMin:lastCalc.tripMin,distKm:lastCalc.distKm,gas:lastCalc.gas,
+  provCost:+($("qProvCost")?$("qProvCost").value:0)||0,provKm:+($("qProvKm")?$("qProvKm").value:0)||0,provGas:+($("qProvGas")?$("qProvGas").value:0)||0,
+  packCost:+($("qPackCost")?$("qPackCost").value:0)||0,wastePct:+($("qWastePct")?$("qWastePct").value:0)||0,
+  discPct:+($("qDiscPct")?$("qDiscPct").value:0)||0,useUrg:!!($("qUseUrg")&&$("qUseUrg").checked),urgPct:+($("qUrgPct")?$("qUrgPct").value:0)||0,
+  useTax:!!($("qUseTax")&&$("qUseTax").checked),taxPct:+($("qTaxPct")?$("qTaxPct").value:0)||0,
+  useTerm:!!($("qUseTerm")&&$("qUseTerm").checked),termPct:+($("qTermPct")?$("qTermPct").value:0)||0,
+  useFixed:!!($("qUseFixed")&&$("qUseFixed").checked),
   gramsUsed:lastCalc.gramsUsed,sheetsPrinted:lastCalc.sheetsPrinted,vinylUsedCm:lastCalc.vinylUsedCm||0,usedScrapId:lastCalc.usedScrapId||"",amsMode:tdAmsMode,amsSlots:(machineCalcType(tech)==="3d"&&tdAmsMode==="multi")?amsSlots.map(function(s){return {invId:s.invId,grams:+s.grams||0}}):[],summaryNote:lastCalc.summaryNote,
   mar:+$("qMar").value||42,depPct:lastCalc.depPct,due:$("qDue").value||"",
   cost:Math.round(lastCalc.cost),total:Math.round(lastCalc.total),profit:Math.round(lastCalc.profit),
@@ -3125,6 +3233,8 @@ function currentQuoteSnapshot(){
  };
 }
 function saveQuote(confirmSale){
+ calc();
+ if((+lastCalc.qty||0)<=0)return toast("Ingresa una cantidad mayor a 0");
  var qObj=currentQuoteSnapshot();
  qObj.id=uid();qObj.status=confirmSale?"Confirmada":"Cotizada";
  var deduct=!!((qObj.invId&&$("qDeduct").checked)||(machineCalcType(qObj.tech)==="3d"&&qObj.amsMode==="multi"&&Array.isArray(qObj.amsSlots)&&qObj.amsSlots.some(function(s){return s.invId&&s.grams>0})));
@@ -3722,7 +3832,21 @@ function loadQuote(id){
  $("qKwh").value=q.kwhPrice!=null?q.kwhPrice:db.settings.kwh;
  $("qTripMin").value=q.tripMin!=null?q.tripMin:0;
  $("qDistKm").value=q.distKm!=null?q.distKm:0;
- $("qGas").value=q.gas!=null?q.gas:0;
+ if($("qGas"))$("qGas").value=q.gas!=null?q.gas:0;
+ if($("qProvCost"))$("qProvCost").value=q.provCost!=null?q.provCost:(q.tech==="provider"?(+q.mat||0):0);
+ if($("qProvKm"))$("qProvKm").value=q.provKm!=null?q.provKm:(q.tech==="provider"?(+q.distKm||0):0);
+ if($("qProvGas"))$("qProvGas").value=q.provGas!=null?q.provGas:(q.tech==="provider"?(+q.gas||0):0);
+ applyMaestroDefaultsToQuote(true);
+ if(q.packCost!=null&&$("qPackCost"))$("qPackCost").value=q.packCost;
+ if(q.wastePct!=null&&$("qWastePct"))$("qWastePct").value=q.wastePct;
+ if(q.discPct!=null&&$("qDiscPct"))$("qDiscPct").value=q.discPct;
+ if(q.useUrg!=null&&$("qUseUrg"))$("qUseUrg").checked=!!q.useUrg;
+ if(q.urgPct!=null&&$("qUrgPct"))$("qUrgPct").value=q.urgPct;
+ if(q.useTax!=null&&$("qUseTax"))$("qUseTax").checked=!!q.useTax;
+ if(q.taxPct!=null&&$("qTaxPct"))$("qTaxPct").value=q.taxPct;
+ if(q.useTerm!=null&&$("qUseTerm"))$("qUseTerm").checked=!!q.useTerm;
+ if(q.termPct!=null&&$("qTermPct"))$("qTermPct").value=q.termPct;
+ if(q.useFixed!=null&&$("qUseFixed"))$("qUseFixed").checked=!!q.useFixed;
  setSupply(q.supply||"stock",true);
  $("qMar").value=q.mar!=null?q.mar:42;$("qDepPct").value=q.depPct!=null?q.depPct:50;
  $("qDue").value=q.due||"";
@@ -3903,7 +4027,7 @@ function publicSummaryNote(q){
    for(var i=0;i<macs.length;i++){
     if(macs[i].name)raw=raw.split(macs[i].name).join("");
    }
-   raw=raw.replace(/\b(atomstack|cricut|bambu\s*lab|epson)\b/ig,"").replace(/\s{2,}/g," ").replace(/^\s*[·\-–]\s*/,"").trim();
+   raw=raw.replace(/\b(atomstack(\s*a10\s*pro)?|cricut(\s*explore\s*air\s*2)?|bambu\s*lab(\s*a1)?|epson|grabado\s*l[aá]ser|impresi[oó]n\s*3d|impresi[oó]n\s*dtf|corte\s*en\s*vinil|vinil\s*de\s*corte|t[eé]cnica)\b/ig,"").replace(/\s{2,}/g," ").replace(/^\s*[·\-–]\s*/,"").trim();
   }
   if(raw)parts.push(raw);
  }
@@ -6881,7 +7005,7 @@ function saveProduct(){
  vis:$("pVis").checked,imgs:prodDraftImgs.slice(),img:prodDraftImgs[0]||""};
  if(editProduct){for(var i=0;i<db.products.length;i++)if(db.products[i].id===editProduct){obj.id=editProduct;db.products[i]=obj}}
  else{obj.id=uid();db.products.push(obj)}
- save();closeDrawers();renderProducts();renderServicesOverview();syncPubAdminAfterMutation();toast("Producto guardado");
+ save();closeDrawers();renderProducts();renderStep1Machines();renderStep1Products();renderServicesOverview();syncPubAdminAfterMutation();toast("Producto guardado");
 }
 /* COMBOS / PAQUETES ADMIN v3.9 */
 var editComboId=null,comboDraftProds=[];
@@ -7829,12 +7953,81 @@ function renderPublicReviews(){
 
 /* CONFIGURACIÓN */
 function updateWorkshopSummaries(){
- var s=db.settings,qd=getQuoteDefaults(),sv=db.services||seed.services;
+ var s=db.settings,qd=getQuoteDefaults(),sv=db.services||seed.services,ma=getMaestro();
  var gp=(s.gasPrice!=null?s.gasPrice:24.5),kl=Math.max(1,s.kmPerL!=null?s.kmPerL:12);
+ var fixHr=maestroFixedRateHr();
  if($("sGasKmLbl"))$("sGasKmLbl").textContent="$"+(gp/kl).toFixed(2)+"/km";
- if($("wsGenSummary"))$("wsGenSummary").textContent="Mano de obra $"+(s.labor||0)+"/h · Luz $"+Number(s.kwh||0).toFixed(2)+"/kWh · Margen "+qd.mar+"% · Anticipo "+qd.dep+"%";
- if($("wsSvcSummary"))$("wsSvcSummary").textContent="Base $"+(sv.mirrorBase!=null?sv.mirrorBase:450)+" · Vinil frase $"+(sv.mirrorVinyl!=null?sv.mirrorVinyl:140)+" · Luz LED $"+(sv.mirrorLed!=null?sv.mirrorLed:160);
+ if($("maFixedRatePill"))$("maFixedRatePill").textContent="Gastos fijos: $"+fixHr.toFixed(2)+"/hora ("+mx(ma.fixedMonthly||0)+" ÷ "+Math.max(1,+ma.prodHoursMonth||160)+" h)";
+ if($("qFixedHint"))$("qFixedHint").textContent="$"+fixHr.toFixed(2)+"/hora × tiempo del trabajo";
+ if($("wsGenSummary"))$("wsGenSummary").textContent="Mano de obra $"+(s.labor||0)+"/h · Luz $"+Number(s.kwh||0).toFixed(2)+"/kWh · Fijos $"+fixHr.toFixed(2)+"/h · SAT "+(ma.taxPct||0)+"%";
+ if($("wsSvcSummary"))$("wsSvcSummary").textContent="Servicios disponibles, extras configurables y contratos";
  renderServicesOverview();
+}
+function fillMaestroUI(){
+ var ma=getMaestro();
+ var setV=function(id,val){if($(id))$(id).value=val};
+ setV("maWastePct",ma.wastePct!=null?ma.wastePct:5);
+ setV("maPackCost",ma.packCost!=null?ma.packCost:0);
+ setV("maUrgPct",ma.urgencyPct!=null?ma.urgencyPct:25);
+ setV("maFixedMo",ma.fixedMonthly!=null?ma.fixedMonthly:0);
+ setV("maProdHrs",ma.prodHoursMonth!=null?ma.prodHoursMonth:160);
+ setV("maTaxRegime",ma.taxRegime||"none");
+ setV("maTaxPct",ma.taxPct!=null?ma.taxPct:0);
+ setV("maTermPct",ma.termPct!=null?ma.termPct:4.06);
+ if($("swMaTaxDef"))$("swMaTaxDef").classList.toggle("on",!!ma.taxDefaultOn);
+ if($("swMaTermDef"))$("swMaTermDef").classList.toggle("on",!!ma.termDefaultOn);
+ updateWorkshopSummaries();
+}
+function saveMaestro(){
+ var ma=getMaestro();
+ if($("maWastePct"))ma.wastePct=Math.max(0,Math.min(100,+$("maWastePct").value||0));
+ if($("maPackCost"))ma.packCost=Math.max(0,+$("maPackCost").value||0);
+ if($("maUrgPct"))ma.urgencyPct=Math.max(0,Math.min(200,+$("maUrgPct").value||0));
+ if($("maFixedMo"))ma.fixedMonthly=Math.max(0,+$("maFixedMo").value||0);
+ if($("maProdHrs"))ma.prodHoursMonth=Math.max(1,+$("maProdHrs").value||160);
+ if($("maTaxRegime"))ma.taxRegime=$("maTaxRegime").value||"none";
+ if($("maTaxPct"))ma.taxPct=Math.max(0,Math.min(50,+$("maTaxPct").value||0));
+ if($("maTermPct"))ma.termPct=Math.max(0,Math.min(30,+$("maTermPct").value||0));
+ ma.laborHr=+$("sLabor").value||ma.laborHr||0;
+ ma.kwh=+$("sKwh").value||ma.kwh||0;
+ if($("scDefMar"))ma.defaultMargin=Math.min(89,Math.max(1,+$("scDefMar").value||42));
+ db.maestro=ma;
+ save();updateWorkshopSummaries();applyMaestroDefaultsToQuote(false);calc();
+}
+function onMaestroTaxRegimeChange(){
+ var rg=$("maTaxRegime")?$("maTaxRegime").value:"none";
+ var map={none:0,resico:2,iva:16,resico_iva:18};
+ if(rg!=="custom"&&$("maTaxPct"))$("maTaxPct").value=map[rg]!=null?map[rg]:0;
+ saveMaestro();
+}
+function toggleMaestroFlag(k){
+ var ma=getMaestro();
+ ma[k]=!ma[k];
+ db.maestro=ma;
+ if(k==="taxDefaultOn"&&$("swMaTaxDef"))$("swMaTaxDef").classList.toggle("on",!!ma[k]);
+ if(k==="termDefaultOn"&&$("swMaTermDef"))$("swMaTermDef").classList.toggle("on",!!ma[k]);
+ save();applyMaestroDefaultsToQuote(true);calc();
+}
+function pullFixedSumIntoMaestro(){
+ var sum=(db.recurringExpenses||[]).reduce(function(a,r){return a+(+r.amount||0)},0);
+ if($("maFixedMo"))$("maFixedMo").value=Math.round(sum*100)/100;
+ saveMaestro();
+ toast("Gastos fijos sumados: "+mx(sum)+"/mes ✓");
+}
+function applyMaestroDefaultsToQuote(forceFlags){
+ var ma=getMaestro();
+ if($("qPackCost")&&(forceFlags||!$("qPackCost").dataset.edited))$("qPackCost").value=ma.packCost||0;
+ if($("qWastePct")&&(forceFlags||!$("qWastePct").dataset.edited))$("qWastePct").value=ma.wastePct||0;
+ if($("qUrgPct")&&(forceFlags||!$("qUrgPct").dataset.edited))$("qUrgPct").value=ma.urgencyPct!=null?ma.urgencyPct:25;
+ if($("qTaxPct")&&(forceFlags||!$("qTaxPct").dataset.edited))$("qTaxPct").value=ma.taxPct||0;
+ if($("qTermPct")&&(forceFlags||!$("qTermPct").dataset.edited))$("qTermPct").value=ma.termPct!=null?ma.termPct:4.06;
+ if(forceFlags){
+  if($("qUseTax"))$("qUseTax").checked=!!ma.taxDefaultOn;
+  if($("qUseTerm"))$("qUseTerm").checked=!!ma.termDefaultOn;
+  if($("qUseUrg"))$("qUseUrg").checked=false;
+  if($("qUseFixed"))$("qUseFixed").checked=true;
+  if($("qDiscPct"))$("qDiscPct").value=0;
+ }
 }
 function fillSettings(){
  var s=db.settings;
@@ -7852,6 +8045,7 @@ function fillSettings(){
  renderAppearance();
  syncWholesaleUI();
  fillQuoteDefaultsSettings();
+ fillMaestroUI();
  renderMachineSettings();
  renderStorageMeter();
 }
@@ -8102,8 +8296,7 @@ function openServiceWizard(id){
  renderSvcExQuickPills();
  var p=id?(db.products||[]).filter(function(x){return x.id===id})[0]:null;
  if($("svcWizTitle"))$("svcWizTitle").textContent=p?"Editar servicio":"✨ Asistente de Servicio";
- if($("svcWizSub"))$("svcWizSub").textContent=p?"Modifica precios, frases, extras adicionales y contrato":"Llena tu servicio paso a paso o usa una plantilla rápida";
- if($("svcWizTplWrap"))$("svcWizTplWrap").style.display=p?"none":"block";
+ if($("svcWizSub"))$("svcWizSub").textContent=p?"Modifica precios, frases, extras adicionales y contrato":"Crea y guarda tu servicio con extras editables y contrato";
  if($("svcWizContractBtn"))$("svcWizContractBtn").style.display=p?"inline-flex":"none";
  svcWizImg=p?(p.img||""):"";
  if($("svcWizImgPrev"))$("svcWizImgPrev").innerHTML=svcWizImg?('<img src="'+svcWizImg+'" style="max-height:92px;border-radius:10px;object-fit:cover">'):"+ Agregar foto del servicio (opcional)";
@@ -8430,14 +8623,15 @@ function renderMachineSettings(){
  }
  el.innerHTML=list.map(function(m,idx){
   var isOpen=openSetMacId===m.id;
-  var rate=(m.rateMin!=null?m.rateMin:1.5),wear=(m.wearHr!=null?m.wearHr:10);
+  var isActive=m.active!==false;
+  var rate=(m.rateMin!=null?m.rateMin:1.5),dep=machineDepHr(m);
   var pCls=stationPastelClass(m);
-  var head='<div class="mac-card-wrap'+(isOpen?' on':'')+'">'+
+  var head='<div class="mac-card-wrap'+(isOpen?' on':'')+(isActive?'':' is-off')+'">'+
    '<button class="mac-card-btn" type="button" onclick="toggleSetMac(\''+m.id+'\')">'+
     '<div class="mac-card-top">'+
      '<div class="mac-card-id">'+
       '<span class="mac-card-ico '+pCls+'" style="background:var(--p-bg);color:var(--p-acc);border:1px solid var(--p-bd)">'+machineIconSvg(m.icon)+'</span>'+
-      '<div class="mac-card-nm"><b data-smn="'+m.id+'">'+esc(m.name)+'</b><small>'+stationTagLabel(m)+'</small></div>'+
+      '<div class="mac-card-nm"><b data-smn="'+m.id+'">'+esc(m.name)+'</b><small>'+(isActive?'Activa':'Inactiva')+' · '+stationTagLabel(m)+'</small></div>'+
      '</div>'+
      '<div class="mac-card-r">'+
       '<span class="mac-card-hrs mono" data-smh="'+m.id+'">'+Number(m.used).toFixed(1)+' / '+m.service+' h</span>'+
@@ -8447,19 +8641,26 @@ function renderMachineSettings(){
     '<div class="mac-card-stats">'+
      '<div class="mac-stat"><span>Tarifa</span><b class="mono" data-smr="'+m.id+'">$'+rate+'/min</b></div>'+
      '<div class="mac-stat"><span>Luz</span><b class="mono" data-smk="'+m.id+'">'+m.kw+' kW</b></div>'+
-     '<div class="mac-stat"><span>Desgaste</span><b class="mono" data-smw="'+m.id+'">$'+wear+'/h</b></div>'+
+     '<div class="mac-stat"><span>Deprec.</span><b class="mono" data-smw="'+m.id+'">$'+dep.toFixed(2)+'/h</b></div>'+
     '</div>'+
    '</button>';
   if(!isOpen)return head+'</div>';
   return head+'<div class="mac-ed">'+
-   '<div class="fg two" style="gap:16px 24px">'+
+   '<div class="mac-active-row">'+
+    '<div><b style="font-size:12.5px">Máquina activa en el Cotizador</b><div class="ss">Apágala para ocultarla temporalmente sin borrar sus datos</div></div>'+
+    '<button class="sw'+(isActive?' on':'')+'" type="button" onclick="toggleMachineActive('+idx+')"></button>'+
+   '</div>'+
+   '<div class="fg two" style="gap:14px 20px">'+
    '<div><label class="lb">Nombre del equipo</label><input class="fd" value="'+esc(m.name)+'" oninput="updateMachine('+idx+',\'name\',this.value)"></div>'+
    '<div><label class="lb">Tarifa uso ($/min)</label><input class="fd" type="number" step="0.1" min="0" value="'+rate+'" oninput="updateMachine('+idx+',\'rateMin\',+this.value||0)"></div>'+
+   '<div><label class="lb">Costo de compra ($ MXN)</label><input class="fd mono" type="number" step="100" min="0" value="'+(+m.purchaseCost||0)+'" oninput="updateMachine('+idx+',\'purchaseCost\',+this.value||0)"></div>'+
+   '<div><label class="lb">Vida útil (horas)</label><input class="fd mono" type="number" step="50" min="1" value="'+(+m.lifeHours||m.service||2000)+'" oninput="updateMachine('+idx+',\'lifeHours\',Math.max(1,+this.value||2000))"></div>'+
    '<div><label class="lb">Consumo eléctrico (kW)</label><input class="fd" type="number" step="0.01" min="0" value="'+m.kw+'" oninput="updateMachine('+idx+',\'kw\',+this.value||0)"></div>'+
-   '<div><label class="lb">Desgaste máquina ($/hora)</label><div class="qrow"><input class="fd" type="number" step="0.5" min="0" value="'+wear+'" oninput="updateMachine('+idx+',\'wearHr\',+this.value||0)"><button class="alnk" type="button" onclick="openWearAssist(\''+esc(m.tech)+'\')">Asistente</button></div></div>'+
+   '<div><label class="lb">Desgaste manual ($/h)</label><div class="qrow"><input class="fd" type="number" step="0.5" min="0" value="'+(+m.wearHr||0)+'" oninput="updateMachine('+idx+',\'wearHr\',+this.value||0)"><button class="alnk" type="button" onclick="openWearAssist(\''+esc(m.tech)+'\')">Asistente</button></div></div>'+
    '<div><label class="lb">Horas usadas</label><input class="fd" type="number" step="0.1" min="0" value="'+m.used+'" oninput="updateMachine('+idx+',\'used\',+this.value||0)"></div>'+
    '<div><label class="lb">Intervalo servicio (h)</label><input class="fd" type="number" min="1" value="'+m.service+'" oninput="updateMachine('+idx+',\'service\',+this.value||100)"></div>'+
    '</div>'+
+   '<div class="info-pill" style="margin-top:10px" data-smdep="'+m.id+'">Depreciación automática: <b>$'+dep.toFixed(2)+'/h</b>'+((+m.purchaseCost>0)?(' ('+mx(+m.purchaseCost)+' ÷ '+Math.max(1,+m.lifeHours||2000)+' h)'):' (usando desgaste manual)')+'</div>'+
    renderStationCostsHtml(m.calcType||"piece")+
    '<div class="mac-ed-act">'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p2 sm" type="button" onclick="openMachineDrawer(\''+m.id+'\')">Cambiar ícono / tipo</button><button class="gh sm" type="button" onclick="resetMachineService('+idx+')">Reiniciar horas</button></div>'+
@@ -8467,6 +8668,19 @@ function renderMachineSettings(){
    '</div></div></div>';
  }).join("");
  syncTechCards();
+}
+function toggleMachineActive(idx){
+ var m=db.machines&&db.machines[idx];if(!m)return;
+ m.active=(m.active===false);
+ save();renderMachineSettings();
+ toast(m.active?(m.name+" activada ✓"):(m.name+" desactivada"));
+}
+function syncMachineDrDep(){
+ var pc=Math.max(0,+($("mPurchase")?$("mPurchase").value:0)||0);
+ var lh=Math.max(1,+($("mLifeHrs")?$("mLifeHrs").value:2000)||2000);
+ var w=Math.max(0,+($("mWearHr")?$("mWearHr").value:0)||0);
+ var val=(pc>0)?(pc/lh):w;
+ if($("mDepPreview"))$("mDepPreview").textContent="Depreciación automática: $"+val.toFixed(2)+"/h"+(pc>0?" (compra ÷ vida útil)":" (desgaste manual)");
 }
 function renderIconPicker(){
  var g=$("mIconGrid");if(!g)return;
@@ -8483,10 +8697,13 @@ function openMachineDrawer(id){
  $("mName").value=m?m.name:"";
  fillCalcTypeSelect(m?(m.calcType||"piece"):"piece");
  mIconPick=m?(m.icon||"spark"):"press";
+ if($("mPurchase"))$("mPurchase").value=m&&m.purchaseCost!=null?m.purchaseCost:0;
+ if($("mLifeHrs"))$("mLifeHrs").value=m&&m.lifeHours?m.lifeHours:(m&&m.service?m.service:2000);
  $("mRateMin").value=m&&m.rateMin!=null?m.rateMin:1.5;
  $("mKw").value=m&&m.kw!=null?m.kw:0.5;
  $("mWearHr").value=m&&m.wearHr!=null?m.wearHr:10;
  $("mService").value=m&&m.service?m.service:1500;
+ syncMachineDrDep();
  renderIconPicker();
  openDrawer("machineDrawer");
 }
@@ -8518,6 +8735,8 @@ function delMachineSupplyType(idx,si){
 function saveMachine(){
  var name=$("mName").value.trim();if(!name)return toast("Escribe el nombre de la máquina");
  var calcType=$("mCalcType").value||"piece";
+ var purchaseCost=Math.max(0,+($("mPurchase")?$("mPurchase").value:0)||0);
+ var lifeHours=Math.max(1,+($("mLifeHrs")?$("mLifeHrs").value:2000)||2000);
  var rateMin=Math.max(0,+$("mRateMin").value||0);
  var kw=Math.max(0,+$("mKw").value||0);
  var wearHr=Math.max(0,+$("mWearHr").value||0);
@@ -8525,14 +8744,14 @@ function saveMachine(){
  if(editMachineId){
   var m=(db.machines||[]).filter(function(x){return x.id===editMachineId})[0];
   if(m){
-   m.name=name;m.calcType=calcType;m.icon=mIconPick;m.rateMin=rateMin;m.kw=kw;m.wearHr=wearHr;m.service=service;
+   m.name=name;m.calcType=calcType;m.icon=mIconPick;m.purchaseCost=purchaseCost;m.lifeHours=lifeHours;m.rateMin=rateMin;m.kw=kw;m.wearHr=wearHr;m.service=service;
    if(m.tech==="laser")db.settings.laser=rateMin;
    if(m.tech==="vinyl")db.settings.vinyl=rateMin;
    if(m.tech==="3d")db.settings.td=rateMin;
   }
  }else{
   var tk="m_"+uid();
-  db.machines.push({id:uid(),tech:tk,calcType:calcType,icon:mIconPick,name:name,rateMin:rateMin,used:0,service:service,kw:kw,wearHr:wearHr,supplyTypes:defaultSupplyTypesFor(calcType,tk)});
+  db.machines.push({id:uid(),tech:tk,calcType:calcType,icon:mIconPick,name:name,purchaseCost:purchaseCost,lifeHours:lifeHours,active:true,rateMin:rateMin,used:0,service:service,kw:kw,wearHr:wearHr,supplyTypes:defaultSupplyTypesFor(calcType,tk)});
  }
  save();closeDrawers();
  syncMachineSelects();renderMachineSettings();renderProducts();renderInv();renderExpenses();renderBoard();
@@ -8572,7 +8791,8 @@ function updateMachine(idx,key,val){
  var nEl=document.querySelector('[data-smn="'+m.id+'"]');if(nEl)nEl.textContent=m.name||"Sin nombre";
  var rEl=document.querySelector('[data-smr="'+m.id+'"]');if(rEl)rEl.textContent="$"+(m.rateMin!=null?m.rateMin:1.5)+"/min";
  var kEl=document.querySelector('[data-smk="'+m.id+'"]');if(kEl)kEl.textContent=(m.kw!=null?m.kw:0)+" kW";
- var wEl=document.querySelector('[data-smw="'+m.id+'"]');if(wEl)wEl.textContent="$"+(m.wearHr!=null?m.wearHr:10)+"/h";
+ var wEl=document.querySelector('[data-smw="'+m.id+'"]');if(wEl)wEl.textContent="$"+machineDepHr(m).toFixed(2)+"/h";
+ var dEl=document.querySelector('[data-smdep="'+m.id+'"]');if(dEl)dEl.innerHTML='Depreciación automática: <b>$'+machineDepHr(m).toFixed(2)+'/h</b>'+((+m.purchaseCost>0)?(' ('+mx(+m.purchaseCost)+' ÷ '+Math.max(1,+m.lifeHours||2000)+' h)'):' (usando desgaste manual)');
  var hEl=document.querySelector('[data-smh="'+m.id+'"]');if(hEl)hEl.textContent=Number(m.used||0).toFixed(1)+" / "+(m.service||100)+" h";
  save();syncTechCards();syncQuoteDefaults();calc();
 }
@@ -9808,7 +10028,6 @@ function getMaintCfg(){
  var m=(db&&db.look&&db.look.maint)||{};
  return {
   enabled:!!m.enabled,
-  img:m.img?String(m.img):"",
   title:m.title!=null&&String(m.title).trim()?String(m.title):"Catálogo en mantenimiento",
   message:m.message!=null&&String(m.message).trim()?String(m.message):"Estamos actualizando nuestros productos y precios para atenderte mejor.",
   eta:m.eta!=null?String(m.eta):"",
@@ -9830,14 +10049,14 @@ function renderPublicMaintState(){
   $("pubMaintMenuBdg").textContent=cfg.enabled?"Apagado":"Activo";
   $("pubMaintMenuBdg").className="bg "+(cfg.enabled?"wn":"ok");
  }
- if($("pubMaintMenuSub"))$("pubMaintMenuSub").textContent=cfg.enabled?(cfg.eta?("Regresa aprox.: "+cfg.eta):"Catálogo apagado para clientes"):"Modo mantenimiento con imagen y horario";
+ if($("pubMaintMenuSub"))$("pubMaintMenuSub").textContent=cfg.enabled?(cfg.eta?("Regresa aprox.: "+cfg.eta):"Catálogo apagado para clientes"):"Modo mantenimiento y horario de regreso";
  if($("pubMaintAdmBar"))$("pubMaintAdmBar").style.display=(cfg.enabled&&isAdm&&!maintClientPreview)?"flex":"none";
  if($("pubMaintAdmSub"))$("pubMaintAdmSub").textContent=cfg.eta?("Disponible aprox.: "+cfg.eta):"Tus clientes ven el aviso de mantenimiento.";
  if($("pubMaintScreen"))$("pubMaintScreen").style.display=showClientScreen?"flex":"none";
  if($("pubMainStage"))$("pubMainStage").style.display=showClientScreen?"none":"block";
  if($("pubMaintPrevBar"))$("pubMaintPrevBar").style.display=(showClientScreen&&isAdm)?"inline-flex":"none";
  if(showClientScreen){
-  if($("pubMaintMedia"))$("pubMaintMedia").innerHTML=cfg.img?('<img src="'+cfg.img+'" alt="Mantenimiento">'):'<div class="pub-maint-ico-fallback">🛠️</div>';
+  if($("pubMaintMedia"))$("pubMaintMedia").innerHTML='<div class="pub-maint-ico-fallback">🛠️</div>';
   if($("pubMaintTitle"))$("pubMaintTitle").textContent=cfg.title;
   if($("pubMaintMsg"))$("pubMaintMsg").textContent=cfg.message;
   var hasEta=!!cfg.eta.trim();
@@ -9855,7 +10074,6 @@ function openPubMaintModal(){
  if($("mtTitle"))$("mtTitle").value=maintDraft.title;
  if($("mtMsg"))$("mtMsg").value=maintDraft.message;
  if($("mtEta"))$("mtEta").value=maintDraft.eta;
- syncMaintImgPrev();
  if($("pubMaintModal"))$("pubMaintModal").classList.add("on");
 }
 function closePubMaintModal(){
@@ -9867,30 +10085,10 @@ function toggleMaintDraft(k){
  if(k==="enabled"&&$("swMaintEnabled"))$("swMaintEnabled").classList.toggle("on",!!maintDraft.enabled);
  if(k==="showWa"&&$("swMtWa"))$("swMtWa").classList.toggle("on",!!maintDraft.showWa);
 }
-function syncMaintImgPrev(){
- var img=maintDraft&&maintDraft.img;
- if($("mtImgPrev"))$("mtImgPrev").innerHTML=img?('<img src="'+img+'" style="max-height:110px;border-radius:12px;object-fit:cover">'):"+ Subir imagen de mantenimiento";
- if($("mtImgDelBtn"))$("mtImgDelBtn").style.display=img?"inline-flex":"none";
-}
-function uploadMaintImg(ev){
- var f=ev.target.files&&ev.target.files[0];if(!f)return;
- ev.target.value="";
- openImgCropper(f,{aspect:"16:9",storageFolder:"portfolio",title:"Imagen de mantenimiento"},function(data){
-  if(!maintDraft)maintDraft=getMaintCfg();
-  maintDraft.img=data;
-  syncMaintImgPrev();
- });
-}
-function removeMaintImg(){
- if(!maintDraft)maintDraft=getMaintCfg();
- maintDraft.img="";
- syncMaintImgPrev();
-}
 function savePubMaint(){
  if(!maintDraft)maintDraft=getMaintCfg();
  db.look.maint={
   enabled:!!maintDraft.enabled,
-  img:maintDraft.img||"",
   title:($("mtTitle")?$("mtTitle").value.trim():"")||"Catálogo en mantenimiento",
   message:($("mtMsg")?$("mtMsg").value.trim():"")||"Estamos actualizando nuestros productos y precios para atenderte mejor.",
   eta:($("mtEta")?$("mtEta").value.trim():""),
@@ -11002,10 +11200,7 @@ function applyPublicCatalogPayload(data){
  if(!data||data.schema!=="nothink_public_v1")return false;
  var hasAnything=(Array.isArray(data.products)&&data.products.length)||(Array.isArray(data.publicStock)&&data.publicStock.length)||(Array.isArray(data.combos)&&data.combos.length)||(Array.isArray(data.portfolio)&&data.portfolio.length)||(data.publicSettings&&data.publicSettings.wa);
  if(!hasAnything&&!data.publishedAt)return false;
- var localTs=(db.meta&&db.meta.localUpdatedAt)?Date.parse(db.meta.localUpdatedAt):0;
- var remTs=data.publishedAt?Date.parse(data.publishedAt):0;
- var hasLocalWork=(db.products&&db.products.length)||(db.quotes&&db.quotes.length);
- if(hasLocalWork&&localTs&&remTs&&localTs>=remTs)return false;
+ if(cloudSyncBusy||cloudPendingPush)return false;
  if(data.publicSettings){
   var ps=data.publicSettings;
   db.settings.name=ps.name||db.settings.name;
@@ -11319,17 +11514,99 @@ function sbRunManualMediaMigration(){
   }
  });
 }
+var cloudPendingPush=false,cloudOfflinePending=false,cloudLastPullTs=0,cloudRevalBusy=false;
+function setSyncSpinning(on){
+ var a=$("shSyncBtn"),b=$("pubAdmSyncBtn");
+ if(a)a.classList.toggle("spinning",!!on);
+ if(b)b.classList.toggle("spinning",!!on);
+}
+function setSyncDirtyDot(on){
+ var a=$("shSyncBtn");
+ if(a)a.classList.toggle("is-dirty",!!on);
+}
+function refreshAllViewsInPlace(){
+ try{
+  applyThemeVisuals(true);
+  syncCustomOptionControls();
+  syncMachineSelects();
+  renderStep1Machines();
+  renderStep1Products();
+  fillClients();fillSegmentsUI();fillInvSelect();fillDtfSelect();
+  refreshCounts();renderProducts();renderCats();renderInv();
+  renderExpenses();renderProdCobros();renderServices();renderServicesOverview();
+  renderClients();renderBoard();renderRequests();renderReviewsAdmin();
+  renderPrices();renderAppearance();renderProfileAndRating();
+  fillSettings();syncCurrencyUI();syncQuoteDefaults();renderQuotes();calc();
+  if(document.body.classList.contains("pub")){
+   syncPubAdminBar();renderPublicAll();
+  }else if($("v-dashboard")&&$("v-dashboard").classList.contains("on")){
+   startDash();
+  }
+  syncCloudUI();
+ }catch(e){logAppError("refreshViews",e&&e.message?e.message:String(e))}
+}
+function revalidateFromCloud(force){
+ if(location.protocol.indexOf("http")!==0)return Promise.resolve(false);
+ if(cloudRevalBusy||cloudSyncBusy||cloudPendingPush)return Promise.resolve(false);
+ var now=Date.now();
+ if(!force&&now-cloudLastPullTs<3000)return Promise.resolve(false);
+ cloudRevalBusy=true;
+ cloudLastPullTs=now;
+ if(isGuestPublicVisit()){
+  var pub=effectivePublicCloud();
+  if(!pub){cloudRevalBusy=false;return Promise.resolve(false)}
+  return sbFetchPublicCatalog(pub).then(function(pl){
+   cloudRevalBusy=false;
+   if(pl)applyPublicCatalogPayload(pl);
+   return !!pl;
+  }).catch(function(){cloudRevalBusy=false;return false});
+ }
+ if(!sbHasActiveSession()){cloudRevalBusy=false;return Promise.resolve(false)}
+ return cloudPullPrivate(true).then(function(ok){
+  cloudRevalBusy=false;
+  return ok;
+ }).catch(function(){cloudRevalBusy=false;return false});
+}
+function manualCloudSync(){
+ if(!sbHasActiveSession()){
+  openCloudModal("supabase");
+  return toast("Inicia sesión en Supabase para sincronizar");
+ }
+ setSyncSpinning(true);
+ var step=(cloudPendingPush||cloudOfflinePending)?cloudPushAll(true):Promise.resolve(true);
+ return step.then(function(){
+  return cloudPullPrivate(false);
+ }).then(function(ok){
+  setSyncSpinning(false);
+  if(ok)toast("Sincronizado con la nube ✓");
+ }).catch(function(){
+  setSyncSpinning(false);
+  toast("No se pudo sincronizar · revisa tu conexión");
+ });
+}
 function cloudPushAll(silent){
- if(cloudSyncBusy)return Promise.resolve(false);
+ if(navigator.onLine===false){
+  cloudOfflinePending=true;
+  setSyncDirtyDot(true);
+  if(!silent)toast("Sin conexión · se guardará en cuanto regrese el internet");
+  return Promise.resolve(false);
+ }
+ if(cloudSyncBusy){
+  cloudPendingPush=true;
+  return Promise.resolve(false);
+ }
  return sbEnsureFreshSession().then(function(sess){
   if(!sess){if(!silent)toast("Inicia sesión en Supabase primero");return false}
   var c=loadCloudCfg();
   cloudSyncBusy=true;
+  setSyncSpinning(true);
   if($("cloudStatusBadge"))$("cloudStatusBadge").textContent="Subiendo...";
   return sbMigratePublicMediaToStorage({silent:silent}).then(function(mig){
-  return sbMigratePrivateReceiptsToStorage().then(function(){return mig});
- }).then(function(mig){
+   return sbMigratePrivateReceiptsToStorage().then(function(){return mig});
+  }).then(function(mig){
    var nowIso=new Date().toISOString();
+   if(!db.meta)db.meta={};
+   db.meta.localUpdatedAt=nowIso;
    var pubPayload=buildPublicCatalogPayload();
    var h=Object.assign({"Prefer":"resolution=merge-duplicates,return=minimal"},sbHeaders(c.publishableKey,sess.access_token));
    return Promise.all([
@@ -11337,7 +11614,9 @@ function cloudPushAll(silent){
     fetch(c.url+"/rest/v1/nothink_public_catalog?on_conflict=id",{method:"POST",headers:h,body:JSON.stringify({id:"main",owner_id:sess.user.id,payload:pubPayload,updated_at:nowIso})})
    ]).then(function(res){
     if(!res[0].ok||!res[1].ok)throw new Error("HTTP "+res[0].status+"/"+res[1].status);
-    cloudSyncBusy=false;
+    try{var pk=extractMediaForStorage(db);localStorage.setItem(KEY,JSON.stringify(pk.slim))}catch(eL){}
+    cloudOfflinePending=false;
+    setSyncDirtyDot(false);
     c.lastSyncIso=nowIso;
     saveCloudCfgObj(c);
     var extra=(mig&&mig.uploaded>0)?(" ("+mig.uploaded+" foto"+(mig.uploaded===1?"":"s")+" migrada"+(mig.uploaded===1?"":"s")+" a CDN)"):"";
@@ -11346,12 +11625,20 @@ function cloudPushAll(silent){
     return true;
    });
   }).catch(function(err){
-   cloudSyncBusy=false;
+   cloudOfflinePending=true;
+   setSyncDirtyDot(true);
    syncCloudUI();
    logAppError("cloudPush",err&&err.message?err.message:String(err));
    if($("clSyncMsg"))$("clSyncMsg").textContent="Error al sincronizar: "+(err&&err.message||"revisa tu conexión");
    if(!silent)toast("Error al subir a la nube");
    return false;
+  }).finally(function(){
+   cloudSyncBusy=false;
+   setSyncSpinning(false);
+   if(cloudPendingPush){
+    cloudPendingPush=false;
+    cloudPushAll(true);
+   }
   });
  });
 }
@@ -11382,6 +11669,7 @@ function cloudPullInbox(silent){
 function cloudPullPrivate(silent){
  return sbEnsureFreshSession().then(function(sess){
   if(!sess){if(!silent)toast("Inicia sesión en Supabase primero");return false}
+  if(cloudSyncBusy||cloudPendingPush)return false;
   var c=loadCloudCfg();
   return fetch(c.url+"/rest/v1/nothink_workspaces?user_id=eq."+encodeURIComponent(sess.user.id)+"&select=payload,updated_at",{headers:sbHeaders(c.publishableKey,sess.access_token),cache:"no-store"}).then(function(r){
    if(!r.ok)throw new Error("HTTP "+r.status);
@@ -11392,11 +11680,7 @@ function cloudPullPrivate(silent){
     if(!silent)toast("Tu nube aún está vacía · toca 'Subir a la nube'");
     return false;
    }
-   var remTs=row.updated_at?Date.parse(row.updated_at):0;
-   var locTs=(db.meta&&db.meta.localUpdatedAt)?Date.parse(db.meta.localUpdatedAt):0;
-   if(silent&&locTs&&remTs&&locTs>=remTs){
-    return cloudPullInbox(true).then(function(){return false});
-   }
+   if(cloudSyncBusy||cloudPendingPush)return false;
    db=migrateDb(row.payload);
    if(!db.meta)db.meta={};
    db.meta.localUpdatedAt=row.updated_at||new Date().toISOString();
@@ -11405,8 +11689,9 @@ function cloudPullPrivate(silent){
    if(pack.toStore.length)ntMediaPutBatch(pack.toStore);
    c.lastSyncIso=new Date().toISOString();
    saveCloudCfgObj(c);
-   boot();
-   cloudPullInbox(false);
+   cloudLastPullTs=Date.now();
+   refreshAllViewsInPlace();
+   cloudPullInbox(true);
    if(!silent)toast("Datos traídos desde la nube ✓");
    return true;
   }).catch(function(err){
@@ -11561,10 +11846,21 @@ function cloudSubmitInbox(kind,payload){
 }
 function scheduleCloudAutoPush(){
  var c=loadCloudCfg();
- if(!c.autoSync||!sbHasActiveSession())return;
+ if(c.autoSync===false||!sbHasActiveSession())return;
+ if(navigator.onLine===false){cloudOfflinePending=true;setSyncDirtyDot(true);return}
+ setSyncDirtyDot(true);
  clearTimeout(cloudAutoTimer);
- cloudAutoTimer=setTimeout(function(){cloudPushAll(true)},2500);
+ cloudAutoTimer=setTimeout(function(){cloudPushAll(true)},350);
 }
+window.addEventListener("online",function(){
+ if(cloudOfflinePending&&sbHasActiveSession()){
+  cloudOfflinePending=false;
+  cloudPushAll(true);
+ }
+});
+document.addEventListener("visibilitychange",function(){
+ if(!document.hidden&&typeof revalidateFromCloud==="function")revalidateFromCloud(false);
+});
 function consumeAuthHashIfPresent(){
  try{
   if(!location.hash||location.hash.indexOf("access_token=")<0)return Promise.resolve(false);
@@ -11611,9 +11907,7 @@ function initRemoteCatalogOrCloud(){
  }).catch(function(){});
  Promise.all([loadPubCfg,consumeAuthHashIfPresent()]).then(function(){
   if(!isGuestPublicVisit()&&sbHasActiveSession()){
-   var c=loadCloudCfg();
-   if(c.autoSync)cloudPullPrivate(true);
-   else cloudPullInbox(true);
+   cloudPullPrivate(true);
   }
  });
 }

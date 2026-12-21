@@ -4628,7 +4628,18 @@ body.pub .pp .ptr{
  font-size:13px;color:var(--m);margin-top:2px;
 }
 .pub-maint-eta b{color:var(--t);font-weight:800}
-.pub-maint-wa{width:100%;margin-top:6px}
+.pub-maint-wa{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ width:100%;min-height:50px;margin-top:8px;padding:12px 22px;border:0;border-radius:999px;
+ background:linear-gradient(135deg,#2ee077,#1fa855);color:#fff;cursor:pointer;
+ font-size:14.5px;font-weight:800;letter-spacing:.01em;line-height:1;
+ box-shadow:0 10px 26px rgba(31,168,85,.36),inset 0 1px 0 rgba(255,255,255,.3);
+ transition:transform .16s var(--e),box-shadow .16s var(--e),filter .16s;
+}
+.pub-maint-wa svg{flex-shrink:0}
+.pub-maint-wa span{display:block;white-space:nowrap}
+.pub-maint-wa:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 14px 30px rgba(31,168,85,.44),inset 0 1px 0 rgba(255,255,255,.3)}
+.pub-maint-wa:active{transform:scale(.98)}
 #confirmModal{z-index:120!important}
 
 /* v5.62 EDITOR DE OPCIONES EN SELECTORES Y GRÁFICA CIRCULAR DE DESGASTE EN INSUMOS */
@@ -4698,5 +4709,42 @@ body.pub .pp .ptr{
 .sep-ed-row .fd{min-height:36px!important;padding:5px 9px!important;font-size:12.5px}
 .stk-tag.prov{background:rgba(249,115,22,.14);border-color:rgba(249,115,22,.32);color:#fb923c}
 [data-theme="light"] .stk-tag.prov{color:#c2410c;background:rgba(249,115,22,.14)}
+
+/* v5.65 SYNC BOTÓN DISCRETO, SEPARADOR COTIZADOR, APARTADO MAESTRO */
+.sh-sync-btn{
+ width:36px;height:36px;border-radius:50%;border:1px solid var(--gb);
+ background:var(--sr);color:var(--t);display:inline-grid;place-items:center;
+ cursor:pointer;flex-shrink:0;transition:background .16s,border-color .16s,transform .16s;
+}
+.sh-sync-btn svg{width:16px;height:16px}
+.sh-sync-btn:hover{border-color:rgba(var(--a-ink-rgb),.45);background:var(--as);color:var(--a-ink)}
+.sh-sync-btn.is-dirty::after{
+ content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--w);
+}
+.sh-sync-btn{position:relative}
+.sh-sync-btn.spinning svg,.pub-adm-sync.spinning svg{animation:ntSpin .75s linear infinite}
+@keyframes ntSpin{to{transform:rotate(360deg)}}
+.pub-adm-sync{display:none}
+body.pub .pub-adm-sync.is-on{display:inline-grid}
+.q-maestro-lnk{margin-top:8px;color:var(--a-ink)!important;font-size:12px!important;font-weight:750!important}
+.q-sec-sep{
+ display:flex;align-items:center;gap:12px;margin:22px 0 14px;
+ color:var(--m);font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+}
+.q-sec-sep::before,.q-sec-sep::after{content:"";flex:1;height:1px;background:var(--l)}
+.q-other-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.q-other-grid{grid-template-columns:1fr}}
+.q-mini-chk{
+ display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:750;
+ color:var(--m);cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.q-mini-chk input{margin:0;accent-color:var(--a-ink)}
+.mac-card-wrap.is-off{opacity:.58}
+.mac-card-wrap.is-off .mac-card-nm b{text-decoration:line-through;text-decoration-color:var(--m)}
+.mac-active-row{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:9px 12px;border-radius:14px;background:var(--sr);border:1px solid var(--l);
+ margin-bottom:12px;
+}
 
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
