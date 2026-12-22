@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}#pubBootCurtain{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#0b0d10;transition:opacity .24s ease;pointer-events:none}body.pub-booting #pubBootCurtain{display:flex;opacity:1;pointer-events:auto}body.pub-booting #bgFx,body.pub-booting #par,body.pub-booting .shell{opacity:0!important}body.pub-boot-out #pubBootCurtain{display:flex;opacity:0}#pubBootCurtain .pbc-mark{width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);display:grid;place-items:center;color:#f8fafc;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.06);opacity:1}}</style>
-<link rel="stylesheet" href="./styles.css?v=5.65">
+<link rel="stylesheet" href="./styles.css?v=5.66">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
@@ -57,7 +57,8 @@
         </div>
       </div>
       <div class="sh-top-r">
-        <button class="sh-sync-btn" id="shSyncBtn" type="button" title="Sincronizar con la nube" aria-label="Sincronizar" onclick="manualCloudSync()">
+        <button class="sh-range-btn" id="hdrAnRangeBtn" type="button" title="Cambiar periodo de analítica (7d / 30d)" aria-label="Periodo de analítica" onclick="toggleAnalyticsRange()">7d</button>
+        <button class="sh-sync-btn" id="shSyncBtn" type="button" title="Sincronizar con la nube y actualizar analítica" aria-label="Sincronizar" onclick="manualCloudSync()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
         </button>
         <button class="sh-pub-btn" id="shPubBtn" type="button" title="Abrir Catálogo Público" onclick="openPublic(false)">
@@ -103,31 +104,33 @@
   <div class="sh-dash" id="shDash">
     <span id="dashEd" style="display:none"></span><span id="shDateSub" style="display:none"></span>
 
-    <!-- ZONA 1: HERO PRINCIPAL (BLANCO HUESO PASTEL) -->
+    <!-- ZONA 1: HERO PRINCIPAL (OBSIDIAN LIMPIO) -->
     <div class="db-hero st-pastel-bone" onclick="editGoalPrompt()">
       <div class="db-hero-top">
-        <span class="db-hero-lbl" id="shMonthLbl">📈 Ventas de este mes</span>
+        <span class="db-hero-lbl" id="shMonthLbl">Ventas de este mes</span>
         <span class="db-hero-pill" id="shGoalPill">0% de tu meta</span>
       </div>
       <div class="db-hero-val mono" id="shSalesVal">$0</div>
       <div class="db-hero-bar"><i id="shGoalBar" style="width:0%"></i></div>
       <div class="db-hero-split">
         <div class="db-hero-sp">
-          <span>💰 Utilidad neta del mes</span>
+          <span>Utilidad neta del mes</span>
           <b class="mono" id="shNetVal">$0</b>
         </div>
         <div class="db-hero-sp">
-          <span>💳 Por cobrar</span>
-          <b class="mono" id="shCobVal">$0</b>
+          <span>Pedidos activos</span>
+          <b class="mono" id="shActOrdersVal">0 pedidos</b>
         </div>
       </div>
     </div>
 
-    <!-- ZONA 2: REJILLA BENTO 2x2 EN LOS 4 TONOS PASTEL ONE UI -->
+    <!-- ZONA 2: REJILLA BENTO 2x2 (OBSIDIAN + ACENTOS SUTILES) -->
     <div class="db-bento">
-      <button class="db-tile st-pastel-sky" type="button" onclick="route('quote');quoteTab('calc')">
+      <button class="db-tile db-tile-sky st-pastel-sky" type="button" onclick="route('quote');quoteTab('calc')">
         <div class="db-tile-top">
-          <span class="db-tile-ico is-em">🧮</span>
+          <span class="db-tile-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+          </span>
           <span class="db-tile-tag">+ Nuevo</span>
         </div>
         <div>
@@ -137,9 +140,11 @@
         </div>
       </button>
 
-      <button class="db-tile st-pastel-yellow" type="button" onclick="route('expenses');expTab('cobros')">
+      <button class="db-tile db-tile-amber st-pastel-yellow" type="button" onclick="route('expenses');expTab('cobros')">
         <div class="db-tile-top">
-          <span class="db-tile-ico is-em">💳</span>
+          <span class="db-tile-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </span>
           <span class="db-tile-tag" id="dbCobTag">Al día</span>
         </div>
         <div>
@@ -149,9 +154,11 @@
         </div>
       </button>
 
-      <button class="db-tile st-pastel-mint" type="button" onclick="route('inventory')">
+      <button class="db-tile db-tile-emerald st-pastel-mint" type="button" onclick="route('inventory')">
         <div class="db-tile-top">
-          <span class="db-tile-ico is-em">📦</span>
+          <span class="db-tile-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </span>
           <span class="db-tile-tag" id="dbInvTag">Sano</span>
         </div>
         <div>
@@ -161,9 +168,11 @@
         </div>
       </button>
 
-      <button class="db-tile st-pastel-bone" type="button" onclick="route('expenses')">
+      <button class="db-tile db-tile-rose st-pastel-bone" type="button" onclick="route('expenses')">
         <div class="db-tile-top">
-          <span class="db-tile-ico is-em">💸</span>
+          <span class="db-tile-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+          </span>
           <span class="db-tile-tag mono" id="shExpPct">0%</span>
         </div>
         <div>
@@ -178,46 +187,38 @@
     <div class="db-plans-card" id="dbPlansCard">
       <div class="db-plans-hd">
         <div>
-          <h3>🎯 Compras e inversiones</h3>
+          <h3>Compras e inversiones</h3>
           <p id="dbPlansSummary">Planea tu próxima máquina, herramienta o compra de stock</p>
         </div>
-        <button class="inv-ico-btn pri" type="button" title="Agregar compra o inversión futura" onclick="openPlanModal()">
+        <button class="inv-ico-btn pri" type="button" title="Agregar compra o inversión futura" aria-label="Agregar compra o inversión" onclick="openPlanModal()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
       <div class="plan-list" id="dbPlansList"></div>
     </div>
 
-    <!-- ZONA 2B: ANALÍTICA DEL CATÁLOGO EN VIVO (v5.47) -->
+    <!-- ZONA 2B: ANALÍTICA DEL CATÁLOGO EN VIVO (periodo y recarga en cabecera superior) -->
     <div class="db-plans-card" id="dbAnalyticsCard">
       <div class="db-plans-hd">
         <div>
-          <h3>📊 Analítica del catálogo</h3>
+          <h3>Analítica del catálogo</h3>
           <p id="dbAnSub">Visitas reales e interés en nothink.cc</p>
         </div>
-        <div class="db-an-hd-r">
-          <div class="db-an-pills" id="dbAnRangePills">
-            <button type="button" class="on" data-an-d="7" onclick="setAnalyticsRange(7)">7d</button>
-            <button type="button" data-an-d="30" onclick="setAnalyticsRange(30)">30d</button>
-          </div>
-          <button class="inv-ico-btn" type="button" title="Actualizar analítica" onclick="loadCatalogAnalytics(true)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          </button>
-        </div>
+        <span class="db-an-badge mono" id="dbAnRangeBadge">7d</span>
       </div>
       <div class="db-an-kpis">
         <div class="db-an-kpi">
-          <span>👀 Visitas</span>
+          <span>Visitas</span>
           <b class="mono" id="dbAnVisits">0</b>
           <small id="dbAnVisitsSub">Últimos 7 días</small>
         </div>
         <div class="db-an-kpi">
-          <span>🛍️ Vistas prod.</span>
+          <span>Vistas prod.</span>
           <b class="mono" id="dbAnViews">0</b>
           <small id="dbAnSharesSub">0 compartidos</small>
         </div>
         <div class="db-an-kpi">
-          <span>💬 WhatsApp</span>
+          <span>WhatsApp</span>
           <b class="mono" id="dbAnWa">0</b>
           <small id="dbAnConvSub">0% intención</small>
         </div>
@@ -248,8 +249,8 @@
         </div>
         <div class="db-tel-foot">
           <div class="db-tel-meta">
-            <span>⚡ Salud: <b class="mono" id="telHealthPct">98%</b></span>
-            <span>🕒 Uso: <b class="mono" id="telHoursTxt">0 / 500 h</b></span>
+            <span>Salud: <b class="mono" id="telHealthPct">98%</b></span>
+            <span>Uso: <b class="mono" id="telHoursTxt">0 / 500 h</b></span>
             <button class="gh sm" id="telMaintBtn" style="display:none;color:#fb7185;padding:0;min-height:auto;font-size:11px" type="button" onclick="event.stopPropagation();resetCurrentTelMachine()">Registrar mantenimiento</button>
           </div>
           <div class="db-tel-dots" id="telDots"></div>
@@ -1319,15 +1320,21 @@
 
     <div class="mac-strip has-pick" id="setStrip">
       <button class="mac-btn on" data-set="workshop" type="button" onclick="setTab('workshop',this)">
-        <span class="mico is-em">🏢</span>
+        <span class="mico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/></svg>
+        </span>
         <strong>Emprendimiento</strong>
       </button>
       <button class="mac-btn" data-set="theme" type="button" onclick="setTab('theme',this)">
-        <span class="mico is-em">🎨</span>
+        <span class="mico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </span>
         <strong>Apariencia</strong>
       </button>
       <button class="mac-btn" data-set="backup" type="button" onclick="setTab('backup',this)">
-        <span class="mico is-em">☁️</span>
+        <span class="mico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        </span>
         <strong>Respaldo</strong>
       </button>
     </div>
@@ -1336,59 +1343,82 @@
     <div class="set-panel on" id="set-workshop">
       <div class="ws-banner">
         <div>
-          <div class="ws-banner-t">✨ Asistente guiado de costos</div>
-          <div class="ws-banner-s">Responde 5 preguntas simples (sueldo, recibo de luz CFE, costo de tus máquinas y materiales) y calculamos todas tus tarifas automáticamente.</div>
+          <div class="ws-banner-t">Asistente guiado de costos</div>
+          <div class="ws-banner-s">Responde 5 preguntas simples (sueldo, luz CFE, máquinas y materiales) y calculamos tus tarifas automáticamente.</div>
         </div>
-        <button class="p1 sm" type="button" onclick="openWorkshopWizard()">Iniciar asistente →</button>
+        <button class="p1 sm" type="button" onclick="openWorkshopWizard()">Iniciar asistente</button>
       </div>
 
       <div class="oui-grp" style="padding:2px 0">
         <button class="emp-row" type="button" onclick="openEmpModal('machines')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">⚙️</span>
-            <div class="emp-row-t"><b>Apartado Maestro</b><span id="wsGenSummary">Parámetros globales, máquinas, depreciación, gastos fijos, SAT y terminal</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Apartado Maestro</b><span id="wsGenSummary">Máquinas, costos, SAT y terminal</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
         <button class="emp-row" type="button" onclick="openEmpModal('services')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">✨</span>
-            <div class="emp-row-t"><b>Servicios</b><span id="wsSvcSummary">Servicios disponibles, extras configurables y contratos</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Servicios</b><span id="wsSvcSummary">Servicios, extras y contratos</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
         <button class="emp-row" type="button" onclick="openEmpModal('rules')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">🏷️</span>
-            <div class="emp-row-t"><b>Reglas</b><span>Modalidad Menudeo o Mayoreo y tabla de descuentos por volumen</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Reglas</b><span>Menudeo, mayoreo y descuentos</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
         <button class="emp-row" type="button" onclick="openEmpModal('profile')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">👤</span>
-            <div class="emp-row-t"><b>Perfil y contacto</b><span>Tu logotipo, nombre visible, WhatsApp, redes y enlace del catálogo</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Perfil y contacto</b><span>Logo, WhatsApp y enlace público</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
         <button class="emp-row" type="button" onclick="openEmpModal('ticket')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">🧾</span>
-            <div class="emp-row-t"><b>Envío cotización</b><span>Datos de transferencia (CLABE) para anticipo y código QR del catálogo</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Envío cotización</b><span>CLABE de anticipo y código QR</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
         <button class="emp-row" type="button" onclick="openEmpModal('currency')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">💱</span>
-            <div class="emp-row-t"><b>Divisa</b><span>Moneda independiente en tu app y catálogo con tipo de cambio automático</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Divisa</b><span>Monedas y tipo de cambio</span></div>
+          </div>
+          <span class="acc-chev">›</span>
+        </button>
+        <button class="emp-row" type="button" onclick="confirmOpenMaintenance()">
+          <div class="emp-row-l">
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Modo mantenimiento</b><span>Apagar o encender el catálogo</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
         <button class="emp-row" type="button" onclick="openEmpModal('security')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">🔐</span>
-            <div class="emp-row-t"><b>Seguridad / Acceso</b><span>Protegido con tu cuenta de Supabase Auth</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Seguridad / Acceso</b><span>Protegido con Supabase Auth</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
@@ -1413,29 +1443,37 @@
       <div class="oui-grp" style="padding:2px 0">
         <button class="emp-row" type="button" onclick="openApModal('mode')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">🌗</span>
-            <div class="emp-row-t"><b>Modo visual</b><span id="apModeRowSub">Claro / Oscuro, 5 estilos de cuadros y modo del catálogo</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Modo visual</b><span id="apModeRowSub">Claro / Oscuro, cuadros y catálogo</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
         <button class="emp-row" type="button" onclick="openApModal('theme')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">🎨</span>
-            <div class="emp-row-t"><b>Tema personalizado</b><span id="mxFestInfo">Colores de tu app o festividad MX (el catálogo se edita aparte allá)</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Tema personalizado</b><span id="mxFestInfo">Colores propios o festividad MX</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
         <button class="emp-row" type="button" onclick="openApModal('bg')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">🌌</span>
-            <div class="emp-row-t"><b>Efecto de fondo</b><span id="apBgRowSub">9 atmósferas visuales e intensidad ajustable</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 16l5-5 4 4 5-6 4 5"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Efecto de fondo</b><span id="apBgRowSub">Atmósferas visuales e intensidad</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
         <button class="emp-row" type="button" onclick="openApModal('par')">
           <div class="emp-row-l">
-            <span class="oui-acc-ico is-em">✨</span>
-            <div class="emp-row-t"><b>Partículas</b><span id="apParRowSub">5 modos de 1 toque + ajuste fino para tu app</span></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            </span>
+            <div class="emp-row-t"><b>Partículas</b><span id="apParRowSub">Modos rápidos y ajuste fino</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
@@ -1447,33 +1485,48 @@
       <div class="q-acc-stack">
       <div class="cloud-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <div>
-            <div style="font-size:14px;font-weight:800;color:var(--t)">☁️ Publicar Catálogo y Nube en Vivo</div>
-            <div class="ss" id="cloudStatusSub">Comparte tu catálogo real con tus clientes por GitHub (catalogo.json) o en tiempo real con Supabase.</div>
+          <div style="min-width:0;flex:1">
+            <div style="font-size:14px;font-weight:800;color:var(--t);display:flex;align-items:center;gap:8px">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span>Nube y catálogo en vivo</span>
+            </div>
+            <div class="ss" id="cloudStatusSub" style="margin-top:4px">Sincroniza tu panel y catálogo público con Supabase como fuente principal.</div>
           </div>
           <span class="bg ac" id="cloudStatusBadge">Solo local</span>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="p1 sm" type="button" onclick="openCloudModal('supabase')">⚡ Configurar Nube (Supabase)</button>
-          <button class="p2 sm" type="button" onclick="openCloudModal('github')">📦 Publicar en GitHub</button>
-          <button class="gh sm" id="btnQuickCloudSync" type="button" style="display:none" onclick="cloudPushAll(false)">↻ Sincronizar ahora</button>
+        <div class="cloud-actions-row">
+          <button class="p1" id="btnQuickCloudSync" type="button" onclick="manualCloudSync()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <span>Sincronizar ahora</span>
+          </button>
+          <button class="p2 sm" type="button" onclick="openCloudModal('supabase')">Configurar Supabase</button>
         </div>
+        <div class="cloud-sync-summary" id="cloudSyncSummary" style="display:none"></div>
+        <details class="cloud-gh-fold">
+          <summary>Publicación avanzada (GitHub Pages)</summary>
+          <div style="padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span class="ss">Exporta o publica manualmente catalogo.json en tu repositorio.</span>
+            <button class="gh sm" type="button" onclick="openCloudModal('github')">Publicar en GitHub</button>
+          </div>
+        </details>
       </div>
       <details class="acc" open>
         <summary>
           <div class="oui-acc-l">
-            <span class="oui-acc-ico is-em">💾</span>
-            <div><div class="acc-t">Respaldo</div><div class="acc-s">Exporta o importa tus datos en JSON, limpia registros o empieza de cero.</div></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            </span>
+            <div><div class="acc-t">Respaldo JSON</div><div class="acc-s">Exporta o importa una copia local de seguridad.</div></div>
           </div>
           <span class="acc-r"><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:12px">
             <div>
-              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.59</span></div>
-              <div class="ss">Fotos en Storage CDN + respaldo automático de seguridad.</div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.66</span></div>
+              <div class="ss">Fotos en Storage CDN y respaldo automático.</div>
             </div>
-            <button class="p2 sm" type="button" onclick="forceRefreshApp()">↻ Actualizar app</button>
+            <button class="p2 sm" type="button" onclick="forceRefreshApp()">Actualizar app</button>
           </div>
           <div id="backupRemBanner" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;border-radius:16px;border:1px solid rgba(245,158,11,.42);background:rgba(245,158,11,.12);margin-bottom:12px">
             <div style="font-size:12px;color:var(--t)" id="backupRemTxt">Te recomendamos guardar una copia de respaldo JSON.</div>
@@ -1481,10 +1534,15 @@
           </div>
           <div class="meter" id="storageMeter" style="border:0;margin-top:6px;padding-top:0"></div>
           <div class="respaldo-grid2">
-            <button class="p1" type="button" onclick="exportData()">📤 Exportar JSON</button>
-            <label class="p2" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">📥 Importar JSON<input type="file" accept=".json" hidden onchange="importData(event)"></label>
-            <button class="p2" type="button" onclick="clearRecordsKeepConfig()">🧹 Limpiar registros</button>
-            <button class="btn-danger-red" type="button" onclick="resetAll()">🗑️ Empezar de cero</button>
+            <button class="p1" type="button" onclick="exportData()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Exportar JSON</span>
+            </button>
+            <label class="p2" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Importar JSON</span>
+              <input type="file" accept=".json" hidden onchange="importData(event)">
+            </label>
           </div>
         </div>
       </details>
@@ -1492,10 +1550,12 @@
       <details class="acc">
         <summary>
           <div class="oui-acc-l">
-            <span class="oui-acc-ico is-em">🛡️</span>
-            <div><div class="acc-t">Estabilidad y diagnóstico</div><div class="acc-s" id="sysHealthSub">Escudo de errores activo · sin incidentes registrados.</div></div>
+            <span class="oui-acc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div><div class="acc-t">Estabilidad y diagnóstico</div><div class="acc-s" id="sysHealthSub">Escudo de errores activo · sin incidentes.</div></div>
           </div>
-          <span class="acc-r"><span class="bg ok" id="sysHealthBadge">Estable ✓</span><span class="acc-chev">›</span></span>
+          <span class="acc-r"><span class="bg ok" id="sysHealthBadge">Estable</span><span class="acc-chev">›</span></span>
         </summary>
         <div class="acc-body">
           <div class="ss" style="margin-bottom:10px">Si ocurre un error inesperado, el escudo lo captura para evitar pantallas en blanco y lo registra aquí.</div>
@@ -1508,6 +1568,21 @@
           </div>
         </div>
       </details>
+
+      <!-- ZONA DE PELIGRO (CONFIRMACIÓN DOBLE) -->
+      <div class="danger-zone-card">
+        <div class="danger-zone-hd">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <div class="danger-zone-t">Zona de peligro</div>
+            <div class="danger-zone-s">Acciones irreversibles. Se solicitará confirmación doble antes de borrar datos.</div>
+          </div>
+        </div>
+        <div class="respaldo-grid2" style="margin-top:12px">
+          <button class="p2" type="button" onclick="clearRecordsKeepConfig()">Limpiar registros</button>
+          <button class="btn-danger-red" type="button" onclick="resetAll()">Empezar de cero</button>
+        </div>
+      </div>
       </div>
     </div>
   </div>
@@ -2748,41 +2823,70 @@
       <button class="ic" type="button" onclick="closeMobQuickMenu()">✕</button>
     </div>
     <div class="sh-sheet-prefs">
-      <span style="font-size:11.5px;font-weight:700;color:var(--m)">Moneda</span>
-      <select id="adminCurSel" class="cur-sel" title="Moneda del panel administrativo" onchange="setAdminCurrency(this.value)"></select>
-      <button class="ic" id="darkBtn" type="button" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button>
+      <div class="sh-pref-grp sh-pref-cur">
+        <label for="adminCurSel">Moneda</label>
+        <select id="adminCurSel" class="cur-sel" title="Moneda del panel administrativo" onchange="setAdminCurrency(this.value)"></select>
+      </div>
+      <div class="sh-pref-grp sh-pref-theme">
+        <span>Tema</span>
+        <button class="sh-theme-btn" id="darkBtn" type="button" title="Cambiar modo oscuro / claro" aria-label="Cambiar tema claro u oscuro" onclick="toggleDark()"></button>
+      </div>
     </div>
     <div class="sh-sheet-grid">
-      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openPublic(true)">
-        <span class="sh-sheet-ico is-em">✏️</span>
-        <span><b>Editar catálogo</b><small>Entrar en Modo Admin</small></span>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('quote');quoteTab('calc')">
+        <span class="sh-sheet-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="16" y2="15"/></svg>
+        </span>
+        <span class="sh-sheet-txt"><b>Nueva cotización</b><small>Cálculo rápido</small></span>
+      </button>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openQuickNewProduct()">
+        <span class="sh-sheet-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+        </span>
+        <span class="sh-sheet-txt"><b>Nuevo producto</b><small>Catálogo y cotizador</small></span>
       </button>
       <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();copyPublicLink()">
-        <span class="sh-sheet-ico is-em">🔗</span>
-        <span><b>Copiar enlace</b><small>Catálogo público</small></span>
-      </button>
-      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openMachineDrawer()">
-        <span class="sh-sheet-ico is-em">⚡</span>
-        <span><b>Nueva máquina</b><small>Agregar estación</small></span>
+        <span class="sh-sheet-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </span>
+        <span class="sh-sheet-txt"><b>Copiar enlace</b><small>Catálogo público</small></span>
       </button>
       <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('inventory');openInv()">
-        <span class="sh-sheet-ico is-em">📦</span>
-        <span><b>Nuevo stock</b><small>Agregar artículo o insumo</small></span>
+        <span class="sh-sheet-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        </span>
+        <span class="sh-sheet-txt"><b>Compra / stock</b><small>Insumo o artículo</small></span>
       </button>
-      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();openPubMaintModal()">
-        <span class="sh-sheet-ico is-em">🔌</span>
-        <span><b>Mantenimiento</b><small>Apagar o encender catálogo</small></span>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('expenses');openExpense()">
+        <span class="sh-sheet-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </span>
+        <span class="sh-sheet-txt"><b>Gasto o cobro</b><small>Registro rápido</small></span>
       </button>
-      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('settings')">
-        <span class="sh-sheet-ico is-em">⚙️</span>
-        <span><b>Configuración</b><small>Negocio, apariencia y nube</small></span>
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();manualCloudSync()">
+        <span class="sh-sheet-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </span>
+        <span class="sh-sheet-txt"><b>Sincronizar nube</b><small>Traer datos de Supabase</small></span>
       </button>
     </div>
     <div class="sh-sheet-foot">
-      <span id="sfText">v5.3 · Datos locales · Auto-guardado</span>
+      <div class="sh-foot-ver">
+        <span id="sfText">v5.66 · Datos locales · Auto-guardado</span>
+        <button class="sh-foot-sync" type="button" onclick="closeMobQuickMenu();manualCloudSync()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>Sincronizar</span>
+        </button>
+      </div>
       <div style="display:flex;gap:6px;align-items:center">
-        <button class="gh sm" id="pwaInstallBtn" style="color:var(--a-ink)" type="button" onclick="closeMobQuickMenu();triggerPwaInstall()">📲 Instalar app</button>
-        <button class="gh sm" id="sbLockBtn" style="display:none" type="button" onclick="closeMobQuickMenu();lockAdminNow()">🔒 Bloquear</button>
+        <button class="gh sm" id="pwaInstallBtn" style="color:var(--a-ink);gap:5px" type="button" onclick="closeMobQuickMenu();triggerPwaInstall()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Instalar app</span>
+        </button>
+        <button class="gh sm" id="sbLockBtn" style="display:none;gap:5px" type="button" onclick="closeMobQuickMenu();lockAdminNow()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Bloquear</span>
+        </button>
       </div>
     </div>
   </div>
@@ -3159,62 +3263,66 @@
 
     <!-- 1. MODO VISUAL -->
     <div class="ap-sec" id="apSec-mode" style="display:none">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+      <div class="ap-mode-row">
         <div>
           <label class="lb" style="margin:0 0 2px">Modo de tu app</label>
           <div class="ss">Alterna entre claro y oscuro</div>
         </div>
         <div class="mode-ico-grp" id="modePills">
-          <button class="mode-ico-btn" type="button" data-mode="light" title="Modo Claro" aria-label="Modo Claro" onclick="setColorMode('light')">☀</button>
-          <button class="mode-ico-btn on" type="button" data-mode="dark" title="Modo Oscuro" aria-label="Modo Oscuro" onclick="setColorMode('dark')">☾</button>
+          <button class="mode-ico-btn" type="button" data-mode="light" title="Modo Claro" aria-label="Modo Claro" onclick="setColorMode('light')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          </button>
+          <button class="mode-ico-btn on" type="button" data-mode="dark" title="Modo Oscuro" aria-label="Modo Oscuro" onclick="setColorMode('dark')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          </button>
         </div>
       </div>
 
-      <div style="padding-top:14px;border-top:1px solid var(--l);margin-bottom:16px">
+      <div class="ap-mode-blk">
         <label class="lb">Estilo de cuadros</label>
         <div class="surf-pills-grid" id="surfacePills">
-          <button class="pill-opt on" type="button" data-surf="glass" onclick="setSurfaceMode('glass')">✨ Glass Blur</button>
-          <button class="pill-opt" type="button" data-surf="solid" onclick="setSurfaceMode('solid')">◻ Sólido Mate</button>
-          <button class="pill-opt" type="button" data-surf="crystal" onclick="setSurfaceMode('crystal')">🫧 Cristal Ultra</button>
-          <button class="pill-opt" type="button" data-surf="outline" onclick="setSurfaceMode('outline')">▭ Contorno Fino</button>
-          <button class="pill-opt" type="button" data-surf="soft" onclick="setSurfaceMode('soft')">☁ Elevado Suave</button>
+          <button class="pill-opt on" type="button" data-surf="glass" onclick="setSurfaceMode('glass')">Glass Blur</button>
+          <button class="pill-opt" type="button" data-surf="solid" onclick="setSurfaceMode('solid')">Sólido Mate</button>
+          <button class="pill-opt" type="button" data-surf="crystal" onclick="setSurfaceMode('crystal')">Cristal Ultra</button>
+          <button class="pill-opt" type="button" data-surf="outline" onclick="setSurfaceMode('outline')">Contorno Fino</button>
+          <button class="pill-opt" type="button" data-surf="soft" onclick="setSurfaceMode('soft')">Elevado Suave</button>
         </div>
       </div>
 
-      <div style="padding-top:14px;border-top:1px solid var(--l);margin-bottom:16px">
-        <label class="lb">Sombra de cuadros (uniforme en toda la app)</label>
+      <div class="ap-mode-blk">
+        <label class="lb">Sombra de cuadros</label>
         <div class="pill-grp shadow-pills-row4" id="shadowPills" style="margin:0">
-          <button class="pill-opt sm" type="button" data-shd="none" onclick="setShadowMode('none')">Sin sombra</button>
+          <button class="pill-opt sm" type="button" data-shd="none" onclick="setShadowMode('none')">Ninguna</button>
           <button class="pill-opt sm on" type="button" data-shd="soft" onclick="setShadowMode('soft')">Sutil</button>
           <button class="pill-opt sm" type="button" data-shd="medium" onclick="setShadowMode('medium')">Media</button>
           <button class="pill-opt sm" type="button" data-shd="deep" onclick="setShadowMode('deep')">Profunda</button>
         </div>
       </div>
 
-      <div style="padding-top:14px;border-top:1px solid var(--l)">
-        <label class="lb">Modo independiente del Catálogo Público</label>
+      <div class="ap-mode-blk">
+        <label class="lb">Modo del Catálogo Público</label>
         <div class="pill-grp pub-mode-row3" id="pubModePills" style="margin:0">
           <button class="pill-opt sm on" type="button" data-pm="same" onclick="setPubColorMode('same')">Igual</button>
-          <button class="pill-opt sm" type="button" data-pm="light" onclick="setPubColorMode('light')">☀ Claro</button>
-          <button class="pill-opt sm" type="button" data-pm="dark" onclick="setPubColorMode('dark')">☾ Oscuro</button>
+          <button class="pill-opt sm" type="button" data-pm="light" onclick="setPubColorMode('light')">Claro</button>
+          <button class="pill-opt sm" type="button" data-pm="dark" onclick="setPubColorMode('dark')">Oscuro</button>
         </div>
       </div>
     </div>
 
     <!-- 2. TEMA PERSONALIZADO -->
     <div class="ap-sec" id="apSec-theme" style="display:none">
-      <div class="pill-grp" id="apThemeModePills" style="margin:0 0 16px">
-        <button class="pill-opt on" type="button" data-tm="brand" onclick="setApThemeSource('brand')">🎨 Mi marca</button>
-        <button class="pill-opt" type="button" data-tm="fest" onclick="setApThemeSource('fest')">✨ Festividad MX</button>
+      <div class="pill-grp" id="apThemeModePills" style="margin:0 0 14px">
+        <button class="pill-opt on" type="button" data-tm="brand" onclick="setApThemeSource('brand')">Mi marca</button>
+        <button class="pill-opt" type="button" data-tm="fest" onclick="setApThemeSource('fest')">Festividad MX</button>
       </div>
 
       <div id="apBrandPane">
         <label class="lb">Estilos Estudio (Claro y Oscuro)</label>
         <div class="ap-style-grid" id="apStyleGrid"></div>
-        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--l)">
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--l)">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
             <label class="lb" style="margin:0">Colores propios</label>
-            <button class="p2 sm" type="button" onclick="extractColorsFromAvatar()">🎨 Extraer de mi foto</button>
+            <button class="p2 sm" type="button" onclick="extractColorsFromAvatar()">Extraer de mi foto</button>
           </div>
           <div class="fg two" style="gap:14px 24px">
             <div><label class="lb">Color principal</label><div class="clr-row"><input id="cPickA" type="color" value="#3b82f6" oninput="previewCustomTheme()" onchange="previewCustomTheme()"><span class="mono" id="cPickALbl" style="font-size:12px;color:var(--m)">#3b82f6</span></div></div>
@@ -4203,6 +4311,6 @@
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.65"></script>
+<script src="./app.js?v=5.66"></script>
 </body>
 </html>

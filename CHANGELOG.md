@@ -1074,3 +1074,24 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Contador en 0**: al abrir una máquina o producto en el Cotizador, **Cantidad (pzs)** inicia en `0` (permitiendo bajar a `0` y validando `> 0` al guardar venta).
 - **Resumen sin técnica ni máquina**: tanto en Proveedor como en Cotizador (vista previa, WhatsApp, Ticket Digital y Cotización Formal) se ocultan nombres de máquinas y técnicas.
 - **Mantenimiento**: botón de WhatsApp rediseñado en píldora verde con ícono SVG y eliminada la opción de subir imagen en el modal.
+
+
+## v5.66 — Sincronización blindada contra sobreescritura, Dashboard Obsidian móvil, Acciones rápidas y Configuración vectorial
+- **Sincronización segura (Supabase única fuente de verdad)**:
+  - Corregido `#btnQuickCloudSync` (`Sincronizar ahora` en Respaldo), que antes ejecutaba `cloudPushAll(false)` (empujando datos locales vacíos hacia Supabase) en lugar de `manualCloudSync()`.
+  - Agregada guardia `cloudInitialPullDone` + `isLocalDbEmpty()` para impedir que un dispositivo recién abierto o vacío (6 KB) sobrescriba datos reales en Supabase; ahora siempre descarga primero.
+  - Si `nothink_workspaces` está vacío o sin productos pero `nothink_public_catalog` sí tiene artículos publicados, hidrata automáticamente desde el catálogo público.
+  - `manualCloudSync()` muestra ahora un resumen visible tras sincronizar con la cantidad de registros descargados de Supabase (`productos · stock · cotizaciones · clientes`).
+- **Dashboard Obsidian móvil**:
+  - Paleta oscura limpia `#090B0E` / `#11151C` con borde sutil `rgba(255,255,255,0.06)`, texto `#F4F6F9` / `#8B95A5` y acentos radiales sutiles (~6% opacidad) en las 4 tarjetas (`#38BDF8`, `#FBBF24`, `#34D399`, `#F87171`).
+  - Movidos el selector de periodo (`7d` / `30d`) y la recarga/sincronización a la cabecera superior (`#oneuiHeader`).
+  - Eliminada duplicidad de **Por cobrar** (sustituido dentro de la tarjeta principal por **Pedidos activos**) y acción única `+` en **Compras e inversiones**.
+  - Aumentado `padding-bottom` con `env(safe-area-inset-bottom)` para evitar que el contenido inferior quede oculto tras la barra fija.
+- **Acciones rápidas (`⋮`)**:
+  - Iconos vectoriales minimalistas uniformes en los 6 atajos diarios (*Nueva cotización*, *Nuevo producto*, *Copiar enlace*, *Compra / stock*, *Gasto o cobro*, *Sincronizar nube*), etiqueta **Tema** junto al botón de claro/oscuro, enlace rápido **Sincronizar** junto al pie de versión y retiro de *Nueva máquina* (Configuración) y *Mantenimiento* (Configuración con confirmación previa).
+- **Burbuja `Modo visual` / Apariencia**:
+  - Eliminados emojis en botones de selección, altura uniforme de `42px` sin saltos de línea (`Elevado Suave`, `Contorno Fino`), estética Obsidian compacta y cierre limpio sin capas residuales.
+- **Configuración vectorial y Zona de peligro**:
+  - Iconos SVG uniformes en las pestañas y filas de *Emprendimiento*, *Apariencia* y *Respaldo*.
+  - Subtítulos acortados para evitar cortes en móvil; agregada fila **Modo mantenimiento** con confirmación previa.
+  - En *Respaldo*, **Sincronizar ahora** es la acción principal, **Publicar en GitHub** quedó plegado/discreto y **Limpiar registros** / **Empezar de cero** se separaron en una **Zona de peligro** con doble confirmación.
