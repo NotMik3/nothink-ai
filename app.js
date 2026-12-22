@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.66";
+var KEY="nothink_ai_v4",APP_VERSION="v5.67";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -121,6 +121,23 @@ var MACHINE_ICONS={
  spark:{lbl:"Especial",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3Z"/></svg>'}
 };
 function machineIconSvg(k){return (MACHINE_ICONS[k]||MACHINE_ICONS.spark).svg}
+function matchProductToMachine(p,m){
+ if(!p||!m)return false;
+ var pt=p.tech||"laser";
+ if(pt==="provider"||pt==="service")return false;
+ if(p.machineId&&m.id&&p.machineId===m.id)return true;
+ return pt===m.tech;
+}
+function syncAllCatalogConsumers(){
+ refreshCounts();
+ renderProducts();
+ if(typeof renderCombosAdmin==="function")renderCombosAdmin();
+ if(typeof renderServicesOverview==="function")renderServicesOverview();
+ renderStep1Machines();
+ renderStep1Products();
+ syncPubAdminAfterMutation();
+ if($("v-dashboard")&&$("v-dashboard").classList.contains("on")&&typeof renderMobileDash==="function")renderMobileDash();
+}
 function getMachine(t){
  var list=db&&db.machines?db.machines:[];
  for(var i=0;i<list.length;i++)if(list[i].tech===t)return list[i];
@@ -911,7 +928,7 @@ function route(n){
  }else stopDashAnim();
  stopPubPhraseCycle();
  if(n==="quote"){
-  fillInvSelect();fillDtfSelect();syncQuoteDefaults();syncWizardUI();calc();renderQuotes();
+  fillInvSelect();fillDtfSelect();syncQuoteDefaults();syncWizardUI();renderStep1Machines();renderStep1Products();calc();renderQuotes();
  }
  if(n==="inventory")renderInv();
  if(n==="expenses"){
@@ -2048,7 +2065,7 @@ function renderStep1Machines(){
  if(!strip)return;
  var macs=(db.machines||[]).filter(function(m){return m.active!==false});
  strip.innerHTML=macs.length?macs.map(function(m){
-  var prods=(db.products||[]).filter(function(p){return (p.tech||"laser")===m.tech});
+  var prods=(db.products||[]).filter(function(p){return matchProductToMachine(p,m)});
   var rate=(m.rateMin!=null?m.rateMin:1.5),dep=machineDepHr(m);
   var pCls=stationPastelClass(m);
   return '<button class="st-card '+pCls+'" data-t="'+esc(m.tech)+'" type="button" onclick="openStation(\''+esc(m.tech)+'\')">'+
@@ -2091,6 +2108,7 @@ function openStation(t){
  if($("qQty"))$("qQty").value=0;
  renderStep1Products();
  goStep(2);
+ if(typeof revalidateFromCloud==="function")revalidateFromCloud(false);
 }
 function syncMachineSelects(){
  var macs=db.machines||[];
@@ -2176,7 +2194,7 @@ function renderStep1Products(){
    '<div class="stp-media"><span class="st-add-plus">+</span></div>'+
    '<div class="stp-body"><div class="stp-title">Agregar producto</div><div class="stp-meta"><span>Compra con proveedor</span></div></div></div>');
  }else{
-  var list=(db.products||[]).filter(function(p){return (p.tech||"laser")===stTech});
+  var list=(db.products||[]).filter(function(p){return mObj?matchProductToMachine(p,mObj):((p.tech||"laser")===stTech)});
   for(var i=0;i<list.length;i++)cards.push(renderStationProdCard(list[i],mObj));
   cards.push('<div class="st-card st-prod-card st-add-prod" role="button" tabindex="0" onclick="openProduct(null,\''+esc(stTech)+'\')">'+
    '<div class="stp-media"><span class="st-add-plus">+</span></div>'+
@@ -6804,7 +6822,9 @@ function openProduct(id,defTech){
  var fallbackTech=(db.machines&&db.machines[0]?db.machines[0].tech:"service");
  $("prodTitle").textContent=p?"Editar producto":"Nuevo producto";
  $("pName").value=p?p.name:"";
- $("pTech").value=p?(p.tech||fallbackTech):(defTech||fallbackTech);
+ var targetTech=p?(p.tech||fallbackTech):(defTech||fallbackTech);
+ if(targetTech&&!Array.prototype.some.call($("pTech").options,function(o){return o.value===targetTech}))targetTech=fallbackTech;
+ $("pTech").value=targetTech;
  if($("pStockCat"))$("pStockCat").value=(p&&p.stockCat)||"";
  fillProdInvOptions(p?(p.invId||""):"");
  syncProd3dBox();
@@ -7005,9 +7025,11 @@ function uploadImg(ev){
 function saveProduct(){
  var n=$("pName").value.trim();if(!n)return toast("Escribe un nombre");
  var numOrNull=function(id){var v=$(id).value.trim();return v===""?null:Math.max(0,+v||0)};
- var is3dP=machineCalcType($("pTech").value||"laser")==="3d";
- var isVinP=machineCalcType($("pTech").value||"laser")==="vinyl";
- var obj={name:n,cat:"",stockCat:$("pStockCat")?$("pStockCat").value.trim():"",tech:$("pTech").value||"laser",invId:$("pInv").value||"",desc:$("pDesc").value,mode:$("pMode").value,
+ var selTech=$("pTech").value||activeStationTech||"laser";
+ var mObj=(selTech!=="provider"&&selTech!=="service")?getMachine(selTech):null;
+ var is3dP=machineCalcType(selTech)==="3d";
+ var isVinP=machineCalcType(selTech)==="vinyl";
+ var obj={name:n,cat:"",stockCat:$("pStockCat")?$("pStockCat").value.trim():"",tech:selTech,machineId:mObj?mObj.id:"",machineName:mObj?mObj.name:"",invId:$("pInv").value||"",desc:$("pDesc").value,mode:$("pMode").value,
  price:+$("pPrice").value||0,oldPrice:Math.max(0,$("pOldPrice")?(+$("pOldPrice").value||0):0),days:+$("pDays").value||1,dep:+$("pDep").value||50,
  var:(is3dP||isVinP)?"":$("pVar").value,macMin:numOrNull("pMacMin"),labMin:numOrNull("pLabMin"),baseCost:numOrNull("pBaseCost"),conCost:numOrNull("pConCost"),
  colorMode3d:is3dP?prod3dColorMode:"1",
@@ -7017,7 +7039,7 @@ function saveProduct(){
  vis:$("pVis").checked,imgs:prodDraftImgs.slice(),img:prodDraftImgs[0]||""};
  if(editProduct){for(var i=0;i<db.products.length;i++)if(db.products[i].id===editProduct){obj.id=editProduct;db.products[i]=obj}}
  else{obj.id=uid();db.products.push(obj)}
- save();closeDrawers();renderProducts();renderStep1Machines();renderStep1Products();renderServicesOverview();syncPubAdminAfterMutation();if($("v-dashboard")&&$("v-dashboard").classList.contains("on"))renderMobileDash();toast("Producto guardado");
+ save();closeDrawers();syncAllCatalogConsumers();toast("Producto guardado");
 }
 /* COMBOS / PAQUETES ADMIN v3.9 */
 var editComboId=null,comboDraftProds=[];
@@ -7099,18 +7121,18 @@ function saveCombo(){
  if(editComboId){
   for(var i=0;i<db.combos.length;i++)if(db.combos[i].id===editComboId){obj.id=editComboId;db.combos[i]=obj}
  }else{obj.id=uid();db.combos.push(obj)}
- editComboId=null;save();closeDrawers();renderCombosAdmin();syncPubAdminAfterMutation();toast("Combo guardado");
+ editComboId=null;save();closeDrawers();syncAllCatalogConsumers();toast("Combo guardado");
 }
 function delCombo(id){
  var cb=(db.combos||[]).filter(function(x){return x.id===id})[0];
  confirmAction("Eliminar combo","¿Seguro que deseas eliminar "+(cb?'"'+cb.name+'"':"este combo")+"?","Eliminar",function(){
-  db.combos=(db.combos||[]).filter(function(x){return x.id!==id});save();renderCombosAdmin();syncPubAdminAfterMutation();toast("Combo eliminado");
+  db.combos=(db.combos||[]).filter(function(x){return x.id!==id});save();syncAllCatalogConsumers();toast("Combo eliminado");
  });
 }
 function delProduct(id){
  var p=db.products.filter(function(x){return x.id===id})[0];
  confirmAction("Eliminar producto","¿Seguro que deseas eliminar "+(p?'"'+p.name+'"':"este producto")+" del catálogo?","Eliminar producto",function(){
-  db.products=db.products.filter(function(x){return x.id!==id});save();renderProducts();renderServicesOverview();syncPubAdminAfterMutation();toast("Producto eliminado");
+  db.products=db.products.filter(function(x){return x.id!==id});save();syncAllCatalogConsumers();toast("Producto eliminado");
  });
 }
 function renderCats(){}
@@ -8460,7 +8482,7 @@ function saveServiceWizard(){
  }else{
   db.products.push(obj);
  }
- save();closeServiceWizard();renderProducts();renderServicesOverview();renderStep1Products();syncPubAdminAfterMutation();
+ save();closeServiceWizard();syncAllCatalogConsumers();
  toast("Servicio guardado ✓");
 }
 function formatServiceContractData(svc){
@@ -8770,14 +8792,14 @@ function saveMachine(){
   db.machines.push({id:uid(),tech:tk,calcType:calcType,icon:mIconPick,name:name,purchaseCost:purchaseCost,lifeHours:lifeHours,active:true,rateMin:rateMin,used:0,service:service,kw:kw,wearHr:wearHr,supplyTypes:defaultSupplyTypesFor(calcType,tk)});
  }
  save();closeDrawers();
- syncMachineSelects();renderMachineSettings();renderProducts();renderInv();renderExpenses();renderBoard();
+ syncMachineSelects();renderMachineSettings();renderInv();renderExpenses();renderBoard();syncAllCatalogConsumers();
  if($("v-dashboard").classList.contains("on"))startDash();
  syncQuoteDefaults();calc();
  toast(editMachineId?"Máquina actualizada":"Máquina agregada al sistema");
 }
 function deleteMachine(id){
  var m=(db.machines||[]).filter(function(x){return x.id===id})[0];if(!m)return;
- var pCnt=db.products.filter(function(p){return p.tech===m.tech}).length;
+ var pCnt=db.products.filter(function(p){return matchProductToMachine(p,m)}).length;
  var note=pCnt?(" Tiene "+pCnt+" producto"+(pCnt>1?"s":"")+" asignado"+(pCnt>1?"s":"")+" (seguirán en tu Catálogo y podrás reasignarlos)."):"";
  confirmAction("Eliminar máquina","¿Seguro que deseas quitar \""+m.name+"\" del Cotizador y Configuración?"+note,"Sí, eliminar",function(){
   db.machines=db.machines.filter(function(x){return x.id!==id});
@@ -8785,7 +8807,7 @@ function deleteMachine(id){
    step1Open=false;selectedProdId="";
    tech=(db.machines[0]?db.machines[0].tech:"service");
   }
-  save();syncMachineSelects();renderMachineSettings();renderProducts();renderInv();renderExpenses();renderBoard();
+  save();syncMachineSelects();renderMachineSettings();renderInv();renderExpenses();renderBoard();syncAllCatalogConsumers();
   syncWizardUI();syncQuoteDefaults();calc();
   toast("Máquina eliminada");
  });
@@ -10073,7 +10095,7 @@ function renderPublicMaintState(){
   $("pubMaintMenuBdg").textContent=cfg.enabled?"Apagado":"Activo";
   $("pubMaintMenuBdg").className="bg "+(cfg.enabled?"wn":"ok");
  }
- if($("pubMaintMenuSub"))$("pubMaintMenuSub").textContent=cfg.enabled?(cfg.eta?("Regresa aprox.: "+cfg.eta):"Catálogo apagado para clientes"):"Modo mantenimiento y horario de regreso";
+ if($("pubMaintMenuSub"))$("pubMaintMenuSub").textContent=cfg.enabled?(cfg.eta?("Regresa aprox.: "+cfg.eta):"Catálogo apagado para clientes"):"Pausar o activar catálogo público";
  if($("pubMaintAdmBar"))$("pubMaintAdmBar").style.display=(cfg.enabled&&isAdm&&!maintClientPreview)?"flex":"none";
  if($("pubMaintAdmSub"))$("pubMaintAdmSub").textContent=cfg.eta?("Disponible aprox.: "+cfg.eta):"Tus clientes ven el aviso de mantenimiento.";
  if($("pubMaintScreen"))$("pubMaintScreen").style.display=showClientScreen?"flex":"none";

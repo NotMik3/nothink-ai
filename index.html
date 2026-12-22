@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}#pubBootCurtain{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#0b0d10;transition:opacity .24s ease;pointer-events:none}body.pub-booting #pubBootCurtain{display:flex;opacity:1;pointer-events:auto}body.pub-booting #bgFx,body.pub-booting #par,body.pub-booting .shell{opacity:0!important}body.pub-boot-out #pubBootCurtain{display:flex;opacity:0}#pubBootCurtain .pbc-mark{width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);display:grid;place-items:center;color:#f8fafc;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.06);opacity:1}}</style>
-<link rel="stylesheet" href="./styles.css?v=5.66">
+<link rel="stylesheet" href="./styles.css?v=5.67">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
@@ -1523,7 +1523,7 @@
         <div class="acc-body">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:12px">
             <div>
-              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.66</span></div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.67</span></div>
               <div class="ss">Fotos en Storage CDN y respaldo automático.</div>
             </div>
             <button class="p2 sm" type="button" onclick="forceRefreshApp()">Actualizar app</button>
@@ -1850,119 +1850,156 @@
   </div>
 </div>
 
-<!-- MODAL CENTRADO ONE UI: HERRAMIENTAS DE MODO ADMIN (1 COLUMNA AGRUPADA CON EMOJIS) -->
+<!-- MODAL CENTRADO ONE UI: CONFIGURACIÓN DEL CATÁLOGO (OBSIDIAN VECTORIAL) -->
 <div class="modal" id="pubAdminToolsModal" onclick="if(event.target===this)closePubAdminToolsModal()">
-  <div class="mbox emp-modal-box">
-    <div class="emp-modal-hd" style="margin-bottom:12px;padding-bottom:10px">
+  <div class="mbox emp-modal-box pub-adm-box">
+    <div class="emp-modal-hd pub-adm-hd">
       <div>
         <h3>Configuración del catálogo</h3>
-        <div class="ss">Administra tu escaparate en vivo sin salir de aquí</div>
+        <div class="ss">Administra tu escaparate en vivo</div>
       </div>
-      <button class="ic" type="button" onclick="closePubAdminToolsModal()">✕</button>
+      <button class="ic" type="button" aria-label="Cerrar" onclick="closePubAdminToolsModal()">✕</button>
     </div>
 
-    <div class="set-row" style="padding:11px 14px;border-radius:18px;border:1px solid var(--gb);background:var(--sr);margin-bottom:14px">
-      <div><b style="font-size:13px">✏️ Edición en vivo en pantalla</b><div class="ss">Muestra botones ✎ y + Agregar sobre las tarjetas</div></div>
-      <button class="sw" id="swPubEditModal" type="button" onclick="togglePubAdminEdit()"></button>
+    <div class="pub-adm-scroll">
+      <div class="set-row pub-adm-edit-row">
+        <div>
+          <b style="font-size:13px">Edición en vivo en pantalla</b>
+          <div class="ss">Muestra controles de edición sobre las tarjetas</div>
+        </div>
+        <button class="sw" id="swPubEditModal" type="button" onclick="togglePubAdminEdit()"></button>
+      </div>
+
+      <div class="adm-sec-lbl">Contenido</div>
+      <div class="adm-list-grp">
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openProduct()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Nuevo producto</b><small>Agregar artículo con fotos y precio</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openServiceWizard()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Nuevo servicio</b><small>Extras editables y contrato</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openCombo()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Combo especial</b><small>Paquete con precio preferencial</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPortAddModal()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Foto del carrusel</b><small>Subir trabajo a la portada</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+      </div>
+
+      <div class="adm-sec-lbl">Diseño y anuncios</div>
+      <div class="adm-list-grp">
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();confirmOpenMaintenance()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Apagar / encender catálogo</b><small id="pubMaintMenuSub">Pausar o activar catálogo público</small></span>
+          <span class="adm-row-r"><span class="bg ok" id="pubMaintMenuBdg">Activo</span> ›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubBannerModal()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Banner de anuncios</b><small>Frase, colores y estilo</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubLookModal()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Portada y frases</b><small>Etiqueta, subtítulo y frases</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubVisualModal('theme')">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Apariencia del catálogo</b><small>Paleta, fondo y partículas</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+      </div>
+
+      <div class="adm-sec-lbl">Políticas y clientes</div>
+      <div class="adm-list-grp">
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubPricesModal()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Precios vigentes</b><small>Actualización y vigencia</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubFaqModal()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Preguntas frecuentes</b><small>Respuestas para tus clientes</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubTermsModal(true)">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Términos y condiciones</b><small>Anticipo, entrega y cancelación</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubPodiumModal()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Beneficios Top 3</b><small>Premios a mejores clientes</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('reqs')">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Solicitudes</b><small>Pedidos y consultas recibidas</small></span>
+          <span class="adm-row-r"><span class="bg ac" id="pubReqBdg" style="display:none">0</span> ›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('revs')">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Reseñas</b><small>Opiniones por aprobar</small></span>
+          <span class="adm-row-r"><span class="bg wn" id="pubRevBdg" style="display:none">0</span> ›</span>
+        </button>
+      </div>
+
+      <div class="adm-sec-lbl">Nube y enlace</div>
+      <div class="adm-list-grp">
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openCloudModal('supabase')">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Publicar y Nube</b><small>Sincronizar con Supabase</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+        <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubShareModal()">
+          <span class="adm-row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </span>
+          <span class="adm-row-txt"><b>Compartir y QR</b><small>Enlace público o código QR</small></span>
+          <span class="adm-row-r">›</span>
+        </button>
+      </div>
     </div>
 
-    <div class="adm-sec-lbl">Contenido</div>
-    <div class="adm-list-grp">
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openProduct()">
-        <span class="adm-row-ico">📦</span>
-        <span class="adm-row-txt"><b>Nuevo producto</b><small>Agregar artículo con fotos y precio</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openServiceWizard()">
-        <span class="adm-row-ico">✨</span>
-        <span class="adm-row-txt"><b>Nuevo servicio</b><small>Asistente con extras editables y contrato</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openCombo()">
-        <span class="adm-row-ico">🎁</span>
-        <span class="adm-row-txt"><b>Combo especial</b><small>Armar paquete con precio preferencial</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPortAddModal()">
-        <span class="adm-row-ico">🖼️</span>
-        <span class="adm-row-txt"><b>Foto del carrusel</b><small>Subir trabajo realizado a la portada</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-    </div>
-
-    <div class="adm-sec-lbl">Diseño y anuncios</div>
-    <div class="adm-list-grp">
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubMaintModal()">
-        <span class="adm-row-ico">🔌</span>
-        <span class="adm-row-txt"><b>Apagar / encender catálogo</b><small id="pubMaintMenuSub">Modo mantenimiento con imagen y horario</small></span>
-        <span class="adm-row-r"><span class="bg ok" id="pubMaintMenuBdg">Activo</span> ›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubBannerModal()">
-        <span class="adm-row-ico">📢</span>
-        <span class="adm-row-txt"><b>Banner de anuncios</b><small>Frase, colores y estilo debajo del carrusel</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubLookModal()">
-        <span class="adm-row-ico">✍️</span>
-        <span class="adm-row-txt"><b>Portada y frases</b><small>Etiqueta superior, subtítulo y frases animadas</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubVisualModal('theme')">
-        <span class="adm-row-ico">🎨</span>
-        <span class="adm-row-txt"><b>Apariencia del catálogo</b><small>Paleta, fondo atmosférico y partículas</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-    </div>
-
-    <div class="adm-sec-lbl">Políticas y clientes</div>
-    <div class="adm-list-grp">
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubPricesModal()">
-        <span class="adm-row-ico">🏷️</span>
-        <span class="adm-row-txt"><b>Precios vigentes</b><small>Fecha de actualización y meses de vigencia</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubFaqModal()">
-        <span class="adm-row-ico">❓</span>
-        <span class="adm-row-txt"><b>Preguntas frecuentes</b><small>Respuestas visibles para tus clientes</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubTermsModal(true)">
-        <span class="adm-row-ico">📜</span>
-        <span class="adm-row-txt"><b>Términos y condiciones</b><small>Reglas de anticipo, entrega y cancelación</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubPodiumModal()">
-        <span class="adm-row-ico">🏆</span>
-        <span class="adm-row-txt"><b>Beneficios Top 3</b><small>Premios para tus mejores clientes</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('reqs')">
-        <span class="adm-row-ico">📩</span>
-        <span class="adm-row-txt"><b>Solicitudes</b><small>Pedidos y consultas recibidas</small></span>
-        <span class="adm-row-r"><span class="bg ac" id="pubReqBdg" style="display:none">0</span> ›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubAdminDrawer('revs')">
-        <span class="adm-row-ico">⭐</span>
-        <span class="adm-row-txt"><b>Reseñas</b><small>Opiniones de clientes por aprobar</small></span>
-        <span class="adm-row-r"><span class="bg wn" id="pubRevBdg" style="display:none">0</span> ›</span>
-      </button>
-    </div>
-
-    <div class="adm-sec-lbl">Nube y enlace</div>
-    <div class="adm-list-grp">
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openCloudModal('supabase')">
-        <span class="adm-row-ico">☁️</span>
-        <span class="adm-row-txt"><b>Publicar y Nube</b><small>Sincronizar catálogo y fotos CDN</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-      <button class="adm-row" type="button" onclick="closePubAdminToolsModal();openPubShareModal()">
-        <span class="adm-row-ico">🔗</span>
-        <span class="adm-row-txt"><b>Compartir y QR</b><small>Copiar enlace o guardar código QR</small></span>
-        <span class="adm-row-r">›</span>
-      </button>
-    </div>
-
-    <div class="mact" style="margin-top:16px">
+    <div class="mact pub-adm-foot">
       <button class="p2" type="button" onclick="closePubAdminToolsModal()">Cerrar</button>
       <button class="p1" type="button" onclick="closePubAdminToolsModal();requestClosePublic()">← Ir al Panel Admin</button>
     </div>
@@ -2872,7 +2909,7 @@
     </div>
     <div class="sh-sheet-foot">
       <div class="sh-foot-ver">
-        <span id="sfText">v5.66 · Datos locales · Auto-guardado</span>
+        <span id="sfText">v5.67 · Datos locales · Auto-guardado</span>
         <button class="sh-foot-sync" type="button" onclick="closeMobQuickMenu();manualCloudSync()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           <span>Sincronizar</span>
@@ -3520,8 +3557,8 @@
         <div id="clSyncMsg" class="info-pill" style="margin:0 0 12px">Tu nube y catálogo en vivo están listos.</div>
 
         <div class="respaldo-grid2" style="margin-top:0">
-          <button class="p1" type="button" onclick="cloudPushAll(false)">☁ Subir a la nube</button>
-          <button class="p2" type="button" onclick="cloudPullPrivate(false)">⬇ Traer de la nube</button>
+          <button class="p1" type="button" onclick="manualCloudSync()">Sincronizar ahora</button>
+          <button class="p2" type="button" onclick="cloudPushAll(false)">Publicar en nube</button>
         </div>
       </div>
 
@@ -4311,6 +4348,6 @@
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.66"></script>
+<script src="./app.js?v=5.67"></script>
 </body>
 </html>

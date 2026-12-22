@@ -1095,3 +1095,17 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - Iconos SVG uniformes en las pestañas y filas de *Emprendimiento*, *Apariencia* y *Respaldo*.
   - Subtítulos acortados para evitar cortes en móvil; agregada fila **Modo mantenimiento** con confirmación previa.
   - En *Respaldo*, **Sincronizar ahora** es la acción principal, **Publicar en GitHub** quedó plegado/discreto y **Limpiar registros** / **Empezar de cero** se separaron en una **Zona de peligro** con doble confirmación.
+
+
+## v5.67 — Cotizador ↔ Catálogo sincronizados por máquina y Configuración del catálogo Obsidian vectorial
+- **Alta de productos sincronizada (Catálogo ↔ Cotizador ↔ Supabase)**:
+  - `saveProduct()` guarda ahora `machineId` y `machineName` junto con `tech`, validando siempre que la máquina seleccionada exista en `#pTech` para evitar que un producto caiga por error en otra estación.
+  - Nuevo helper `matchProductToMachine(p, m)` usado tanto al contar productos por máquina (`renderStep1Machines`) como al filtrar la lista (`renderStep1Products`), manteniendo intacta la separación de **Proveedor** y **Servicios**.
+  - Nuevo helper unificado `syncAllCatalogConsumers()` que refresca de inmediato catálogo, cotizador, combos, servicios, conteos y dashboard al crear, editar o eliminar productos, combos, servicios o máquinas.
+  - `route('quote')` ahora refresca tarjetas de máquinas y productos; `openStation()` revalida datos frescos desde Supabase en segundo plano sin pisar cambios locales pendientes.
+- **Configuración del catálogo (`#pubAdminToolsModal`)**:
+  - Estructura en 3 bloques flexibles: cabecera fija, lista con scroll interno y pie fijo (**Cerrar** / **← Ir al Panel Admin**) con `env(safe-area-inset-bottom)` para que el contenido final nunca choque con los botones ni la barra inferior.
+  - Reemplazados todos los emojis por iconos vectoriales SVG de trazo uniforme (`stroke-width="1.85"`) en estética Obsidian (`#11151C`, borde `rgba(255,255,255,0.08)`, texto `#F4F6F9` / `#8B95A5`).
+  - Subtítulos acortados y con ajuste de línea natural (`white-space: normal`) para evitar cortes con `...` en móvil.
+  - **Apagar / encender catálogo** ahora solicita confirmación previa (`confirmOpenMaintenance()`).
+  - En el modal de Nube (`#cloudModal`), la acción principal unificada es **Sincronizar ahora** (`manualCloudSync()`) para mantener catálogo, dashboard y cotizador alineados.
