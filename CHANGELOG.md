@@ -1157,3 +1157,18 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cricut universal sin límite de 3 opciones**: eliminadas las 3 pestañas fijas de Paso 2 (`Impresión EPSON | Vinil de corte | Impresión DTF`). Dentro de **Materiales** en Paso 3 ahora eliges con total libertad **Por medida / rollo**, **Por hoja / pliego** o **Por pieza / libre**, más el switch de 1 toque **`Sumar impresión previa`** (`#qCricutUsePrint`) que conecta automáticamente los costos de tu **Impresora Epson** (hojas, tinta, equipo y corte Kiss-cut / Die-cut / a pulso). **DTF** permanece en Proveedor y **Sumar proceso**.
 - **Nombres claros y descripciones muy breves** en Paso 2 y Paso 3: **Elige qué cotizar**, **Cotizar trabajo libre** (*Fuera de catálogo*), **Producto y ganancia** (*Cantidad y margen*), **Materiales** (*Insumos y medidas*), **Tiempo y equipo** (*Máquina y mano de obra*), **Sumar proceso** (*Otra máquina o maquila*), **Extras y cobro** (*Empaque, SAT y terminal*) y **Cliente y entrega** (*Anticipo, fecha y envío*).
 - **Switches deslizables y checks Obsidian**: reemplazadas las casillas nativas por switches deslizables (`input.nt-sw`, `#38BDF8` activo) para funciones y casillas redondeadas (`#34D399` con palomita SVG) para listas y extras.
+
+
+## v5.73 — Botones `+ / ✎` en todas las opciones del Cotizador, asistentes en "Extras y cobro" y switches unificados
+- **Agregar, editar, quitar y restaurar (`+ / ✎`) en todos los grupos de botones del Cotizador**:
+  - **Caras / modo de grabado** (`laserModes`: *1 cara (×1)*, *2 caras (×2)*, *Grabado profundo (×1.5)*).
+  - **Corte después de imprimir** (`cutModes`: *Kiss-cut*, *Die-cut*, *Corte a pulso (0 min)*).
+  - **Depilado** (`weedingLevels`: *Fácil (5 min)*, *Medio (12 min)*, *Detallado (25 min)*).
+  - **Margen de riesgo 3D** (`tdRisks`: *0%*, *5%*, *10%*, *15%*).
+  - **Extras rápidos por pieza 3D** (`tdExtras`: *Argolla ($6)*, *Imán ($8)*, *Lijado / pintado ($25)*).
+- **Asistentes interactivos en `Extras y cobro` (`#finAssistModal`)**:
+  - Botón **`Asistente`** en **Empaque y entrega**, **Merma / desperdicio**, **Descuento seguro** (muestra el descuento máximo antes de `$0` ganancia), **Urgencia**, **Impuestos SAT**, **Comisión terminal** (presets reales México + IVA de la comisión) y **Gastos fijos mensuales / hora**.
+  - Incluye opción **`Aplicar y guardar base`** para actualizar también el Apartado Maestro en 1 toque.
+- **Corrección global de switches deslizables (`.sw` y `input.nt-sw`)**:
+  - Riel y contraste blindados en modo oscuro (`rgba(255,255,255,0.14)` apagado / `#38BDF8` encendido con pulgar `#FFFFFF`) y modo claro, dimensiones fijas (`44×24px` estándar y `36×20px` compacto) para que ningún switch se aplaste, estire o desaparezca.
+  - Además, se reforzó `#stProdGrid.q-s2-list { display: flex!important }` para que la lista horizontal del Paso 2 jamás sea pisada por la regla antigua de cuadrícula.

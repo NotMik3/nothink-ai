@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.72";
+var KEY="nothink_ai_v4",APP_VERSION="v5.73";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -2602,27 +2602,96 @@ function setEpsonCharge(m){
  $("epUnit").classList.toggle("on",epsonCharge==="unit");
  syncWizardUI();calc();
 }
-var laserSides=1,epsonCutMode="kiss",dtfApplyMode="apply",tdTimeMode="plate",tdAmsMode="single",tdRiskPct=5;
-function setLaserSides(n){
- laserSides=n===2?2:1;
- if($("qLaserS1"))$("qLaserS1").classList.toggle("on",laserSides===1);
- if($("qLaserS2"))$("qLaserS2").classList.toggle("on",laserSides===2);
+var laserSides=1,laserModeLabel="1 cara (×1)",epsonCutMode="kiss",epsonCutLabel="Kiss-cut",dtfApplyMode="apply",tdTimeMode="plate",tdAmsMode="single",tdRiskPct=5;
+function parseLaserMult(lbl){
+ var m=String(lbl||"").match(/[×x*]\s*([0-9]+(?:\.[0-9]+)?)/i);
+ if(m)return Math.max(0.2,+m[1]||1);
+ if(/2\s*cara|doble|reverso/i.test(String(lbl||"")))return 2;
+ return 1;
+}
+function setLaserSides(n,lbl){
+ laserSides=Math.max(0.2,+n||1);
+ if(lbl)laserModeLabel=lbl;
+ var btns=document.querySelectorAll("#qLaserModesPills [data-lm]");
+ for(var i=0;i<btns.length;i++){
+  var on=lbl?(btns[i].getAttribute("data-lbl")===lbl):(+btns[i].getAttribute("data-lm")===laserSides);
+  btns[i].classList.toggle("on",on);
+ }
  calc();
 }
-function setEpsonCutMode(m){
- epsonCutMode=(m==="die"||m==="hand")?m:"kiss";
- if($("epCutKiss"))$("epCutKiss").classList.toggle("on",epsonCutMode==="kiss");
- if($("epCutDie"))$("epCutDie").classList.toggle("on",epsonCutMode==="die");
- if($("epCutHand"))$("epCutHand").classList.toggle("on",epsonCutMode==="hand");
+function setEpsonCutMode(m,lbl){
+ var isManual=(m==="hand")||/pulso|0\s*min|manual/i.test(String(lbl||""));
+ epsonCutMode=isManual?"hand":((m==="die"||/die/i.test(String(lbl||"")))?"die":"kiss");
+ if(lbl)epsonCutLabel=lbl;
+ else epsonCutLabel=epsonCutMode==="hand"?"Corte a pulso":(epsonCutMode==="die"?"Die-cut":"Kiss-cut");
+ var btns=document.querySelectorAll("#epCutPills [data-cm]");
+ for(var i=0;i<btns.length;i++){
+  var on=lbl?(btns[i].getAttribute("data-cm")===lbl):(btns[i].getAttribute("data-kind")===epsonCutMode);
+  btns[i].classList.toggle("on",on);
+ }
  if($("epCutHint")){
   $("epCutHint").textContent=epsonCutMode==="hand"
-   ?"Solo Impresora EPSON + corte manual a pulso (sin costo ni desgaste de Cricut · aprovecha toda la hoja)"
-   :(epsonCutMode==="die"?"Impresora EPSON + Troquelado individual Cricut (suma ambos equipos)":"Impresora EPSON + Troquelado en planilla Cricut (suma ambos equipos)");
+   ?"Impresora + corte manual a pulso (sin costo de plotter)"
+   :(epsonCutMode==="die"?"Impresora + troquelado individual (suma ambos equipos)":"Impresora + troquelado en planilla (suma ambos equipos)");
  }
  if($("qEpFitLbl")){
-  $("qEpFitLbl").textContent=epsonCutMode==="hand"?"Stickers por hoja (hoja completa · corte a pulso)":"Stickers por hoja (auto Print Then Cut)";
+  $("qEpFitLbl").textContent=epsonCutMode==="hand"?"Piezas por hoja (hoja completa · a pulso)":"Piezas por hoja (Print Then Cut)";
  }
  calcEpsonFitFromSize();
+}
+function renderQuoteCustomPills(){
+ var lmBox=$("qLaserModesPills");
+ if(lmBox){
+  var lms=getEffectiveOptList("laserModes");
+  lmBox.innerHTML=lms.map(function(lbl){
+   var mult=parseLaserMult(lbl);
+   var escL=esc(lbl).replace(/'/g,"\\'");
+   var on=(laserModeLabel===lbl)||(!laserModeLabel&&mult===laserSides);
+   return '<button class="pill-opt sm'+(on?' on':'')+'" type="button" data-lm="'+mult+'" data-lbl="'+esc(lbl)+'" onclick="setLaserSides('+mult+',\''+escL+'\')">'+esc(lbl)+'</button>';
+  }).join("");
+ }
+ var cmBox=$("epCutPills");
+ if(cmBox){
+  var cms=getEffectiveOptList("cutModes");
+  cmBox.innerHTML=cms.map(function(lbl){
+   var isHand=/pulso|0\s*min|manual/i.test(lbl);
+   var kind=isHand?"hand":(/die/i.test(lbl)?"die":"kiss");
+   var escL=esc(lbl).replace(/'/g,"\\'");
+   var on=(epsonCutLabel===lbl)||(!epsonCutLabel&&kind===epsonCutMode);
+   return '<button class="pill-opt sm'+(on?' on':'')+'" type="button" data-cm="'+esc(lbl)+'" data-kind="'+kind+'" onclick="setEpsonCutMode(\''+kind+'\',\''+escL+'\')">'+esc(lbl)+'</button>';
+  }).join("");
+ }
+ var wdBox=$("qWeedingPills");
+ if(wdBox){
+  var wds=getEffectiveOptList("weedingLevels");
+  wdBox.innerHTML=wds.map(function(lbl){
+   var mm=String(lbl).match(/([0-9]+(?:\.[0-9]+)?)/);
+   var mins=mm?Math.max(0,+mm[1]||0):5;
+   var shortLbl=String(lbl).replace(/\s*\(.*?\)\s*/g,"").trim()||lbl;
+   var escL=esc(shortLbl).replace(/'/g,"\\'");
+   return '<button type="button" onclick="setWeedingLevel('+mins+',\''+escL+'\')">'+esc(lbl)+'</button>';
+  }).join("");
+ }
+ var rkBox=$("tdRiskPills");
+ if(rkBox){
+  var rks=getEffectiveOptList("tdRisks");
+  rkBox.innerHTML=rks.map(function(lbl){
+   var rm=String(lbl).match(/([0-9]+(?:\.[0-9]+)?)/);
+   var pct=rm?Math.max(0,Math.min(100,+rm[1]||0)):0;
+   return '<button class="pill-opt sm'+(pct===tdRiskPct?' on':'')+'" type="button" data-rk="'+pct+'" onclick="setTdRisk('+pct+')">'+esc(lbl)+'</button>';
+  }).join("");
+ }
+ var exBox=$("tdExtrasPills");
+ if(exBox){
+  var exs=getEffectiveOptList("tdExtras");
+  exBox.innerHTML=exs.map(function(lbl){
+   var em=String(lbl).match(/\$\s*([0-9]+(?:\.[0-9]+)?)/)||String(lbl).match(/([0-9]+(?:\.[0-9]+)?)/);
+   var amt=em?Math.max(0,+em[1]||0):0;
+   var nm=String(lbl).replace(/\(\s*\$?[0-9.]+\s*\)/g,"").trim()||lbl;
+   var escN=esc(nm).replace(/'/g,"\\'");
+   return '<button type="button" onclick="add3dQuickExtra('+amt+',\''+escN+'\')">+ '+esc(lbl)+'</button>';
+  }).join("")+'<button type="button" onclick="reset3dQuickExtra()">Limpiar</button>';
+ }
 }
 function calcEpsonFitFromSize(){
  var w=Math.max(0.5,+$("qEpW").value||0),h=Math.max(0.5,+$("qEpH").value||0);
@@ -5766,7 +5835,7 @@ var DEFAULT_PLAN_PRIOS=["Alta","Media","Baja"];
 function ensureCustomLists(){
  if(!db.customLists||typeof db.customLists!=="object")db.customLists={};
  var cl=db.customLists;
- ["stockCats","sizes","units","matTypes","filMats","sheetSizes","sheetTypes","stickerMats","spools","calcTypes","lamTypes","vrLayers","expCats","payMethods","planCats","planPrios"].forEach(function(k){
+ ["stockCats","sizes","units","matTypes","filMats","sheetSizes","sheetTypes","stickerMats","spools","calcTypes","lamTypes","vrLayers","expCats","payMethods","planCats","planPrios","laserModes","cutModes","weedingLevels","tdRisks","tdExtras"].forEach(function(k){
   if(!Array.isArray(cl[k]))cl[k]=[];
  });
  if(!cl.edited||typeof cl.edited!=="object")cl.edited={};
@@ -6033,9 +6102,20 @@ function syncCustomOptionControls(pref){
  renderCustomMatPills();
  renderCustomSpoolPills();
  renderCustomStickerMatPills();
+ if(typeof renderQuoteCustomPills==="function")renderQuoteCustomPills();
 }
+var DEFAULT_LASER_MODES=["1 cara (×1)","2 caras (×2)","Grabado profundo (×1.5)"];
+var DEFAULT_CUT_MODES=["Kiss-cut","Die-cut","Corte a pulso (0 min)"];
+var DEFAULT_WEEDING_LEVELS=["Fácil (5 min)","Medio (12 min)","Detallado (25 min)"];
+var DEFAULT_TD_RISKS=["0%","5%","10%","15%"];
+var DEFAULT_TD_EXTRAS=["Argolla ($6)","Imán ($8)","Lijado / pintado ($25)"];
 var quickAddKind="";
 var QUICK_ADD_META={
+ laserModes:{title:"Modos / caras de grabado",sub:"Usa ×N para multiplicar el tiempo (como ×2)",lbl:"Agregar modo o caras",list:"laserModes",defaults:DEFAULT_LASER_MODES},
+ cutModes:{title:"Tipos de corte",sub:"Incluye 'pulso' o '0 min' si no usa plotter",lbl:"Agregar tipo de corte",list:"cutModes",defaults:DEFAULT_CUT_MODES},
+ weedingLevels:{title:"Niveles de depilado",sub:"Incluye los minutos entre paréntesis",lbl:"Agregar nivel de depilado",list:"weedingLevels",defaults:DEFAULT_WEEDING_LEVELS},
+ tdRisks:{title:"Márgenes de riesgo 3D",sub:"Respaldo ante fallos de impresión (%)",lbl:"Agregar porcentaje (%)",list:"tdRisks",defaults:DEFAULT_TD_RISKS},
+ tdExtras:{title:"Extras rápidos por pieza",sub:"Incluye el monto con signo $ (como $12)",lbl:"Agregar extra rápido",list:"tdExtras",defaults:DEFAULT_TD_EXTRAS},
  stockCat:{title:"Categorías de productos",sub:"Agrega, renombra o elimina tus categorías de Stock y Catálogo",lbl:"Agregar categoría",list:"stockCats",defaults:[]},
  matType:{title:"Formatos de medición",sub:"Agrega, edita o elimina formatos personalizados",lbl:"Agregar formato",list:"matTypes",defaults:[]},
  size:{title:"Medidas / tamaños",sub:"Agrega o edita tamaños disponibles para Stock",lbl:"Agregar medida o tamaño",list:"sizes",defaults:[]},
@@ -12360,6 +12440,213 @@ function initRemoteCatalogOrCloud(){
  });
 }
 
+/* =========================================================================
+   v5.73 ASISTENTES DE "EXTRAS Y COBRO" (EMPAQUE, MERMA, DESC, URG, SAT, TERM, FIJOS)
+   ========================================================================= */
+var faKind="",faCalcVal=0;
+function openFinAssist(kind){
+ faKind=kind;
+ var ma=getMaestro();
+ var body=$("faBody"),t=$("faTitle"),s=$("faSub"),saveBtn=$("faSaveMaestroBtn"),apBtn=$("faApplyBtn");
+ if(!body)return;
+ saveBtn.style.display="inline-flex";
+ apBtn.textContent="Aplicar";
+ if(kind==="pack"){
+  t.textContent="Asistente · Empaque y entrega";
+  s.textContent="Suma lo que gastas para proteger y entregar el pedido.";
+  var cur=Math.max(0,+($("qPackCost")?$("qPackCost").value:0)||0);
+  body.innerHTML='<div class="fg two">'+
+   '<div><label class="lb">Caja / bolsa / sobre ($)</label><input id="faP1" class="fd mono" type="number" min="0" step="1" value="'+cur+'" oninput="calcFinAssist()"></div>'+
+   '<div><label class="lb">Protección / relleno / cinta ($)</label><input id="faP2" class="fd mono" type="number" min="0" step="1" value="0" oninput="calcFinAssist()"></div>'+
+   '<div><label class="lb">Etiqueta / tarjeta / sticker ($)</label><input id="faP3" class="fd mono" type="number" min="0" step="1" value="0" oninput="calcFinAssist()"></div>'+
+   '<div><label class="lb">Envío o entrega local ($)</label><input id="faP4" class="fd mono" type="number" min="0" step="1" value="0" oninput="calcFinAssist()"></div>'+
+  '</div>';
+ }else if(kind==="waste"){
+  t.textContent="Asistente · Merma / desperdicio";
+  s.textContent="Cubre pruebas, calibración o material echado a perder.";
+  var wCur=Math.max(0,+($("qWastePct")?$("qWastePct").value:0)||0);
+  body.innerHTML='<div class="fa-presets">'+
+   '<button type="button" onclick="setFaVal(\'faWasteIn\',0)">0% Sin riesgo</button>'+
+   '<button type="button" onclick="setFaVal(\'faWasteIn\',3)">3% Dominado</button>'+
+   '<button type="button" onclick="setFaVal(\'faWasteIn\',5)">5% Estándar</button>'+
+   '<button type="button" onclick="setFaVal(\'faWasteIn\',10)">10% Delicado</button>'+
+   '<button type="button" onclick="setFaVal(\'faWasteIn\',15)">15% Prueba nueva</button>'+
+  '</div>'+
+  '<div class="fg two" style="margin-top:8px">'+
+   '<div><label class="lb">Piezas de prueba o fallo</label><input id="faWTry" class="fd mono" type="number" min="0" step="1" value="0" oninput="calcFinAssist()"></div>'+
+   '<div><label class="lb">Porcentaje final (%)</label><input id="faWasteIn" class="fd mono" type="number" min="0" max="100" step="0.5" value="'+wCur+'" oninput="calcFinAssist()"></div>'+
+  '</div>';
+ }else if(kind==="disc"){
+  t.textContent="Asistente · Descuento seguro";
+  s.textContent="Calcula cuánto puedes descontar sin perder tu utilidad.";
+  saveBtn.style.display="none";
+  var dCur=Math.max(0,+($("qDiscPct")?$("qDiscPct").value:0)||0);
+  body.innerHTML='<div class="fa-presets">'+
+   '<button type="button" onclick="setFaVal(\'faDiscIn\',0)">0% Normal</button>'+
+   '<button type="button" onclick="setFaVal(\'faDiscIn\',5)">5% Frecuente</button>'+
+   '<button type="button" onclick="setFaVal(\'faDiscIn\',10)">10% Volumen</button>'+
+   '<button type="button" onclick="setFaVal(\'faDiscIn\',15)">15% Promo</button>'+
+   '<button type="button" onclick="setFaVal(\'faDiscIn\',20)">20% Mayoreo</button>'+
+  '</div>'+
+  '<div style="margin-top:8px"><label class="lb">Descuento a simular (%)</label><input id="faDiscIn" class="fd mono" type="number" min="0" max="90" step="0.5" value="'+dCur+'" oninput="calcFinAssist()"></div>'+
+  '<div class="info-pill" id="faDiscNote" style="margin-top:8px">Calculando margen libre...</div>';
+ }else if(kind==="urg"){
+  t.textContent="Asistente · Recargo por urgencia";
+  s.textContent="Cobra tu prioridad sin frenar otros pedidos.";
+  var uCur=Math.max(0,+($("qUrgPct")?$("qUrgPct").value:25)||0);
+  body.innerHTML='<div class="fa-presets">'+
+   '<button type="button" onclick="setFaVal(\'faUrgIn\',15)">+15% Prioridad</button>'+
+   '<button type="button" onclick="setFaVal(\'faUrgIn\',25)">+25% 24 horas</button>'+
+   '<button type="button" onclick="setFaVal(\'faUrgIn\',35)">+35% Mismo día</button>'+
+   '<button type="button" onclick="setFaVal(\'faUrgIn\',50)">+50% Fin de semana</button>'+
+  '</div>'+
+  '<div style="margin-top:8px"><label class="lb">Porcentaje de urgencia (%)</label><input id="faUrgIn" class="fd mono" type="number" min="0" max="200" step="1" value="'+uCur+'" oninput="calcFinAssist()"></div>';
+ }else if(kind==="tax"){
+  t.textContent="Asistente · Impuestos SAT";
+  s.textContent="Elige un régimen o captura tu porcentaje fiscal.";
+  var tCur=Math.max(0,+($("qTaxPct")?$("qTaxPct").value:0)||0);
+  var regs=Array.isArray(ma.taxRegimes)?ma.taxRegimes:[];
+  var regBtns=regs.map(function(r){
+   return '<button type="button" onclick="setFaVal(\'faTaxIn\','+(+r.pct||0)+')">'+esc(r.name)+' ('+(+r.pct||0)+'%)</button>';
+  }).join("");
+  body.innerHTML='<div class="fa-presets">'+
+   regBtns+
+   '<button type="button" onclick="setFaVal(\'faTaxIn\',0)">0% Sin desglosar</button>'+
+   '<button type="button" onclick="setFaVal(\'faTaxIn\',1.25)">1.25% RESICO</button>'+
+   '<button type="button" onclick="setFaVal(\'faTaxIn\',16)">16% IVA</button>'+
+   '<button type="button" onclick="setFaVal(\'faTaxIn\',17.25)">17.25% IVA + RESICO</button>'+
+  '</div>'+
+  '<div style="margin-top:8px"><label class="lb">Porcentaje de impuesto (%)</label><input id="faTaxIn" class="fd mono" type="number" min="0" max="50" step="0.01" value="'+tCur+'" oninput="calcFinAssist()"></div>';
+ }else if(kind==="term"){
+  t.textContent="Asistente · Comisión terminal";
+  s.textContent="Ajuste automático para recibir tu total íntegro (gross-up).";
+  var tmCur=Math.max(0,+($("qTermPct")?$("qTermPct").value:4.06)||0);
+  body.innerHTML='<div class="fa-presets">'+
+   '<button type="button" onclick="setFaTerm(2.5,true)">TPV banco (2.90%)</button>'+
+   '<button type="button" onclick="setFaTerm(3.5,true)">MP / Clip / Zettle (4.06%)</button>'+
+   '<button type="button" onclick="setFaTerm(3.6,true)">Link de pago (4.18%)</button>'+
+   '<button type="button" onclick="setFaTerm(7.0,true)">3 MSI (8.12%)</button>'+
+   '<button type="button" onclick="setFaTerm(10.0,true)">6 MSI (11.60%)</button>'+
+  '</div>'+
+  '<div class="fg two" style="margin-top:8px">'+
+   '<div><label class="lb">Comisión base (%)</label><input id="faTermBase" class="fd mono" type="number" min="0" max="25" step="0.01" value="'+(+(tmCur/1.16).toFixed(2))+'" oninput="calcFinAssist()"></div>'+
+   '<label class="set-row nt-sw-card" style="padding:8px 12px"><div><b style="font-size:12px">Sumar 16% IVA</b><div class="ss">Sobre la comisión</div></div><input class="nt-sw sm" id="faTermIva" type="checkbox" checked onchange="calcFinAssist()"></label>'+
+  '</div>';
+ }else if(kind==="fixed"){
+  t.textContent="Asistente · Gastos fijos / hora";
+  s.textContent="Divide tus gastos mensuales entre tus horas productivas.";
+  saveBtn.style.display="none";
+  apBtn.textContent="Guardar y aplicar";
+  body.innerHTML='<div class="fg two">'+
+   '<div><label class="lb">Renta / espacio ($/mes)</label><input id="faF1" class="fd mono" type="number" min="0" step="50" value="'+(+ma.fixedMonthly||0)+'" oninput="calcFinAssist()"></div>'+
+   '<div><label class="lb">Internet / luz base ($/mes)</label><input id="faF2" class="fd mono" type="number" min="0" step="50" value="0" oninput="calcFinAssist()"></div>'+
+   '<div><label class="lb">Software / apps ($/mes)</label><input id="faF3" class="fd mono" type="number" min="0" step="20" value="0" oninput="calcFinAssist()"></div>'+
+   '<div><label class="lb">Otros fijos ($/mes)</label><input id="faF4" class="fd mono" type="number" min="0" step="20" value="0" oninput="calcFinAssist()"></div>'+
+  '</div>'+
+  '<div style="margin-top:4px"><label class="lb">Horas productivas al mes</label><input id="faFHrs" class="fd mono" type="number" min="1" step="5" value="'+Math.max(1,+ma.prodHoursMonth||160)+'" oninput="calcFinAssist()"></div>';
+ }
+ calcFinAssist();
+ if($("finAssistModal"))$("finAssistModal").classList.add("on");
+}
+function closeFinAssist(){
+ if($("finAssistModal"))$("finAssistModal").classList.remove("on");
+}
+function setFaVal(id,v){
+ if($(id))$(id).value=v;
+ calcFinAssist();
+}
+function setFaTerm(base,withIva){
+ if($("faTermBase"))$("faTermBase").value=base;
+ if($("faTermIva"))$("faTermIva").checked=!!withIva;
+ calcFinAssist();
+}
+function calcFinAssist(){
+ var lbl=$("faResLbl"),val=$("faResVal");
+ var lc=lastCalc||{cost:0,total:0,qty:1};
+ if(faKind==="pack"){
+  var sum=(+($("faP1")?$("faP1").value:0)||0)+(+($("faP2")?$("faP2").value:0)||0)+(+($("faP3")?$("faP3").value:0)||0)+(+($("faP4")?$("faP4").value:0)||0);
+  faCalcVal=+sum.toFixed(2);
+  if(lbl)lbl.textContent="Empaque y entrega total";
+  if(val)val.textContent=mx(faCalcVal);
+ }else if(faKind==="waste"){
+  var tries=Math.max(0,+($("faWTry")?$("faWTry").value:0)||0);
+  var qty=Math.max(1,+($("qQty")?$("qQty").value:0)||1);
+  if(tries>0&&$("faWasteIn")){
+   $("faWasteIn").value=+Math.min(100,(tries/qty)*100).toFixed(1);
+  }
+  faCalcVal=Math.max(0,Math.min(100,+($("faWasteIn")?$("faWasteIn").value:0)||0));
+  if(lbl)lbl.textContent="Merma sugerida";
+  if(val)val.textContent=faCalcVal+"%";
+ }else if(faKind==="disc"){
+  var d=Math.max(0,Math.min(90,+($("faDiscIn")?$("faDiscIn").value:0)||0));
+  faCalcVal=d;
+  var mar=Math.min(89,Math.max(0,+($("qMar")?$("qMar").value:42)||42));
+  var baseTot=lc.cost>0?(lc.cost/Math.max(0.05,(1-mar/100))):0;
+  var newTot=baseTot*(1-d/100);
+  var newProf=newTot-lc.cost;
+  var maxSafe=baseTot>0?Math.max(0,((baseTot-lc.cost)/baseTot)*100):0;
+  if(lbl)lbl.textContent="Ganancia tras "+d+"% desc.";
+  if(val)val.textContent=baseTot>0?(mx(newProf)+" (Total "+mx(newTot)+")"):(d+"%");
+  if($("faDiscNote"))$("faDiscNote").textContent=baseTot>0?("Descuento máximo antes de $0 ganancia: "+maxSafe.toFixed(1)+"%"):"Ingresa una cantidad > 0 para simular el descuento real.";
+ }else if(faKind==="urg"){
+  faCalcVal=Math.max(0,Math.min(200,+($("faUrgIn")?$("faUrgIn").value:0)||0));
+  var uMar=Math.min(89,Math.max(0,+($("qMar")?$("qMar").value:42)||42));
+  var uBase=lc.cost>0?(lc.cost/Math.max(0.05,(1-uMar/100))):0;
+  var uExtra=uBase*(faCalcVal/100);
+  if(lbl)lbl.textContent="Recargo de urgencia";
+  if(val)val.textContent="+"+faCalcVal+"%"+(uBase>0?(" (+"+mx(uExtra)+")"):"");
+ }else if(faKind==="tax"){
+  faCalcVal=Math.max(0,Math.min(50,+($("faTaxIn")?$("faTaxIn").value:0)||0));
+  var txExtra=(lc.total||0)*(faCalcVal/100);
+  if(lbl)lbl.textContent="Impuesto SAT";
+  if(val)val.textContent=faCalcVal+"%"+(lc.total>0?(" (≈ "+mx(txExtra)+")"):"");
+ }else if(faKind==="term"){
+  var b=Math.max(0,Math.min(25,+($("faTermBase")?$("faTermBase").value:0)||0));
+  var iv=!!($("faTermIva")&&$("faTermIva").checked);
+  faCalcVal=+(b*(iv?1.16:1)).toFixed(2);
+  if(lbl)lbl.textContent="Comisión total efectiva";
+  if(val)val.textContent=faCalcVal.toFixed(2)+"%";
+ }else if(faKind==="fixed"){
+  var fTot=(+($("faF1")?$("faF1").value:0)||0)+(+($("faF2")?$("faF2").value:0)||0)+(+($("faF3")?$("faF3").value:0)||0)+(+($("faF4")?$("faF4").value:0)||0);
+  var fHrs=Math.max(1,+($("faFHrs")?$("faFHrs").value:160)||160);
+  faCalcVal={total:Math.round(fTot),hrs:Math.round(fHrs),rate:+(fTot/fHrs).toFixed(2)};
+  if(lbl)lbl.textContent=mx(faCalcVal.total)+" ÷ "+faCalcVal.hrs+" h";
+  if(val)val.textContent="$"+faCalcVal.rate.toFixed(2)+"/hora";
+ }
+}
+function applyFinAssist(saveToMaestro){
+ var ma=getMaestro();
+ if(faKind==="pack"){
+  if($("qPackCost"))$("qPackCost").value=faCalcVal;
+  if(saveToMaestro){ma.packCost=faCalcVal;save();}
+ }else if(faKind==="waste"){
+  if($("qWastePct"))$("qWastePct").value=faCalcVal;
+  if(saveToMaestro){ma.wastePct=faCalcVal;save();}
+ }else if(faKind==="disc"){
+  if($("qDiscPct"))$("qDiscPct").value=faCalcVal;
+ }else if(faKind==="urg"){
+  if($("qUrgPct"))$("qUrgPct").value=faCalcVal;
+  if($("qUseUrg"))$("qUseUrg").checked=faCalcVal>0;
+  if(saveToMaestro){ma.urgencyPct=faCalcVal;save();}
+ }else if(faKind==="tax"){
+  if($("qTaxPct"))$("qTaxPct").value=faCalcVal;
+  if($("qUseTax"))$("qUseTax").checked=faCalcVal>0;
+  if(saveToMaestro){ma.taxPct=faCalcVal;save();}
+ }else if(faKind==="term"){
+  if($("qTermPct"))$("qTermPct").value=faCalcVal;
+  if($("qUseTerm"))$("qUseTerm").checked=faCalcVal>0;
+  if(saveToMaestro){ma.terminalPct=faCalcVal;save();}
+ }else if(faKind==="fixed"&&faCalcVal&&typeof faCalcVal==="object"){
+  ma.fixedMonthly=faCalcVal.total;
+  ma.prodHoursMonth=faCalcVal.hrs;
+  if($("qUseFixed"))$("qUseFixed").checked=true;
+  save();updateWorkshopSummaries();
+ }
+ closeFinAssist();
+ calc();
+ toast("Aplicado al cotizador");
+}
+
 /* BOOT */
 function boot(){
  var willOpenPub=isPublicUrlMode||(isAdminUrlMode&&!sbHasActiveSession())||(isHostedWeb()&&!sbHasActiveSession())||sbRequiresAdminAuth()||(hasAdminPin()&&!isAdminUnlocked());
@@ -12417,6 +12704,6 @@ document.addEventListener("keydown",function(e){
   return;
  }
  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==="E"||e.key==="e")){e.preventDefault();triggerSecretPubAdmin();return}
- if(e.key==="Escape"){closeBanPresetModal();closeSvcExPresetModal();closePubMaintModal();closeQuickAddOpt();closeQuickColorModal();closeBadgeEditModal();closePwaGuideModal();closePubShareModal();closeServiceWizard();closePubContractView();closePubBannerModal();cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
+ if(e.key==="Escape"){closeFinAssist();closeBanPresetModal();closeSvcExPresetModal();closePubMaintModal();closeQuickAddOpt();closeQuickColorModal();closeBadgeEditModal();closePwaGuideModal();closePubShareModal();closeServiceWizard();closePubContractView();closePubBannerModal();cancelImgCrop();closeSbLoginModal();closeApModal();closeCloudModal();closeEmpModal();closePubPricesModal();closePubVisualModal();closePubTermsModal();closePubAdminToolsModal();closePubLookModal();closePubFaqModal();closePubPodiumModal();closePubMirrorModal();closePortAddModal();closePortViewModal();closeContractModal();closePlanModal();closeMobQuickMenu();closeQuoteSummaryModal();closeCtxMenu();closeConfirm();closeBudgetModal();closeGoalModal();closeReceiptModal();closeCompareModal();closePinModal();closePayModal();closeLabelModal();closeDrawers()}
 });
 boot();

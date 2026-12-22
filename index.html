@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}#pubBootCurtain{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#0b0d10;transition:opacity .24s ease;pointer-events:none}body.pub-booting #pubBootCurtain{display:flex;opacity:1;pointer-events:auto}body.pub-booting #bgFx,body.pub-booting #par,body.pub-booting .shell{opacity:0!important}body.pub-boot-out #pubBootCurtain{display:flex;opacity:0}#pubBootCurtain .pbc-mark{width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);display:grid;place-items:center;color:#f8fafc;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.06);opacity:1}}</style>
-<link rel="stylesheet" href="./styles.css?v=5.72">
+<link rel="stylesheet" href="./styles.css?v=5.73">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
@@ -491,11 +491,8 @@
                 <div><label class="lb">Consumibles extra (c/u)</label><div class="qrow"><input id="qCon" class="fd" type="number" step="0.01" min="0" value="8" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qCon')">Asistente</button></div></div>
               </div>
               <div id="qLaserSidesWrap">
-                <label class="lb">Caras a grabar</label>
-                <div class="pill-grp" style="margin:0">
-                  <button class="pill-opt sm on" type="button" id="qLaserS1" onclick="setLaserSides(1)">1 cara</button>
-                  <button class="pill-opt sm" type="button" id="qLaserS2" onclick="setLaserSides(2)">2 caras (frente y reverso ×2 tiempo)</button>
-                </div>
+                <div class="opt-hd-row"><label class="lb" style="margin:0">Caras / modo de grabado</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('laserModes')">+ / ✎</button></div>
+                <div class="pill-grp" id="qLaserModesPills" style="margin:0"></div>
               </div>
             </div>
 
@@ -522,12 +519,8 @@
                 <div><div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de hoja</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetType')">+ / ✎</button></div><select id="qEpType" class="fd" onchange="calc()"><option>Vinil imprimible brillante</option><option>Vinil imprimible mate</option><option>Papel fotográfico adhesivo</option><option>Vinil transparente</option><option>Holográfico adhesivo</option><option>Kraft adhesivo</option></select></div>
               </div>
               <div id="epCutWrap">
-                <label class="lb">Corte después de imprimir</label>
-                <div class="pill-grp" style="margin:0">
-                  <button class="pill-opt sm on" type="button" id="epCutKiss" onclick="setEpsonCutMode('kiss')">Kiss-cut</button>
-                  <button class="pill-opt sm" type="button" id="epCutDie" onclick="setEpsonCutMode('die')">Die-cut</button>
-                  <button class="pill-opt sm" type="button" id="epCutHand" onclick="setEpsonCutMode('hand')">Corte a pulso</button>
-                </div>
+                <div class="opt-hd-row"><label class="lb" style="margin:0">Corte después de imprimir</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('cutModes')">+ / ✎</button></div>
+                <div class="pill-grp" id="epCutPills" style="margin:0"></div>
                 <div class="ss" id="epCutHint" style="margin-top:6px">Suma impresora + troquelado</div>
               </div>
               <div class="chk-card">
@@ -588,12 +581,8 @@
                   </select>
                 </div>
                 <div>
-                  <label class="lb">Depilado (weeding)</label>
-                  <div class="q-quick-pills" style="margin:0">
-                    <button type="button" onclick="setWeedingLevel(5,'Fácil')">Fácil</button>
-                    <button type="button" onclick="setWeedingLevel(12,'Medio')">Medio</button>
-                    <button type="button" onclick="setWeedingLevel(25,'Detallado')">Detallado</button>
-                  </div>
+                  <div class="opt-hd-row"><label class="lb" style="margin:0">Depilado (weeding)</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('weedingLevels')">+ / ✎</button></div>
+                  <div class="q-quick-pills" id="qWeedingPills" style="margin:0"></div>
                 </div>
               </div>
               <div class="fg two" style="align-items:end">
@@ -640,22 +629,12 @@
                 <div class="ss">Ingresa los gramos totales que marca Bambu Studio para cada color (incluye purga/torre). Al confirmar venta se descuenta de cada bobina.</div>
               </div>
               <div>
-                <label class="lb">Margen de riesgo / fallo de impresión</label>
-                <div class="pill-grp" style="margin:0" id="tdRiskPills">
-                  <button class="pill-opt sm" type="button" data-rk="0" onclick="setTdRisk(0)">0%</button>
-                  <button class="pill-opt sm on" type="button" data-rk="5" onclick="setTdRisk(5)">5%</button>
-                  <button class="pill-opt sm" type="button" data-rk="10" onclick="setTdRisk(10)">10%</button>
-                  <button class="pill-opt sm" type="button" data-rk="15" onclick="setTdRisk(15)">15%</button>
-                </div>
+                <div class="opt-hd-row"><label class="lb" style="margin:0">Margen de riesgo / fallo</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('tdRisks')">+ / ✎</button></div>
+                <div class="pill-grp" style="margin:0" id="tdRiskPills"></div>
               </div>
               <div>
-                <label class="lb">Extras rápidos por pieza (1 toque)</label>
-                <div class="q-quick-pills">
-                  <button type="button" onclick="add3dQuickExtra(6,'Argolla llavero')">+ Argolla ($6)</button>
-                  <button type="button" onclick="add3dQuickExtra(8,'Imán')">+ Imán ($8)</button>
-                  <button type="button" onclick="add3dQuickExtra(25,'Lijado / pintado')">+ Lijado/pintado ($25)</button>
-                  <button type="button" onclick="reset3dQuickExtra()">Limpiar</button>
-                </div>
+                <div class="opt-hd-row"><label class="lb" style="margin:0">Extras rápidos por pieza</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('tdExtras')">+ / ✎</button></div>
+                <div class="q-quick-pills" id="tdExtrasPills"></div>
               </div>
               <div class="info-pill" id="q3dInfo">Consumo: 0 g · Te quedarán: 0 g</div>
               <details class="q-sub-acc">
@@ -803,25 +782,28 @@
           </summary>
           <div class="acc-body">
             <div class="fg two" style="gap:14px 20px">
-              <div><label class="lb">Empaque y entrega ($ total)</label><input id="qPackCost" class="fd mono" type="number" step="1" min="0" value="0" oninput="calc()"></div>
-              <div><label class="lb">Merma / desperdicio (%)</label><input id="qWastePct" class="fd mono" type="number" step="0.5" min="0" max="100" value="0" oninput="calc()"></div>
-              <div><label class="lb">Descuento / promoción (%)</label><input id="qDiscPct" class="fd mono" type="number" step="0.5" min="0" max="90" value="0" oninput="calc()"></div>
+              <div><label class="lb">Empaque y entrega ($ total)</label><div class="qrow"><input id="qPackCost" class="fd mono" type="number" step="1" min="0" value="0" oninput="calc()"><button class="alnk" type="button" onclick="openFinAssist('pack')">Asistente</button></div></div>
+              <div><label class="lb">Merma / desperdicio (%)</label><div class="qrow"><input id="qWastePct" class="fd mono" type="number" step="0.5" min="0" max="100" value="0" oninput="calc()"><button class="alnk" type="button" onclick="openFinAssist('waste')">Asistente</button></div></div>
+              <div><label class="lb">Descuento / promoción (%)</label><div class="qrow"><input id="qDiscPct" class="fd mono" type="number" step="0.5" min="0" max="90" value="0" oninput="calc()"><button class="alnk" type="button" onclick="openFinAssist('disc')">Asistente</button></div></div>
               <div>
                 <div class="opt-hd-row"><label class="lb" style="margin:0">Urgencia (%)</label><input class="nt-sw sm" id="qUseUrg" type="checkbox" aria-label="Activar urgencia" onchange="calc()"></div>
-                <input id="qUrgPct" class="fd mono" type="number" step="1" min="0" max="200" value="25" oninput="calc()">
+                <div class="qrow"><input id="qUrgPct" class="fd mono" type="number" step="1" min="0" max="200" value="25" oninput="calc()"><button class="alnk" type="button" onclick="openFinAssist('urg')">Asistente</button></div>
               </div>
               <div>
                 <div class="opt-hd-row"><label class="lb" style="margin:0">Impuestos SAT (%)</label><input class="nt-sw sm" id="qUseTax" type="checkbox" aria-label="Activar impuestos SAT" onchange="calc()"></div>
-                <input id="qTaxPct" class="fd mono" type="number" step="0.1" min="0" max="50" value="0" oninput="calc()">
+                <div class="qrow"><input id="qTaxPct" class="fd mono" type="number" step="0.1" min="0" max="50" value="0" oninput="calc()"><button class="alnk" type="button" onclick="openFinAssist('tax')">Asistente</button></div>
               </div>
               <div>
                 <div class="opt-hd-row"><label class="lb" style="margin:0">Comisión terminal (%)</label><input class="nt-sw sm" id="qUseTerm" type="checkbox" aria-label="Activar comisión terminal" onchange="calc()"></div>
-                <input id="qTermPct" class="fd mono" type="number" step="0.01" min="0" max="30" value="4.06" oninput="calc()">
+                <div class="qrow"><input id="qTermPct" class="fd mono" type="number" step="0.01" min="0" max="30" value="4.06" oninput="calc()"><button class="alnk" type="button" onclick="openFinAssist('term')">Asistente</button></div>
               </div>
             </div>
             <label class="set-row nt-sw-card" id="qFixedRow" style="margin-top:12px">
               <div><b style="font-size:12.5px">Prorratear gastos fijos del mes</b><div class="ss" id="qFixedHint">$0.00/hora × tiempo del trabajo</div></div>
-              <input class="nt-sw" id="qUseFixed" type="checkbox" checked onchange="calc()">
+              <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+                <button class="alnk" type="button" onclick="event.preventDefault();event.stopPropagation();openFinAssist('fixed')">Asistente</button>
+                <input class="nt-sw" id="qUseFixed" type="checkbox" checked onchange="calc()">
+              </div>
             </label>
           </div>
         </details>
@@ -1589,7 +1571,7 @@
         <div class="acc-body">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:12px">
             <div>
-              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.72</span></div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.73</span></div>
               <div class="ss">Fotos en Storage CDN y respaldo automático.</div>
             </div>
             <button class="p2 sm" type="button" onclick="forceRefreshApp()">Actualizar app</button>
@@ -2976,7 +2958,7 @@
     </div>
     <div class="sh-sheet-foot">
       <div class="sh-foot-ver">
-        <span id="sfText">v5.72 · Datos locales · Auto-guardado</span>
+        <span id="sfText">v5.73 · Datos locales · Auto-guardado</span>
         <button class="sh-foot-sync" id="sfSyncBtn" type="button" onclick="closeMobQuickMenu();manualCloudSync()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           <span>Sincronizar</span>
@@ -4420,6 +4402,29 @@
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.72"></script>
+<!-- MODAL CENTRADO ONE UI: ASISTENTES DE "EXTRAS Y COBRO" -->
+<div class="modal" id="finAssistModal" onclick="if(event.target===this)closeFinAssist()">
+  <div class="mbox emp-modal-box fa-modal-box">
+    <div class="emp-modal-hd">
+      <div>
+        <h3 id="faTitle">Asistente</h3>
+        <div class="ss" id="faSub">Calcula cuánto colocar con precisión</div>
+      </div>
+      <button class="ic" type="button" aria-label="Cerrar" onclick="closeFinAssist()">✕</button>
+    </div>
+    <div id="faBody" class="fg" style="gap:12px"></div>
+    <div class="fa-result-bar" id="faResultBar">
+      <span id="faResLbl">Sugerido</span>
+      <b class="mono" id="faResVal">$0</b>
+    </div>
+    <div class="mact" style="margin-top:16px">
+      <button class="gh sm" type="button" onclick="closeFinAssist()">Cancelar</button>
+      <button class="p2 sm" id="faSaveMaestroBtn" type="button" style="display:none" onclick="applyFinAssist(true)">Aplicar y guardar base</button>
+      <button class="p1 sm" id="faApplyBtn" type="button" onclick="applyFinAssist(false)">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<script src="./app.js?v=5.73"></script>
 </body>
 </html>

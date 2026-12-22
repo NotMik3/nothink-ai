@@ -5571,4 +5571,103 @@ body:not(.pub)[data-mode="dark"] #v-quote .st-card.st-pastel-lav{
  --p-acc:#60A5FA;--p-chip:rgba(96,165,250,0.13);
 }
 
+/* =========================================================================
+   v5.73 UNIFICACIÓN GLOBAL DE SWITCHES (.sw / .nt-sw) + ASISTENTES FIN. + S2 LIST
+   ========================================================================= */
+
+/* Blindar la lista horizontal del Paso 2 frente a la regla antigua display:grid */
+#stProdGrid.q-s2-list{
+ display:flex!important;flex-direction:column!important;gap:8px!important;
+ grid-template-columns:none!important;
+}
+
+/* Switches deslizables unificados (.sw y input.nt-sw) — siempre visibles y nítidos */
+.sw,
+input[type="checkbox"].nt-sw{
+ -webkit-appearance:none!important;appearance:none!important;
+ position:relative!important;display:inline-block!important;vertical-align:middle!important;
+ flex:0 0 44px!important;flex-shrink:0!important;
+ width:44px!important;min-width:44px!important;max-width:44px!important;
+ height:24px!important;min-height:24px!important;max-height:24px!important;
+ padding:0!important;margin:0!important;border-radius:999px!important;
+ box-sizing:border-box!important;overflow:hidden!important;cursor:pointer!important;
+ background:rgba(255,255,255,0.14)!important;
+ border:1.5px solid rgba(255,255,255,0.22)!important;
+ box-shadow:none!important;
+ transition:background .18s cubic-bezier(.2,.8,.2,1),border-color .18s,box-shadow .18s!important;
+}
+[data-mode="light"] .sw,
+[data-mode="light"] input[type="checkbox"].nt-sw{
+ background:rgba(15,23,42,0.14)!important;
+ border-color:rgba(15,23,42,0.20)!important;
+}
+.sw:after,
+input[type="checkbox"].nt-sw::after{
+ content:""!important;position:absolute!important;
+ top:2px!important;left:2px!important;
+ width:17px!important;height:17px!important;border-radius:50%!important;
+ background:#CBD5E1!important;
+ box-shadow:0 2px 5px rgba(0,0,0,0.32)!important;
+ transform:translateX(0)!important;
+ transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s!important;
+}
+[data-mode="light"] .sw:after,
+[data-mode="light"] input[type="checkbox"].nt-sw::after{
+ background:#FFFFFF!important;
+ box-shadow:0 1px 4px rgba(0,0,0,0.24)!important;
+}
+.sw.on,
+input[type="checkbox"].nt-sw:checked{
+ background:#38BDF8!important;
+ border-color:#38BDF8!important;
+ box-shadow:0 0 0 3px rgba(56,189,248,0.18)!important;
+}
+.sw.on:after,
+body[data-mode="dark"] .sw.on:after,
+input[type="checkbox"].nt-sw:checked::after{
+ background:#FFFFFF!important;
+ transform:translateX(20px)!important;
+}
+
+/* Tamaño compacto (.sw.sm / .nt-sw.sm) */
+.sw.sm,
+input[type="checkbox"].nt-sw.sm{
+ flex:0 0 36px!important;
+ width:36px!important;min-width:36px!important;max-width:36px!important;
+ height:20px!important;min-height:20px!important;max-height:20px!important;
+}
+.sw.sm:after,
+input[type="checkbox"].nt-sw.sm::after{
+ width:13px!important;height:13px!important;top:2px!important;left:2px!important;
+}
+.sw.sm.on:after,
+body[data-mode="dark"] .sw.sm.on:after,
+input[type="checkbox"].nt-sw.sm:checked::after{
+ transform:translateX(16px)!important;
+}
+
+/* Modal Asistentes de "Extras y cobro" */
+body:not(.pub)[data-mode="dark"] #finAssistModal .fa-modal-box{
+ background:#11151C!important;border:1px solid rgba(255,255,255,0.08)!important;
+}
+.fa-presets{
+ display:flex;flex-wrap:wrap;gap:6px;
+}
+.fa-presets button{
+ min-height:32px;padding:0 11px;border-radius:999px;
+ border:1px solid var(--gb);background:var(--sr);color:var(--t);
+ font-size:11.5px;font-weight:700;cursor:pointer;
+ transition:border-color .15s,background .15s,color .15s;
+}
+.fa-presets button:hover{
+ border-color:rgba(56,189,248,0.5);background:rgba(56,189,248,0.12);color:#38BDF8;
+}
+.fa-result-bar{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ margin-top:14px;padding:12px 14px;border-radius:14px;
+ background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.28);
+}
+.fa-result-bar span{font-size:12px;font-weight:700;color:var(--m)}
+.fa-result-bar b{font-size:17px;font-weight:800;color:var(--t)}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
