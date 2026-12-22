@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}#pubBootCurtain{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#0b0d10;transition:opacity .24s ease;pointer-events:none}body.pub-booting #pubBootCurtain{display:flex;opacity:1;pointer-events:auto}body.pub-booting #bgFx,body.pub-booting #par,body.pub-booting .shell{opacity:0!important}body.pub-boot-out #pubBootCurtain{display:flex;opacity:0}#pubBootCurtain .pbc-mark{width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);display:grid;place-items:center;color:#f8fafc;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.06);opacity:1}}</style>
-<link rel="stylesheet" href="./styles.css?v=5.69">
+<link rel="stylesheet" href="./styles.css?v=5.71">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
@@ -295,8 +295,18 @@
         <div class="zhead center" style="margin-bottom:20px">
           <div class="zstep-num">Paso 1 · Estaciones</div>
           <h1 class="ztitle">¿En qué máquina vas a trabajar?</h1>
-          <p class="zdesc">Elige una estación para ver sus productos disponibles y cotizar con tus tarifas base.</p>
-          <button class="gh sm q-maestro-lnk" type="button" onclick="route('settings');openEmpModal('machines')">⚙️ Apartado Maestro</button>
+          <p class="zdesc">Elige una estación, un módulo o entra directo a cotizar cualquier trabajo libre.</p>
+          <div class="q-top-actions">
+            <button class="q-top-chip" type="button" onclick="quoteTab('hist')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              <span>Historial</span>
+              <span class="q-top-cnt mono" id="qHistBtnCnt">0</span>
+            </button>
+            <button class="q-top-chip" type="button" onclick="route('settings');openEmpModal('machines')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg>
+              <span>Apartado Maestro</span>
+            </button>
+          </div>
         </div>
 
         <div class="st-grid" id="macStrip"></div>
@@ -340,7 +350,23 @@
           <div class="ss" id="vmodeHint" style="margin-top:6px">Por hoja completa o por sticker (el sobrante queda para tu stock personal)</div>
         </div>
 
-        <div class="st-grid" id="stProdGrid"></div>
+        <button class="q-offcat-top" id="qOffCatTopBtn" type="button" onclick="pickStep1Product('custom')">
+          <span class="q-offcat-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <span class="q-offcat-txt">
+            <b>Cotizar fuera de catálogo</b>
+            <small id="qOffCatTopSub">Trabajo libre en esta estación (no se guarda en catálogo)</small>
+          </span>
+          <span class="q-offcat-chev">›</span>
+        </button>
+
+        <div class="q-s2-toolbar" id="qStep2Toolbar">
+          <input id="qStep2Search" class="fd q-s2-search" type="search" placeholder="Buscar..." oninput="renderStep1Products()">
+          <div class="q-s2-cats" id="qStep2Cats"></div>
+        </div>
+
+        <div class="q-s2-list" id="stProdGrid"></div>
         <input type="file" id="quickProdImgInput" accept="image/*" hidden onchange="handleQuickProdImg(event)">
       </div>
 
@@ -434,7 +460,7 @@
               <div class="qhint" id="qStockHint"><span id="qStockHintTxt"></span><button class="p2 sm" type="button" onclick="setSupply('provider');focusQuoteAcc('accQCli',true)">Ir a proveedor</button></div>
               <label id="qDeductWrap" style="display:none;margin-top:10px;font-size:12px;color:var(--m);align-items:center;gap:8px"><input id="qDeduct" type="checkbox" checked> <span id="qDeductLbl">Descontar cantidad del inventario al confirmar venta</span></label>
               <div class="q-scrap-save" id="qSaveScrapBox">
-                <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t);font-weight:700"><input id="qSaveScrapChk" type="checkbox" onchange="toggleSaveScrapInputs()"> <span>♻️ Guardar sobrante de este corte como retazo reciclable</span></label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t);font-weight:700"><input id="qSaveScrapChk" type="checkbox" onchange="toggleSaveScrapInputs()"> <span>Guardar sobrante de este corte como retazo reciclable</span></label>
                 <div id="qSaveScrapFields" class="fg two" style="display:none;gap:8px">
                   <div><label class="lb">Ancho retazo (cm)</label><input id="qSaveScrapW" class="fd mono" type="number" min="1" step="0.5"></div>
                   <div><label class="lb">Alto retazo (cm)</label><input id="qSaveScrapH" class="fd mono" type="number" min="1" step="0.5"></div>
@@ -484,7 +510,7 @@
                 <div class="pill-grp" style="margin:0">
                   <button class="pill-opt sm on" type="button" id="epCutKiss" onclick="setEpsonCutMode('kiss')">Cricut · Kiss-cut</button>
                   <button class="pill-opt sm" type="button" id="epCutDie" onclick="setEpsonCutMode('die')">Cricut · Die-cut</button>
-                  <button class="pill-opt sm" type="button" id="epCutHand" onclick="setEpsonCutMode('hand')">✂️ Corte a pulso</button>
+                  <button class="pill-opt sm" type="button" id="epCutHand" onclick="setEpsonCutMode('hand')">Corte a pulso</button>
                 </div>
                 <div class="ss" id="epCutHint" style="margin-top:6px">Impresora EPSON + Troquelado Cricut (suma ambos equipos)</div>
               </div>
@@ -520,7 +546,7 @@
               <div id="qVrInvMeta" class="info-pill" style="display:none"></div>
               <div id="qVrScrapsWrap" style="display:none">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-                  <label class="lb" style="margin:0">♻️ Retazos reciclables disponibles en este vinil</label>
+                  <label class="lb" style="margin:0">Retazos reciclables disponibles en este vinil</label>
                   <button class="alnk" type="button" id="qVrScrapClear" style="display:none" onclick="clearVinylScrap()">Usar rollo completo</button>
                 </div>
                 <div class="scrap-list" id="qVrScrapsList"></div>
@@ -687,9 +713,24 @@
               <div class="info-pill" id="qDtfInfo">Impresión DTF incluye traslado y gasolina a proveedor abajo.</div>
             </div>
 
+            <!-- SERVICIO DINÁMICO (CUALQUIER SERVICIO DEL CATÁLOGO CON SUS EXTRAS REALES) -->
+            <div id="blk-service-dyn" style="display:none" class="fg">
+              <div class="fg two">
+                <div><label class="lb">Tarifa / costo base del servicio ($ c/u)</label><input id="qSvcBaseCost" class="fd mono" type="number" step="10" min="0" value="0" oninput="calc()"></div>
+                <div style="display:flex;align-items:flex-end"><div class="ss" id="qSvcUnitHint" style="padding-bottom:9px">Por evento · $0 máquina y luz base</div></div>
+              </div>
+              <div id="qSvcExtrasWrap">
+                <div class="opt-hd-row">
+                  <label class="lb" style="margin:0">Extras del servicio</label>
+                  <button class="alnk" type="button" onclick="addQuoteSvcExtra()">+ Agregar extra</button>
+                </div>
+                <div class="q-svc-ex-list" id="qSvcExtrasBox"></div>
+              </div>
+            </div>
+
             <div class="q-cfg-bar">
-              <span>Los costos fijos se cargan solos desde Configuración.</span>
-              <button class="gh sm" style="color:var(--a);padding:0 6px" type="button" onclick="route('settings');setTab('costs')">Editar costos fijos →</button>
+              <span>Los costos fijos se cargan solos desde el Apartado Maestro.</span>
+              <button class="gh sm" style="color:var(--a);padding:0 6px" type="button" onclick="route('settings');openEmpModal('machines')">Abrir Apartado Maestro →</button>
             </div>
           </div>
         </details>
@@ -719,6 +760,22 @@
               <div id="qWearWrap"><label class="lb">Desgaste máquina ($/hora)</label><div class="qrow"><input id="qWearHr" class="fd" type="number" step="0.5" min="0" value="12" oninput="this.dataset.edited='1';calc()"><button class="alnk" type="button" onclick="openWearAssist()">Asistente</button></div></div>
               <div id="qKwhWrap"><label class="lb">Precio de luz ($/kWh)</label><input id="qKwh" class="fd" type="number" step="0.01" min="0" value="1.35" oninput="this.dataset.edited='1';calc()"></div>
             </div>
+          </div>
+        </details>
+
+        <!-- ACORDEÓN 2A: PROCESOS O MÁQUINAS ADICIONALES (COMBINABLE) -->
+        <details class="acc" id="accQExtraProc">
+          <summary>
+            <div><div class="acc-t">Procesos o máquinas adicionales</div><div class="acc-s">Combina otra máquina tuya o suma maquila externa</div></div>
+            <span class="acc-r"><span class="q-acc-val mono" id="accQExtraVal">$0</span><span class="acc-chev">›</span></span>
+          </summary>
+          <div class="acc-body">
+            <div class="q-ep-list" id="qExtraProcList"></div>
+            <div class="q-ep-actions">
+              <button class="p2 sm" type="button" onclick="addQuoteExtraProc('machine')">+ Sumar mi máquina</button>
+              <button class="p2 sm" type="button" onclick="addQuoteExtraProc('external')">+ Sumar maquila / externo</button>
+            </div>
+            <div class="ss" style="margin-top:8px">Uso interno: se suma a tu costo real y no se muestran nombres de máquinas al cliente.</div>
           </div>
         </details>
 
@@ -1516,7 +1573,7 @@
         <div class="acc-body">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:12px">
             <div>
-              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.69</span></div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.71</span></div>
               <div class="ss">Fotos en Storage CDN y respaldo automático.</div>
             </div>
             <button class="p2 sm" type="button" onclick="forceRefreshApp()">Actualizar app</button>
@@ -2902,7 +2959,7 @@
     </div>
     <div class="sh-sheet-foot">
       <div class="sh-foot-ver">
-        <span id="sfText">v5.69 · Datos locales · Auto-guardado</span>
+        <span id="sfText">v5.71 · Datos locales · Auto-guardado</span>
         <button class="sh-foot-sync" id="sfSyncBtn" type="button" onclick="closeMobQuickMenu();manualCloudSync()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           <span>Sincronizar</span>
@@ -3912,10 +3969,14 @@
 
       <div class="fg two" style="margin-top:18px;gap:10px">
         <button class="p1" type="button" onclick="saveQuote(true)">Confirmar venta</button>
+        <button class="p2" type="button" onclick="saveQuote(false)">Guardar cotización</button>
         <button class="p2" type="button" style="color:#169447;background:rgba(31,168,85,.12)" onclick="waQuote()">Enviar por WhatsApp</button>
         <button class="p2" type="button" onclick="downloadCurrentJpeg()">Ticket Digital</button>
-        <button class="p2" type="button" onclick="printCurrentQuote()">Cotización Formal</button>
-        <button class="p2" id="btnQuoteContract" style="display:none;grid-column:1/-1;color:var(--a-ink);border-color:rgba(var(--a-ink-rgb),.32)" type="button" onclick="printCurrentServiceContract()">📄 Contrato de servicio</button>
+        <button class="p2" type="button" style="grid-column:1/-1" onclick="printCurrentQuote()">Cotización Formal</button>
+        <button class="p2" id="btnQuoteContract" style="display:none;grid-column:1/-1;color:var(--a-ink);border-color:rgba(var(--a-ink-rgb),.32);gap:7px" type="button" onclick="printCurrentServiceContract()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Contrato de servicio</span>
+        </button>
       </div>
 
       <details class="acc" style="margin-top:16px">
@@ -3931,6 +3992,7 @@
           <div class="sr"><span>Depreciación / desgaste</span><b class="mono" id="oWear">$0</b></div>
           <div class="sr"><span>Luz (<span id="oKwhInfo">0.08 kW</span>)</span><b class="mono" id="oElec">$0</b></div>
           <div class="sr"><span>Mano de obra</span><b class="mono" id="oLab">$0</b></div>
+          <div class="sr"><span>Procesos adicionales</span><b class="mono" id="oExtraProc">$0</b></div>
           <div class="sr"><span>Gastos fijos prorrateados</span><b class="mono" id="oFixed">$0</b></div>
           <div class="sr"><span>Traslado / logística</span><b class="mono" id="oTrip">$0</b></div>
           <div class="sr"><span>Gasolina</span><b class="mono" id="oGas">$0</b></div>
@@ -4341,6 +4403,6 @@
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.69"></script>
+<script src="./app.js?v=5.71"></script>
 </body>
 </html>

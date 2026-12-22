@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.69";
+var KEY="nothink_ai_v4",APP_VERSION="v5.71";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -159,6 +159,7 @@ function getMachineSupplyTypes(tk){
 function machineCalcType(t){
  if(t==="service")return "service";
  if(t==="provider")return "provider";
+ if(t==="free")return "free";
  var m=getMachine(t);
  if(m&&m.calcType){
   if(String(m.calcType).indexOf("custom:")===0)return "piece";
@@ -1907,11 +1908,13 @@ function goStep(n){
   if(wizStep===3){
    closeQuoteSummaryModal();
    var isOffCat=(selectedProdId==="custom");
-   if($("accQEss"))$("accQEss").open=isOffCat;
-   if($("accQMat"))$("accQMat").open=isOffCat&&(ct==="provider"||needMatOpen);
+   if($("accQEss"))$("accQEss").open=true;
+   if($("accQMat"))$("accQMat").open=(ct==="provider"||ct==="free"||ct==="service"||needMatOpen);
    if($("accQMac"))$("accQMac").open=false;
+   if($("accQExtraProc"))$("accQExtraProc").open=false;
+   if($("accQFin"))$("accQFin").open=false;
    if($("accQCli"))$("accQCli").open=false;
-   var pNm=isOffCat?"Cotización fuera de catálogo":(($("qProd")&&$("qProd").value.trim())||"Paso 3 · Detalles");
+   var pNm=ct==="free"?"Cotización libre":(isOffCat?"Cotización fuera de catálogo":(($("qProd")&&$("qProd").value.trim())||"Paso 3 · Detalles"));
    if($("qStep3Pill"))$("qStep3Pill").textContent=pNm;
    window.scrollTo({top:0,behavior:"smooth"});
   }else if(wizStep===4){
@@ -2058,9 +2061,12 @@ function pickQuoteColor(label,invId){
 }
 function isDtfMode(){return (machineCalcType(tech)==="vinyl"&&vinylMode==="dtf")||(tech==="service"&&serviceType==="dtf")}
 function isMirrorMode(){return tech==="service"&&serviceType==="mirror"}
+function isSvcDynMode(){return tech==="service"&&serviceType!=="mirror"&&serviceType!=="dtf"}
+var step2CatFilter="all",extraProcs=[],svcDynExtras=[];
 function machineDisplayName(t){
  if(t==="service")return "Servicios";
  if(t==="provider")return "Proveedor / Sin máquina";
+ if(t==="free")return "Cotización libre";
  var m=getMachine(t);
  return m?m.name:techName(t);
 }
@@ -2073,14 +2079,128 @@ function stationTagLabel(m){
 }
 function stationPastelClass(m){
  if(m==="provider")return "st-pastel-peach";
+ if(m==="free")return "st-pastel-sky";
  if(!m||m==="service")return "st-pastel-yellow";
  var nm=String(m.name||"").toLowerCase(),tk=String(m.tech||"").toLowerCase(),ct=String(m.calcType||"").toLowerCase();
  if(tk==="provider"||ct==="provider")return "st-pastel-peach";
+ if(tk==="free"||ct==="free")return "st-pastel-sky";
  if(nm.indexOf("atomstack")>=0||tk==="laser")return "st-pastel-sky";
  if(nm.indexOf("cricut")>=0||tk==="vinyl"||ct==="vinyl")return "st-pastel-mint";
  if(nm.indexOf("bambu")>=0||tk==="3d"||ct==="3d")return "st-pastel-bone";
  if(tk==="service"||ct==="service")return "st-pastel-yellow";
  return "st-pastel-lav";
+}
+function openFreeUniversalQuote(){
+ activeStationTech="free";
+ tech="free";
+ serviceType="dyn";
+ step1Open=true;
+ selectedProdId="custom";
+ selectedColor="";
+ extraProcs=[];
+ svcDynExtras=[];
+ if($("qInv"))$("qInv").value="";
+ if($("qDeductWrap"))$("qDeductWrap").style.display="none";
+ if($("qProd"))$("qProd").value="";
+ if($("qQty"))$("qQty").value=0;
+ if($("qMat"))$("qMat").value=0;
+ if($("qCon"))$("qCon").value=0;
+ if($("qMin"))$("qMin").value=0;
+ if($("qLab"))$("qLab").value=0;
+ if($("qDesignFee"))$("qDesignFee").value=0;
+ if($("qSvcBaseCost"))$("qSvcBaseCost").value=0;
+ applyMaestroDefaultsToQuote(true);
+ renderQuoteExtraProcs();
+ renderQuoteSvcExtras();
+ syncWizardUI();
+ calc();
+ goStep(3);
+}
+function setStep2CatFilter(cat){
+ step2CatFilter=cat||"all";
+ renderStep1Products();
+}
+function renderQuoteSvcExtras(){
+ var box=$("qSvcExtrasBox");if(!box)return;
+ if(!svcDynExtras.length){
+  box.innerHTML='<div class="ss" style="padding:4px 0">Sin extras configurados. Puedes sumar uno con "+ Agregar extra".</div>';
+  return;
+ }
+ box.innerHTML=svcDynExtras.map(function(ex,ix){
+  return '<div class="q-svc-ex-row'+(ex.checked?' on':'')+'">'+
+   '<input type="checkbox" '+(ex.checked?'checked':'')+' onchange="toggleQuoteSvcExtra('+ix+')" aria-label="Incluir extra">'+
+   '<input class="fd q-svc-ex-nm" value="'+esc(ex.name||"")+'" oninput="updateQuoteSvcExtra('+ix+',\'name\',this.value)">'+
+   '<input class="fd mono q-svc-ex-pr" type="number" min="0" step="5" value="'+(+ex.price||0)+'" oninput="updateQuoteSvcExtra('+ix+',\'price\',this.value)">'+
+   '<button class="q-mini-del" type="button" title="Quitar" onclick="delQuoteSvcExtra('+ix+')">×</button>'+
+  '</div>';
+ }).join("");
+}
+function toggleQuoteSvcExtra(ix){
+ if(!svcDynExtras[ix])return;
+ svcDynExtras[ix].checked=!svcDynExtras[ix].checked;
+ renderQuoteSvcExtras();calc();
+}
+function addQuoteSvcExtra(){
+ svcDynExtras.push({id:uid(),name:"",price:0,checked:true});
+ renderQuoteSvcExtras();calc();
+}
+function updateQuoteSvcExtra(ix,field,val){
+ if(!svcDynExtras[ix])return;
+ if(field==="price")svcDynExtras[ix].price=Math.max(0,+val||0);
+ else svcDynExtras[ix].name=String(val||"");
+ calc();
+}
+function delQuoteSvcExtra(ix){
+ svcDynExtras.splice(ix,1);
+ renderQuoteSvcExtras();calc();
+}
+function renderQuoteExtraProcs(){
+ var box=$("qExtraProcList");if(!box)return;
+ if(!extraProcs.length){
+  box.innerHTML='<div class="ss">Sin procesos adicionales. Usa los botones para combinar otra máquina o maquila externa.</div>';
+  return;
+ }
+ var macs=(db.machines||[]).filter(function(m){return m.active!==false});
+ box.innerHTML=extraProcs.map(function(ep,ix){
+  if(ep.kind==="machine"){
+   var opts=macs.map(function(m){return '<option value="'+esc(m.tech)+'"'+(ep.tech===m.tech?' selected':'')+'>'+esc(m.name)+'</option>'}).join("");
+   return '<div class="q-ep-row">'+
+    '<select class="fd q-ep-main" onchange="updateQuoteExtraProc('+ix+',\'tech\',this.value)">'+opts+'</select>'+
+    '<input class="fd mono q-ep-num" type="number" min="0" step="1" value="'+(+ep.mins||0)+'" title="Minutos" oninput="updateQuoteExtraProc('+ix+',\'mins\',this.value)">'+
+    '<span class="q-ep-unit">min</span>'+
+    '<select class="fd q-ep-mode" onchange="updateQuoteExtraProc('+ix+',\'mode\',this.value)"><option value="piece"'+(ep.mode!=="batch"?' selected':'')+'>c/u</option><option value="batch"'+(ep.mode==="batch"?' selected':'')+'>Lote</option></select>'+
+    '<button class="q-mini-del" type="button" title="Quitar" onclick="delQuoteExtraProc('+ix+')">×</button>'+
+   '</div>';
+  }
+  return '<div class="q-ep-row">'+
+   '<input class="fd q-ep-main" value="'+esc(ep.label||"")+'" oninput="updateQuoteExtraProc('+ix+',\'label\',this.value)">'+
+   '<input class="fd mono q-ep-num" type="number" min="0" step="1" value="'+(+ep.cost||0)+'" title="Costo $" oninput="updateQuoteExtraProc('+ix+',\'cost\',this.value)">'+
+   '<span class="q-ep-unit">$</span>'+
+   '<select class="fd q-ep-mode" onchange="updateQuoteExtraProc('+ix+',\'mode\',this.value)"><option value="piece"'+(ep.mode!=="batch"?' selected':'')+'>c/u</option><option value="batch"'+(ep.mode==="batch"?' selected':'')+'>Fijo</option></select>'+
+   '<button class="q-mini-del" type="button" title="Quitar" onclick="delQuoteExtraProc('+ix+')">×</button>'+
+  '</div>';
+ }).join("");
+}
+function addQuoteExtraProc(kind){
+ if(kind==="machine"){
+  var macs=(db.machines||[]).filter(function(m){return m.active!==false});
+  var first=macs[0];
+  if(!first)return toast("No tienes máquinas activas en el Apartado Maestro");
+  extraProcs.push({id:uid(),kind:"machine",tech:first.tech,mins:10,mode:"piece"});
+ }else{
+  extraProcs.push({id:uid(),kind:"external",label:"",cost:0,mode:"batch"});
+ }
+ renderQuoteExtraProcs();calc();
+}
+function updateQuoteExtraProc(ix,field,val){
+ if(!extraProcs[ix])return;
+ if(field==="mins"||field==="cost")extraProcs[ix][field]=Math.max(0,+val||0);
+ else extraProcs[ix][field]=String(val||"");
+ calc();
+}
+function delQuoteExtraProc(ix){
+ extraProcs.splice(ix,1);
+ renderQuoteExtraProcs();calc();
 }
 function renderStep1Machines(){
  var strip=$("macStrip"),other=$("otherStrip");
@@ -2099,6 +2219,7 @@ function renderStep1Machines(){
  if(other){
   var provCnt=(db.products||[]).filter(function(p){return (p.tech||"")==="provider"}).length;
   var svcCnt=(db.products||[]).filter(function(p){return (p.tech||"")==="service"}).length;
+  var freeSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
   other.innerHTML=
    '<button class="st-card st-pastel-peach" data-t="provider" type="button" onclick="openStation(\'provider\')">'+
     '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg("bag")+'</span>'+
@@ -2109,7 +2230,12 @@ function renderStep1Machines(){
     '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg("spark")+'</span>'+
     '<div style="min-width:0"><div class="st-tag">Rentas y eventos</div><div class="st-name">Servicios</div></div></div>'+
     '<span class="st-cnt">'+svcCnt+' serv.</span></div>'+
-    '<div class="st-foot"><span class="st-spec mono">Extras configurables y contrato</span><span class="st-go">Abrir →</span></div></button>';
+    '<div class="st-foot"><span class="st-spec mono">Extras configurables y contrato</span><span class="st-go">Abrir →</span></div></button>'+
+   '<button class="st-card st-pastel-sky st-free-card" data-t="free" type="button" onclick="openFreeUniversalQuote()">'+
+    '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+freeSvg+'</span>'+
+    '<div style="min-width:0"><div class="st-tag">Universal</div><div class="st-name">Cotización libre</div></div></div>'+
+    '<span class="st-cnt">Directo</span></div>'+
+    '<div class="st-foot"><span class="st-spec mono">Cualquier producto, servicio o maquila</span><span class="st-go">Cotizar →</span></div></button>';
  }
 }
 function openStation(t){
@@ -2118,16 +2244,22 @@ function openStation(t){
  step1Open=true;
  selectedProdId="";
  selectedColor="";
+ step2CatFilter="all";
+ extraProcs=[];
+ svcDynExtras=[];
+ if($("qStep2Search"))$("qStep2Search").value="";
  if($("qQty"))$("qQty").value=0;
  applyMaestroDefaultsToQuote(true);
  if(t==="service"){
+  serviceType="dyn";
   setTech("service");
-  setServiceType("mirror");
  }else{
   setTech(t);
   if(machineCalcType(t)==="vinyl")setVinylMode(vinylMode);
  }
  if($("qQty"))$("qQty").value=0;
+ renderQuoteExtraProcs();
+ renderQuoteSvcExtras();
  renderStep1Products();
  goStep(2);
  if(typeof revalidateFromCloud==="function")revalidateFromCloud(false);
@@ -2202,33 +2334,50 @@ function renderStep1Products(){
   }
  }
  if(!grid)return;
- var cards=[];
- var offCatSvg='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+ var baseList=[];
  if(stTech==="service"){
-  var svcProds=(db.products||[]).filter(function(p){return (p.tech||"")==="service"});
-  for(var s=0;s<svcProds.length;s++)cards.push(renderStationProdCard(svcProds[s],mObj));
-  if(!svcProds.length){
-   cards.push('<div class="st-card st-prod-card st-add-prod st-offcat" role="button" tabindex="0" onclick="openPublic(true)">'+
-    '<div class="stp-media"><span class="st-add-plus">'+offCatSvg+'</span></div>'+
-    '<div class="stp-body"><div class="stp-title">Ir a editar catálogo</div><div class="stp-meta"><span>Agrega tus servicios desde el catálogo</span></div></div></div>');
-  }
-  cards.push('<div class="st-card st-prod-card st-add-prod st-offcat" role="button" tabindex="0" onclick="pickStep1Product(\'custom\')">'+
-   '<div class="stp-media"><span class="st-add-plus">'+offCatSvg+'</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Cotizar fuera de catálogo</div><div class="stp-meta"><span>Trabajo libre · no se guarda en catálogo</span></div></div></div>');
+  baseList=(db.products||[]).filter(function(p){return (p.tech||"")==="service"});
  }else if(stTech==="provider"){
-  var pList=(db.products||[]).filter(function(p){return (p.tech||"")==="provider"});
-  for(var pi=0;pi<pList.length;pi++)cards.push(renderStationProdCard(pList[pi],null));
-  cards.push('<div class="st-card st-prod-card st-add-prod st-offcat" role="button" tabindex="0" onclick="pickStep1Product(\'custom\')">'+
-   '<div class="stp-media"><span class="st-add-plus">'+offCatSvg+'</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Cotizar fuera de catálogo</div><div class="stp-meta"><span>Compra libre · no se guarda en catálogo</span></div></div></div>');
+  baseList=(db.products||[]).filter(function(p){return (p.tech||"")==="provider"});
  }else{
-  var list=(db.products||[]).filter(function(p){return mObj?matchProductToMachine(p,mObj):((p.tech||"laser")===stTech)});
-  for(var i=0;i<list.length;i++)cards.push(renderStationProdCard(list[i],mObj));
-  cards.push('<div class="st-card st-prod-card st-add-prod st-offcat" role="button" tabindex="0" onclick="pickStep1Product(\'custom\')">'+
-   '<div class="stp-media"><span class="st-add-plus">'+offCatSvg+'</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Cotizar fuera de catálogo</div><div class="stp-meta"><span>Trabajo libre · no se guarda en catálogo</span></div></div></div>');
+  baseList=(db.products||[]).filter(function(p){return mObj?matchProductToMachine(p,mObj):((p.tech||"laser")===stTech)});
  }
- grid.innerHTML=cards.join("");
+ if($("qOffCatTopSub")){
+  $("qOffCatTopSub").textContent=stTech==="provider"?"Compra libre con proveedor (no se guarda en catálogo)":(stTech==="service"?"Servicio o evento libre (no se guarda en catálogo)":"Trabajo libre en esta estación (no se guarda en catálogo)");
+ }
+ var tb=$("qStep2Toolbar"),catsBox=$("qStep2Cats");
+ if(tb)tb.style.display=baseList.length?"flex":"none";
+ var cats=[];
+ baseList.forEach(function(p){
+  var c=(p.stockCat||"").trim();
+  if(c&&cats.indexOf(c)<0)cats.push(c);
+ });
+ if(step2CatFilter!=="all"&&cats.indexOf(step2CatFilter)<0)step2CatFilter="all";
+ if(catsBox){
+  catsBox.style.display=cats.length?"flex":"none";
+  if(cats.length){
+   catsBox.innerHTML='<button type="button" class="q-s2-cat'+(step2CatFilter==="all"?' on':'')+'" onclick="setStep2CatFilter(\'all\')">Todo</button>'+
+    cats.map(function(c){
+     var escC=esc(c).replace(/'/g,"\\'");
+     return '<button type="button" class="q-s2-cat'+(step2CatFilter===c?' on':'')+'" onclick="setStep2CatFilter(\''+escC+'\')">'+esc(c)+'</button>';
+    }).join("");
+  }
+ }
+ var sq=($("qStep2Search")?$("qStep2Search").value:"").toLowerCase().trim();
+ var filtered=baseList.filter(function(p){
+  if(step2CatFilter!=="all"&&(p.stockCat||"").trim()!==step2CatFilter)return false;
+  if(sq&&(String(p.name||"")+" "+String(p.stockCat||"")+" "+String(p.desc||"")).toLowerCase().indexOf(sq)<0)return false;
+  return true;
+ });
+ if(!baseList.length){
+  grid.innerHTML='<div class="q-s2-empty">Aún no hay '+(stTech==="service"?"servicios":"productos")+' asignados aquí. Usa <b>Cotizar fuera de catálogo</b> arriba o agrégalos desde el catálogo al editarlo.</div>';
+  return;
+ }
+ if(!filtered.length){
+  grid.innerHTML='<div class="q-s2-empty">Sin coincidencias con tu búsqueda o categoría.</div>';
+  return;
+ }
+ grid.innerHTML=filtered.map(function(p){return renderStationProdCard(p,mObj)}).join("");
 }
 var quickProdImgTargetId=null;
 function pickQuickProdImg(id,ev){
@@ -2257,16 +2406,20 @@ function handleQuickProdImg(ev){
 function renderStationProdCard(p,mObj){
  var inv=matchInvForProduct(p);
  var hasImg=!!p.img;
- var badge=inv?(inv.stock+" "+inv.unit):"Disponible";
- var daysTxt=p.days?("Entrega "+p.days+(+p.days===1?" día":" días")):"Cotizar";
- var depTxt=p.dep!=null?("Anticipo "+p.dep+"%"):"Listo";
- var media=hasImg?('<img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">'):('<span class="stp-ph">'+esc(p.name.slice(0,1).toUpperCase())+'</span>');
- return '<div class="st-card st-prod-card" role="button" tabindex="0" onclick="pickStep1Product(\''+p.id+'\')">'+
-  '<div class="stp-media">'+media+
-  '<span class="stp-bdg">'+esc(badge)+'</span>'+
-  '<button class="stp-photo-btn" type="button" title="'+(hasImg?'Cambiar foto':'Agregar foto')+'" onclick="pickQuickProdImg(\''+p.id+'\',event)">'+(hasImg?'Foto':'+ Foto')+'</button>'+
-  '</div>'+
-  '<div class="stp-body"><div class="stp-title">'+esc(p.name)+'</div>'+(p.stockCat?'<div class="stp-cat">'+esc(p.stockCat)+'</div>':'')+'<div class="stp-meta"><span>'+esc(depTxt)+'</span><span>'+esc(daysTxt)+'</span></div></div></div>';
+ var isSvc=(p.tech==="service"||p.isService);
+ var parts=[];
+ if(p.stockCat)parts.push(p.stockCat);
+ if(inv)parts.push("Stock: "+inv.stock+" "+inv.unit);
+ if(isSvc)parts.push(p.serviceUnit||"Por evento");
+ else if(p.days)parts.push(p.days+(+p.days===1?" día":" días"));
+ var subTxt=parts.length?parts.join(" · "):"Catálogo";
+ var prTxt=p.mode==="quote"?"Cotizar":((p.mode==="from"?"Desde ":"")+mx(p.price||0));
+ var thumb=hasImg?('<img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">'):('<span>'+esc(String(p.name||"P").slice(0,1).toUpperCase())+'</span>');
+ return '<button class="q-s2-row" type="button" onclick="pickStep1Product(\''+p.id+'\')">'+
+  '<span class="q-s2-thumb" onclick="pickQuickProdImg(\''+p.id+'\',event)" title="Cambiar foto">'+thumb+'</span>'+
+  '<span class="q-s2-info"><b>'+esc(p.name)+'</b><small>'+esc(subTxt)+'</small></span>'+
+  '<span class="q-s2-right"><strong class="mono">'+esc(prTxt)+'</strong><i>›</i></span>'+
+ '</button>';
 }
 function pickStep1Tech(t){
  openStation(t);
@@ -2302,16 +2455,22 @@ function pickStep1StockItem(invId){
 function pickStep1Product(id,stayHere){
  selectedProdId=id;
  selectedColor="";
+ extraProcs=[];
+ svcDynExtras=[];
+ renderQuoteExtraProcs();
  step1Open=true;
  applyQuoteCostDefaults(true);
  if(id==="custom"){
   if((activeStationTech||tech)==="service"){
-   var firstPiece=(db.machines||[]).filter(function(m){return m.calcType==="piece"})[0];
-   setTech(firstPiece?firstPiece.tech:"laser",null,true);
+   serviceType="dyn";
+   setTech("service",null,true);
    $("qProd").value="";
    if($("qQty"))$("qQty").value=0;
    if($("qMin"))$("qMin").value=0;
    if($("qCon"))$("qCon").value=0;
+   if($("qSvcBaseCost"))$("qSvcBaseCost").value=0;
+   if($("qSvcUnitHint"))$("qSvcUnitHint").textContent="Por evento · $0 máquina y luz base";
+   renderQuoteSvcExtras();
   }else{
    var ct=machineCalcType(tech);
    if($("qInv"))$("qInv").value="";
@@ -2353,12 +2512,21 @@ function pickStep1Product(id,stayHere){
   return;
  }
  if(p.tech==="service"){
-  var fp=(db.machines||[]).filter(function(m){return m.calcType==="piece"})[0];
-  setTech(fp?fp.tech:"laser",null,true);
+  serviceType="dyn";
+  setTech("service",null,true);
   $("qProd").value=p.name;
   $("qQty").value=0;$("qMin").value=0;$("qCon").value=0;
-  if(p.baseCost>0)$("qMat").value=p.baseCost;
-  else if(p.price>0)$("qMat").value=Math.round(p.price*0.5);
+  if($("qSvcBaseCost"))$("qSvcBaseCost").value=(p.baseCost!=null&&p.baseCost!==""&&+p.baseCost>0)?+p.baseCost:(+p.price||0);
+  if($("qSvcUnitHint"))$("qSvcUnitHint").textContent=(p.serviceUnit||"Por evento")+" · $0 máquina y luz base";
+  svcDynExtras=(Array.isArray(p.serviceExtras)?p.serviceExtras:[]).map(function(ex){
+   return {id:ex.id||uid(),name:ex.name||"",price:Math.max(0,+ex.price||0),checked:false};
+  });
+  renderQuoteSvcExtras();
+  if(p.dep!=null)$("qDepPct").value=p.dep;
+  applyMaestroDefaultsToQuote(true);
+  calc();
+  if(!stayHere)goStep(3);
+  return;
  }else{
   if(p.tech&&p.tech!==tech)setTech(p.tech);
   if(machineCalcType(p.tech||tech)==="vinyl")setVinylMode(vinylMode);
@@ -2594,11 +2762,12 @@ function calcProvGasFromKm(){
  calc();
 }
 function syncWizardUI(){
- var ct=machineCalcType(tech),isMirror=isMirrorMode(),isDtf=isDtfMode(),isProv=(ct==="provider"&&!isMirror&&!isDtf),isEpson=(ct==="vinyl"&&vinylMode==="epson"),isRoll=(ct==="vinyl"&&vinylMode==="roll"),is3d=(ct==="3d");
+ var ct=machineCalcType(tech),isMirror=isMirrorMode(),isDtf=isDtfMode(),isSvcDyn=isSvcDynMode(),isFree=(ct==="free"),isProv=(ct==="provider"&&!isMirror&&!isDtf),isEpson=(ct==="vinyl"&&vinylMode==="epson"),isRoll=(ct==="vinyl"&&vinylMode==="roll"),is3d=(ct==="3d");
  renderStep1Products();
- $("blk-laser").style.display=ct==="piece"?"grid":"none";
- if($("qLaserSidesWrap"))$("qLaserSidesWrap").style.display=ct==="piece"?"block":"none";
+ $("blk-laser").style.display=(ct==="piece"||isFree)?"grid":"none";
+ if($("qLaserSidesWrap"))$("qLaserSidesWrap").style.display=(ct==="piece"&&!isFree)?"block":"none";
  if($("blk-prov"))$("blk-prov").style.display=isProv?"grid":"none";
+ if($("blk-service-dyn"))$("blk-service-dyn").style.display=isSvcDyn?"grid":"none";
  $("blk-epson").style.display=isEpson?"grid":"none";
  $("blk-roll").style.display=isRoll?"grid":"none";
  $("blk-3d").style.display=is3d?"grid":"none";
@@ -2606,17 +2775,17 @@ function syncWizardUI(){
  $("blk-dtf").style.display=isDtf?"grid":"none";
  if($("accQMac"))$("accQMac").style.display=isProv?"none":"block";
  if($("qFixedRow"))$("qFixedRow").style.display=isProv?"none":"flex";
- $("qInvWrap").style.display=(isMirror||isDtf||isProv||(is3d&&tdAmsMode==="multi"))?"none":"block";
- $("qQtyLbl").textContent=isMirror?"Eventos / cantidad":((isEpson||(isDtf&&dtfCharge==="sticker"))?"Stickers que venderás (pzs)":"Cantidad (pzs)");
+ $("qInvWrap").style.display=(isMirror||isSvcDyn||isDtf||isProv||(is3d&&tdAmsMode==="multi"))?"none":"block";
+ $("qQtyLbl").textContent=(isMirror||isSvcDyn)?"Eventos / cantidad":((isEpson||(isDtf&&dtfCharge==="sticker"))?"Stickers que venderás (pzs)":"Cantidad (pzs)");
  if($("q3dTimeWrap"))$("q3dTimeWrap").style.display=is3d?"block":"none";
- $("qMinWrap").style.display=(isMirror||isDtf||is3d||isProv)?"none":"block";
+ $("qMinWrap").style.display=(isMirror||isSvcDyn||isFree||isDtf||is3d||isProv)?"none":"block";
  if($("qMinLbl"))$("qMinLbl").textContent=isEpson?"Tiempo corte Cricut (min por hoja)":(isRoll?"Tiempo total de corte (min)":"Tiempo uso máquina (min c/u)");
- $("qWearWrap").style.display=(isMirror||isDtf||isProv)?"none":"block";
- $("qKwhWrap").style.display=(isMirror||isProv||(isDtf&&dtfApplyMode==="only"))?"none":"block";
+ $("qWearWrap").style.display=(isMirror||isSvcDyn||isFree||isDtf||isProv)?"none":"block";
+ $("qKwhWrap").style.display=(isMirror||isSvcDyn||isFree||isProv||(isDtf&&dtfApplyMode==="only"))?"none":"block";
  if($("qDesignWrap"))$("qDesignWrap").style.display=(isMirror||isProv)?"none":"block";
  if($("qDesignLbl"))$("qDesignLbl").textContent=is3d?"Modelado / diseño 3D (monto único $)":(ct==="piece"?"Diseño / vectorización (monto único $)":"Diseño / preparación (monto único $)");
- $("blkMacTitle").textContent="Uso de máquina";
- $("qLabLbl").textContent=isMirror?"Mano de obra total (min)":(isRoll?"Depilado y transfer total (min)":(isDtf?(dtfApplyMode==="only"?"Empaque / entrega (min totales)":"Planchado / aplicación (min c/u)"):(isEpson?"Armado / empaque total (min)":"Mano de obra (min c/u)")));
+ $("blkMacTitle").textContent=(isFree||isSvcDyn)?"Mano de obra y preparación":"Uso de máquina";
+ $("qLabLbl").textContent=(isMirror||isSvcDyn)?"Mano de obra total (min)":(isRoll?"Depilado y transfer total (min)":(isDtf?(dtfApplyMode==="only"?"Empaque / entrega (min totales)":"Planchado / aplicación (min c/u)"):(isEpson?"Armado / empaque total (min)":"Mano de obra (min c/u)")));
  if($("qLabAssistBtn"))$("qLabAssistBtn").style.display=isMirror?"inline-flex":"none";
  if($("qDtfSheetsWrap"))$("qDtfSheetsWrap").style.display=dtfCharge==="full"?"block":"none";
  if($("qDtfFitWrap"))$("qDtfFitWrap").style.display=dtfCharge==="sticker"?"block":"none";
@@ -2902,6 +3071,7 @@ function setTech(t,btn,keepWear){
  }else if(ct==="vinyl"&&$("qProd").value==="Termo acero 20 oz"){
   $("qProd").value=vinylMode==="epson"?"Stickers impresos EPSON":"Vinil de corte personalizado";
  }else if(t==="service"){
+  if(serviceType==="dyn"){syncWizardUI();fillInvSelect();calc();return;}
   setServiceType(serviceType);return;
  }
  syncWizardUI();fillInvSelect();calc();
@@ -2971,6 +3141,7 @@ function calc(){
  if($("qEpLamBox"))$("qEpLamBox").style.display=($("qEpLam")&&$("qEpLam").checked)?"grid":"none";
 
  var materials=0,gramsUsed=0,remainingG=0,sheetsPrinted=0,vinylUsedCm=0,usedScrapId="",usedScrapObj=null,summaryNote="",ct=machineCalcType(tech);
+ var isSvcDyn=isSvcDynMode(),isFree=(ct==="free");
  var isProv=(ct==="provider"&&!isMirror&&!isDtf);
  var isEpson=(ct==="vinyl"&&vinylMode==="epson"),isRoll=(ct==="vinyl"&&vinylMode==="roll"),is3d=(ct==="3d");
  if(isProv){
@@ -2983,10 +3154,17 @@ function calc(){
   materials=pCost*qty;
   if($("qProvGasHint"))$("qProvGasHint").textContent="Tarifa: $"+Number(db.settings.gasPrice||24.5).toFixed(2)+"/L · "+(db.settings.kmPerL||12)+" km/L"+(distKm>0?" ("+distKm+" km)":"");
   summaryNote="";
- }else if(ct==="piece"){
+ }else if(isSvcDyn){
+  var sBase=Math.max(0,+($("qSvcBaseCost")?$("qSvcBaseCost").value:0)||0);
+  var pickedEx=svcDynExtras.filter(function(ex){return ex.checked});
+  var exSum=pickedEx.reduce(function(a,ex){return a+(+ex.price||0)},0);
+  materials=(sBase+exSum)*qty;
+  var exNames=pickedEx.map(function(ex){return String(ex.name||"").trim()}).filter(Boolean);
+  if(exNames.length)summaryNote="Incluye: "+exNames.join(", ");
+ }else if(ct==="piece"||isFree){
   var mat=Math.max(0,+$("qMat").value||0),con=Math.max(0,+$("qCon").value||0);
   materials=(mat+con)*qty;
-  if(laserSides===2)summaryNote="Grabado a 2 caras (frente y reverso)";
+  if(ct==="piece"&&laserSides===2)summaryNote="Grabado a 2 caras (frente y reverso)";
  }else if(isEpson){
   var pp=Math.max(0,+$("qEpPackPrice").value||0),pq=Math.max(1,+$("qEpPackQty").value||1);
   var fitEp=Math.max(1,+$("qEpFit").value||1),ink=Math.max(0,+$("qEpInk").value||0);
@@ -3025,7 +3203,7 @@ function calc(){
    var propCost=(scObj.w*scObj.h)*(perCm/rw);
    var matPart=scrapCostMode==="free"?0:propCost;
    materials=matPart+ve;
-   $("qVrInfo").innerHTML='<span>♻️ Retazo <b>'+scObj.w+' × '+scObj.h+' cm</b> ('+(scrapCostMode==="free"?'$0 material reciclado':'proporcional $'+propCost.toFixed(2))+')</span><span>Total material + transfer: <b>$'+materials.toFixed(2)+'</b></span>';
+   $("qVrInfo").innerHTML='<span>Retazo <b>'+scObj.w+' × '+scObj.h+' cm</b> ('+(scrapCostMode==="free"?'$0 material reciclado':'proporcional $'+propCost.toFixed(2))+')</span><span>Total material + transfer: <b>$'+materials.toFixed(2)+'</b></span>';
    summaryNote="Vinil retazo reciclado ("+scObj.w+"×"+scObj.h+" cm"+(selInv.color?" · "+selInv.color:"")+")";
   }else{
    materials=(perCm*vu)+ve;
@@ -3094,7 +3272,7 @@ function calc(){
 
  var totalMacMins=0,epMacCost=0,epWearCost=0,epElecCost=0,epPrintHrs=0;
  var qdCur=getQuoteDefaults();
- if(isMirror||isProv)totalMacMins=0;
+ if(isMirror||isSvcDyn||isFree||isProv)totalMacMins=0;
  else if(isDtf)totalMacMins=dtfApplyMode==="apply"?(lab*qty):0;
  else if(is3d){
   var h3d=Math.max(0,$("q3dHrs")?+$("q3dHrs").value:0);
@@ -3117,13 +3295,32 @@ function calc(){
  }
  var hours=totalMacMins/60;
  var kw=(isDtf&&dtfApplyMode==="apply")?0.8:techKw();
- var machine=(isMirror||isDtf||isProv)?0:((totalMacMins*techRate())+epMacCost);
- var wear=(isMirror||isDtf||isProv)?0:((hours*wearHr)+epWearCost);
- var elec=(isMirror||isProv||(isDtf&&dtfApplyMode==="only"))?0:((hours*kw*kwhPrice)+epElecCost);
- var laborTotalMin=(isMirror||isRoll||isEpson||(isDtf&&dtfApplyMode==="only"))?lab:(lab*qty);
+ var machine=(isMirror||isSvcDyn||isFree||isDtf||isProv)?0:((totalMacMins*techRate())+epMacCost);
+ var wear=(isMirror||isSvcDyn||isFree||isDtf||isProv)?0:((hours*wearHr)+epWearCost);
+ var elec=(isMirror||isSvcDyn||isFree||isProv||(isDtf&&dtfApplyMode==="only"))?0:((hours*kw*kwhPrice)+epElecCost);
+ var laborTotalMin=(isMirror||isSvcDyn||isRoll||isEpson||(isDtf&&dtfApplyMode==="only"))?lab:(lab*qty);
  var labor=isProv?0:(((laborTotalMin/60)*(+db.settings.labor||0))+designFee);
  var risk3d=(is3d&&tdRiskPct>0)?((materials+machine+wear+elec)*(tdRiskPct/100)):0;
  var trip=isProv?0:((tripMin/60)*(+db.settings.labor||0));
+ // Procesos o máquinas adicionales (combinables)
+ var extraProcCost=0,extraProcHours=0;
+ if(qty>0&&Array.isArray(extraProcs)&&extraProcs.length){
+  extraProcs.forEach(function(ep){
+   if(ep.kind==="machine"){
+    var em=getMachine(ep.tech);
+    if(!em)return;
+    var mins=(+ep.mins||0)*(ep.mode==="batch"?1:qty);
+    var hrs=mins/60;
+    extraProcHours+=hrs;
+    extraProcCost+=(mins*(+em.rateMin||0))+(hrs*machineDepHr(em))+(hrs*(+em.kw||0)*kwhPrice);
+   }else{
+    extraProcCost+=(+ep.cost||0)*(ep.mode==="batch"?1:qty);
+   }
+  });
+ }
+ hours+=extraProcHours;
+ if($("accQExtraVal"))$("accQExtraVal").textContent=extraProcs.length?(extraProcs.length+" proc. · "+mx(extraProcCost)):"$0";
+ if($("oExtraProc"))$("oExtraProc").textContent=mx(extraProcCost);
  // Ajustes dinámicos del Apartado Maestro
  var wastePct=Math.max(0,Math.min(100,+($("qWastePct")?$("qWastePct").value:0)||0));
  var packCost=Math.max(0,+($("qPackCost")?$("qPackCost").value:0)||0);
@@ -3133,7 +3330,7 @@ function calc(){
  var fixedCost=(useFixed&&qty>0)?(fixedHr*fixedHoursTotal):0;
  var wasteAmt=(qty>0&&wastePct>0)?(materials*(wastePct/100)):0;
  var effPack=(qty>0)?packCost:0;
- var cost=(qty>0)?(materials+wasteAmt+effPack+machine+wear+elec+labor+fixedCost+risk3d+trip+gas):0;
+ var cost=(qty>0)?(materials+wasteAmt+effPack+machine+wear+elec+labor+extraProcCost+fixedCost+risk3d+trip+gas):0;
  var baseTotal=(qty>0)?(cost/Math.max(0.05,(1-mar/100))):0;
  var urgOn=!!($("qUseUrg")&&$("qUseUrg").checked);
  var urgPct=urgOn?Math.max(0,+($("qUrgPct")?$("qUrgPct").value:0)||0):0;
@@ -3224,7 +3421,9 @@ function calc(){
  "\n\nVigencia: "+db.settings.days+" días.\n"+db.settings.name;
 }
 function resetQuote(){
- step1Open=true;selectedProdId="";selectedColor="";activeVinylScrapId="";
+ step1Open=true;selectedProdId="";selectedColor="";activeVinylScrapId="";extraProcs=[];svcDynExtras=[];
+ renderQuoteExtraProcs();renderQuoteSvcExtras();
+ if($("qSvcBaseCost"))$("qSvcBaseCost").value=0;
  $("qInv").value="";$("qDeductWrap").style.display="none";$("qStockHint").classList.remove("on");
  if($("qVrInvMeta"))$("qVrInvMeta").style.display="none";
  if($("qVrScrapsWrap"))$("qVrScrapsWrap").style.display="none";
@@ -3285,6 +3484,9 @@ function currentQuoteSnapshot(){
   min:+$("qMin").value||0,lab:+$("qLab").value||0,wearHr:lastCalc.wearHr,kwhPrice:lastCalc.kwhPrice,
   supply:supplyMode,tripMin:lastCalc.tripMin,distKm:lastCalc.distKm,gas:lastCalc.gas,
   provCost:+($("qProvCost")?$("qProvCost").value:0)||0,provKm:+($("qProvKm")?$("qProvKm").value:0)||0,provGas:+($("qProvGas")?$("qProvGas").value:0)||0,
+  svcBaseCost:+($("qSvcBaseCost")?$("qSvcBaseCost").value:0)||0,
+  svcDynExtras:svcDynExtras.map(function(ex){return {id:ex.id,name:ex.name,price:+ex.price||0,checked:!!ex.checked}}),
+  extraProcs:extraProcs.map(function(ep){return Object.assign({},ep)}),
   packCost:+($("qPackCost")?$("qPackCost").value:0)||0,wastePct:+($("qWastePct")?$("qWastePct").value:0)||0,
   discPct:+($("qDiscPct")?$("qDiscPct").value:0)||0,useUrg:!!($("qUseUrg")&&$("qUseUrg").checked),urgPct:+($("qUrgPct")?$("qUrgPct").value:0)||0,
   useTax:!!($("qUseTax")&&$("qUseTax").checked),taxPct:+($("qTaxPct")?$("qTaxPct").value:0)||0,
@@ -3304,6 +3506,7 @@ function saveQuote(confirmSale){
  var qObj=currentQuoteSnapshot();
  qObj.id=uid();qObj.status=confirmSale?"Confirmada":"Cotizada";
  var deduct=!!((qObj.invId&&$("qDeduct").checked)||(machineCalcType(qObj.tech)==="3d"&&qObj.amsMode==="multi"&&Array.isArray(qObj.amsSlots)&&qObj.amsSlots.some(function(s){return s.invId&&s.grams>0})));
+ qObj.wantDeduct=deduct;
  db.quotes.unshift(qObj);
  if(confirmSale)applyConfirmedQuote(qObj,deduct);
  save();refreshCounts();renderQuotes();renderProdCobros();renderInv();
@@ -3852,6 +4055,7 @@ function renderQuoteOrders(){
 function renderQuotes(){
  renderQuoteOrders();
  var ct=$("histCount");if(ct)ct.textContent=db.quotes.length;
+ if($("qHistBtnCnt"))$("qHistBtnCnt").textContent=db.quotes.length;
  var tb=$("quoteRows");if(!tb)return;
  tb.innerHTML=db.quotes.length?db.quotes.map(function(q){
   var isOk=q.status==="Confirmada";
@@ -3902,6 +4106,10 @@ function loadQuote(id){
  if($("qProvCost"))$("qProvCost").value=q.provCost!=null?q.provCost:(q.tech==="provider"?(+q.mat||0):0);
  if($("qProvKm"))$("qProvKm").value=q.provKm!=null?q.provKm:(q.tech==="provider"?(+q.distKm||0):0);
  if($("qProvGas"))$("qProvGas").value=q.provGas!=null?q.provGas:(q.tech==="provider"?(+q.gas||0):0);
+ if($("qSvcBaseCost"))$("qSvcBaseCost").value=q.svcBaseCost!=null?q.svcBaseCost:0;
+ svcDynExtras=Array.isArray(q.svcDynExtras)?q.svcDynExtras.map(function(ex){return {id:ex.id||uid(),name:ex.name||"",price:+ex.price||0,checked:!!ex.checked}}):[];
+ extraProcs=Array.isArray(q.extraProcs)?q.extraProcs.map(function(ep){return Object.assign({},ep)}):[];
+ renderQuoteSvcExtras();renderQuoteExtraProcs();
  applyMaestroDefaultsToQuote(true);
  if(q.packCost!=null&&$("qPackCost"))$("qPackCost").value=q.packCost;
  if(q.wastePct!=null&&$("qWastePct"))$("qWastePct").value=q.wastePct;
@@ -3922,8 +4130,8 @@ function loadQuote(id){
 function confirmSavedQuote(id){
  var q=db.quotes.filter(function(x){return x.id===id})[0];if(!q||q.status==="Confirmada")return;
  q.status="Confirmada";
- applyConfirmedQuote(q,false);
- save();refreshCounts();renderQuotes();renderProdCobros();toast("Venta confirmada · registrada en Cobros");
+ applyConfirmedQuote(q,!!q.wantDeduct);
+ save();refreshCounts();renderQuotes();renderProdCobros();renderInv();toast("Venta confirmada · registrada en Cobros");
 }
 function waSavedQuote(id){
  var q=db.quotes.filter(function(x){return x.id===id})[0];if(!q)return;
@@ -4946,6 +5154,7 @@ function techName(t){
  if(t==="general")return "General";
  if(t==="provider")return "Proveedor / Sin máquina";
  if(t==="service")return "Servicios";
+ if(t==="free")return "Cotización libre";
  var m=getMachine(t);
  if(m)return m.name;
  return t==="vinyl"?"Vinil / Stickers":(t==="3d"?"3D":"Láser");
@@ -8239,6 +8448,8 @@ function printCurrentServiceContract(){
   if($("qMirVinyl")&&$("qMirVinyl").checked)extras.push("Personalizado con vinil");
   if($("qMirLed")&&$("qMirLed").checked)extras.push("Accesorio luz LED");
   extras.push(supplyMode==="provider"?"Entrega y recolección a domicilio":"Recogen y devuelven en domicilio");
+ }else if(isSvcDynMode()){
+  svcDynExtras.forEach(function(ex){if(ex.checked&&String(ex.name||"").trim())extras.push(ex.name.trim())});
  }
  var cliObj=(db.clients||[]).filter(function(x){return x.name===q.client})[0];
  var cliPhone=cliObj&&cliObj.phone?cliObj.phone:"______________________";

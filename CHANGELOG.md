@@ -1125,3 +1125,28 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Eliminadas las tarjetas de alta en el Cotizador**: quitados **Agregar producto** (máquinas y Proveedor) y **Agregar servicio** (Servicios) dentro de `renderStep1Products()` para que todos los productos y servicios se den de alta exclusivamente desde el Catálogo al editarlo.
 - **Nueva opción `Cotizar fuera de catálogo`**: disponible en máquinas, Proveedor y Servicios (`pickStep1Product('custom')`) con icono SVG vectorial minimalista en estética Obsidian; abre el Paso 3 con **Inventario / Margen** desplegado (`#qProd` limpio sin nombres de máquinas, cantidad en `0` y tarifas del Apartado Maestro aplicadas) sin guardar el trabajo en el catálogo.
 - Si **Servicios** aún no tiene servicios dados de alta, se muestra un acceso limpio **Ir a editar catálogo**.
+
+
+## v5.70 — Acciones rápidas en 1 columna y corrección de cabecera superior en Inicio
+- **Acciones rápidas (`#mobQuickSheet`) en 1 sola columna**: cuadrícula cambiada a `1fr` con filas compactas de `54px`, chevron `›` a la derecha y títulos/subtítulos completos sin truncar con `...` (más ajuste limpio de la fila Moneda/Tema en pantallas `<=360px`).
+- **Cabecera superior en Inicio sin desborde**: resuelto el conflicto con la regla antigua `body.on-dash .oneui-top.atb { display: block!important }`; ahora `#oneuiHeader` conserva `display: flex`, `box-sizing: border-box`, avatar cuadrado redondeado de `34px` y título de `16px` idénticos a la cabecera del Catálogo (`.tb.ptb`), además de blindar `.sh-dash`, `.db-hero` y `.db-hero-pill` contra desborde horizontal en móvil.
+
+
+## v5.71 — Rediseño integral del Cotizador Universal Obsidian (Pasos 1, 2, 3 y 4)
+- **Paso 1 (Estaciones Obsidian + `Cotización libre` + Historial)**:
+  - Nuevos chips vectoriales **Historial** (`#qHistBtnCnt`) y **Apartado Maestro** sin emojis.
+  - **Otros módulos** ahora incluye 3 tarjetas: **Proveedor**, **Servicios** y **Cotización libre** (`openFreeUniversalQuote()`, directa al Paso 3 para cotizar cualquier producto, servicio o maquila).
+  - Estética Obsidian limpia (`#11151C`, borde `rgba(255,255,255,0.06)`, texto `#F4F6F9` / `#8B95A5`, acentos radiales sutiles) y sin mayúsculas forzadas.
+- **Paso 2 (Filas horizontales compactas Obsidian + Buscador + Categorías)**:
+  - Botón destacado superior **`Cotizar fuera de catálogo`** (`#qOffCatTopBtn`).
+  - Buscador (`#qStep2Search`) y chips dinámicos por categoría (`#qStep2Cats`).
+  - Tarjetas rediseñadas como filas horizontales compactas (`.q-s2-row`) con miniatura cuadrada `54×54`, nombre/categoría/stock/entrega y precio base a la derecha.
+- **Paso 3 (Motor Universal, Servicios reales con extras y Procesos combinables)**:
+  - Bloque principal **Inventario / Margen** siempre abierto al entrar al Paso 3 (y **Material / Costos** abierto automáticamente en *Proveedor*, *Servicios* y *Cotización libre*).
+  - Corregido el flujo de **Servicios**: mantiene `tech = "service"` (`$0` máquina/luz/desgaste base), carga la tarifa base y las casillas de **extras reales** (`#blk-service-dyn`) con opción **`+ Agregar extra`**.
+  - Nuevo acordeón combinable **`Procesos o máquinas adicionales`** (`#accQExtraProc`): permite sumar otra de tus máquinas (calcula tarifa, depreciación y luz del Maestro) o maquila externa (monto por pieza o fijo).
+  - Corregido el enlace roto `setTab('costs')` → **Abrir Apartado Maestro** y eliminados emojis residuales (`♻️`, `✂️`, `📄`).
+- **Paso 4 (Resumen Obsidian + `Guardar cotización` y `Confirmar venta`)**:
+  - Agregado **`Guardar cotización`** (`saveQuote(false)`) junto a **`Confirmar venta`** (`saveQuote(true)`) en `#qSummaryModal`: guarda cotizaciones pendientes sin descontar stock hasta que se confirmen en 1 toque desde el Historial (`wantDeduct`).
+  - Renglón privado **Procesos adicionales** (`#oExtraProc`) únicamente en el desglose interno.
+  - Acabado Obsidian limpio en `#qSummaryModal`, `.q-step-pill` y `.q-dock-home`.
