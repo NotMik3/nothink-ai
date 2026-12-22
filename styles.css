@@ -5030,4 +5030,84 @@ body[data-mode="dark"] #pubAdminToolsModal .adm-row-txt b{color:#F4F6F9!importan
 body[data-mode="dark"] #pubAdminToolsModal .adm-row-txt small,
 body[data-mode="dark"] #pubAdminToolsModal .adm-sec-lbl{color:#8B95A5!important}
 
+/* =========================================================================
+   v5.68 HEADER UNIFICADO, TOAST SIN DESBORDE, TOGGLE 7D/30D Y ORDEN CATÁLOGO
+   ========================================================================= */
+
+/* Cabecera interna (#oneuiHeader) igualada visualmente a la del Catálogo (.tb.ptb) */
+.oneui-top.atb{
+ position:sticky!important;top:0!important;z-index:42!important;
+ min-height:64px!important;
+ padding:0 max(16px,3.2vw)!important;
+ display:flex!important;align-items:center!important;
+ background:color-mix(in srgb,var(--bg) 82%,transparent)!important;
+ backdrop-filter:blur(22px) saturate(150%)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(150%)!important;
+ border-bottom:1px solid var(--l)!important;
+ box-shadow:none!important;
+}
+body:not(.pub)[data-mode="dark"] .oneui-top.atb{
+ background:rgba(9,11,14,0.82)!important;
+ border-bottom-color:rgba(255,255,255,0.06)!important;
+}
+.oneui-top-in{width:100%!important;max-width:1040px!important;margin:0 auto!important}
+@media(max-width:720px){
+ .oneui-top.atb{min-height:60px!important;padding:0 14px!important}
+}
+
+/* Toast sin desborde en móvil ni escritorio */
+.tst{
+ max-width:min(calc(100vw - 28px),440px)!important;
+ width:max-content!important;
+ border-radius:18px!important;
+ padding:10px 16px!important;
+ bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;
+ font-size:12.5px!important;font-weight:700!important;line-height:1.35!important;
+ text-align:center!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;
+ box-shadow:0 14px 36px rgba(0,0,0,0.34)!important;
+}
+
+/* Toggle único 7d / 30d en Analítica del catálogo */
+button.db-an-badge{
+ cursor:pointer;min-width:44px;height:30px;padding:0 11px;
+ border:1px solid var(--gb);background:var(--sr);color:var(--t);
+ transition:background .16s,border-color .16s,color .16s,transform .12s;
+}
+button.db-an-badge:hover{
+ border-color:rgba(var(--a-ink-rgb),.45);background:var(--as);color:var(--a-ink);
+}
+button.db-an-badge:active{transform:scale(.95)}
+
+/* Estado animado del botón único de refresh junto a la versión */
+.sh-foot-sync{position:relative}
+.sh-foot-sync.spinning svg{animation:ntSpin .75s linear infinite}
+.sh-foot-sync.is-dirty::after{
+ content:"";position:absolute;top:-2px;right:-2px;width:7px;height:7px;
+ border-radius:50%;background:var(--w);
+}
+
+/* Categoría sutil en tarjeta del cotizador */
+.stp-cat{
+ font-size:10.5px;font-weight:650;color:var(--m);
+ margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* Controles de edición, reordenar y borrar en Catálogo Público */
+.pp-adm-row{
+ flex-wrap:wrap!important;gap:5px!important;
+}
+.pp-adm-row button{
+ flex:1 1 auto;min-height:30px;padding:0 8px;
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+.pp-adm-row button.mv{
+ flex:0 0 30px!important;width:30px;padding:0!important;font-size:10px!important;
+}
+.pp-adm-row button.del{
+ flex:0 0 32px!important;width:32px;padding:0!important;
+ display:inline-flex;align-items:center;justify-content:center;
+}
+.pp-adm-row button.del svg{display:block}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

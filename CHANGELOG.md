@@ -1109,3 +1109,13 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - Subtítulos acortados y con ajuste de línea natural (`white-space: normal`) para evitar cortes con `...` en móvil.
   - **Apagar / encender catálogo** ahora solicita confirmación previa (`confirmOpenMaintenance()`).
   - En el modal de Nube (`#cloudModal`), la acción principal unificada es **Sincronizar ahora** (`manualCloudSync()`) para mantener catálogo, dashboard y cotizador alineados.
+
+
+## v5.68 — Sincronización Catálogo → Cotizador, refresh único, header unificado, toast sin desborde, toggle 7d/30d y reordenar/borrar en catálogo
+- **Catálogo ↔ Cotizador**: al guardar o regresar del catálogo se refrescan máquinas, conteos y tarjetas del cotizador (`renderStep1Machines()` + `renderStep1Products()`), mostrando también la categoría asignada (`.stp-cat`) en las tarjetas del cotizador.
+- **Reordenar y borrar productos/servicios en Catálogo**: nuevos botones `◀` y `▶` (`movePubProduct`) dentro de `.pp-adm-row` para cambiar de lugar productos y servicios dentro de su grupo guardando `sortOrder` en Supabase, más botón de papelera (`delProduct` / `delInv`) en tarjetas de productos, servicios y artículos de stock.
+- **Refresh único en Acciones rápidas**: eliminados `#shSyncBtn`, `#pubAdmSyncBtn` y `#hdrAnRangeBtn`; el único botón de refresh rápido queda junto a la versión (`#sfSyncBtn`) en el pie de Acciones rápidas con indicador de cambios pendientes y animación de giro.
+- **Configuración en Acciones rápidas**: el 6.º acceso de la cuadrícula ahora abre directamente **Configuración**.
+- **Toast sin desborde**: `.tst` ahora se adapta al ancho móvil con `max-width`, `white-space: normal`, `overflow-wrap: anywhere` y posición limpia sobre la barra inferior.
+- **Cabecera interna igualada al Catálogo**: `#oneuiHeader` comparte `min-height: 64px`, `backdrop-filter: blur(22px)`, borde inferior sutil y fondo translúcido Obsidian (`rgba(9,11,14,0.82)`).
+- **Toggle único `7d` ↔ `30d`**: `#dbAnRangeBadge` en **Analítica del catálogo** ahora es un botón interactivo único que alterna entre `7d` y `30d`.

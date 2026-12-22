@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}#pubBootCurtain{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#0b0d10;transition:opacity .24s ease;pointer-events:none}body.pub-booting #pubBootCurtain{display:flex;opacity:1;pointer-events:auto}body.pub-booting #bgFx,body.pub-booting #par,body.pub-booting .shell{opacity:0!important}body.pub-boot-out #pubBootCurtain{display:flex;opacity:0}#pubBootCurtain .pbc-mark{width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);display:grid;place-items:center;color:#f8fafc;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.06);opacity:1}}</style>
-<link rel="stylesheet" href="./styles.css?v=5.67">
+<link rel="stylesheet" href="./styles.css?v=5.68">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
@@ -57,10 +57,6 @@
         </div>
       </div>
       <div class="sh-top-r">
-        <button class="sh-range-btn" id="hdrAnRangeBtn" type="button" title="Cambiar periodo de analítica (7d / 30d)" aria-label="Periodo de analítica" onclick="toggleAnalyticsRange()">7d</button>
-        <button class="sh-sync-btn" id="shSyncBtn" type="button" title="Sincronizar con la nube y actualizar analítica" aria-label="Sincronizar" onclick="manualCloudSync()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-        </button>
         <button class="sh-pub-btn" id="shPubBtn" type="button" title="Abrir Catálogo Público" onclick="openPublic(false)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
           <span class="sh-pbtn-cnt" id="catCount">0</span>
@@ -85,9 +81,6 @@
     <button class="ic" id="pubDarkBtn" title="Cambiar modo oscuro / claro" onclick="toggleDark()">☾</button>
     <button class="ic pub-adm-edit-ico" id="pubAdmEditBtn" type="button" title="Activar / pausar edición del catálogo" onclick="togglePubAdminEdit()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-    </button>
-    <button class="ic pub-adm-sync" id="pubAdmSyncBtn" type="button" title="Sincronizar catálogo y datos" aria-label="Sincronizar" onclick="manualCloudSync()" style="display:none">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
     </button>
     <button class="ic pub-adm-gear" id="pubAdmGearBtn" type="button" title="Opciones de Modo Admin" onclick="openPubAdminToolsModal()">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
@@ -204,7 +197,7 @@
           <h3>Analítica del catálogo</h3>
           <p id="dbAnSub">Visitas reales e interés en nothink.cc</p>
         </div>
-        <span class="db-an-badge mono" id="dbAnRangeBadge">7d</span>
+        <button type="button" class="db-an-badge mono" id="dbAnRangeBadge" title="Cambiar entre 7 días y 30 días" onclick="toggleAnalyticsRange()">7d</button>
       </div>
       <div class="db-an-kpis">
         <div class="db-an-kpi">
@@ -1523,7 +1516,7 @@
         <div class="acc-body">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:12px">
             <div>
-              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.67</span></div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.68</span></div>
               <div class="ss">Fotos en Storage CDN y respaldo automático.</div>
             </div>
             <button class="p2 sm" type="button" onclick="forceRefreshApp()">Actualizar app</button>
@@ -2900,17 +2893,17 @@
         </span>
         <span class="sh-sheet-txt"><b>Gasto o cobro</b><small>Registro rápido</small></span>
       </button>
-      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();manualCloudSync()">
+      <button class="sh-sheet-btn" type="button" onclick="closeMobQuickMenu();route('settings')">
         <span class="sh-sheet-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg>
         </span>
-        <span class="sh-sheet-txt"><b>Sincronizar nube</b><small>Traer datos de Supabase</small></span>
+        <span class="sh-sheet-txt"><b>Configuración</b><small>Negocio, apariencia y nube</small></span>
       </button>
     </div>
     <div class="sh-sheet-foot">
       <div class="sh-foot-ver">
-        <span id="sfText">v5.67 · Datos locales · Auto-guardado</span>
-        <button class="sh-foot-sync" type="button" onclick="closeMobQuickMenu();manualCloudSync()">
+        <span id="sfText">v5.68 · Datos locales · Auto-guardado</span>
+        <button class="sh-foot-sync" id="sfSyncBtn" type="button" onclick="closeMobQuickMenu();manualCloudSync()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           <span>Sincronizar</span>
         </button>
@@ -4348,6 +4341,6 @@
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.67"></script>
+<script src="./app.js?v=5.68"></script>
 </body>
 </html>
