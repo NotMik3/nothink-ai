@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.68";
+var KEY="nothink_ai_v4",APP_VERSION="v5.69";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -1906,11 +1906,12 @@ function goStep(n){
   var needMatOpen=(ct==="3d"||ct==="vinyl"||isMirrorMode()||selectedProdId==="custom");
   if(wizStep===3){
    closeQuoteSummaryModal();
-   if($("accQEss"))$("accQEss").open=false;
-   if($("accQMat"))$("accQMat").open=false;
+   var isOffCat=(selectedProdId==="custom");
+   if($("accQEss"))$("accQEss").open=isOffCat;
+   if($("accQMat"))$("accQMat").open=isOffCat&&(ct==="provider"||needMatOpen);
    if($("accQMac"))$("accQMac").open=false;
    if($("accQCli"))$("accQCli").open=false;
-   var pNm=($("qProd")&&$("qProd").value.trim())||"Paso 3 · Detalles";
+   var pNm=isOffCat?"Cotización fuera de catálogo":(($("qProd")&&$("qProd").value.trim())||"Paso 3 · Detalles");
    if($("qStep3Pill"))$("qStep3Pill").textContent=pNm;
    window.scrollTo({top:0,behavior:"smooth"});
   }else if(wizStep===4){
@@ -2202,24 +2203,30 @@ function renderStep1Products(){
  }
  if(!grid)return;
  var cards=[];
+ var offCatSvg='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
  if(stTech==="service"){
   var svcProds=(db.products||[]).filter(function(p){return (p.tech||"")==="service"});
   for(var s=0;s<svcProds.length;s++)cards.push(renderStationProdCard(svcProds[s],mObj));
-  cards.push('<div class="st-card st-prod-card st-add-prod" role="button" tabindex="0" onclick="openServiceWizard()">'+
-   '<div class="stp-media"><span class="st-add-plus">+</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Agregar servicio</div><div class="stp-meta"><span>Asistente de servicio</span></div></div></div>');
+  if(!svcProds.length){
+   cards.push('<div class="st-card st-prod-card st-add-prod st-offcat" role="button" tabindex="0" onclick="openPublic(true)">'+
+    '<div class="stp-media"><span class="st-add-plus">'+offCatSvg+'</span></div>'+
+    '<div class="stp-body"><div class="stp-title">Ir a editar catálogo</div><div class="stp-meta"><span>Agrega tus servicios desde el catálogo</span></div></div></div>');
+  }
+  cards.push('<div class="st-card st-prod-card st-add-prod st-offcat" role="button" tabindex="0" onclick="pickStep1Product(\'custom\')">'+
+   '<div class="stp-media"><span class="st-add-plus">'+offCatSvg+'</span></div>'+
+   '<div class="stp-body"><div class="stp-title">Cotizar fuera de catálogo</div><div class="stp-meta"><span>Trabajo libre · no se guarda en catálogo</span></div></div></div>');
  }else if(stTech==="provider"){
   var pList=(db.products||[]).filter(function(p){return (p.tech||"")==="provider"});
   for(var pi=0;pi<pList.length;pi++)cards.push(renderStationProdCard(pList[pi],null));
-  cards.push('<div class="st-card st-prod-card st-add-prod" role="button" tabindex="0" onclick="openProduct(null,\'provider\')">'+
-   '<div class="stp-media"><span class="st-add-plus">+</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Agregar producto</div><div class="stp-meta"><span>Compra con proveedor</span></div></div></div>');
+  cards.push('<div class="st-card st-prod-card st-add-prod st-offcat" role="button" tabindex="0" onclick="pickStep1Product(\'custom\')">'+
+   '<div class="stp-media"><span class="st-add-plus">'+offCatSvg+'</span></div>'+
+   '<div class="stp-body"><div class="stp-title">Cotizar fuera de catálogo</div><div class="stp-meta"><span>Compra libre · no se guarda en catálogo</span></div></div></div>');
  }else{
   var list=(db.products||[]).filter(function(p){return mObj?matchProductToMachine(p,mObj):((p.tech||"laser")===stTech)});
   for(var i=0;i<list.length;i++)cards.push(renderStationProdCard(list[i],mObj));
-  cards.push('<div class="st-card st-prod-card st-add-prod" role="button" tabindex="0" onclick="openProduct(null,\''+esc(stTech)+'\')">'+
-   '<div class="stp-media"><span class="st-add-plus">+</span></div>'+
-   '<div class="stp-body"><div class="stp-title">Agregar producto</div><div class="stp-meta"><span>Asignar a esta máquina</span></div></div></div>');
+  cards.push('<div class="st-card st-prod-card st-add-prod st-offcat" role="button" tabindex="0" onclick="pickStep1Product(\'custom\')">'+
+   '<div class="stp-media"><span class="st-add-plus">'+offCatSvg+'</span></div>'+
+   '<div class="stp-body"><div class="stp-title">Cotizar fuera de catálogo</div><div class="stp-meta"><span>Trabajo libre · no se guarda en catálogo</span></div></div></div>');
  }
  grid.innerHTML=cards.join("");
 }
@@ -2301,17 +2308,25 @@ function pickStep1Product(id,stayHere){
   if((activeStationTech||tech)==="service"){
    var firstPiece=(db.machines||[]).filter(function(m){return m.calcType==="piece"})[0];
    setTech(firstPiece?firstPiece.tech:"laser",null,true);
-   $("qProd").value="Servicio personalizado";
-   $("qQty").value=1;$("qMin").value=0;$("qCon").value=0;
+   $("qProd").value="";
+   if($("qQty"))$("qQty").value=0;
+   if($("qMin"))$("qMin").value=0;
+   if($("qCon"))$("qCon").value=0;
   }else{
    var ct=machineCalcType(tech);
    if($("qInv"))$("qInv").value="";
    if($("qDeductWrap"))$("qDeductWrap").style.display="none";
-   if(ct==="provider"){$("qProd").value="Artículo personalizado (Proveedor)";$("qMin").value=0;$("qCon").value=0}
-   else if(ct==="piece")$("qProd").value=machineDisplayName(tech)+" personalizado";
-   else if(ct==="3d")$("qProd").value="Pieza 3D personalizada";
-   else if(ct==="vinyl")$("qProd").value=vinylMode==="epson"?"Stickers impresos EPSON":(vinylMode==="dtf"?"Impresión DTF personalizada":"Vinil de corte personalizado");
+   $("qProd").value="";
+   if($("qQty"))$("qQty").value=0;
+   if(ct==="provider"){
+    if($("qProvCost"))$("qProvCost").value=0;
+    if($("qProvKm"))$("qProvKm").value=0;
+    if($("qProvGas"))$("qProvGas").value=0;
+    if($("qMin"))$("qMin").value=0;
+    if($("qCon"))$("qCon").value=0;
+   }
   }
+  applyMaestroDefaultsToQuote(true);
   calc();
   if(!stayHere)goStep(3);
   return;

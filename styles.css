@@ -5110,4 +5110,29 @@ button.db-an-badge:active{transform:scale(.95)}
 }
 .pp-adm-row button.del svg{display:block}
 
+/* v5.69 Tarjeta "Cotizar fuera de catálogo" en Cotizador (Obsidian) */
+#stProdGrid .st-prod-card.st-offcat .st-add-plus svg{
+ width:22px;height:22px;stroke-width:1.85;display:block;
+}
+#stProdGrid .st-prod-card.st-offcat{
+ transition:border-color .18s ease,background .18s ease,transform .16s ease;
+}
+body:not(.pub)[data-mode="dark"] #stProdGrid .st-prod-card.st-offcat{
+ background:#11151C!important;
+ border:1.5px dashed rgba(255,255,255,0.14)!important;
+}
+body:not(.pub)[data-mode="dark"] #stProdGrid .st-prod-card.st-offcat:hover{
+ border-color:rgba(56,189,248,0.55)!important;
+ background:radial-gradient(circle at 50% 30%,rgba(56,189,248,0.08),transparent 70%),#11151C!important;
+}
+body:not(.pub)[data-mode="dark"] #stProdGrid .st-prod-card.st-offcat .st-add-plus{
+ background:rgba(56,189,248,0.12)!important;color:#38BDF8!important;
+}
+body:not(.pub)[data-mode="dark"] #stProdGrid .st-prod-card.st-offcat .stp-title{
+ color:#F4F6F9!important;
+}
+body:not(.pub)[data-mode="dark"] #stProdGrid .st-prod-card.st-offcat .stp-meta{
+ color:#8B95A5!important;border-top-color:rgba(255,255,255,0.07)!important;
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

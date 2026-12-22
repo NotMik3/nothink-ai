@@ -1119,3 +1119,9 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Toast sin desborde**: `.tst` ahora se adapta al ancho móvil con `max-width`, `white-space: normal`, `overflow-wrap: anywhere` y posición limpia sobre la barra inferior.
 - **Cabecera interna igualada al Catálogo**: `#oneuiHeader` comparte `min-height: 64px`, `backdrop-filter: blur(22px)`, borde inferior sutil y fondo translúcido Obsidian (`rgba(9,11,14,0.82)`).
 - **Toggle único `7d` ↔ `30d`**: `#dbAnRangeBadge` en **Analítica del catálogo** ahora es un botón interactivo único que alterna entre `7d` y `30d`.
+
+
+## v5.69 — Sin "Agregar producto" en Cotizador y nueva opción "Cotizar fuera de catálogo"
+- **Eliminadas las tarjetas de alta en el Cotizador**: quitados **Agregar producto** (máquinas y Proveedor) y **Agregar servicio** (Servicios) dentro de `renderStep1Products()` para que todos los productos y servicios se den de alta exclusivamente desde el Catálogo al editarlo.
+- **Nueva opción `Cotizar fuera de catálogo`**: disponible en máquinas, Proveedor y Servicios (`pickStep1Product('custom')`) con icono SVG vectorial minimalista en estética Obsidian; abre el Paso 3 con **Inventario / Margen** desplegado (`#qProd` limpio sin nombres de máquinas, cantidad en `0` y tarifas del Apartado Maestro aplicadas) sin guardar el trabajo en el catálogo.
+- Si **Servicios** aún no tiene servicios dados de alta, se muestra un acceso limpio **Ir a editar catálogo**.
