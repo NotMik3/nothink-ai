@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.71";
+var KEY="nothink_ai_v4",APP_VERSION="v5.72";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -95,7 +95,8 @@ combos:[],
 machines:[
 {id:"m1",tech:"laser",calcType:"piece",icon:"laser",name:"Atomstack A10 Pro",rateMin:1.8,used:0,service:2500,kw:0.08,wearHr:12},
 {id:"m2",tech:"vinyl",calcType:"vinyl",icon:"vinyl",name:"Cricut Explore Air 2",rateMin:1.4,used:0,service:500,kw:0.05,wearHr:8},
-{id:"m3",tech:"3d",calcType:"3d",icon:"3d",name:"Bambu Lab A1",rateMin:2.1,used:0,service:4000,kw:0.35,wearHr:15}],
+{id:"m3",tech:"3d",calcType:"3d",icon:"3d",name:"Bambu Lab A1",rateMin:2.1,used:0,service:4000,kw:0.35,wearHr:15},
+{id:"m4",tech:"printer",calcType:"print",icon:"printer",name:"Impresora Epson",rateMin:0.8,used:0,service:1500,kw:0.03,wearHr:6,purchaseCost:5500,lifeHours:1500}],
 services:{
  mirrorBase:450,mirrorVinyl:140,mirrorLed:160,mirrorKm:14,
  dtfKm:16,dtfMin:40,
@@ -145,6 +146,7 @@ function getMachine(t){
 }
 function defaultSupplyTypesFor(ct,tk){
  if(ct==="3d"||tk==="3d")return ["Filamento PLA","Filamento PETG","Filamento TPU","Filamento ABS","Boquillas / Refacciones"];
+ if(ct==="print"||tk==="printer")return ["Papel fotográfico","Hojas adhesivas / vinil","Cartulina / opalina","Tintas","Laminado protector"];
  if(ct==="vinyl"||tk==="vinyl")return ["Hojas vinil imprimible","Rollo de vinil de corte","Papel transfer","Laminado protector","Vinil textil"];
  if(tk==="service")return ["Vinil para espejo","Kit tira LED","Pilas / Baterías","Empaque / Protección"];
  return ["Termos / Botellas","Tablas / Madera","Llaveros metálicos","Acrílico / Placas","Vasos / Tazas"];
@@ -169,8 +171,36 @@ function machineCalcType(t){
 }
 function calcTypeLabel(ct){
  if(ct==="provider")return "Proveedor / Sin máquina";
+ if(ct==="print")return "Impresora (hojas y tinta)";
  if(ct&&String(ct).indexOf("custom:")===0)return String(ct).slice(7);
- return ct==="vinyl"?"Stickers / Vinil / DTF":(ct==="3d"?"Impresión 3D (g)":"Por pieza / artículo");
+ return ct==="vinyl"?"Corte / Plotter (vinil, papel, cartulina)":(ct==="3d"?"Impresión 3D (g)":"Por pieza / artículo");
+}
+var vinylMatMode="roll",cricutUsePrint=false;
+function getPrinterMachine(){
+ var list=(db&&Array.isArray(db.machines))?db.machines:[];
+ for(var i=0;i<list.length;i++){
+  var m=list[i];
+  if(m.active===false)continue;
+  if(m.calcType==="print"||m.tech==="printer"||/epson|impresor/i.test(String(m.name||"")))return m;
+ }
+ return null;
+}
+function setVinylMatMode(mode){
+ vinylMatMode=(mode==="sheet"||mode==="piece")?mode:"roll";
+ if(vinylMatMode!=="sheet"&&cricutUsePrint){
+  cricutUsePrint=false;
+  if($("qCricutUsePrint"))$("qCricutUsePrint").checked=false;
+ }
+ vinylMode=(vinylMatMode==="sheet")?"epson":(vinylMatMode==="roll"?"roll":"roll");
+ syncWizardUI();fillInvSelect();calc();
+}
+function toggleCricutPrint(){
+ cricutUsePrint=!!($("qCricutUsePrint")&&$("qCricutUsePrint").checked);
+ if(cricutUsePrint){
+  vinylMatMode="sheet";
+  vinylMode="epson";
+ }
+ syncWizardUI();fillInvSelect();calc();
 }
 var db=load(),tech=(db.machines&&db.machines[0]?db.machines[0].tech:"laser"),activeStationTech="",selectedColor="",step1Open=true,selectedProdId="",editMachineId=null,mIconPick="laser",wizStep=1,vinylMode="epson",epsonCharge="full",serviceType="mirror",dtfCharge="full",wearTargetTech=null,consTargetId="qCon",lastQuoteMsg="",rvStars=5,months=6,editProduct=null,editCat=null,delCat=null,editInv=null,editCli=null,editJob=null,editExp=null,dragJobId=null,pubCat="all",cart=[],lineData=[],hoverIdx=-1,donutAutoIdx=-1,mixTimer=null,sbTimer=null,donutT=0,lineIntro=0,dashRaf=null,dashClock=0,dashStart=0,confirmCb=null,booted=false;
 
@@ -283,6 +313,13 @@ function migrateDb(d){
    supplyTypes:sup
   },m,{active:m.active!==false,supplyTypes:sup});
  });
+ if(!d._v572AddPrinter){
+  d._v572AddPrinter=true;
+  var hasPrinter=d.machines.some(function(m){return m.calcType==="print"||m.tech==="printer"||/epson|impresor/i.test(String(m.name||""))});
+  if(!hasPrinter){
+   d.machines.push({id:"m4",tech:"printer",calcType:"print",icon:"printer",name:"Impresora Epson",rateMin:0.8,used:0,service:1500,kw:0.03,wearHr:6,purchaseCost:5500,lifeHours:1500,active:true,supplyTypes:defaultSupplyTypesFor("print","printer")});
+  }
+ }
  if(!Array.isArray(d.quotes))d.quotes=[];
  if(!Array.isArray(d.expenses))d.expenses=[];
  d.expenses=d.expenses.map(function(e){
@@ -2072,7 +2109,8 @@ function machineDisplayName(t){
 }
 function stationTagLabel(m){
  var ct=m.calcType||"piece";
- if(ct==="vinyl")return "EPSON · Vinil · DTF";
+ if(ct==="print")return "Impresión · Fotos · Hojas";
+ if(ct==="vinyl")return "Corte · Vinil · Papel";
  if(ct==="3d")return "Impresión 3D";
  if(m.tech==="laser"||m.icon==="laser")return "Grabado láser";
  return calcTypeLabel(ct);
@@ -2084,6 +2122,7 @@ function stationPastelClass(m){
  var nm=String(m.name||"").toLowerCase(),tk=String(m.tech||"").toLowerCase(),ct=String(m.calcType||"").toLowerCase();
  if(tk==="provider"||ct==="provider")return "st-pastel-peach";
  if(tk==="free"||ct==="free")return "st-pastel-sky";
+ if(ct==="print"||tk==="printer"||nm.indexOf("epson")>=0||nm.indexOf("impresor")>=0)return "st-pastel-lav";
  if(nm.indexOf("atomstack")>=0||tk==="laser")return "st-pastel-sky";
  if(nm.indexOf("cricut")>=0||tk==="vinyl"||ct==="vinyl")return "st-pastel-mint";
  if(nm.indexOf("bambu")>=0||tk==="3d"||ct==="3d")return "st-pastel-bone";
@@ -2255,7 +2294,14 @@ function openStation(t){
   setTech("service");
  }else{
   setTech(t);
-  if(machineCalcType(t)==="vinyl")setVinylMode(vinylMode);
+  if(machineCalcType(t)==="vinyl"){
+   cricutUsePrint=false;
+   if($("qCricutUsePrint"))$("qCricutUsePrint").checked=false;
+   vinylMatMode="roll";
+   vinylMode="roll";
+  }else if(machineCalcType(t)==="print"){
+   vinylMode="epson";
+  }
  }
  if($("qQty"))$("qQty").value=0;
  renderQuoteExtraProcs();
@@ -2324,15 +2370,9 @@ function renderStep1Products(){
  applyStationTint($("qPickedBar"),stTech);
  if($("stProdTitle"))$("stProdTitle").textContent=machineDisplayName(stTech);
  if($("stProdSub")){
-  $("stProdSub").textContent=stTech==="service"?"Servicios y rentas configurados":(stTech==="provider"?"Artículos comprados, DTF de proveedor o personalización sin máquina · $0 máquina/luz/desgaste":(mObj?("$"+(mObj.rateMin!=null?mObj.rateMin:1.5)+"/min · "+(mObj.kw||0)+" kW · $"+(mObj.wearHr!=null?mObj.wearHr:10)+"/h"):"Elige un producto para cotizar"));
+  $("stProdSub").textContent=stTech==="service"?"Servicios o evento libre":(stTech==="provider"?"Productos o compra libre":"De tu catálogo o trabajo libre");
  }
- var isVin=(stTech!=="service"&&stTech!=="provider"&&machineCalcType(stTech)==="vinyl");
- if(vinWrap){
-  vinWrap.style.display=isVin?"block":"none";
-  if(isVin&&$("vmodeHint")){
-   $("vmodeHint").textContent=vinylMode==="epson"?"Por hoja completa o por sticker (el sobrante queda para tu stock personal)":(vinylMode==="dtf"?"Compra con proveedor · calcula traslado, gasolina y hoja o solo sticker":"Compra online / rollo · calcula costo exacto por centímetro usado");
-  }
- }
+ if(vinWrap)vinWrap.style.display="none";
  if(!grid)return;
  var baseList=[];
  if(stTech==="service"){
@@ -2343,7 +2383,7 @@ function renderStep1Products(){
   baseList=(db.products||[]).filter(function(p){return mObj?matchProductToMachine(p,mObj):((p.tech||"laser")===stTech)});
  }
  if($("qOffCatTopSub")){
-  $("qOffCatTopSub").textContent=stTech==="provider"?"Compra libre con proveedor (no se guarda en catálogo)":(stTech==="service"?"Servicio o evento libre (no se guarda en catálogo)":"Trabajo libre en esta estación (no se guarda en catálogo)");
+  $("qOffCatTopSub").textContent="Fuera de catálogo";
  }
  var tb=$("qStep2Toolbar"),catsBox=$("qStep2Cats");
  if(tb)tb.style.display=baseList.length?"flex":"none";
@@ -2750,7 +2790,7 @@ function renderQuoteInvHealth(item,needed,scObj){
   $("qInvHlthRem").style.width=afterPct+"%";
   $("qInvHlthRem").className="inv-hlth-rem "+afterCls;
  }
- if($("qInvHlthUse"))$("qInvHlthUse").textContent=scObj?("♻️ Retazo "+scObj.w+"×"+scObj.h+" cm"):("Consumo pedido: "+needed+" "+uLbl);
+ if($("qInvHlthUse"))$("qInvHlthUse").textContent=scObj?("Retazo "+scObj.w+"×"+scObj.h+" cm"):("Consumo pedido: "+needed+" "+uLbl);
  if($("qInvHlthAfter"))$("qInvHlthAfter").textContent=scObj?("Rollo intacto: "+item.stock+" "+uLbl):("Quedarán: "+afterStock+" "+uLbl+" ("+afterPct+"%)");
 }
 function calcProvGasFromKm(){
@@ -2762,13 +2802,29 @@ function calcProvGasFromKm(){
  calc();
 }
 function syncWizardUI(){
- var ct=machineCalcType(tech),isMirror=isMirrorMode(),isDtf=isDtfMode(),isSvcDyn=isSvcDynMode(),isFree=(ct==="free"),isProv=(ct==="provider"&&!isMirror&&!isDtf),isEpson=(ct==="vinyl"&&vinylMode==="epson"),isRoll=(ct==="vinyl"&&vinylMode==="roll"),is3d=(ct==="3d");
+ var ct=machineCalcType(tech),isMirror=isMirrorMode(),isDtf=isDtfMode(),isSvcDyn=isSvcDynMode(),isFree=(ct==="free"),isPrint=(ct==="print"),isVinylMac=(ct==="vinyl"),isProv=(ct==="provider"&&!isMirror&&!isDtf);
+ var isSheet=(isPrint||(isVinylMac&&vinylMatMode==="sheet"));
+ var isPrintActive=(isPrint||(isVinylMac&&cricutUsePrint));
+ var isRoll=(isVinylMac&&vinylMatMode==="roll");
+ var isPieceLike=(ct==="piece"||isFree||(isVinylMac&&vinylMatMode==="piece"));
+ var is3d=(ct==="3d");
  renderStep1Products();
- $("blk-laser").style.display=(ct==="piece"||isFree)?"grid":"none";
- if($("qLaserSidesWrap"))$("qLaserSidesWrap").style.display=(ct==="piece"&&!isFree)?"block":"none";
+ if($("cricutFlexWrap"))$("cricutFlexWrap").style.display=isVinylMac?"block":"none";
+ if(isVinylMac){
+  var vmp=document.querySelectorAll("#cricutMatModePills [data-vmm]");
+  for(var vi=0;vi<vmp.length;vi++)vmp[vi].classList.toggle("on",vmp[vi].getAttribute("data-vmm")===vinylMatMode);
+  if($("qCricutUsePrint"))$("qCricutUsePrint").checked=!!cricutUsePrint;
+  var pm=getPrinterMachine();
+  if($("cricutPrintSub"))$("cricutPrintSub").textContent=pm?("Conecta "+pm.name+" (hojas, tinta y equipo)"):"Suma hojas, tinta y costo de impresión";
+ }
+ $("blk-laser").style.display=isPieceLike?"grid":"none";
+ if($("qLaserSidesWrap"))$("qLaserSidesWrap").style.display=(ct==="piece"&&!isFree&&!isVinylMac)?"block":"none";
  if($("blk-prov"))$("blk-prov").style.display=isProv?"grid":"none";
  if($("blk-service-dyn"))$("blk-service-dyn").style.display=isSvcDyn?"grid":"none";
- $("blk-epson").style.display=isEpson?"grid":"none";
+ $("blk-epson").style.display=isSheet?"grid":"none";
+ if($("epCutWrap"))$("epCutWrap").style.display=(isVinylMac&&cricutUsePrint)?"block":"none";
+ if($("qEpInkWrap"))$("qEpInkWrap").style.display=isPrintActive?"block":"none";
+ if($("qEpPrintMinWrap"))$("qEpPrintMinWrap").style.display=isPrintActive?"block":"none";
  $("blk-roll").style.display=isRoll?"grid":"none";
  $("blk-3d").style.display=is3d?"grid":"none";
  $("blk-mirror").style.display=isMirror?"grid":"none";
@@ -2776,16 +2832,16 @@ function syncWizardUI(){
  if($("accQMac"))$("accQMac").style.display=isProv?"none":"block";
  if($("qFixedRow"))$("qFixedRow").style.display=isProv?"none":"flex";
  $("qInvWrap").style.display=(isMirror||isSvcDyn||isDtf||isProv||(is3d&&tdAmsMode==="multi"))?"none":"block";
- $("qQtyLbl").textContent=(isMirror||isSvcDyn)?"Eventos / cantidad":((isEpson||(isDtf&&dtfCharge==="sticker"))?"Stickers que venderás (pzs)":"Cantidad (pzs)");
+ $("qQtyLbl").textContent=(isMirror||isSvcDyn)?"Eventos / cantidad":((isSheet||(isDtf&&dtfCharge==="sticker"))?"Piezas que venderás":"Cantidad (pzs)");
  if($("q3dTimeWrap"))$("q3dTimeWrap").style.display=is3d?"block":"none";
- $("qMinWrap").style.display=(isMirror||isSvcDyn||isFree||isDtf||is3d||isProv)?"none":"block";
- if($("qMinLbl"))$("qMinLbl").textContent=isEpson?"Tiempo corte Cricut (min por hoja)":(isRoll?"Tiempo total de corte (min)":"Tiempo uso máquina (min c/u)");
+ $("qMinWrap").style.display=(isMirror||isSvcDyn||isFree||isDtf||is3d||isProv||isPrint)?"none":"block";
+ if($("qMinLbl"))$("qMinLbl").textContent=isSheet?"Tiempo de corte (min por hoja)":(isRoll?"Tiempo total de corte (min)":(isVinylMac?"Tiempo de corte (min c/u)":"Tiempo uso máquina (min c/u)"));
  $("qWearWrap").style.display=(isMirror||isSvcDyn||isFree||isDtf||isProv)?"none":"block";
  $("qKwhWrap").style.display=(isMirror||isSvcDyn||isFree||isProv||(isDtf&&dtfApplyMode==="only"))?"none":"block";
  if($("qDesignWrap"))$("qDesignWrap").style.display=(isMirror||isProv)?"none":"block";
  if($("qDesignLbl"))$("qDesignLbl").textContent=is3d?"Modelado / diseño 3D (monto único $)":(ct==="piece"?"Diseño / vectorización (monto único $)":"Diseño / preparación (monto único $)");
- $("blkMacTitle").textContent=(isFree||isSvcDyn)?"Mano de obra y preparación":"Uso de máquina";
- $("qLabLbl").textContent=(isMirror||isSvcDyn)?"Mano de obra total (min)":(isRoll?"Depilado y transfer total (min)":(isDtf?(dtfApplyMode==="only"?"Empaque / entrega (min totales)":"Planchado / aplicación (min c/u)"):(isEpson?"Armado / empaque total (min)":"Mano de obra (min c/u)")));
+ $("blkMacTitle").textContent=(isFree||isSvcDyn)?"Mano de obra":"Tiempo y equipo";
+ $("qLabLbl").textContent=(isMirror||isSvcDyn)?"Mano de obra total (min)":(isRoll?"Depilado y transfer total (min)":(isDtf?(dtfApplyMode==="only"?"Empaque / entrega (min totales)":"Planchado / aplicación (min c/u)"):(isSheet?"Armado / empaque total (min)":"Mano de obra (min c/u)")));
  if($("qLabAssistBtn"))$("qLabAssistBtn").style.display=isMirror?"inline-flex":"none";
  if($("qDtfSheetsWrap"))$("qDtfSheetsWrap").style.display=dtfCharge==="full"?"block":"none";
  if($("qDtfFitWrap"))$("qDtfFitWrap").style.display=dtfCharge==="sticker"?"block":"none";
@@ -2812,8 +2868,8 @@ function syncWizardUI(){
  var mObj=getMachine(stT);
  $("qTechLbl").textContent=stT==="service"?"Servicios · Espejo 1.85 m × 85 cm":(stT==="provider"?"Proveedor / Sin máquina · $0 máquina · $0 luz · $0 desgaste":(mObj?("$"+(mObj.rateMin!=null?mObj.rateMin:1.5)+"/min · "+(mObj.kw||0)+" kW · $"+(mObj.wearHr!=null?mObj.wearHr:10)+"/h"):techLabelFull()));
  if($("ws1Sub"))$("ws1Sub").textContent=machineDisplayName(stT);
- if($("qInvLabel"))$("qInvLabel").textContent="Solo insumos de "+techName(tech);
- if($("qDeductLbl"))$("qDeductLbl").textContent=is3d?"Descontar gramos usados de este filamento al confirmar venta":(isEpson?"Descontar hojas impresas del inventario al confirmar venta":(isRoll?"Descontar cm usados (o el retazo reciclado) del inventario al confirmar venta":"Descontar cantidad del inventario al confirmar venta"));
+ if($("qInvLabel"))$("qInvLabel").textContent="Insumos y medidas";
+ if($("qDeductLbl"))$("qDeductLbl").textContent=is3d?"Descontar gramos al confirmar":(isSheet?"Descontar hojas al confirmar":(isRoll?"Descontar cm o retazo al confirmar":"Descontar de inventario al confirmar"));
 }
 function techLabelFull(){
  if(tech==="service")return isDtfMode()?"Impresión DTF (Proveedor)":"Servicio · Renta de Espejo 1.85×85";
@@ -3141,9 +3197,13 @@ function calc(){
  if($("qEpLamBox"))$("qEpLamBox").style.display=($("qEpLam")&&$("qEpLam").checked)?"grid":"none";
 
  var materials=0,gramsUsed=0,remainingG=0,sheetsPrinted=0,vinylUsedCm=0,usedScrapId="",usedScrapObj=null,summaryNote="",ct=machineCalcType(tech);
- var isSvcDyn=isSvcDynMode(),isFree=(ct==="free");
+ var isSvcDyn=isSvcDynMode(),isFree=(ct==="free"),isPrint=(ct==="print"),isVinylMac=(ct==="vinyl");
  var isProv=(ct==="provider"&&!isMirror&&!isDtf);
- var isEpson=(ct==="vinyl"&&vinylMode==="epson"),isRoll=(ct==="vinyl"&&vinylMode==="roll"),is3d=(ct==="3d");
+ var isEpson=(isPrint||(isVinylMac&&vinylMatMode==="sheet"));
+ var isPrintActive=(isPrint||(isVinylMac&&cricutUsePrint));
+ var isRoll=(isVinylMac&&vinylMatMode==="roll");
+ var isPieceLike=(ct==="piece"||isFree||(isVinylMac&&vinylMatMode==="piece"));
+ var is3d=(ct==="3d");
  if(isProv){
   var pCost=Math.max(0,+($("qProvCost")?$("qProvCost").value:0)||0);
   var pGas=Math.max(0,+($("qProvGas")?$("qProvGas").value:0)||0);
@@ -3161,31 +3221,32 @@ function calc(){
   materials=(sBase+exSum)*qty;
   var exNames=pickedEx.map(function(ex){return String(ex.name||"").trim()}).filter(Boolean);
   if(exNames.length)summaryNote="Incluye: "+exNames.join(", ");
- }else if(ct==="piece"||isFree){
+ }else if(isPieceLike){
   var mat=Math.max(0,+$("qMat").value||0),con=Math.max(0,+$("qCon").value||0);
   materials=(mat+con)*qty;
-  if(ct==="piece"&&laserSides===2)summaryNote="Grabado a 2 caras (frente y reverso)";
+  if(ct==="piece"&&!isVinylMac&&laserSides===2)summaryNote="Grabado a 2 caras (frente y reverso)";
  }else if(isEpson){
   var pp=Math.max(0,+$("qEpPackPrice").value||0),pq=Math.max(1,+$("qEpPackQty").value||1);
-  var fitEp=Math.max(1,+$("qEpFit").value||1),ink=Math.max(0,+$("qEpInk").value||0);
+  var fitEp=Math.max(1,+$("qEpFit").value||1),ink=isPrintActive?Math.max(0,+$("qEpInk").value||0):0;
   var useLam=$("qEpLam")&&$("qEpLam").checked;
   var lamCost=useLam?Math.max(0,+$("qEpLamCost").value||0):0;
   var lamType=useLam&&$("qEpLamType")?$("qEpLamType").value:"";
   var perSheet=pp/pq,sheetTotal=perSheet+ink+lamCost,perSticker=sheetTotal/fitEp;
   sheetsPrinted=Math.ceil(qty/fitEp);
   var surplus=(sheetsPrinted*fitEp)-qty;
-  var cutLbl=epsonCutMode==="hand"?"Corte a pulso (sin Cricut)":(epsonCutMode==="die"?"Troquelado Die-cut":"Troquelado Kiss-cut");
+  var cutLbl=(isVinylMac&&cricutUsePrint)?(epsonCutMode==="hand"?" · Corte a pulso":(epsonCutMode==="die"?" · Die-cut":" · Kiss-cut")):"";
   var szLbl=($("qEpW")&&$("qEpH")&&+$("qEpW").value>0&&+$("qEpH").value>0)?($("qEpW").value+"×"+$("qEpH").value+" cm · "):"";
+  var inkTag=isPrintActive?"+tinta":"";
   if(epsonCharge==="full"){
    materials=sheetsPrinted*sheetTotal;
-   $("qEpInfo").innerHTML='<span><b>'+esc($("qEpType").value)+'</b> · '+szLbl+cutLbl+(useLam?' · Lam. '+esc(lamType):'')+' ('+sheetsPrinted+' hoja'+(sheetsPrinted>1?'s':'')+')</span>'+
-   '<span>Hoja+tinta'+(useLam?'+lam':'')+': <b>$'+sheetTotal.toFixed(2)+'</b> · Total: <b>$'+materials.toFixed(2)+'</b></span>';
-   summaryNote=$("qEpType").value+" · "+szLbl+cutLbl+(useLam?" · Laminado "+lamType:"")+" ("+sheetsPrinted+" hoja"+(sheetsPrinted>1?"s":"")+")";
+   $("qEpInfo").innerHTML='<span><b>'+esc($("qEpType").value)+'</b> · '+szLbl+sheetsPrinted+' hoja'+(sheetsPrinted>1?'s':'')+(useLam?' · Lam. '+esc(lamType):'')+cutLbl+'</span>'+
+   '<span>Hoja'+inkTag+(useLam?'+lam':'')+': <b>$'+sheetTotal.toFixed(2)+'</b> · Total: <b>$'+materials.toFixed(2)+'</b></span>';
+   summaryNote=$("qEpType").value+" · "+szLbl+(useLam?"Laminado "+lamType+" · ":"")+"("+sheetsPrinted+" hoja"+(sheetsPrinted>1?"s":"")+")"+cutLbl;
   }else{
    materials=qty*perSticker;
-   $("qEpInfo").innerHTML='<span><b>$'+perSticker.toFixed(2)+'/sticker</b> ('+fitEp+'/hoja · '+cutLbl+(useLam?' · Lam. '+esc(lamType):'')+')</span>'+
-   '<span>'+(surplus>0?'<b style="color:var(--g)">+'+surplus+' stickers a stock personal</b>':'Hoja exacta sin sobrante')+'</span>';
-   summaryNote=$("qEpType").value+" · "+szLbl+qty+" sticker"+(qty>1?"s":"")+" · "+cutLbl+(useLam?" · Laminado "+lamType:"");
+   $("qEpInfo").innerHTML='<span><b>$'+perSticker.toFixed(2)+'/pz</b> ('+fitEp+'/hoja'+(useLam?' · Lam. '+esc(lamType):'')+cutLbl+')</span>'+
+   '<span>'+(surplus>0?'<b style="color:var(--g)">+'+surplus+' pzs a stock</b>':'Hoja exacta')+'</span>';
+   summaryNote=$("qEpType").value+" · "+szLbl+qty+" pz"+(useLam?" · Laminado "+lamType:"")+cutLbl;
   }
  }else if(isRoll){
   var vc=Math.max(0,+$("qVrCost").value||0),vt=Math.max(1,+$("qVrTotalCm").value||1);
@@ -3281,13 +3342,19 @@ function calc(){
   totalMacMins=tdTimeMode==="piece"?(plateM*qty):plateM;
  }else if(isEpson){
   var shN=Math.max(1,sheetsPrinted);
-  var epMinPerSh=Math.max(0,$("qEpPrintMin")?(+$("qEpPrintMin").value||0):(qdCur.epPrintMin!=null?+qdCur.epPrintMin:2.5));
-  var epTotMin=epMinPerSh*shN;
-  epPrintHrs=epTotMin/60;
-  epMacCost=epTotMin*(qdCur.epRateMin!=null?+qdCur.epRateMin:0.8);
-  epWearCost=epPrintHrs*(qdCur.epWearHr!=null?+qdCur.epWearHr:6);
-  epElecCost=epPrintHrs*(qdCur.epKw!=null?+qdCur.epKw:0.02)*kwhPrice;
-  totalMacMins=(epsonCutMode==="hand")?0:(min*shN);
+  if(isPrintActive){
+   var pm=isPrint?getMachine(tech):getPrinterMachine();
+   var epMinPerSh=Math.max(0,$("qEpPrintMin")?(+$("qEpPrintMin").value||0):(qdCur.epPrintMin!=null?+qdCur.epPrintMin:2.5));
+   var epTotMin=epMinPerSh*shN;
+   epPrintHrs=epTotMin/60;
+   var pRate=(pm&&pm.rateMin!=null)?+pm.rateMin:(qdCur.epRateMin!=null?+qdCur.epRateMin:0.8);
+   var pWear=(pm)?machineDepHr(pm):(qdCur.epWearHr!=null?+qdCur.epWearHr:6);
+   var pKw=(pm&&pm.kw!=null)?+pm.kw:(qdCur.epKw!=null?+qdCur.epKw:0.03);
+   epMacCost=epTotMin*pRate;
+   epWearCost=epPrintHrs*pWear;
+   epElecCost=epPrintHrs*pKw*kwhPrice;
+  }
+  totalMacMins=(isPrint||((isVinylMac&&cricutUsePrint)&&epsonCutMode==="hand"))?0:(min*shN);
  }else if(isRoll){
   totalMacMins=min;
  }else{
@@ -3484,6 +3551,7 @@ function currentQuoteSnapshot(){
   min:+$("qMin").value||0,lab:+$("qLab").value||0,wearHr:lastCalc.wearHr,kwhPrice:lastCalc.kwhPrice,
   supply:supplyMode,tripMin:lastCalc.tripMin,distKm:lastCalc.distKm,gas:lastCalc.gas,
   provCost:+($("qProvCost")?$("qProvCost").value:0)||0,provKm:+($("qProvKm")?$("qProvKm").value:0)||0,provGas:+($("qProvGas")?$("qProvGas").value:0)||0,
+  vinylMatMode:vinylMatMode,cricutUsePrint:!!cricutUsePrint,
   svcBaseCost:+($("qSvcBaseCost")?$("qSvcBaseCost").value:0)||0,
   svcDynExtras:svcDynExtras.map(function(ex){return {id:ex.id,name:ex.name,price:+ex.price||0,checked:!!ex.checked}}),
   extraProcs:extraProcs.map(function(ep){return Object.assign({},ep)}),
@@ -4079,6 +4147,10 @@ function renderQuotes(){
 }
 function loadQuote(id){
  var q=db.quotes.filter(function(x){return x.id===id})[0];if(!q)return;
+ if(q.vinylMatMode){vinylMatMode=q.vinylMatMode;cricutUsePrint=!!q.cricutUsePrint}
+ else if(q.vinylMode==="epson"){vinylMatMode="sheet";cricutUsePrint=true}
+ else if(q.vinylMode==="roll"){vinylMatMode="roll";cricutUsePrint=false}
+ if($("qCricutUsePrint"))$("qCricutUsePrint").checked=!!cricutUsePrint;
  if(q.vinylMode)vinylMode=q.vinylMode;
  if(q.epsonCharge)epsonCharge=q.epsonCharge;
  if(q.serviceType)serviceType=q.serviceType;
@@ -5886,8 +5958,9 @@ function fillCalcTypeSelect(preferVal){
  var cur=preferVal!==undefined?preferVal:el.value;
  var cl=ensureCustomLists();
  var opts=[
-  {v:"piece",t:"Por pieza / artículo (como Láser, Sublimación, CNC, Bordado)"},
-  {v:"vinyl",t:"Stickers y Vinil (EPSON por hoja, Vinil rollo, DTF)"},
+  {v:"piece",t:"Por pieza / artículo (Láser, Sublimación, CNC, Bordado)"},
+  {v:"vinyl",t:"Corte y plotter (vinil, papel, cartulina, stickers)"},
+  {v:"print",t:"Impresora (hojas, fotos, tinta y laminado)"},
   {v:"3d",t:"Impresión 3D (bobina en gramos y $/kg)"}
  ];
  cl.calcTypes.forEach(function(ct){

@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://nothink.cc/og-preview.png?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="critCss">html{background-color:#0b0d10;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}#pubBootCurtain{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#0b0d10;transition:opacity .24s ease;pointer-events:none}body.pub-booting #pubBootCurtain{display:flex;opacity:1;pointer-events:auto}body.pub-booting #bgFx,body.pub-booting #par,body.pub-booting .shell{opacity:0!important}body.pub-boot-out #pubBootCurtain{display:flex;opacity:0}#pubBootCurtain .pbc-mark{width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);display:grid;place-items:center;color:#f8fafc;font:800 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.06);opacity:1}}</style>
-<link rel="stylesheet" href="./styles.css?v=5.71">
+<link rel="stylesheet" href="./styles.css?v=5.72">
 </head>
 <body data-theme="midnight" data-mode="dark" data-bg="meshglow">
 <div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
@@ -331,23 +331,23 @@
         </div>
       </div>
 
-      <!-- 2. PRODUCTOS DISPONIBLES DE LA ESTACIÓN (CON FOTO, SIN ICONOS) -->
+      <!-- 2. PRODUCTOS DISPONIBLES DE LA ESTACIÓN (FILAS OBSIDIAN) -->
       <div id="qProdStage" style="display:none;max-width:900px;margin:0 auto">
         <div class="zhead center" style="margin-bottom:16px">
           <div class="zstep-num" id="stProdTitle">Atomstack A10 Pro</div>
-          <h1 class="ztitle">¿Qué producto vas a cotizar?</h1>
-          <p class="zdesc" id="stProdSub">Elige un producto disponible o crea un trabajo personalizado.</p>
+          <h1 class="ztitle">Elige qué cotizar</h1>
+          <p class="zdesc" id="stProdSub">De tu catálogo o trabajo libre</p>
         </div>
 
         <div id="stProdHead" style="display:none" aria-hidden="true"><span id="stProdIco"></span></div>
 
-        <div id="vinylPicker" style="display:none;margin-bottom:16px">
+        <div id="vinylPicker" style="display:none!important" aria-hidden="true">
           <div class="pill-grp" style="margin:0">
             <button class="pill-opt sm on" id="vmEpson" type="button" onclick="pickStep1Vinyl('epson')">Impresión EPSON</button>
             <button class="pill-opt sm" id="vmRoll" type="button" onclick="pickStep1Vinyl('roll')">Vinil de corte</button>
             <button class="pill-opt sm" id="vmDtf" type="button" onclick="pickStep1Vinyl('dtf')">Impresión DTF</button>
           </div>
-          <div class="ss" id="vmodeHint" style="margin-top:6px">Por hoja completa o por sticker (el sobrante queda para tu stock personal)</div>
+          <div class="ss" id="vmodeHint" style="margin-top:6px"></div>
         </div>
 
         <button class="q-offcat-top" id="qOffCatTopBtn" type="button" onclick="pickStep1Product('custom')">
@@ -355,8 +355,8 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           </span>
           <span class="q-offcat-txt">
-            <b>Cotizar fuera de catálogo</b>
-            <small id="qOffCatTopSub">Trabajo libre en esta estación (no se guarda en catálogo)</small>
+            <b>Cotizar trabajo libre</b>
+            <small id="qOffCatTopSub">Fuera de catálogo</small>
           </span>
           <span class="q-offcat-chev">›</span>
         </button>
@@ -373,9 +373,9 @@
       <!-- 3. COMPOSITOR: PREGUNTA ARRIBA, SIN CAJA DE MÁQUINA, BLOQUES MINIMIZADOS -->
       <div id="qCompose" style="display:none">
         <div class="zhead center" style="margin-bottom:18px">
-          <div class="zstep-num" id="qStep3Pill">Paso 3 · Detalles</div>
-          <h1 class="ztitle">¿Qué detalles lleva tu cotización?</h1>
-          <p class="zdesc">Abre solo los bloques que necesites ajustar; tus tarifas base ya están aplicadas.</p>
+          <div class="zstep-num" id="qStep3Pill">Detalles</div>
+          <h1 class="ztitle">Detalles de cotización</h1>
+          <p class="zdesc">Ajusta solo lo que ocupes</p>
         </div>
 
         <div class="st-head" id="qPickedBar" style="display:none" aria-hidden="true">
@@ -389,8 +389,8 @@
             <!-- ACORDEÓN 0: INVENTARIO / MARGEN -->
             <details class="acc" id="accQEss">
               <summary>
-                <div><div class="acc-t">Inventario / Margen</div><div class="acc-s">Piezas, color disponible y tu margen de ganancia</div></div>
-                <span class="acc-r"><span class="q-acc-val mono" id="accQEssVal">10 pz · 42%</span><span class="acc-chev">›</span></span>
+                <div><div class="acc-t">Producto y ganancia</div><div class="acc-s">Cantidad y margen</div></div>
+                <span class="acc-r"><span class="q-acc-val mono" id="accQEssVal">0 pz · 42%</span><span class="acc-chev">›</span></span>
               </summary>
               <div class="acc-body">
                 <div class="fg two" style="gap:16px 24px;align-items:end">
@@ -433,13 +433,29 @@
               </div>
             </details>
 
-        <!-- ACORDEÓN 1: MATERIAL E INSUMO -->
+        <!-- ACORDEÓN 1: MATERIALES -->
         <details class="acc" id="accQMat">
           <summary>
-            <div><div class="acc-t">Material e insumo</div><div class="acc-s" id="qInvLabel">Insumo del inventario, filamento, vinil, DTF o espejo</div></div>
+            <div><div class="acc-t">Materiales</div><div class="acc-s" id="qInvLabel">Insumos y medidas</div></div>
             <span class="acc-r"><span class="q-acc-val mono" id="accQMatVal">$0</span><span class="acc-chev">›</span></span>
           </summary>
           <div class="acc-body">
+            <!-- SELECTOR FLEXIBLE PARA MÁQUINAS DE CORTE (CRICUT) + SWITCH IMPRESIÓN PREVIA -->
+            <div id="cricutFlexWrap" style="display:none;margin-bottom:14px">
+              <label class="lb" style="margin-bottom:7px">Forma de cálculo del material</label>
+              <div class="pill-grp cricut-mat-pills" id="cricutMatModePills" style="margin:0 0 10px">
+                <button class="pill-opt sm on" type="button" data-vmm="roll" onclick="setVinylMatMode('roll')">Por medida / rollo</button>
+                <button class="pill-opt sm" type="button" data-vmm="sheet" onclick="setVinylMatMode('sheet')">Por hoja / pliego</button>
+                <button class="pill-opt sm" type="button" data-vmm="piece" onclick="setVinylMatMode('piece')">Por pieza / libre</button>
+              </div>
+              <label class="nt-sw-card" id="cricutAddPrintCard">
+                <span class="nt-sw-txt">
+                  <b>Sumar impresión previa</b>
+                  <small id="cricutPrintSub">Conecta tu Impresora Epson (hojas, tinta y equipo)</small>
+                </span>
+                <input class="nt-sw" id="qCricutUsePrint" type="checkbox" onchange="toggleCricutPrint()">
+              </label>
+            </div>
             <div id="qInvWrap" style="margin-bottom:16px">
               <div class="opt-hd-row"><label class="lb" style="margin:0">Cargar desde tu inventario (opcional)</label><button class="p2 sm opt-add-btn" type="button" onclick="openInv()">+ / ✎</button></div>
               <select id="qInv" class="fd" onchange="pickInvItem()"></select>
@@ -458,9 +474,9 @@
                 </div>
               </div>
               <div class="qhint" id="qStockHint"><span id="qStockHintTxt"></span><button class="p2 sm" type="button" onclick="setSupply('provider');focusQuoteAcc('accQCli',true)">Ir a proveedor</button></div>
-              <label id="qDeductWrap" style="display:none;margin-top:10px;font-size:12px;color:var(--m);align-items:center;gap:8px"><input id="qDeduct" type="checkbox" checked> <span id="qDeductLbl">Descontar cantidad del inventario al confirmar venta</span></label>
+              <label id="qDeductWrap" class="nt-chk-row" style="display:none;margin-top:10px;font-size:12px;color:var(--m)"><input class="nt-sw" id="qDeduct" type="checkbox" checked> <span id="qDeductLbl">Descontar de inventario al confirmar</span></label>
               <div class="q-scrap-save" id="qSaveScrapBox">
-                <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t);font-weight:700"><input id="qSaveScrapChk" type="checkbox" onchange="toggleSaveScrapInputs()"> <span>Guardar sobrante de este corte como retazo reciclable</span></label>
+                <label class="nt-chk-row" style="font-size:12px;color:var(--t);font-weight:700"><input class="nt-sw" id="qSaveScrapChk" type="checkbox" onchange="toggleSaveScrapInputs()"> <span>Guardar sobrante como retazo</span></label>
                 <div id="qSaveScrapFields" class="fg two" style="display:none;gap:8px">
                   <div><label class="lb">Ancho retazo (cm)</label><input id="qSaveScrapW" class="fd mono" type="number" min="1" step="0.5"></div>
                   <div><label class="lb">Alto retazo (cm)</label><input id="qSaveScrapH" class="fd mono" type="number" min="1" step="0.5"></div>
@@ -505,17 +521,17 @@
                 <div><label class="lb" id="qEpFitLbl">Stickers por hoja (auto Print Then Cut)</label><input id="qEpFit" class="fd mono" type="number" min="1" value="12" oninput="calc()"></div>
                 <div><div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de hoja</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetType')">+ / ✎</button></div><select id="qEpType" class="fd" onchange="calc()"><option>Vinil imprimible brillante</option><option>Vinil imprimible mate</option><option>Papel fotográfico adhesivo</option><option>Vinil transparente</option><option>Holográfico adhesivo</option><option>Kraft adhesivo</option></select></div>
               </div>
-              <div>
-                <label class="lb">Corte después de imprimir en EPSON</label>
+              <div id="epCutWrap">
+                <label class="lb">Corte después de imprimir</label>
                 <div class="pill-grp" style="margin:0">
-                  <button class="pill-opt sm on" type="button" id="epCutKiss" onclick="setEpsonCutMode('kiss')">Cricut · Kiss-cut</button>
-                  <button class="pill-opt sm" type="button" id="epCutDie" onclick="setEpsonCutMode('die')">Cricut · Die-cut</button>
+                  <button class="pill-opt sm on" type="button" id="epCutKiss" onclick="setEpsonCutMode('kiss')">Kiss-cut</button>
+                  <button class="pill-opt sm" type="button" id="epCutDie" onclick="setEpsonCutMode('die')">Die-cut</button>
                   <button class="pill-opt sm" type="button" id="epCutHand" onclick="setEpsonCutMode('hand')">Corte a pulso</button>
                 </div>
-                <div class="ss" id="epCutHint" style="margin-top:6px">Impresora EPSON + Troquelado Cricut (suma ambos equipos)</div>
+                <div class="ss" id="epCutHint" style="margin-top:6px">Suma impresora + troquelado</div>
               </div>
               <div class="chk-card">
-                <label class="chkh"><span>Con laminado protector (por hoja)</span><input id="qEpLam" type="checkbox" onchange="calc()"></label>
+                <label class="chkh"><span>Laminado protector (por hoja)</span><input class="nt-sw" id="qEpLam" type="checkbox" onchange="calc()"></label>
                 <div id="qEpLamBox" style="display:none" class="fg two">
                   <div><div class="opt-hd-row"><label class="lb" style="margin:0">Acabado laminado</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('lamType')">+ / ✎</button></div><select id="qEpLamType" class="fd" onchange="calc()"><option>Brillante</option><option>Mate</option><option>Holográfico</option><option>Glitter</option></select></div>
                   <div><label class="lb">Costo laminado / hoja ($)</label><input id="qEpLamCost" class="fd mono" type="number" step="0.5" min="0" value="8" oninput="calc()"></div>
@@ -530,13 +546,13 @@
               </div>
               <div class="info-pill" id="qEpInfo">Costo por hoja: $0</div>
               <details class="q-sub-acc">
-                <summary><span>Costos fijos EPSON (vienen de Configuración)</span><span>Ajustar ▾</span></summary>
+                <summary><span>Hoja, paquete e impresión</span><span>Ajustar ▾</span></summary>
                 <div class="q-sub-body fg two">
                   <div><div class="opt-hd-row"><label class="lb" style="margin:0">Medida de la hoja</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('sheetSize')">+ / ✎</button></div><select id="qEpSize" class="fd" onchange="calcEpsonFitFromSize()"><option>Carta (21.5 × 28 cm)</option><option>Tabloide (28 × 43 cm)</option><option>A4 (21 × 29.7 cm)</option><option>A3 (29.7 × 42 cm)</option><option>Personalizada</option></select></div>
-                  <div><label class="lb">Precio del paquete de hojas ($)</label><input id="qEpPackPrice" class="fd" type="number" step="0.5" min="0" value="180" oninput="calc()"></div>
-                  <div><label class="lb">Hojas que trae el paquete</label><input id="qEpPackQty" class="fd" type="number" min="1" value="20" oninput="calc()"></div>
-                  <div><label class="lb">Tinta por hoja ($)</label><div class="qrow"><input id="qEpInk" class="fd" type="number" step="0.5" min="0" value="5" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qEpInk')">Asistente</button></div></div>
-                  <div style="grid-column:1/-1"><label class="lb">Tiempo de impresión EPSON (min/hoja)</label><input id="qEpPrintMin" class="fd mono" type="number" step="0.5" min="0" value="2.5" oninput="calc()"></div>
+                  <div><label class="lb">Precio del paquete ($)</label><input id="qEpPackPrice" class="fd" type="number" step="0.5" min="0" value="180" oninput="calc()"></div>
+                  <div><label class="lb">Hojas del paquete</label><input id="qEpPackQty" class="fd" type="number" min="1" value="20" oninput="calc()"></div>
+                  <div id="qEpInkWrap"><label class="lb">Tinta por hoja ($)</label><div class="qrow"><input id="qEpInk" class="fd" type="number" step="0.5" min="0" value="5" oninput="calc()"><button class="alnk" type="button" onclick="openConsAssist('qEpInk')">Asistente</button></div></div>
+                  <div id="qEpPrintMinWrap" style="grid-column:1/-1"><label class="lb">Tiempo de impresión (min/hoja)</label><input id="qEpPrintMin" class="fd mono" type="number" step="0.5" min="0" value="2.5" oninput="calc()"></div>
                 </div>
               </details>
             </div>
@@ -660,7 +676,7 @@
                 <div style="display:flex;align-items:flex-end"><span class="ss" style="padding-bottom:8px">Renta base y extras se cargan de Configuración.</span></div>
               </div>
               <div class="chk-card">
-                <label class="chkh"><span>Personalizado con vinil (frase / adorno)</span><input id="qMirVinyl" type="checkbox" onchange="calc()"></label>
+                <label class="chkh"><span>Personalizado con vinil (frase / adorno)</span><input class="nt-sw" id="qMirVinyl" type="checkbox" onchange="calc()"></label>
                 <div id="qMirVinylBox" style="display:none" class="fg two">
                   <div><label class="lb">Texto / frase personalizada</label><input id="qMirVinylText" class="fd" oninput="calc()"></div>
                   <div><label class="lb">Costo uso de vinil ($)</label><div class="qrow"><input id="qMirVinylCost" class="fd" type="number" step="5" min="0" value="140" oninput="calc()"><button class="alnk" type="button" onclick="openMirVinylAssist()">Asistente</button></div></div>
@@ -671,7 +687,7 @@
                 </div>
               </div>
               <div class="chk-card">
-                <label class="chkh"><span>Con uso de luz LED</span><input id="qMirLed" type="checkbox" onchange="calc()"></label>
+                <label class="chkh"><span>Con uso de luz LED</span><input class="nt-sw" id="qMirLed" type="checkbox" onchange="calc()"></label>
                 <div id="qMirLedBox" style="display:none" class="fg two">
                   <div><label class="lb">Costo accesorio luz LED ($)</label><div class="qrow"><input id="qMirLedCost" class="fd" type="number" step="5" min="0" value="160" oninput="calc()"><button class="alnk" type="button" onclick="openLedAssist()">Asistente</button></div></div>
                   <div style="display:flex;align-items:center"><span class="ss">Calcula kit LED e instalación.</span></div>
@@ -735,10 +751,10 @@
           </div>
         </details>
 
-        <!-- ACORDEÓN 2: USO DE MÁQUINA -->
+        <!-- ACORDEÓN 2: TIEMPO Y EQUIPO -->
         <details class="acc" id="accQMac">
           <summary>
-            <div><div class="acc-t" id="blkMacTitle">Uso de máquina</div><div class="acc-s">Tiempo de trabajo, luz, desgaste y mano de obra</div></div>
+            <div><div class="acc-t" id="blkMacTitle">Tiempo y equipo</div><div class="acc-s">Máquina y mano de obra</div></div>
             <span class="acc-r"><span class="q-acc-val mono" id="accQMacVal">$0</span><span class="acc-chev">›</span></span>
           </summary>
           <div class="acc-body" id="blk-machine">
@@ -763,10 +779,10 @@
           </div>
         </details>
 
-        <!-- ACORDEÓN 2A: PROCESOS O MÁQUINAS ADICIONALES (COMBINABLE) -->
+        <!-- ACORDEÓN 2A: SUMAR PROCESO -->
         <details class="acc" id="accQExtraProc">
           <summary>
-            <div><div class="acc-t">Procesos o máquinas adicionales</div><div class="acc-s">Combina otra máquina tuya o suma maquila externa</div></div>
+            <div><div class="acc-t">Sumar proceso</div><div class="acc-s">Otra máquina o maquila</div></div>
             <span class="acc-r"><span class="q-acc-val mono" id="accQExtraVal">$0</span><span class="acc-chev">›</span></span>
           </summary>
           <div class="acc-body">
@@ -779,10 +795,10 @@
           </div>
         </details>
 
-        <!-- ACORDEÓN 2B: AJUSTES FINANCIEROS DINÁMICOS (MAESTRO) -->
+        <!-- ACORDEÓN 2B: EXTRAS Y COBRO -->
         <details class="acc" id="accQFin">
           <summary>
-            <div><div class="acc-t">Ajustes financieros y extras</div><div class="acc-s">Empaque, merma, gastos fijos, descuentos, urgencia, SAT y terminal</div></div>
+            <div><div class="acc-t">Extras y cobro</div><div class="acc-s">Empaque, SAT y terminal</div></div>
             <span class="acc-r"><span class="q-acc-val mono" id="accQFinVal">Estándar</span><span class="acc-chev">›</span></span>
           </summary>
           <div class="acc-body">
@@ -791,29 +807,29 @@
               <div><label class="lb">Merma / desperdicio (%)</label><input id="qWastePct" class="fd mono" type="number" step="0.5" min="0" max="100" value="0" oninput="calc()"></div>
               <div><label class="lb">Descuento / promoción (%)</label><input id="qDiscPct" class="fd mono" type="number" step="0.5" min="0" max="90" value="0" oninput="calc()"></div>
               <div>
-                <div class="opt-hd-row"><label class="lb" style="margin:0">Urgencia (%)</label><label class="q-mini-chk"><input id="qUseUrg" type="checkbox" onchange="calc()"> Activar</label></div>
+                <div class="opt-hd-row"><label class="lb" style="margin:0">Urgencia (%)</label><input class="nt-sw sm" id="qUseUrg" type="checkbox" aria-label="Activar urgencia" onchange="calc()"></div>
                 <input id="qUrgPct" class="fd mono" type="number" step="1" min="0" max="200" value="25" oninput="calc()">
               </div>
               <div>
-                <div class="opt-hd-row"><label class="lb" style="margin:0">Impuestos SAT (%)</label><label class="q-mini-chk"><input id="qUseTax" type="checkbox" onchange="calc()"> Activar</label></div>
+                <div class="opt-hd-row"><label class="lb" style="margin:0">Impuestos SAT (%)</label><input class="nt-sw sm" id="qUseTax" type="checkbox" aria-label="Activar impuestos SAT" onchange="calc()"></div>
                 <input id="qTaxPct" class="fd mono" type="number" step="0.1" min="0" max="50" value="0" oninput="calc()">
               </div>
               <div>
-                <div class="opt-hd-row"><label class="lb" style="margin:0">Comisión terminal (%)</label><label class="q-mini-chk"><input id="qUseTerm" type="checkbox" onchange="calc()"> Activar</label></div>
+                <div class="opt-hd-row"><label class="lb" style="margin:0">Comisión terminal (%)</label><input class="nt-sw sm" id="qUseTerm" type="checkbox" aria-label="Activar comisión terminal" onchange="calc()"></div>
                 <input id="qTermPct" class="fd mono" type="number" step="0.01" min="0" max="30" value="4.06" oninput="calc()">
               </div>
             </div>
-            <div class="set-row" id="qFixedRow" style="margin-top:12px;padding:10px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr)">
+            <label class="set-row nt-sw-card" id="qFixedRow" style="margin-top:12px">
               <div><b style="font-size:12.5px">Prorratear gastos fijos del mes</b><div class="ss" id="qFixedHint">$0.00/hora × tiempo del trabajo</div></div>
-              <input id="qUseFixed" type="checkbox" checked onchange="calc()">
-            </div>
+              <input class="nt-sw" id="qUseFixed" type="checkbox" checked onchange="calc()">
+            </label>
           </div>
         </details>
 
-        <!-- ACORDEÓN 3: CLIENTE / ANTICIPO -->
+        <!-- ACORDEÓN 3: CLIENTE Y ENTREGA -->
         <details class="acc" id="accQCli">
           <summary>
-            <div><div class="acc-t">Cliente / Anticipo</div><div class="acc-s">Cliente, fecha de entrega, anticipo y traslado</div></div>
+            <div><div class="acc-t">Cliente y entrega</div><div class="acc-s">Anticipo, fecha y envío</div></div>
             <span class="acc-r"><span class="q-acc-val" id="accQCliVal">Cliente · En stock</span><span class="acc-chev">›</span></span>
           </summary>
           <div class="acc-body">
@@ -1573,7 +1589,7 @@
         <div class="acc-body">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:12px">
             <div>
-              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.71</span></div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.72</span></div>
               <div class="ss">Fotos en Storage CDN y respaldo automático.</div>
             </div>
             <button class="p2 sm" type="button" onclick="forceRefreshApp()">Actualizar app</button>
@@ -2102,7 +2118,7 @@
       </div>
       <div class="fg" style="gap:8px">
         <div><label class="lb">Material personalizado (opcional)</label><input id="pStickerMat" class="fd" oninput="syncProdStickerMatPills()"></div>
-        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700"><input id="pStickerLam" type="checkbox"> Incluye laminado protector</label>
+        <label class="nt-chk-row" style="font-size:12.5px;font-weight:700"><input class="nt-sw" id="pStickerLam" type="checkbox"> Incluye laminado protector</label>
       </div>
     </div>
     <div id="pVarWrap"><label class="lb">Colores disponibles (opcional, separados por coma · también toma tus colores en stock)</label><input id="pVar" class="fd"></div>
@@ -2124,7 +2140,7 @@
         <input id="pOldPrice" class="fd" type="number" min="0" step="1">
       </div>
     </div>
-    <label><input id="pVis" type="checkbox"> Visible en catálogo</label>
+    <label class="nt-chk-row"><input class="nt-sw" id="pVis" type="checkbox"> Visible en catálogo</label>
   </div>
   <button class="p1" style="width:100%" onclick="saveProduct()">Guardar producto</button>
 </aside>
@@ -2605,7 +2621,7 @@
     </div>
 
     <div style="padding-top:10px;border-top:1px solid var(--l)">
-      <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:700;font-size:12.5px"><input id="eAddInv" type="checkbox" onchange="toggleExpInvBox()"> Sumar compra al inventario automáticamente</label>
+      <label class="nt-chk-row" style="cursor:pointer;font-weight:700;font-size:12.5px"><input class="nt-sw" id="eAddInv" type="checkbox" onchange="toggleExpInvBox()"> Sumar compra al inventario automáticamente</label>
       <div id="eInvBox" style="display:none;margin-top:12px" class="fg">
         <div><div class="opt-hd-row"><label class="lb" style="margin:0">Artículo de inventario</label><button class="p2 sm opt-add-btn" type="button" onclick="openInv()">+ / ✎</button></div><select id="eInvItem" class="fd" onchange="previewExpInv()"></select></div>
         <div class="fg two">
@@ -2732,7 +2748,7 @@
       <div><label class="lb">Precio especial del combo (MXN)</label><input id="cbPrice" class="fd" type="number" min="0" step="1" oninput="updateComboCalc()"></div>
       <div><label class="lb">Entrega (días)</label><input id="cbDays" class="fd" type="number" min="1" value="3"></div>
       <div><label class="lb">Anticipo %</label><input id="cbDep" class="fd" type="number" min="0" max="100" value="50"></div>
-      <div style="display:flex;align-items:flex-end"><label style="padding-bottom:8px"><input id="cbVis" type="checkbox" checked> Visible en catálogo</label></div>
+      <div style="display:flex;align-items:flex-end"><label class="nt-chk-row" style="padding-bottom:8px"><input class="nt-sw" id="cbVis" type="checkbox" checked> Visible en catálogo</label></div>
     </div>
   </div>
   <button class="p1" style="width:100%" onclick="saveCombo()">Guardar combo</button>
@@ -2754,8 +2770,9 @@
     <div>
       <div class="opt-hd-row"><label class="lb" style="margin:0">Tipo de cotización / cálculo</label><button class="p2 sm opt-add-btn" type="button" onclick="openQuickAddOpt('calcType')">+ / ✎</button></div>
       <select id="mCalcType" class="fd">
-        <option value="piece">Por pieza / artículo (como Láser, Sublimación, CNC, Bordado)</option>
-        <option value="vinyl">Stickers y Vinil (EPSON por hoja, Vinil rollo, DTF)</option>
+        <option value="piece">Por pieza / artículo (Láser, Sublimación, CNC, Bordado)</option>
+        <option value="vinyl">Corte y plotter (vinil, papel, cartulina, stickers)</option>
+        <option value="print">Impresora (hojas, fotos, tinta y laminado)</option>
         <option value="3d">Impresión 3D (bobina en gramos y $/kg)</option>
       </select>
     </div>
@@ -2959,7 +2976,7 @@
     </div>
     <div class="sh-sheet-foot">
       <div class="sh-foot-ver">
-        <span id="sfText">v5.71 · Datos locales · Auto-guardado</span>
+        <span id="sfText">v5.72 · Datos locales · Auto-guardado</span>
         <button class="sh-foot-sync" id="sfSyncBtn" type="button" onclick="closeMobQuickMenu();manualCloudSync()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
           <span>Sincronizar</span>
@@ -4403,6 +4420,6 @@
 <div class="tst" id="toast"></div>
 <div id="printSheet"></div>
 
-<script src="./app.js?v=5.71"></script>
+<script src="./app.js?v=5.72"></script>
 </body>
 </html>

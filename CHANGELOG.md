@@ -1150,3 +1150,10 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - Agregado **`Guardar cotización`** (`saveQuote(false)`) junto a **`Confirmar venta`** (`saveQuote(true)`) en `#qSummaryModal`: guarda cotizaciones pendientes sin descontar stock hasta que se confirmen en 1 toque desde el Historial (`wantDeduct`).
   - Renglón privado **Procesos adicionales** (`#oExtraProc`) únicamente en el desglose interno.
   - Acabado Obsidian limpio en `#qSummaryModal`, `.q-step-pill` y `.q-dock-home`.
+
+
+## v5.72 — Impresora Epson como máquina propia, Cricut universal con switch "Sumar impresión previa", nombres breves y switches/checks Obsidian
+- **Impresora Epson como máquina propia (`calcType: "print"`)**: añadida a `seed.machines` y por migración segura `_v572AddPrinter` (si aún no existía). Reutiliza el cálculo por hoja (`#blk-epson`) con su propia tarifa, depreciación y luz, ocultando las opciones de corte cuando cotizas solo impresión.
+- **Cricut universal sin límite de 3 opciones**: eliminadas las 3 pestañas fijas de Paso 2 (`Impresión EPSON | Vinil de corte | Impresión DTF`). Dentro de **Materiales** en Paso 3 ahora eliges con total libertad **Por medida / rollo**, **Por hoja / pliego** o **Por pieza / libre**, más el switch de 1 toque **`Sumar impresión previa`** (`#qCricutUsePrint`) que conecta automáticamente los costos de tu **Impresora Epson** (hojas, tinta, equipo y corte Kiss-cut / Die-cut / a pulso). **DTF** permanece en Proveedor y **Sumar proceso**.
+- **Nombres claros y descripciones muy breves** en Paso 2 y Paso 3: **Elige qué cotizar**, **Cotizar trabajo libre** (*Fuera de catálogo*), **Producto y ganancia** (*Cantidad y margen*), **Materiales** (*Insumos y medidas*), **Tiempo y equipo** (*Máquina y mano de obra*), **Sumar proceso** (*Otra máquina o maquila*), **Extras y cobro** (*Empaque, SAT y terminal*) y **Cliente y entrega** (*Anticipo, fecha y envío*).
+- **Switches deslizables y checks Obsidian**: reemplazadas las casillas nativas por switches deslizables (`input.nt-sw`, `#38BDF8` activo) para funciones y casillas redondeadas (`#34D399` con palomita SVG) para listas y extras.
