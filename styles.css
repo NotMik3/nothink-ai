@@ -7814,4 +7814,373 @@ body[data-mode="dark"] .pf{
  border-top:1px solid rgba(255,255,255,0.10)!important;
 }
 
+/* =========================================================================
+   v5.78 BORDES 100% UNIFICADOS SEGÚN CONFIG + ASISTENTE POR SECCIÓN
+   ========================================================================= */
+
+/* A) TOKENS DE BORDE UNIFICADOS SEGÚN "ESTILO DE CUADROS" (CERO BORDES NEGROS SUELTOS) */
+body[data-mode="light"][data-surface="soft"]{
+ --pc-bd-w:1px;
+ --pc-bd-col:rgba(var(--ar),0.14);
+ --pc-sub-bd:rgba(var(--ar),0.16);
+}
+body[data-mode="light"][data-surface="glass"]{
+ --pc-bd-w:1px;
+ --pc-bd-col:rgba(var(--ar),0.20);
+ --pc-sub-bd:rgba(var(--ar),0.20);
+}
+body[data-mode="light"][data-surface="crystal"]{
+ --pc-bd-w:1px;
+ --pc-bd-col:rgba(var(--ar),0.24);
+ --pc-sub-bd:rgba(var(--ar),0.22);
+}
+body[data-mode="light"][data-surface="solid"]{
+ --pc-bd-w:1.5px;
+ --pc-bd-col:rgba(var(--ar),0.28);
+ --pc-sub-bd:rgba(var(--ar),0.22);
+}
+body[data-mode="light"][data-surface="outline"]{
+ --pc-bd-w:2px;
+ --pc-bd-col:color-mix(in srgb,var(--a) 62%,var(--pc-ink));
+ --pc-sub-bd:color-mix(in srgb,var(--a) 45%,var(--pc-ink));
+}
+
+body[data-mode="dark"][data-surface="soft"]{
+ --pc-bd-w:1px;
+ --pc-bd-col:rgba(255,255,255,0.08);
+ --pc-sub-bd:rgba(255,255,255,0.10);
+}
+body[data-mode="dark"][data-surface="glass"]{
+ --pc-bd-w:1px;
+ --pc-bd-col:rgba(255,255,255,0.12);
+ --pc-sub-bd:rgba(255,255,255,0.13);
+}
+body[data-mode="dark"][data-surface="crystal"]{
+ --pc-bd-w:1px;
+ --pc-bd-col:rgba(255,255,255,0.15);
+ --pc-sub-bd:rgba(255,255,255,0.15);
+}
+body[data-mode="dark"][data-surface="solid"]{
+ --pc-bd-w:1.5px;
+ --pc-bd-col:color-mix(in srgb,var(--a) 28%,rgba(255,255,255,0.12));
+ --pc-sub-bd:rgba(255,255,255,0.14);
+}
+body[data-mode="dark"][data-surface="outline"]{
+ --pc-bd-w:2px;
+ --pc-bd-col:color-mix(in srgb,var(--a) 55%,rgba(255,255,255,0.22));
+ --pc-sub-bd:color-mix(in srgb,var(--a) 40%,rgba(255,255,255,0.18));
+}
+
+/* TODAS las tarjetas principales obedecen exactamente el mismo borde configurado */
+.pn,
+.db-hero,
+.db-tile,
+.db-plans-card,
+.db-tel,
+.db-radar-island,
+.oui-grp,
+.ws-banner,
+.ap-prev,
+.cloud-card,
+.stk-card,
+.exp-card,
+.q-ord-card,
+.combo-card,
+.rev-card,
+.danger-zone-card,
+#macStrip .st-card,
+#otherStrip .st-card,
+#v-quote .st-card,
+body[data-mode="light"] #v-quote .st-card,
+body:not(.pub)[data-mode="dark"] #v-quote .st-card,
+body:not(.pub)[data-mode="dark"] .db-hero,
+body:not(.pub)[data-mode="dark"] .db-tile,
+body:not(.pub)[data-mode="dark"] .db-plans-card,
+body:not(.pub)[data-mode="dark"] .db-tel,
+body:not(.pub)[data-mode="dark"] .db-radar-island,
+#qAccStack>details.acc,
+#v-settings .q-acc-stack>details.acc,
+.q-s2-row,
+.q-offcat-top,
+body.pub .pp,
+body.pub[data-mode="light"] .pp,
+body.pub[data-mode="dark"] .pp,
+.pc-hero-card,
+.pc-how-card,
+.pub-ann-bar,
+.pub-filter-tray,
+.mbox,
+.dr,
+.sh-sheet,
+.emp-modal-box,
+#qSummaryModal .qsum-win,
+#pubAdminToolsModal .mbox,
+#apModal .mbox,
+#finAssistModal .fa-modal-box,
+#shPillBar,
+.sh-pill-bar,
+body[data-mode="dark"] #shPillBar,
+body[data-mode="dark"] .sh-pill-bar,
+body[data-mode="dark"] .mbox,
+body[data-mode="dark"] .dr,
+body[data-mode="dark"] .sh-sheet,
+body[data-mode="dark"] .emp-modal-box,
+body[data-mode="dark"] #qSummaryModal .qsum-win,
+body[data-mode="dark"] #pubAdminToolsModal .mbox,
+body[data-mode="dark"] #apModal .mbox,
+body[data-mode="dark"] #finAssistModal .fa-modal-box,
+body[data-mode="dark"] .pc-hero-card,
+body[data-mode="dark"] .pc-how-card{
+ border:var(--pc-bd-w) solid var(--pc-bd-col)!important;
+}
+
+/* Mantener borde punteado suave en "Cotizar trabajo libre" sin negro duro */
+.q-offcat-top{
+ border-style:dashed!important;
+ border-color:color-mix(in srgb,var(--a) 45%,var(--pc-bd-col))!important;
+}
+
+/* Sub-tarjetas, chips, iconos, inputs y botones secundarios con borde fino unificado */
+.db-tile-ico,
+.db-tile-tag,
+.db-an-kpi,
+.db-an-row,
+.plan-row,
+body[data-mode="light"] #v-quote .st-card .st-ico,
+body[data-mode="light"] #v-quote .st-card .st-cnt,
+body:not(.pub)[data-mode="dark"] #v-quote .st-card .st-ico,
+body:not(.pub)[data-mode="dark"] #v-quote .st-card .st-cnt,
+body:not(.pub)[data-mode="dark"] .db-tile .db-tile-ico,
+body:not(.pub)[data-mode="dark"] .db-tile .db-tile-tag,
+.oui-acc-ico,
+body[data-mode="dark"] .oui-acc-ico,
+.p2,
+.ic,
+.sh-pub-btn,
+.sh-more-btn,
+.q-top-chip,
+.sh-theme-btn,
+.sh-foot-sync,
+.fd,
+.pub-sbar,
+.pub-ico-btn,
+.q-s2-search,
+.cur-sel,
+.pill-opt:not(.on),
+.q-s2-cat:not(.on),
+.ms-row,
+.fa-result-bar,
+.sh-sheet-prefs,
+.sh-sheet-btn,
+#qSummaryModal .stt,
+#qSummaryModal details.acc,
+#qAccStack .q-acc-val,
+.q-sec-num,
+.pc-step-num,
+.q-offcat-ico,
+.q-s2-thumb,
+.pub-sec-cnt,
+.ap-style-btn:not(.on),
+.bg-vcard:not(.on),
+.fest-vcard:not(.on),
+#modePills .mode-ico-btn:not(.on),
+.pub-share-fab,
+body[data-mode="light"] .pub-share-fab,
+body.pub .pp .pacts .pact,
+body.pub .pp .pp-adm-row button,
+.pbr-av,
+.sh-av-btn,
+.pub-hero-stage.pc-hero .zstep-num.pc-eyebrow,
+.pub-hero-stage.pc-hero .pub-inline-edit,
+.pub-hero-stage.pc-hero .pub-hero-port-mgr,
+body[data-mode="dark"] .p2,
+body[data-mode="dark"] .ic,
+body[data-mode="dark"] .sh-pub-btn,
+body[data-mode="dark"] .sh-more-btn,
+body[data-mode="dark"] .q-top-chip,
+body[data-mode="dark"] .sh-theme-btn,
+body[data-mode="dark"] .sh-foot-sync,
+body[data-mode="dark"] .fd,
+body[data-mode="dark"] .pub-sbar,
+body[data-mode="dark"] .q-s2-search,
+body[data-mode="dark"] .cur-sel,
+body[data-mode="dark"] .pub-ico-btn,
+body[data-mode="dark"] .pill-opt:not(.on),
+body[data-mode="dark"] .q-s2-cat:not(.on),
+body[data-mode="dark"] #modePills .mode-ico-btn:not(.on),
+body[data-mode="dark"] .ap-style-btn:not(.on),
+body[data-mode="dark"] .bg-vcard:not(.on),
+body[data-mode="dark"] .fest-vcard:not(.on),
+body[data-mode="dark"] #qSummaryModal .stt,
+body[data-mode="dark"] #qSummaryModal details.acc,
+body[data-mode="dark"] .ms-row,
+body[data-mode="dark"] .sh-sheet-prefs,
+body[data-mode="dark"] .fa-result-bar,
+body[data-mode="dark"] .sh-sheet-btn{
+ border:1px solid var(--pc-sub-bd)!important;
+}
+
+/* Botones principales y activos con borde armonizado al tema */
+.p1,
+.pc-btn-yellow,
+.pc-btn-white,
+.pc-card-cta,
+.tb.ptb .p1.sm,
+.pill-opt.on,
+.q-s2-cat.on,
+.seg-tab.on,
+#shPillBar .sh-nb.on,
+#setStrip .mac-btn.on,
+.mac-strip .mac-btn.on,
+.db-hero-pill,
+#modePills .mode-ico-btn.on,
+body[data-mode="dark"] .p1,
+body[data-mode="dark"] .pc-btn-yellow,
+body[data-mode="dark"] .pc-card-cta,
+body[data-mode="dark"] .tb.ptb .p1.sm{
+ border:1.5px solid color-mix(in srgb,var(--a) 68%,var(--pc-ink))!important;
+}
+
+/* Divisores limpios acordes al borde configurado */
+.tb.ptb,
+#oneuiHeader.oneui-top.atb,
+.pc-specs-strip,
+.pc-services-band,
+.pf{
+ border-color:var(--pc-bd-col)!important;
+}
+#qAccStack>details.acc[open]>summary,
+body.pub .pp .pim,
+.db-hero-bar,
+.pc-spec-item,
+.faq-item,
+.pc-hero-card-ft{
+ border-color:var(--pc-sub-bd)!important;
+}
+.sw,
+input[type="checkbox"].nt-sw,
+input[type="checkbox"]:not(.nt-sw){
+ border-width:1.5px!important;
+ border-color:var(--pc-sub-bd)!important;
+}
+.sw.on,
+input[type="checkbox"].nt-sw:checked,
+input[type="checkbox"]:not(.nt-sw):checked{
+ border-color:color-mix(in srgb,var(--a) 68%,var(--pc-ink))!important;
+}
+
+/* B) COTIZADOR — ASISTENTE GUIADO POR SECCIÓN (1 SECCIÓN A LA VEZ) */
+.q-sec-nav{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ overflow-x:auto;
+ padding:2px 2px 10px;
+ margin-bottom:10px;
+ scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
+}
+.q-sec-nav::-webkit-scrollbar{display:none}
+.q-sec-tab{
+ flex:0 0 auto;
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ min-height:40px;
+ padding:6px 13px;
+ border-radius:999px;
+ background:var(--pc-card-bg);
+ color:var(--pc-ink);
+ border:var(--pc-bd-w) solid var(--pc-bd-col);
+ box-shadow:var(--pc-sh-sm);
+ font-size:12px;
+ font-weight:800;
+ cursor:pointer;
+ white-space:nowrap;
+ transition:transform .14s ease,box-shadow .14s ease,background .14s ease;
+}
+.q-sec-tab:hover{
+ transform:translateY(-1px);
+}
+.q-sec-tab .q-st-n{
+ width:20px;
+ height:20px;
+ border-radius:50%;
+ display:inline-grid;
+ place-items:center;
+ background:var(--pc-cream);
+ color:var(--pc-ink);
+ border:1px solid var(--pc-sub-bd);
+ font-family:'JetBrains Mono',monospace;
+ font-size:10.5px;
+ font-weight:800;
+}
+.q-sec-tab .q-st-v{
+ font-size:10.5px;
+ font-weight:700;
+ color:var(--pc-muted);
+ padding-left:2px;
+}
+.q-sec-tab.done{
+ background:var(--pc-sel);
+}
+.q-sec-tab.done .q-st-n{
+ background:var(--a);
+ color:var(--a-fg);
+ border-color:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
+}
+.q-sec-tab.on{
+ background:var(--a)!important;
+ color:var(--a-fg)!important;
+ border:1.5px solid color-mix(in srgb,var(--a) 68%,var(--pc-ink))!important;
+ box-shadow:var(--pc-sh-acc)!important;
+}
+.q-sec-tab.on .q-st-n{
+ background:rgba(255,255,255,0.28)!important;
+ color:var(--a-fg)!important;
+ border-color:transparent!important;
+}
+.q-sec-tab.on .q-st-lbl,
+.q-sec-tab.on .q-st-v{
+ color:var(--a-fg)!important;
+}
+
+#qAccStack.q-wizard-mode>details.acc{
+ display:none!important;
+}
+#qAccStack.q-wizard-mode>details.acc.q-sec-on{
+ display:block!important;
+ animation:qSecIn .22s ease both;
+}
+@keyframes qSecIn{
+ from{opacity:0;transform:translateY(6px)}
+ to{opacity:1;transform:none}
+}
+#qAccStack.q-wizard-mode>details.acc>summary{
+ cursor:default!important;
+ pointer-events:none!important;
+}
+#qAccStack.q-wizard-mode .acc-chev{
+ display:none!important;
+}
+
+.q-sec-footer{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin:14px 0 18px;
+}
+.q-sec-footer .p1,
+.q-sec-footer .p2{
+ min-height:42px;
+ padding:0 16px;
+}
+.q-sec-prog{
+ font-size:12px;
+ font-weight:800;
+ color:var(--pc-muted);
+ white-space:nowrap;
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

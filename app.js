@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.77";
+var KEY="nothink_ai_v4",APP_VERSION="v5.78";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -2194,6 +2194,7 @@ function goStep(n){
    if($("accQCli"))$("accQCli").open=false;
    var pNm=ct==="free"?"Cotización libre":(isOffCat?"Cotización fuera de catálogo":(($("qProd")&&$("qProd").value.trim())||"Paso 3 · Detalles"));
    if($("qStep3Pill"))$("qStep3Pill").textContent=pNm;
+   if(typeof setQuoteSection==="function")setQuoteSection("accQEss",false);
    window.scrollTo({top:0,behavior:"smooth"});
   }else if(wizStep===4){
    openQuoteSummaryModal();
@@ -2215,8 +2216,91 @@ function syncQuoteDock(){
  if(n2)n2.textContent=wizStep>2?"✓":"2";
  if(n3)n3.textContent="3";
 }
+var QUOTE_SECTIONS=[
+ {id:"accQEss",short:"Producto",valId:"accQEssVal"},
+ {id:"accQMat",short:"Materiales",valId:"accQMatVal"},
+ {id:"accQMac",short:"Tiempo",valId:"accQMacVal"},
+ {id:"accQExtraProc",short:"Proceso",valId:"accQExtraVal"},
+ {id:"accQFin",short:"Extras",valId:"accQFinVal"},
+ {id:"accQCli",short:"Cliente",valId:"accQCliVal"}
+];
+var activeQuoteSecId="accQEss";
+function visibleQuoteSections(){
+ return QUOTE_SECTIONS.filter(function(s){
+  var el=$(s.id);
+  return !!(el&&el.dataset.secDisabled!=="1");
+ });
+}
+function setQuoteSection(id,scrollNav){
+ var vis=visibleQuoteSections();
+ if(!vis.length)return;
+ var ok=vis.some(function(s){return s.id===id});
+ activeQuoteSecId=ok?id:vis[0].id;
+ for(var i=0;i<QUOTE_SECTIONS.length;i++){
+  var sec=QUOTE_SECTIONS[i],el=$(sec.id);
+  if(!el)continue;
+  var isOn=(sec.id===activeQuoteSecId);
+  el.classList.toggle("q-sec-on",isOn);
+  if(isOn)el.open=true;
+ }
+ syncQuoteSecNav();
+ if(scrollNav){
+  var nav=$("qSecNav")||$("qCompose");
+  if(nav)nav.scrollIntoView({behavior:"smooth",block:"nearest"});
+ }
+}
+function syncQuoteSecNav(){
+ var nav=$("qSecNav"),prevBtn=$("qSecPrevBtn"),nextBtn=$("qSecNextBtn"),prog=$("qSecProg");
+ var vis=visibleQuoteSections();
+ if(!vis.length)return;
+ var curIdx=0;
+ for(var i=0;i<vis.length;i++)if(vis[i].id===activeQuoteSecId){curIdx=i;break}
+ if(nav){
+  var macTitle=($("blkMacTitle")&&$("blkMacTitle").textContent||"").trim();
+  nav.innerHTML=vis.map(function(s,idx){
+   var lbl=(s.id==="accQMac"&&macTitle==="Mano de obra")?"Mano de obra":s.short;
+   var vEl=$(s.valId);
+   var rawVal=vEl?String(vEl.textContent||"").trim():"";
+   if(rawVal.length>14)rawVal=rawVal.slice(0,13)+"…";
+   var cls="q-sec-tab"+(idx===curIdx?" on":(idx<curIdx?" done":""));
+   return '<button class="'+cls+'" type="button" role="tab" aria-selected="'+(idx===curIdx?'true':'false')+'" onclick="setQuoteSection(\''+s.id+'\',true)">'+
+    '<span class="q-st-n">'+(idx<curIdx?'✓':(idx+1))+'</span>'+
+    '<span class="q-st-lbl">'+esc(lbl)+'</span>'+
+    (rawVal&&idx!==curIdx?('<span class="q-st-v mono">'+esc(rawVal)+'</span>'):'')+
+   '</button>';
+  }).join("");
+  var actBtn=nav.querySelector(".q-sec-tab.on");
+  if(actBtn&&actBtn.scrollIntoView){
+   try{actBtn.scrollIntoView({inline:"nearest",block:"nearest"})}catch(e){}
+  }
+ }
+ if(prog)prog.textContent=(curIdx+1)+" / "+vis.length;
+ if(prevBtn){
+  prevBtn.disabled=(curIdx<=0);
+  prevBtn.style.visibility=(curIdx<=0)?"hidden":"visible";
+ }
+ if(nextBtn){
+  nextBtn.textContent=(curIdx<vis.length-1)?("Siguiente: "+vis[curIdx+1].short+" →"):"Ver resumen →";
+ }
+}
+function stepQuoteSection(dir){
+ var vis=visibleQuoteSections();
+ if(!vis.length)return;
+ var curIdx=0;
+ for(var i=0;i<vis.length;i++)if(vis[i].id===activeQuoteSecId){curIdx=i;break}
+ if(dir>0&&curIdx>=vis.length-1){
+  openQuoteSummaryModal();
+  return;
+ }
+ var nextIdx=Math.max(0,Math.min(vis.length-1,curIdx+dir));
+ setQuoteSection(vis[nextIdx].id,true);
+}
 function focusQuoteAcc(id,openIt){
  var stack=$("qAccStack");if(!stack)return;
+ if(stack.classList.contains("q-wizard-mode")){
+  setQuoteSection(id,!!openIt);
+  return;
+ }
  var accs=stack.querySelectorAll(":scope > details.acc");
  var found=false;
  for(var i=0;i<accs.length;i++){
@@ -3139,7 +3223,7 @@ function syncWizardUI(){
  $("blk-3d").style.display=is3d?"grid":"none";
  $("blk-mirror").style.display=isMirror?"grid":"none";
  $("blk-dtf").style.display=isDtf?"grid":"none";
- if($("accQMac"))$("accQMac").style.display=isProv?"none":"block";
+ if($("accQMac")){$("accQMac").dataset.secDisabled=isProv?"1":"0";$("accQMac").style.display="";}
  if($("qFixedRow"))$("qFixedRow").style.display=isProv?"none":"flex";
  $("qInvWrap").style.display=(isMirror||isSvcDyn||isDtf||isProv||(is3d&&tdAmsMode==="multi"))?"none":"block";
  $("qQtyLbl").textContent=(isMirror||isSvcDyn)?"Eventos / cantidad":((isSheet||(isDtf&&dtfCharge==="sticker"))?"Piezas que venderás":"Cantidad (pzs)");
@@ -3796,6 +3880,10 @@ function calc(){
  (depPct>0?"\nAnticipo para iniciar ("+depPct+"%): "+mx(dep)+"\nSaldo contra entrega: "+mx(bal):"")+
  (due?"\nFecha de entrega tentativa: "+parseLocalDate(due).toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}):"")+
  "\n\nVigencia: "+db.settings.days+" días.\n"+db.settings.name;
+ if(wizStep===3&&typeof syncQuoteSecNav==="function"){
+  if(activeQuoteSecId==="accQMac"&&isProv)setQuoteSection("accQEss",false);
+  else syncQuoteSecNav();
+ }
 }
 function resetQuote(){
  step1Open=true;selectedProdId="";selectedColor="";activeVinylScrapId="";extraProcs=[];svcDynExtras=[];
@@ -8101,7 +8189,7 @@ function applyThemeVisuals(skipParticles){
   document.documentElement.style.backgroundColor=bgCol;
   if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")&&(!isGuestPublicVisit()||pubBootRevealed)){
    localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
-    v:577,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
+    v:578,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
     sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol
    }));
   }

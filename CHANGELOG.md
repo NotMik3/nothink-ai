@@ -1218,3 +1218,11 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - Eliminado el contorno exterior grueso que envolvía las 3 pestañas y garantizado el contraste de texto e ícono (`color: var(--a-fg)!important; stroke: var(--a-fg)!important`) en la pestaña activa (**Emprendimiento**, **Apariencia**, **Respaldo**) y en todos los botones/pills activos.
 - **Modo Oscuro Obsidian elegante**:
   - Rediseñado con base `#090B0E` / `#11151C` / `#161C26`, bordes finos matizados con tu tema (en lugar de bordes blancos duros), acentos radiales sutiles en Dashboard y Cotizador, switches oscuros nítidos y Hero/Servicios/Footer del catálogo público en oscuro moderno.
+
+## v5.78 — Bordes 100% unificados según Configuración y Asistente por sección en Cotizador
+- **Bordes unificados en toda la app (sin bordes negros mezclados)**:
+  - Definidos `--pc-bd-w`, `--pc-bd-col` y `--pc-sub-bd` para los 5 estilos de **Estilo de cuadros** (*Suave*, *Glass Blur*, *Cristal*, *Sólido Mate* y *Contorno Fino*) en modo claro y oscuro.
+  - Todas las tarjetas principales (Dashboard, **Compras e inversiones**, **Analítica**, máquinas, **Otros módulos**, Configuración, modales y catálogo) y todas las sub-tarjetas/íconos/etiquetas/inputs obedecen exactamente el mismo diseño de borde elegido.
+- **Cotizador — Asistente guiado de 1 sección a la vez (`#qSecNav` + `#qSecFooter`)**:
+  - Las 6 secciones de **Detalles de cotización** (*Producto*, *Materiales*, *Tiempo / Mano de obra*, *Proceso*, *Extras* y *Cliente*) ahora se muestran **una por una** para llenar cada paso con total claridad.
+  - Barra horizontal superior de pestañas numeradas con el resumen en vivo de cada sección, estado completado (`✓`), contador `1 / 6` y botones **`← Anterior`** / **`Siguiente →`** (hasta **`Ver resumen →`**).
