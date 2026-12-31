@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.75";
+var KEY="nothink_ai_v4",APP_VERSION="v5.76";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -82,7 +82,7 @@ function defaultPublicFaqs(){
 }
 var seed={
 settings:{labor:120,kwh:1.35,laser:1.8,vinyl:1.4,td:2.1,days:7,gasPrice:24.5,kmPerL:12,expBudget:0,salesGoal:0,currency:"MXN",enabledCurrencies:["MXN","USD","EUR","CAD"],fxRates:{MXN:1,USD:20,EUR:21.5,CAD:14.5,GTQ:2.6,COP:0.0047,PEN:5.4,ARS:0.019},name:"Nothink",wa:"",social:"",bank:"",clabe:"",holder:"",catalogUrl:"",labelMsg:"Hecho especialmente para ti en nuestro emprendimiento. ¡Gracias por tu preferencia!",ticketBank:true,ticketQr:true,adminPin:"",hideAdminInPublic:true,avatar:"",quoteDefaults:defaultQuoteDefaults()},
-look:{theme:"midnight",styleName:"Pop Craft",mode:"light",pubMode:"same",surface:"glass",shadow:"soft",bg:"clean",bgIntensity:"normal",fest:"none",festColors:false,festScope:"both",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"},pubVisual:{useOwn:false,theme:"midnight",styleName:"Pop Craft",custom:{a:"#3b82f6",a2:"#60a5fa"},bg:"clean",bgIntensity:"normal",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#60a5fa"}},dep:true,pubCurrency:"MXN",saleMode:"retail",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#3b82f6",a2:"#60a5fa",base:"light"},showPodium:true,podiumSeason:"Temporada actual",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
+look:{theme:"popcraft",styleName:"Pop Craft",mode:"light",pubMode:"same",surface:"solid",shadow:"medium",bg:"dots",bgIntensity:"normal",fest:"none",festColors:false,festScope:"both",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#F2C230"},pubVisual:{useOwn:false,theme:"popcraft",styleName:"Pop Craft",custom:{a:"#F2C230",a2:"#F26A4B"},bg:"dots",bgIntensity:"normal",par:true,parPreset:"fest",parCfg:{style:"auto",customChars:"✦,★,•",dir:"down",count:18,size:15,speed:4,opacity:20,blur:0,colorMode:"dual",color:"#F2C230"}},dep:true,pubCurrency:"MXN",saleMode:"retail",whMinQty:6,bulkTiers:[{qty:5,pct:5},{qty:10,pct:10},{qty:25,pct:15}],pubKicker:"Catálogo personalizado",pubSub:"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.",pubPromo:"",pubPhraseMode:"auto",pubPhrases:"Piezas hechas a tu medida\nTu idea, fabricada con precisión\nDetalles personalizados que enamoran",showPortfolio:true,showWaFab:true,faqs:defaultPublicFaqs(),autoFestMx:false,custom:{a:"#F2C230",a2:"#F26A4B",base:"light"},showPodium:true,podiumSeason:"Temporada actual",podiumMinOrder:200,podiumPerks:["10% de descuento","Regalo sorpresa"],podiumBenefit:"Válido en tus pedidos de esta temporada al mencionarlo por WhatsApp.",date:new Date().toISOString().slice(0,10),months:6},
 clients:[],
 inv:[],
 jobs:[],
@@ -328,6 +328,22 @@ function migrateDb(d){
   d.look.bg="clean";
   d.look.styleName="Pop Craft";
   if(d.look.pubVisual){d.look.pubVisual.bg="clean";d.look.pubVisual.styleName="Pop Craft"}
+ }
+ if(!d._v576AparienciaLive){
+  d._v576AparienciaLive=true;
+  if(!d.look)d.look=JSON.parse(JSON.stringify(seed.look));
+  if(d.look.styleName==="Pop Craft"||d.look.theme==="midnight"){
+   d.look.theme="popcraft";
+   d.look.styleName="Pop Craft";
+   d.look.custom={a:"#F2C230",a2:"#F26A4B",base:d.look.mode||"light"};
+  }
+  if(!d.look.surface||d.look.surface==="glass")d.look.surface="solid";
+  if(!d.look.shadow||d.look.shadow==="soft")d.look.shadow="medium";
+  if(!d.look.bg||d.look.bg==="clean"||d.look.bg==="meshglow")d.look.bg="dots";
+  if(d.look.pubVisual){
+   if(d.look.pubVisual.styleName==="Pop Craft")d.look.pubVisual.theme="popcraft";
+   if(!d.look.pubVisual.bg||d.look.pubVisual.bg==="clean")d.look.pubVisual.bg="dots";
+  }
  }
  if(!Array.isArray(d.quotes))d.quotes=[];
  if(!Array.isArray(d.expenses))d.expenses=[];
@@ -1031,7 +1047,12 @@ function syncPubAdminBar(){
  var allowed=canUsePubAdmin();
  var inPub=document.body.classList.contains("pub");
  var editingNow=allowed&&pubAdminEditMode&&inPub;
+ function syncPubEditRibbon(){
+  var rib=$("pubEditModeRibbon");
+  if(rib)rib.classList.toggle("on",editingNow);
+ }
  document.body.classList.toggle("pub-editing",editingNow);
+ syncPubEditRibbon();
  if(gear){
   gear.classList.toggle("on",allowed&&inPub);
   gear.classList.toggle("editing",editingNow);
@@ -7805,6 +7826,7 @@ function pricesToday(){
  db.look.date=new Date().toISOString().slice(0,10);save();renderPrices();toast("Precios marcados como actualizados hoy");
 }
 var themes=[
+ {k:"popcraft",n:"Pop Craft",c:["#F2C230","#F26A4B"],cd:["#F2C230","#F26A4B"]},
  {k:"midnight",n:"Midnight Studio",c:["#2563eb","#60a5fa"],cd:["#3b82f6","#60a5fa"]},
  {k:"aurora",n:"Esmeralda",c:["#0f6f66","#77c8ba"],cd:["#19b89c","#6ef0d2"]},
  {k:"graphite",n:"Grafito",c:["#24262b","#8a909c"],cd:["#d8dde8","#8a93a6"]},
@@ -7817,6 +7839,7 @@ var themes=[
  {k:"custom",n:"Personalizado",c:["#0f6f66","#77c8ba"],cd:["#0f6f66","#77c8ba"]}
 ];
 var STUDIO_STYLES=[
+ {k:"popcraft",n:"Pop Craft",a:"#F2C230",a2:"#F26A4B",dot:"linear-gradient(135deg,#F2C230,#F26A4B)"},
  {k:"midnight",n:"Midnight Studio",a:"#3b82f6",a2:"#60a5fa",dot:"linear-gradient(135deg,#0b0d10,#3b82f6)"},
  {k:"obsidian",n:"Obsidiana",a:"#64748b",a2:"#e2e8f0",dot:"linear-gradient(135deg,#111318,#e2e8f0)"},
  {k:"champagne",n:"Champaña",a:"#b8935a",a2:"#e5cfa3",dot:"linear-gradient(135deg,#292524,#d6b888)"},
@@ -7831,6 +7854,7 @@ var SURFACE_LABELS={glass:"Glass Blur",solid:"Sólido Mate",crystal:"Cristal Ult
 var VALID_SHADOWS=["none","soft","medium","deep"];
 var SHADOW_LABELS={none:"Sin sombra",soft:"Sombra sutil",medium:"Sombra media",deep:"Sombra profunda"};
 var bgs=[
+ {k:"dots",n:"Puntitos Pop-Craft",d:"Trama de puntitos táctil"},
  {k:"meshglow",n:"Mesh Glow",d:"Degradado suave moderno"},
  {k:"blur",n:"Blur Orbs",d:"Esferas desenfocadas"},
  {k:"aurora",n:"Aurora",d:"Ondas de luz boreal"},
@@ -7946,7 +7970,7 @@ function applyStudioStyle(idx){
  db.look.autoFestMx=false;db.look.fest="none";
  db.look.styleName=st.n;
  db.look.custom={a:st.a,a2:st.a2};
- db.look.theme=(st.k==="midnight")?"midnight":"custom";
+ db.look.theme=(st.k==="popcraft")?"popcraft":((st.k==="midnight")?"midnight":"custom");
  save();applyThemeVisuals();renderAppearance();
  toast("Estilo "+st.n+" aplicado");
 }
@@ -8042,19 +8066,19 @@ function applyThemeVisuals(skipParticles){
    st.setProperty("--a",colA);
    st.setProperty("--ar",rgbA);
    st.setProperty("--a2",colA2);
-   st.setProperty("--as","rgba("+rgbA+",.12)");
-   if(mode==="dark"){
-    var darkBg=hexLum(colA)<0.04?"#090a0e":("color-mix(in srgb,"+colA+" 6%,#0a0c11)");
-    var darkS=hexLum(colA)<0.04?"#13151c":("color-mix(in srgb,"+colA+" 9%,#141720)");
-    st.setProperty("--bg",darkBg);
-    st.setProperty("--s",darkS);
-   }else{
-    st.removeProperty("--bg");
-    st.removeProperty("--s");
-   }
+   st.setProperty("--as","rgba("+rgbA+",.14)");
+   st.removeProperty("--bg");
+   st.removeProperty("--s");
   });
  }else{
   clearCustomCssVars();
+  var rgbP=hexToRgbStr(colA);
+  [document.documentElement.style,document.body.style].forEach(function(st){
+   st.setProperty("--a",colA);
+   st.setProperty("--ar",rgbP);
+   st.setProperty("--a2",colA2);
+   st.setProperty("--as","rgba("+rgbP+",.14)");
+  });
  }
  var ct=resolveThemeContrast(colA,colA2,mode);
  [document.documentElement.style,document.body.style].forEach(function(st){
@@ -8077,7 +8101,7 @@ function applyThemeVisuals(skipParticles){
   document.documentElement.style.backgroundColor=bgCol;
   if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")&&(!isGuestPublicVisit()||pubBootRevealed)){
    localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
-    v:575,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"clean",bgInt:bgInt,
+    v:576,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
     sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol
    }));
   }
@@ -8156,7 +8180,7 @@ function renderAppearance(){
  for(var pmi=0;pmi<pmps.length;pmi++)pmps[pmi].classList.toggle("on",pmps[pmi].getAttribute("data-pm")===curPm);
  if($("apStyleGrid")){
   $("apStyleGrid").innerHTML=STUDIO_STYLES.map(function(st,idx){
-   var on=(db.look.styleName===st.n)||(st.k==="midnight"&&db.look.theme==="midnight"&&!db.look.styleName);
+   var on=(db.look.styleName===st.n)||(st.k==="popcraft"&&db.look.theme==="popcraft")||(st.k==="midnight"&&db.look.theme==="midnight"&&!db.look.styleName);
    return '<button class="ap-style-btn'+(on?' on':'')+'" type="button" onclick="applyStudioStyle('+idx+')"><i style="background:'+st.dot+'"></i><span>'+esc(st.n)+'</span></button>';
   }).join("");
  }
@@ -9854,7 +9878,7 @@ function applyPubStyle(idx){
  pv.useOwn=true;
  pv.styleName=st.n;
  pv.custom={a:st.a,a2:st.a2};
- pv.theme=(st.k==="midnight")?"midnight":"custom";
+ pv.theme=(st.k==="popcraft")?"popcraft":((st.k==="midnight")?"midnight":"custom");
  save();applyThemeVisuals();renderPubVisualModal();
  toast("Tema "+st.n+" aplicado solo al catálogo");
 }

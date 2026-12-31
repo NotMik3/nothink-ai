@@ -1197,3 +1197,15 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - Modal centrado `#manualSaleModal` para registrar, editar y eliminar ventas manualmente con autocompletado del catálogo, cálculo de utilidad, opción *Liquidado* o *Con anticipo / Por cobrar* (creando/actualizando automáticamente el saldo en Cobros) y sincronización total con Supabase.
 - **Eliminado el micro-flash de datos viejos al cargar el catálogo público**:
   - `#prePaint` activa la cortina `#pubBootCurtain` (`visibility:hidden` en `.shell`) para toda visita pública alojada (`nothink.cc`), invalida cachés previas a `v575`, agrega anti-caché `&_t=` al fetch REST de Supabase y solo levanta la cortina *después* de que `renderPublicAll()` pinta los datos frescos.
+
+## v5.76 — Apariencia 100% en vivo, pulido visual de Resumen/Configuración y Modo edición inconfundible
+- **Apariencia completamente funcional en vivo**:
+  - Eliminados los `!important` en las variables CSS base de `v5.74` (`--a`, `--a2`, `--bg`, `--s`, etc.) y el fondo de puntitos forzado en `body`, para que todos los controles de **Apariencia** respondan de inmediato: **Modo visual**, **Estilo de cuadros** (*Glass Blur*, *Sólido Mate*, *Cristal Ultra*, *Contorno Fino*, *Elevado Suave*), **Sombra de cuadros** (*Ninguna*, *Sutil*, *Media*, *Profunda*), **Tema personalizado** (incluyendo el nuevo preset **Pop Craft**), **Efecto de fondo** (9 atmósferas + **Puntitos Pop-Craft** + **Minimal** con intensidad), **Partículas** y **Modo independiente del catálogo**.
+  - Migración única `_v576AparienciaLive` manteniendo **Pop Craft / Sólido / Media / Puntitos** por defecto.
+- **Correcciones visuales de alineación y bordes**:
+  - **Resumen de cotización (`#qSummaryModal`)**: eliminado el borde doble y el texto pegado a las orillas de `.q-ticket-card`, con tarjeta crema de total y acordeón interno bien espaciado.
+  - **Configuración (`Emprendimiento`, `Apariencia` y `Respaldo`)**: filas limpias dentro de `.oui-grp` sin bordes gruesos duplicados, pestañas `#setStrip` sincronizadas con el color del tema y acordeones ordenados.
+  - **Burbuja de Apariencia (`#apModal`)**: iconos de modo claro/oscuro, tarjetas de estilos/fondos/festividades y margen derecho del botón cerrar (`✕`) corregidos para que no se corte la sombra.
+- **Modo edición del catálogo inconfundible (`#pubEditModeRibbon`)**:
+  - Nueva barra superior fija amarilla **Modo edición activo** con indicador pulsante coral y accesos rápidos (`+ Producto`, `+ Servicio`, `⚙ Opciones` y `Listo ✓`).
+  - Lápiz superior activo en coral, bordes punteados corales alrededor de cada tarjeta editable y botones de edición/alta resaltados.
