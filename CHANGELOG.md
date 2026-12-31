@@ -1172,3 +1172,17 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Corrección global de switches deslizables (`.sw` y `input.nt-sw`)**:
   - Riel y contraste blindados en modo oscuro (`rgba(255,255,255,0.14)` apagado / `#38BDF8` encendido con pulgar `#FFFFFF`) y modo claro, dimensiones fijas (`44×24px` estándar y `36×20px` compacto) para que ningún switch se aplaste, estire o desaparezca.
   - Además, se reforzó `#stProdGrid.q-s2-list { display: flex!important }` para que la lista horizontal del Paso 2 jamás sea pisada por la regla antigua de cuadrícula.
+
+## v5.74 — Rediseño integral Pop-Craft / Neo-Brutalist (inspirado en pinguinoscustom.cl)
+- **Identidad visual unificada (Catálogo Público + Panel interno)**:
+  - Nuevo sistema de diseño táctil Neo-Brutalist con tipografías **`Archivo`** (display y cuerpo) y **`JetBrains Mono`** (etiquetas `[ EYEBROW ]`, precios, especificaciones y pie).
+  - Modo claro por defecto (blanco con trama sutil de puntitos, superficies crema `#F7F5F0`, tinta y bordes `2px` en `#16130F`, amarillo `#F2C230`, coral `#F26A4B`, cian `#15A5C8` y sombras sólidas sin difuminado) + contraparte **Oscuro Neo-Brutalist** (`#111110` / `#171614` con bordes claros y acentos amarillo/coral).
+  - Migración única `_v574PopCraft` en `load()` y arranque `#prePaint` actualizado para evitar parpadeos al abrir `https://nothink.cc`.
+- **Catálogo Público (`nothink.cc`)**:
+  - **Hero coral** full-bleed con patrón geométrico sutil, título tipo *sticker* en 2 líneas, botones píldora (`Ver productos ↓` y `Cotizar por WhatsApp`) y **tarjetas enmarcadas `4:5`** conectadas a tu carrusel de portada (con respaldo automático a productos del catálogo o tarjeta de marca).
+  - **Tira de datos clave** sincronizada en vivo con tu configuración (anticipo, entrega estimada, vigencia de precios con clic directo y pedidos).
+  - **Tarjetas de producto Pop-Craft**: foto `4:5` limpia sin texto encima, franja blanca inferior con nombre, precio en monospace dorado, anticipo/entrega y botón píldora `Ver y cotizar →`.
+  - **Banda celeste (`#DFF4FB`)** dedicada automáticamente a **Servicios y rentas**.
+  - **Bloque "¿Cómo funciona tu pedido?"** en 2 columnas (pasos numerados con círculos amarillos + tarjeta CTA de WhatsApp) y **footer editorial** con texto de gradiente animado y barra inferior `#16130F`.
+- **Panel interno (Neo-Brutalist funcional)**:
+  - Cabecera sólida, barra inferior `#shPillBar` con pestaña activa amarilla, burbujas/modales y switches `.sw` / `.nt-sw` con borde `2px`, Dashboard KPI con tonos pastel suaves en claro y alto contraste en oscuro, y Cotizador/Stock/Configuración con el mismo ADN táctil sin afectar flujos ni datos.
