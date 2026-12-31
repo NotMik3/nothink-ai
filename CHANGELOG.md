@@ -1186,3 +1186,14 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - **Bloque "¿Cómo funciona tu pedido?"** en 2 columnas (pasos numerados con círculos amarillos + tarjeta CTA de WhatsApp) y **footer editorial** con texto de gradiente animado y barra inferior `#16130F`.
 - **Panel interno (Neo-Brutalist funcional)**:
   - Cabecera sólida, barra inferior `#shPillBar` con pestaña activa amarilla, burbujas/modales y switches `.sw` / `.nt-sw` con borde `2px`, Dashboard KPI con tonos pastel suaves en claro y alto contraste en oscuro, y Cotizador/Stock/Configuración con el mismo ADN táctil sin afectar flujos ni datos.
+
+## v5.75 — Paso 1 pastel, 6 bloques separados en cotizador, ventas manuales y arranque público sin flash
+- **Paso 1 en color pastel (máquinas y "Otros módulos")**:
+  - Todas las tarjetas de **Estaciones** y **Otros módulos** (*Proveedor*, *Servicios* y *Cotización libre*) ahora lucen tonos pastel diferenciados (`sky`, `mint`, `bone`, `lav`, `peach`, `yellow`) con borde `2px #16130F`, sombra dura y variantes pastel oscuras cuando el modo oscuro está activo.
+- **Detalles de cotización separados y numerados (`1`–`6`)**:
+  - Cada uno de los 6 bloques (**1 · Producto y ganancia**, **2 · Materiales**, **3 · Tiempo y equipo**, **4 · Sumar proceso**, **5 · Extras y cobro** y **6 · Cliente y entrega**) ahora es una tarjeta Neo-Brutalist independiente con mayor separación (`16px`), círculo numerado amarillo, encabezado pastel propio y sin opacidad reducida en los bloques vecinos.
+- **Ventas manuales en el Dashboard ("Ventas de este mes")**:
+  - Nuevos botones **`+ Registrar venta`** y **`Ver ventas (N)`** en la tarjeta principal del Dashboard (el pill de meta sigue abriendo la meta mensual).
+  - Modal centrado `#manualSaleModal` para registrar, editar y eliminar ventas manualmente con autocompletado del catálogo, cálculo de utilidad, opción *Liquidado* o *Con anticipo / Por cobrar* (creando/actualizando automáticamente el saldo en Cobros) y sincronización total con Supabase.
+- **Eliminado el micro-flash de datos viejos al cargar el catálogo público**:
+  - `#prePaint` activa la cortina `#pubBootCurtain` (`visibility:hidden` en `.shell`) para toda visita pública alojada (`nothink.cc`), invalida cachés previas a `v575`, agrega anti-caché `&_t=` al fetch REST de Supabase y solo levanta la cortina *después* de que `renderPublicAll()` pinta los datos frescos.

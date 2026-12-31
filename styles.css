@@ -6678,4 +6678,227 @@ body:not(.pub)[data-mode="dark"] .q-dock-home{
  border:2px solid #F2C230!important;box-shadow:4px 4px 0 var(--pc-coral)!important;
 }
 
+/* =========================================================================
+   v5.75 PASO 1 PASTEL (MÁQUINAS + OTROS MÓDULOS) + 6 BLOQUES SEPARADOS + VENTAS MANUALES
+   ========================================================================= */
+
+/* Paso 1: Colores pastel nítidos en máquinas y "Otros módulos" */
+body[data-mode="light"] #v-quote .st-card.st-pastel-sky{background:#EAF7FD!important}
+body[data-mode="light"] #v-quote .st-card.st-pastel-mint{background:#E6F8EE!important}
+body[data-mode="light"] #v-quote .st-card.st-pastel-bone{background:#F5F0E6!important}
+body[data-mode="light"] #v-quote .st-card.st-pastel-lav{background:#F1ECFE!important}
+body[data-mode="light"] #v-quote .st-card.st-pastel-peach{background:#FDECE4!important}
+body[data-mode="light"] #v-quote .st-card.st-pastel-yellow{background:#FFF6DA!important}
+body[data-mode="light"] #v-quote #otherStrip .st-card.st-pastel-sky{background:#DFF4FB!important}
+
+body[data-mode="light"] #v-quote .st-card{
+ border:2px solid #16130F!important;
+ box-shadow:4px 4px 0 #16130F!important;
+ color:#16130F!important;
+}
+body[data-mode="light"] #v-quote .st-card .st-ico,
+body[data-mode="light"] #v-quote .st-card .st-cnt{
+ background:#FFFFFF!important;
+ color:#16130F!important;
+ border:1.5px solid #16130F!important;
+}
+body[data-mode="light"] #v-quote .st-card .st-tag,
+body[data-mode="light"] #v-quote .st-card .st-go{
+ color:#16130F!important;
+ font-weight:800!important;
+}
+body[data-mode="light"] #v-quote .st-card .st-name{color:#16130F!important}
+body[data-mode="light"] #v-quote .st-card .st-spec{color:#4E473E!important}
+body[data-mode="light"] #v-quote .st-card .st-foot{
+ border-top:1.5px dashed rgba(22,19,15,0.22)!important;
+}
+
+/* Paso 1: Tonos pastel sutiles en modo oscuro */
+body:not(.pub)[data-mode="dark"] #v-quote .st-card.st-pastel-sky{background:#14222B!important}
+body:not(.pub)[data-mode="dark"] #v-quote .st-card.st-pastel-mint{background:#13251E!important}
+body:not(.pub)[data-mode="dark"] #v-quote .st-card.st-pastel-bone{background:#23201A!important}
+body:not(.pub)[data-mode="dark"] #v-quote .st-card.st-pastel-lav{background:#1E1A2C!important}
+body:not(.pub)[data-mode="dark"] #v-quote .st-card.st-pastel-peach{background:#2A1C16!important}
+body:not(.pub)[data-mode="dark"] #v-quote .st-card.st-pastel-yellow{background:#292313!important}
+body:not(.pub)[data-mode="dark"] #v-quote .st-card .st-ico,
+body:not(.pub)[data-mode="dark"] #v-quote .st-card .st-cnt{
+ background:rgba(255,255,255,0.08)!important;
+ color:#F7F4EC!important;
+ border:1.5px solid rgba(247,244,236,0.34)!important;
+}
+body:not(.pub)[data-mode="dark"] #v-quote .st-card .st-foot{
+ border-top:1.5px dashed rgba(247,244,236,0.2)!important;
+}
+
+/* Paso 3: Los 6 bloques de detalles claramente separados y numerados */
+#qAccStack{
+ display:flex!important;
+ flex-direction:column!important;
+ gap:16px!important;
+}
+#qAccStack.has-focus>details.acc:not(.is-active){
+ opacity:1!important;
+ filter:none!important;
+}
+#qAccStack>details.acc{
+ background:var(--pc-surface)!important;
+ border:2px solid var(--pc-ink)!important;
+ border-radius:20px!important;
+ box-shadow:4px 4px 0 var(--pc-sh)!important;
+ overflow:hidden!important;
+ margin:0!important;
+}
+#qAccStack>details.acc>summary{
+ padding:14px 16px!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:10px!important;
+ cursor:pointer!important;
+ list-style:none!important;
+ transition:background .15s ease!important;
+}
+#qAccStack>details.acc>summary::-webkit-details-marker{display:none!important}
+#qAccStack>details.acc[open]>summary{
+ border-bottom:2px solid var(--pc-ink)!important;
+}
+#qAccStack>details.acc[open] .acc-chev{
+ transform:rotate(90deg)!important;
+}
+#qAccStack>details.acc>.acc-body{
+ padding:16px 16px 18px!important;
+ background:var(--pc-surface)!important;
+}
+
+/* Encabezado pastel distinto por cada uno de los 6 bloques */
+body[data-mode="light"] #accQEss>summary{background:#FFF6DA!important}
+body[data-mode="light"] #accQMat>summary{background:#EAF7FD!important}
+body[data-mode="light"] #accQMac>summary{background:#E6F8EE!important}
+body[data-mode="light"] #accQExtraProc>summary{background:#F1ECFE!important}
+body[data-mode="light"] #accQFin>summary{background:#FDECE4!important}
+body[data-mode="light"] #accQCli>summary{background:#F5F0E6!important}
+
+body[data-mode="dark"] #accQEss>summary{background:#262114!important}
+body[data-mode="dark"] #accQMat>summary{background:#15232B!important}
+body[data-mode="dark"] #accQMac>summary{background:#14261E!important}
+body[data-mode="dark"] #accQExtraProc>summary{background:#201B2E!important}
+body[data-mode="dark"] #accQFin>summary{background:#2A1C16!important}
+body[data-mode="dark"] #accQCli>summary{background:#23201A!important}
+
+.q-acc-hd-l{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ min-width:0;
+}
+.q-sec-num{
+ flex:0 0 28px;
+ width:28px;
+ height:28px;
+ border-radius:50%;
+ background:var(--pc-yellow);
+ color:#16130F;
+ border:2px solid #16130F;
+ box-shadow:2px 2px 0 #16130F;
+ display:inline-grid;
+ place-items:center;
+ font-family:'JetBrains Mono',monospace;
+ font-size:12px;
+ font-weight:800;
+ line-height:1;
+}
+#qAccStack .q-acc-val{
+ background:var(--pc-surface)!important;
+ color:var(--pc-ink)!important;
+ border:1.5px solid var(--pc-ink)!important;
+ font-size:11.5px!important;
+ font-weight:800!important;
+}
+#qAccStack .acc-t{color:var(--pc-ink)!important;font-weight:800!important}
+#qAccStack .acc-s{color:var(--pc-muted)!important}
+#qAccStack .acc-chev{color:var(--pc-ink)!important;transition:transform .18s ease!important}
+
+/* Dashboard Hero: botones Registrar venta / Ver ventas */
+.db-hero-pill{cursor:pointer}
+.db-hero-acts{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:14px;
+ padding-top:12px;
+ border-top:1.5px dashed var(--l);
+}
+.db-hero-acts>button{
+ flex:1 1 130px;
+ min-height:38px;
+}
+
+/* Modal Ventas manuales */
+.ms-modal-box{
+ max-height:min(90dvh,760px);
+ overflow-y:auto;
+ -webkit-overflow-scrolling:touch;
+ padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))!important;
+}
+.ms-list-sec{
+ margin-top:16px;
+ padding-top:14px;
+ border-top:2px dashed var(--l);
+}
+.ms-list{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+.ms-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:10px 12px;
+ border-radius:14px;
+ background:var(--pc-cream);
+ border:1.5px solid var(--pc-ink);
+}
+.ms-row-l{min-width:0;flex:1}
+.ms-row-l b{
+ display:block;
+ font-size:13px;
+ font-weight:800;
+ color:var(--pc-ink);
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.ms-row-l small{
+ display:block;
+ font-size:11px;
+ color:var(--pc-muted);
+ margin-top:2px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.ms-row-r{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ flex-shrink:0;
+}
+.ms-row-r strong{
+ font-size:13px;
+ font-weight:800;
+ color:var(--pc-ink);
+ white-space:nowrap;
+}
+.ms-row-r .ic.sm{
+ width:30px!important;
+ min-width:30px!important;
+ height:30px!important;
+ min-height:30px!important;
+ padding:0!important;
+ font-size:13px!important;
+ box-shadow:2px 2px 0 var(--pc-sh)!important;
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
