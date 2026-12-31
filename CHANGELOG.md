@@ -1209,3 +1209,12 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Modo edición del catálogo inconfundible (`#pubEditModeRibbon`)**:
   - Nueva barra superior fija amarilla **Modo edición activo** con indicador pulsante coral y accesos rápidos (`+ Producto`, `+ Servicio`, `⚙ Opciones` y `Listo ✓`).
   - Lápiz superior activo en coral, bordes punteados corales alrededor de cada tarjeta editable y botones de edición/alta resaltados.
+
+## v5.77 — Sombras del tema unificadas, títulos de Configuración visibles y Modo Oscuro Obsidian
+- **Sombras 100% del color del tema (cero negro y cero difuminadas mixtas)**:
+  - Redefinidos `--pc-sh-sm`, `--pc-sh-md`, `--pc-sh-lg` y `--pc-sh-acc` usando exclusivamente `rgba(var(--ar), ...)` y `color-mix(in srgb, var(--a2) ...)` en los 4 niveles (*Ninguna*, *Sutil*, *Media*, *Profunda*).
+  - Unificado en tarjetas, botones, modales, barra inferior, catálogo y cotizador para que no se mezclen sombras negras ni difuminadas.
+- **Títulos e íconos de Configuración (`#setStrip` / `.mac-strip`) corregidos**:
+  - Eliminado el contorno exterior grueso que envolvía las 3 pestañas y garantizado el contraste de texto e ícono (`color: var(--a-fg)!important; stroke: var(--a-fg)!important`) en la pestaña activa (**Emprendimiento**, **Apariencia**, **Respaldo**) y en todos los botones/pills activos.
+- **Modo Oscuro Obsidian elegante**:
+  - Rediseñado con base `#090B0E` / `#11151C` / `#161C26`, bordes finos matizados con tu tema (en lugar de bordes blancos duros), acentos radiales sutiles en Dashboard y Cotizador, switches oscuros nítidos y Hero/Servicios/Footer del catálogo público en oscuro moderno.
