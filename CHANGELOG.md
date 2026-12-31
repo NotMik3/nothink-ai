@@ -1226,3 +1226,14 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cotizador — Asistente guiado de 1 sección a la vez (`#qSecNav` + `#qSecFooter`)**:
   - Las 6 secciones de **Detalles de cotización** (*Producto*, *Materiales*, *Tiempo / Mano de obra*, *Proceso*, *Extras* y *Cliente*) ahora se muestran **una por una** para llenar cada paso con total claridad.
   - Barra horizontal superior de pestañas numeradas con el resumen en vivo de cada sección, estado completado (`✓`), contador `1 / 6` y botones **`← Anterior`** / **`Siguiente →`** (hasta **`Ver resumen →`**).
+
+## v5.79 — Medidor animado de ventas, cotizador neutro, componentes unificados, Cotización Formal y Ticket Digital
+- **Dashboard — Indicador visual animado de ventas del mes**:
+  - Agregado punto de pulso activo, **anillo SVG circular animado** (`#shGoalRing` / `#shGoalRingPct`) con el porcentaje de la meta, mensaje dinámico de avance (`#shGoalMsg`) y barra con efecto de barrido luminoso (*shimmer*) y marcas `0% · 25% · 50% · 75% · 100%`.
+- **Cotizador — Encabezados neutros (sin colores arcoíris)**:
+  - Quitados los tonos pastel distintos de los 6 encabezados (`#accQEss`–`#accQCli`), unificados en superficie neutra limpia acorde al tema con badge numérico del color del tema.
+- **Unificación visual de controles rezagados**:
+  - Corregidos `.nt-sw-card`, `.chk-card`, switches (`.sw` / `input.nt-sw`, sin halo ni pulgar negro duro), checkboxes, botones **Asistente** (`.alnk`), `.tq2`, `.q-sub-acc`, `.info-pill`, `.q-sticky` y sliders (`.rng`) para que todo obedezca el tema elegido.
+- **Cotización Formal y Ticket Digital corregidos**:
+  - **`@media print` blindado**: fuerza fondo blanco, oculta todas las capas de la app/modales y aplica colores legibles de alto contraste (`--p-acc`), evitando partes en blanco o desalineadas; espera la carga del logo/QR antes de abrir impresión.
+  - **Ticket Digital (`downloadQuoteJpeg` / `renderQuoteJpegCanvas`)**: soporte `crossOrigin="anonymous"`, contraste automático del encabezado según el tema, exportación segura con `toBlob` + `toDataURL`, enlace añadido al DOM antes de `.click()` y reintento automático sin logo si el navegador bloquea el canvas por CORS.

@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.78";
+var KEY="nothink_ai_v4",APP_VERSION="v5.79";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -1225,7 +1225,20 @@ function renderMobileDash(){
  if($("shSalesVal"))$("shSalesVal").textContent=mx(g.sales);
  if($("shNetVal"))$("shNetVal").textContent=mx(g.net);
  if($("shActOrdersVal"))$("shActOrdersVal").textContent=actOrders+(actOrders===1?" pedido":" pedidos");
- if($("shGoalBar"))$("shGoalBar").style.width=Math.min(100,Math.max(0,g.pct))+"%";
+ var pctClamped=Math.min(100,Math.max(0,+g.pct||0));
+ if($("shGoalBar"))$("shGoalBar").style.width=pctClamped+"%";
+ var ring=$("shGoalRing");
+ if(ring){
+  var circ=2*Math.PI*36;
+  ring.style.strokeDasharray=circ.toFixed(2);
+  ring.style.strokeDashoffset=(circ*(1-pctClamped/100)).toFixed(2);
+ }
+ if($("shGoalRingPct"))$("shGoalRingPct").textContent=Math.round(+g.pct||0)+"%";
+ if($("shGoalMsg")){
+  if(g.sales<=0)$("shGoalMsg").textContent="Registra tu primera venta del mes";
+  else if(g.rem>0)$("shGoalMsg").textContent="Te faltan "+mx(g.rem)+" para alcanzar tu meta";
+  else $("shGoalMsg").textContent="¡Meta del mes superada! +"+mx(g.sales-g.goal);
+ }
  var curYmCnt=new Date().toISOString().slice(0,7);
  var monthSalesCnt=confirmedQuotes().filter(function(q){return String(q.dateIso||"").slice(0,7)===curYmCnt}).length;
  if($("shMonthSalesCnt"))$("shMonthSalesCnt").textContent=monthSalesCnt;
@@ -4786,8 +4799,9 @@ function buildPrintHtml(q){
  var c=db.clients.filter(function(x){return x.name===q.client})[0];
  var docType=q.status==="Confirmada"?"NOTA DE PEDIDO":"COTIZACIÓN FORMAL";
  var curCode=getAdminCurrency();
- var pubTech=publicTechniqueName(q);
  var pubNote=publicSummaryNote(q);
+ var accRaw=cssVar("--a")||"#16130F";
+ var pAcc=hexLum(accRaw)>0.55?"#16130F":accRaw;
  var logoHtml=db.settings.avatar?'<img class="pslogo" src="'+db.settings.avatar+'" alt="Logo">':"";
  var socialHtml=db.settings.social?' · '+esc(db.settings.social):"";
  var showBank=hasTicketBankInfo(),showQr=db.settings.ticketQr!==false;
@@ -4795,32 +4809,33 @@ function buildPrintHtml(q){
  var proBlock="";
  if(showBank||qrSrc){
   proBlock='<div class="pspro">'+
-  (showBank?'<div class="psbank"><div style="font-size:10px;text-transform:uppercase;color:#666;font-weight:800;letter-spacing:.06em;margin-bottom:3px">Datos para transferencia (anticipo)</div>'+
+  (showBank?'<div class="psbank"><div style="font-size:10px;text-transform:uppercase;color:#555;font-weight:800;letter-spacing:.06em;margin-bottom:3px">Datos para transferencia (anticipo)</div>'+
    (db.settings.bank?'<div><b>Banco:</b> '+esc(db.settings.bank)+'</div>':'')+
    (db.settings.holder?'<div><b>Titular:</b> '+esc(db.settings.holder)+'</div>':'')+
    (db.settings.clabe?'<div><b>CLABE / Tarjeta:</b> <span style="font-family:monospace;font-weight:700">'+esc(db.settings.clabe)+'</span></div>':'')+
   '</div>':'<div></div>')+
-  (qrSrc?'<div class="psqr"><div style="font-size:10.5px;color:#555"><b style="color:#18191d;display:block;font-size:11.5px">Explora nuestro catálogo</b>Escanea el código QR<br>para ver productos y precios</div><img src="'+qrSrc+'" alt="QR Catálogo"></div>':'')+
+  (qrSrc?'<div class="psqr"><div style="font-size:10.5px;color:#4b5563"><b style="color:#16130F;display:block;font-size:11.5px">Explora nuestro catálogo</b>Escanea el código QR<br>para ver productos y precios</div><img src="'+qrSrc+'" alt="QR Catálogo"></div>':'')+
   '</div>';
  }
- return '<div class="psh"><div class="psh-l">'+logoHtml+'<div><div class="psb">'+esc(db.settings.name)+'</div>'+
+ return '<div class="ps-doc" style="--p-acc:'+pAcc+'">'+
+ '<div class="psh"><div class="psh-l">'+logoHtml+'<div><div class="psb">'+esc(db.settings.name)+'</div>'+
  '<span class="psbadge">'+docType+'</span>'+
  '<div class="psm">Emprendimiento creativo · Personalización y fabricación</div>'+
  '<div class="psm">WhatsApp: '+esc(db.settings.wa||"—")+socialHtml+'</div></div></div>'+
- '<div class="psbox"><div style="font-size:10px;text-transform:uppercase;color:#666;font-weight:800;letter-spacing:.08em">Folio de referencia</div>'+
- '<div style="font-size:20px;font-weight:800;margin-top:2px">'+esc(q.folio||"NT-0000")+'</div>'+
+ '<div class="psbox"><div style="font-size:10px;text-transform:uppercase;color:#555;font-weight:800;letter-spacing:.08em">Folio de referencia</div>'+
+ '<div style="font-size:20px;font-weight:800;margin-top:2px;color:#16130F">'+esc(q.folio||"NT-0000")+'</div>'+
  '<div class="psm">Emisión: '+today.toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"})+'</div>'+
  '<div class="psm">Vigencia: '+validDateLong+'</div></div></div>'+
  '<div class="psg"><div><div class="psm" style="text-transform:uppercase;font-weight:800;letter-spacing:.06em">Datos del cliente</div>'+
- '<div style="font-weight:800;font-size:14.5px;margin-top:4px">'+esc(q.client||"Cliente")+'</div>'+
+ '<div style="font-weight:800;font-size:14.5px;margin-top:4px;color:#16130F">'+esc(q.client||"Cliente")+'</div>'+
  (c&&c.phone?'<div class="psm">Teléfono / WhatsApp: '+esc(c.phone)+'</div>':'')+
  (c&&c.tier?'<div class="psm">Segmento: '+esc(c.tier)+'</div>':'')+
  '</div><div><div class="psm" style="text-transform:uppercase;font-weight:800;letter-spacing:.06em">Detalles de entrega</div>'+
- '<div style="font-weight:700;margin-top:4px">'+(q.due?parseLocalDate(q.due).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"}):"Por confirmar al recibir anticipo")+'</div>'+
+ '<div style="font-weight:700;margin-top:4px;color:#16130F">'+(q.due?parseLocalDate(q.due).toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"}):"Por confirmar al recibir anticipo")+'</div>'+
  '<div class="psm">Estado: '+esc(q.status||"Cotización")+'</div></div></div>'+
  '<table class="pst"><thead><tr><th style="width:70px;text-align:center">Cant.</th><th>Descripción del concepto</th><th style="text-align:right">Precio Unit.</th><th style="text-align:right">Importe</th></tr></thead>'+
  '<tbody><tr><td style="text-align:center;font-weight:700">'+qty+'</td>'+
- '<td><b>'+esc(q.product||"Servicio personalizado")+'</b>'+(pubNote?'<div style="color:#555;font-size:11px;margin-top:3px">'+esc(pubNote)+'</div>':'')+'</td>'+
+ '<td><b>'+esc(q.product||"Servicio personalizado")+'</b>'+(pubNote?'<div style="color:#4b5563;font-size:11px;margin-top:3px">'+esc(pubNote)+'</div>':'')+'</td>'+
  '<td style="text-align:right">'+mx(unit)+'</td>'+
  '<td style="text-align:right"><b>'+mx(tot)+'</b></td></tr></tbody></table>'+
  '<div class="pss">'+
@@ -4832,14 +4847,33 @@ function buildPrintHtml(q){
  '<div class="pscond"><b>Vigencia de la cotización:</b><br>'+
  'Esta es una cotización informativa en '+curCode+' con vigencia al <b>'+validDateLong+'</b>.<br>'+
  'El tiempo de entrega comienza al confirmar diseño y anticipo. Documento de presupuesto sin valor fiscal.</div>'+
- '<div class="psf"><span>Documento digital generado por '+esc(db.settings.name)+'</span><span>Folio '+esc(q.folio||"")+' · '+APP_VERSION+'</span></div>';
+ '<div class="psf"><span>Documento digital generado por '+esc(db.settings.name)+'</span><span>Folio '+esc(q.folio||"")+' · '+APP_VERSION+'</span></div>'+
+ '</div>';
 }
 function printQuoteObj(q){
  var prevTitle=document.title;
  document.title="Cotizacion-Formal-"+(q.folio||"Nothink");
- $("printSheet").innerHTML=buildPrintHtml(q);
- window.print();
- setTimeout(function(){document.title=prevTitle},600);
+ var sheet=$("printSheet");
+ sheet.innerHTML=buildPrintHtml(q);
+ var fired=false;
+ function doPrint(){
+  if(fired)return;fired=true;
+  window.print();
+  setTimeout(function(){document.title=prevTitle},1000);
+ }
+ window.addEventListener("afterprint",function onAp(){
+  window.removeEventListener("afterprint",onAp);
+  document.title=prevTitle;
+ });
+ var imgs=sheet.querySelectorAll("img");
+ if(!imgs.length){requestAnimationFrame(doPrint);return}
+ var left=imgs.length;
+ function oneDone(){left--;if(left<=0)doPrint()}
+ for(var i=0;i<imgs.length;i++){
+  if(imgs[i].complete)oneDone();
+  else{imgs[i].addEventListener("load",oneDone,{once:true});imgs[i].addEventListener("error",oneDone,{once:true})}
+ }
+ setTimeout(doPrint,350);
 }
 function printCurrentQuote(){printQuoteObj(currentQuoteSnapshot())}
 function printSavedQuote(id){
@@ -4856,20 +4890,27 @@ function rrect(ctx,x,y,w,h,r){
 }
 function downloadQuoteJpeg(q){
  if(db.settings.avatar){
+  var done=false;
+  var finish=function(imgEl){if(done)return;done=true;renderQuoteJpegCanvas(q,imgEl,false)};
   var img=new Image();
-  img.onload=function(){renderQuoteJpegCanvas(q,img)};
-  img.onerror=function(){renderQuoteJpegCanvas(q,null)};
+  if(/^https?:/i.test(db.settings.avatar))img.crossOrigin="anonymous";
+  img.onload=function(){finish(img)};
+  img.onerror=function(){finish(null)};
   img.src=db.settings.avatar;
- }else renderQuoteJpegCanvas(q,null);
+  setTimeout(function(){finish(null)},2500);
+ }else renderQuoteJpegCanvas(q,null,false);
 }
-function renderQuoteJpegCanvas(q,logoImg){
+function renderQuoteJpegCanvas(q,logoImg,_noLogoRetry){
  var showBank=hasTicketBankInfo(),showQr=db.settings.ticketQr!==false;
  var hasProBlock=showBank||showQr;
  var cv=document.createElement("canvas"),W=900,H=hasProBlock?1260:1080;
  cv.width=W;cv.height=H;
  var ctx=cv.getContext("2d");
- var accRaw=cssVar("--a")||"#0f6f66";
- var acc=hexLum(accRaw)>0.65?(hexLum(cssVar("--a2")||"#18191d")<0.45?cssVar("--a2"):"#18191d"):accRaw;
+ var accRaw=cssVar("--a")||"#16130F";
+ var acc=accRaw;
+ var fgHead=hexLum(acc)>0.45?"#16130F":"#ffffff";
+ var fgSub=hexLum(acc)>0.45?"rgba(22,19,15,0.78)":"rgba(255,255,255,0.86)";
+ var accText=hexLum(acc)>0.55?"#16130F":acc;
  var curCode=getAdminCurrency();
  var today=q.dateIso?parseLocalDate(q.dateIso):new Date();
  var validUntil=new Date(today.getTime()+(+db.settings.days||7)*86400000);
@@ -4891,28 +4932,30 @@ function renderQuoteJpegCanvas(q,logoImg){
  // Real Logo / Monogram on top left
  var textX=76;
  if(logoImg){
-  ctx.save();
-  rrect(ctx,74,66,94,94,22);ctx.clip();
-  ctx.drawImage(logoImg,74,66,94,94);
-  ctx.restore();
-  ctx.strokeStyle="rgba(255,255,255,0.4)";ctx.lineWidth=2;rrect(ctx,74,66,94,94,22);ctx.stroke();
-  textX=188;
+  try{
+   ctx.save();
+   rrect(ctx,74,66,94,94,22);ctx.clip();
+   ctx.drawImage(logoImg,74,66,94,94);
+   ctx.restore();
+   ctx.strokeStyle=hexLum(acc)>0.45?"rgba(22,19,15,0.28)":"rgba(255,255,255,0.4)";ctx.lineWidth=2;rrect(ctx,74,66,94,94,22);ctx.stroke();
+   textX=188;
+  }catch(e){}
  }
- ctx.fillStyle="#ffffff";ctx.font="800 36px Inter, Arial, sans-serif";ctx.textAlign="left";
+ ctx.fillStyle=fgHead;ctx.font="800 36px Archivo, Arial, sans-serif";ctx.textAlign="left";
  ctx.fillText((db.settings.name||"Nothink").slice(0,20),textX,106);
- ctx.fillStyle="rgba(255,255,255,0.88)";ctx.font="700 14.5px Inter, Arial, sans-serif";
+ ctx.fillStyle=fgSub;ctx.font="700 14.5px Archivo, Arial, sans-serif";
  ctx.fillText(docType,textX,136);
- ctx.fillStyle="rgba(255,255,255,0.78)";ctx.font="600 14px Inter, Arial, sans-serif";
+ ctx.fillStyle=fgSub;ctx.font="600 14px Archivo, Arial, sans-serif";
  var contactLine="WhatsApp: "+(db.settings.wa||"—")+(db.settings.social?"  ·  "+db.settings.social:"");
  ctx.fillText(contactLine.slice(0,48),textX,164);
 
  // Folio badge on top right
  ctx.textAlign="right";
- ctx.fillStyle="rgba(255,255,255,0.8)";ctx.font="700 13px Inter, Arial, sans-serif";
+ ctx.fillStyle=fgSub;ctx.font="700 13px Archivo, Arial, sans-serif";
  ctx.fillText("FOLIO",W-76,94);
- ctx.fillStyle="#ffffff";ctx.font="800 30px Inter, Arial, sans-serif";
+ ctx.fillStyle=fgHead;ctx.font="800 30px Archivo, Arial, sans-serif";
  ctx.fillText(q.folio||"NT-0000",W-76,130);
- ctx.fillStyle="rgba(255,255,255,0.85)";ctx.font="500 14px Inter, Arial, sans-serif";
+ ctx.fillStyle=fgSub;ctx.font="500 14px Archivo, Arial, sans-serif";
  ctx.fillText(today.toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}),W-76,160);
 
  // Client & Delivery info box
@@ -4921,22 +4964,22 @@ function renderQuoteJpegCanvas(q,logoImg){
  rrect(ctx,76,y,W-152,138,16);ctx.fill();
  ctx.strokeStyle="#e7eaef";ctx.lineWidth=1.5;ctx.stroke();
  ctx.textAlign="left";
- ctx.fillStyle="#707580";ctx.font="800 12px Inter, Arial, sans-serif";
+ ctx.fillStyle="#707580";ctx.font="800 12px Archivo, Arial, sans-serif";
  ctx.fillText("CLIENTE",102,y+34);
  ctx.fillText("ENTREGA TENTATIVA",W/2+20,y+34);
- ctx.fillStyle="#18191d";ctx.font="800 22px Inter, Arial, sans-serif";
+ ctx.fillStyle="#18191d";ctx.font="800 22px Archivo, Arial, sans-serif";
  ctx.fillText((q.client||"Cliente").slice(0,26),102,y+66);
- ctx.font="700 18px Inter, Arial, sans-serif";
+ ctx.font="700 18px Archivo, Arial, sans-serif";
  var dueStr=q.due?parseLocalDate(q.due).toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}):"Por confirmar";
  ctx.fillText(dueStr,W/2+20,y+66);
  var pubNote=publicSummaryNote(q);
- ctx.fillStyle="#5f6470";ctx.font="500 15px Inter, Arial, sans-serif";
+ ctx.fillStyle="#5f6470";ctx.font="500 15px Archivo, Arial, sans-serif";
  ctx.fillText(c&&c.phone?"Tel: "+c.phone:"Pedido personalizado",102,y+100);
  ctx.fillText("Vigencia: "+validUntil.toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}),W/2+20,y+100);
 
  // Table header
  y=406;
- ctx.fillStyle="#707580";ctx.font="800 13px Inter, Arial, sans-serif";
+ ctx.fillStyle="#707580";ctx.font="800 13px Archivo, Arial, sans-serif";
  ctx.textAlign="left";ctx.fillText("CONCEPTO",76,y);
  ctx.textAlign="center";ctx.fillText("CANT.",540,y);
  ctx.textAlign="right";ctx.fillText("UNITARIO",690,y);ctx.fillText("IMPORTE",W-76,y);
@@ -4944,19 +4987,19 @@ function renderQuoteJpegCanvas(q,logoImg){
 
  // Item row
  y+=52;
- ctx.textAlign="left";ctx.fillStyle="#18191d";ctx.font="700 20px Inter, Arial, sans-serif";
+ ctx.textAlign="left";ctx.fillStyle="#18191d";ctx.font="700 20px Archivo, Arial, sans-serif";
  var prodTxt=String(q.product||"Servicio personalizado");
  var line1=prodTxt.slice(0,32),line2=prodTxt.length>32?prodTxt.slice(32,64):"";
  ctx.fillText(line1,76,y);
  if(line2)ctx.fillText(line2,76,y+26);
  if(pubNote){
-  ctx.fillStyle="#6c717d";ctx.font="500 15px Inter, Arial, sans-serif";
+  ctx.fillStyle="#6c717d";ctx.font="500 15px Archivo, Arial, sans-serif";
   ctx.fillText(pubNote.slice(0,48),76,y+(line2?54:30));
  }
- ctx.fillStyle="#18191d";ctx.font="700 20px Inter, Arial, sans-serif";
+ ctx.fillStyle="#18191d";ctx.font="700 20px Archivo, Arial, sans-serif";
  ctx.textAlign="center";ctx.fillText(String(qty),540,y);
  ctx.textAlign="right";ctx.fillText(mx(unit),690,y);
- ctx.font="800 21px Inter, Arial, sans-serif";ctx.fillText(mx(tot),W-76,y);
+ ctx.font="800 21px Archivo, Arial, sans-serif";ctx.fillText(mx(tot),W-76,y);
 
  // Divider dashed line
  y+=95;
@@ -4967,13 +5010,13 @@ function renderQuoteJpegCanvas(q,logoImg){
  y+=48;
  function tRow(label,val,big,color){
   ctx.textAlign="left";ctx.fillStyle=big?"#18191d":"#5f6470";
-  ctx.font=(big?"800 24px":"600 18px")+" Inter, Arial, sans-serif";ctx.fillText(label,76,y);
+  ctx.font=(big?"800 24px":"600 18px")+" Archivo, Arial, sans-serif";ctx.fillText(label,76,y);
   ctx.textAlign="right";ctx.fillStyle=color||"#18191d";
-  ctx.font=(big?"800 32px":"700 20px")+" Inter, Arial, sans-serif";ctx.fillText(val,W-76,y);
+  ctx.font=(big?"800 32px":"700 20px")+" Archivo, Arial, sans-serif";ctx.fillText(val,W-76,y);
   y+=big?52:38;
  }
  tRow("Subtotal",mx(tot),false);
- tRow("TOTAL "+curCode,mx(tot),true,acc);
+ tRow("TOTAL "+curCode,mx(tot),true,accText);
  if(depPct>0){
   tRow("Anticipo para iniciar ("+depPct+"%)",mx(dep),false,"#14805b");
   if(depPct<100)tRow("Saldo contra entrega",mx(bal),false,"#18191d");
@@ -4987,21 +5030,21 @@ function renderQuoteJpegCanvas(q,logoImg){
   ctx.strokeStyle="#e5e9f0";ctx.lineWidth=1.5;ctx.stroke();
   if(showBank){
    ctx.textAlign="left";
-   ctx.fillStyle=acc;ctx.font="800 12.5px Inter, Arial, sans-serif";
+   ctx.fillStyle=accText;ctx.font="800 12.5px Archivo, Arial, sans-serif";
    ctx.fillText("DATOS PARA TRANSFERENCIA (ANTICIPO)",102,py+34);
    var by=py+64;
-   ctx.fillStyle="#18191d";ctx.font="700 17px Inter, Arial, sans-serif";
+   ctx.fillStyle="#18191d";ctx.font="700 17px Archivo, Arial, sans-serif";
    if(db.settings.bank){ctx.fillText("Banco: "+db.settings.bank,102,by);by+=28}
-   if(db.settings.holder){ctx.fillStyle="#4b505c";ctx.font="600 15.5px Inter, Arial, sans-serif";ctx.fillText("Titular: "+db.settings.holder,102,by);by+=28}
+   if(db.settings.holder){ctx.fillStyle="#4b505c";ctx.font="600 15.5px Archivo, Arial, sans-serif";ctx.fillText("Titular: "+db.settings.holder,102,by);by+=28}
    if(db.settings.clabe){ctx.fillStyle="#18191d";ctx.font="800 16.5px monospace";ctx.fillText("CLABE: "+db.settings.clabe,102,by)}
   }else if(showQr){
    ctx.textAlign="left";
-   ctx.fillStyle=acc;ctx.font="800 13px Inter, Arial, sans-serif";
+   ctx.fillStyle=accText;ctx.font="800 13px Archivo, Arial, sans-serif";
    ctx.fillText("CATÁLOGO EN LÍNEA",102,py+48);
-   ctx.fillStyle="#18191d";ctx.font="800 21px Inter, Arial, sans-serif";
+   ctx.fillStyle="#18191d";ctx.font="800 21px Archivo, Arial, sans-serif";
    ctx.fillText("Escanea para ver más productos",102,py+82);
-   ctx.fillStyle="#5f6470";ctx.font="500 14.5px Inter, Arial, sans-serif";
-   ctx.fillText("Precios actualizados, mayoreo y pedidos por WhatsApp.",102,py+112);
+   ctx.fillStyle="#5f6470";ctx.font="500 14.5px Archivo, Arial, sans-serif";
+   ctx.fillText("Precios actualizados y pedidos por WhatsApp.",102,py+112);
   }
   if(showQr){
    var qrSize=128,qx=W-76-qrSize-20,qy=py+18;
@@ -5015,17 +5058,36 @@ function renderQuoteJpegCanvas(q,logoImg){
  ctx.fillStyle="#f8f9fb";
  rrect(ctx,76,y,W-152,112,14);ctx.fill();
  ctx.textAlign="center";
- ctx.fillStyle="#18191d";ctx.font="700 16px Inter, Arial, sans-serif";
+ ctx.fillStyle="#18191d";ctx.font="700 16px Archivo, Arial, sans-serif";
  ctx.fillText("¡Gracias por tu preferencia!",W/2,y+36);
- ctx.fillStyle="#6c717d";ctx.font="500 13.5px Inter, Arial, sans-serif";
+ ctx.fillStyle="#6c717d";ctx.font="500 13.5px Archivo, Arial, sans-serif";
  ctx.fillText("Nota digital de cotización / pedido · Vigencia "+(db.settings.days||7)+" días · Documento sin valor fiscal",W/2,y+64);
  ctx.fillText((db.settings.name||"Nothink")+" · WhatsApp: "+(db.settings.wa||"—")+(db.settings.social?" · "+db.settings.social:""),W/2,y+90);
 
- var a=document.createElement("a");
- a.href=cv.toDataURL("image/jpeg",0.94);
- a.download="Ticket-Digital-"+(q.folio||"Cotizacion")+".jpg";
- a.click();
- toast("Ticket Digital descargado");
+ var fileName="Ticket-Digital-"+(q.folio||"Cotizacion")+".jpg";
+ function triggerHref(url,revoke){
+  var a=document.createElement("a");
+  a.href=url;a.download=fileName;a.style.display="none";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){if(a.parentNode)a.parentNode.removeChild(a);if(revoke)URL.revokeObjectURL(url)},400);
+  toast("Ticket Digital descargado ✓");
+ }
+ try{
+  if(typeof cv.toBlob==="function"){
+   cv.toBlob(function(blob){
+    if(blob){triggerHref(URL.createObjectURL(blob),true);return}
+    try{triggerHref(cv.toDataURL("image/jpeg",0.94),false)}catch(e2){
+     if(logoImg&&!_noLogoRetry)renderQuoteJpegCanvas(q,null,true);
+     else toast("No se pudo generar el Ticket Digital");
+    }
+   },"image/jpeg",0.94);
+  }else{
+   triggerHref(cv.toDataURL("image/jpeg",0.94),false);
+  }
+ }catch(err){
+  if(logoImg&&!_noLogoRetry){renderQuoteJpegCanvas(q,null,true);return}
+  toast("No se pudo descargar el Ticket Digital");
+ }
 }
 function downloadCurrentJpeg(){downloadQuoteJpeg(currentQuoteSnapshot())}
 function downloadSavedJpeg(id){
@@ -8189,7 +8251,7 @@ function applyThemeVisuals(skipParticles){
   document.documentElement.style.backgroundColor=bgCol;
   if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")&&(!isGuestPublicVisit()||pubBootRevealed)){
    localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
-    v:578,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
+    v:579,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
     sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol
    }));
   }
