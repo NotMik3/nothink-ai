@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.79";
+var KEY="nothink_ai_v4",APP_VERSION="v5.80";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -111,15 +111,15 @@ services:{
 requests:[],quotes:[],expenses:[],recurringExpenses:[],segments:defaultSegments(),reviews:[],futurePlans:[],portfolio:[],meta:{lastBackupIso:"",salesSinceBackup:0},_v530PurgeDemo:true};
 
 var MACHINE_ICONS={
- laser:{lbl:"Láser",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v6m0 4v2m-7 6h14M7 16l5-4 5 4M9 5l3 3 3-3"/></svg>'},
- vinyl:{lbl:"Corte / Vinil",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v11l-5 5H5V4Zm9 16v-5h5"/><circle cx="10" cy="10" r="2"/></svg>'},
- "3d":{lbl:"Impresión 3D",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9m0-9L4 7.5"/></svg>'},
- press:{lbl:"Plancha / Subl.",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 17h16v3H4v-3Zm2-4h12l-1.5-5h-9L6 13Zm4-5V5h4v3"/></svg>'},
- printer:{lbl:"Impresora / UV",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v6H6v-6Z"/></svg>'},
- cnc:{lbl:"CNC / Router",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19h16M7 19V7h10v12M12 7v6m-2 0h4l-2 3-2-3Z"/></svg>'},
- sewing:{lbl:"Bordadora",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18h16M6 18V7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v4h-7v7M12 11v4"/></svg>'},
- bag:{lbl:"Proveedor",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>'},
- spark:{lbl:"Especial",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3Z"/></svg>'}
+ laser:{lbl:"Láser",svg:'<span class="nt-em" aria-hidden="true">⚡</span>'},
+ vinyl:{lbl:"Corte / Vinil",svg:'<span class="nt-em" aria-hidden="true">✂️</span>'},
+ "3d":{lbl:"Impresión 3D",svg:'<span class="nt-em" aria-hidden="true">🧊</span>'},
+ press:{lbl:"Plancha / Subl.",svg:'<span class="nt-em" aria-hidden="true">👕</span>'},
+ printer:{lbl:"Impresora / UV",svg:'<span class="nt-em" aria-hidden="true">🖨️</span>'},
+ cnc:{lbl:"CNC / Router",svg:'<span class="nt-em" aria-hidden="true">🛠️</span>'},
+ sewing:{lbl:"Bordadora",svg:'<span class="nt-em" aria-hidden="true">🧵</span>'},
+ bag:{lbl:"Proveedor",svg:'<span class="nt-em" aria-hidden="true">🛍️</span>'},
+ spark:{lbl:"Especial",svg:'<span class="nt-em" aria-hidden="true">✨</span>'}
 };
 function machineIconSvg(k){return (MACHINE_ICONS[k]||MACHINE_ICONS.spark).svg}
 function matchProductToMachine(p,m){
@@ -2230,14 +2230,14 @@ function syncQuoteDock(){
  if(n3)n3.textContent="3";
 }
 var QUOTE_SECTIONS=[
- {id:"accQEss",short:"Producto",valId:"accQEssVal"},
- {id:"accQMat",short:"Materiales",valId:"accQMatVal"},
- {id:"accQMac",short:"Tiempo",valId:"accQMacVal"},
- {id:"accQExtraProc",short:"Proceso",valId:"accQExtraVal"},
- {id:"accQFin",short:"Extras",valId:"accQFinVal"},
- {id:"accQCli",short:"Cliente",valId:"accQCliVal"}
+ {id:"accQEss",short:"Producto",ico:"📦",valId:"accQEssVal"},
+ {id:"accQMat",short:"Materiales",ico:"🧱",valId:"accQMatVal"},
+ {id:"accQMac",short:"Tiempo",ico:"⏱️",valId:"accQMacVal"},
+ {id:"accQExtraProc",short:"Proceso",ico:"⚙️",valId:"accQExtraVal"},
+ {id:"accQFin",short:"Extras",ico:"🧾",valId:"accQFinVal"},
+ {id:"accQCli",short:"Cliente",ico:"👤",valId:"accQCliVal"}
 ];
-var activeQuoteSecId="accQEss";
+var activeQuoteSecId="accQEss",visitedQuoteSecs={};
 function visibleQuoteSections(){
  return QUOTE_SECTIONS.filter(function(s){
   var el=$(s.id);
@@ -2248,7 +2248,11 @@ function setQuoteSection(id,scrollNav){
  var vis=visibleQuoteSections();
  if(!vis.length)return;
  var ok=vis.some(function(s){return s.id===id});
- activeQuoteSecId=ok?id:vis[0].id;
+ var nextId=ok?id:vis[0].id;
+ if(activeQuoteSecId&&activeQuoteSecId!==nextId&&scrollNav){
+  visitedQuoteSecs[activeQuoteSecId]=true;
+ }
+ activeQuoteSecId=nextId;
  for(var i=0;i<QUOTE_SECTIONS.length;i++){
   var sec=QUOTE_SECTIONS[i],el=$(sec.id);
   if(!el)continue;
@@ -2274,12 +2278,20 @@ function syncQuoteSecNav(){
    var lbl=(s.id==="accQMac"&&macTitle==="Mano de obra")?"Mano de obra":s.short;
    var vEl=$(s.valId);
    var rawVal=vEl?String(vEl.textContent||"").trim():"";
-   if(rawVal.length>14)rawVal=rawVal.slice(0,13)+"…";
-   var cls="q-sec-tab"+(idx===curIdx?" on":(idx<curIdx?" done":""));
-   return '<button class="'+cls+'" type="button" role="tab" aria-selected="'+(idx===curIdx?'true':'false')+'" onclick="setQuoteSection(\''+s.id+'\',true)">'+
-    '<span class="q-st-n">'+(idx<curIdx?'✓':(idx+1))+'</span>'+
+   var isCur=(idx===curIdx);
+   var isDone=(!isCur)&&(idx<curIdx||!!visitedQuoteSecs[s.id]);
+   var tip=lbl+(rawVal?(" · "+rawVal):"");
+   var cls="q-sec-tab"+(isCur?" on":(isDone?" done is-mini":""));
+   if(isDone){
+    return '<button class="'+cls+'" type="button" role="tab" aria-selected="false" title="'+esc(tip)+'" aria-label="'+esc(tip)+'" onclick="setQuoteSection(\''+s.id+'\',true)">'+
+     '<span class="q-st-n">'+(idx+1)+'</span>'+
+     '<span class="q-st-em" aria-hidden="true">'+s.ico+'</span>'+
+    '</button>';
+   }
+   return '<button class="'+cls+'" type="button" role="tab" aria-selected="'+(isCur?'true':'false')+'" title="'+esc(tip)+'" onclick="setQuoteSection(\''+s.id+'\',true)">'+
+    '<span class="q-st-n">'+(idx+1)+'</span>'+
+    '<span class="q-st-em" aria-hidden="true">'+s.ico+'</span>'+
     '<span class="q-st-lbl">'+esc(lbl)+'</span>'+
-    (rawVal&&idx!==curIdx?('<span class="q-st-v mono">'+esc(rawVal)+'</span>'):'')+
    '</button>';
   }).join("");
   var actBtn=nav.querySelector(".q-sec-tab.on");
@@ -2476,6 +2488,7 @@ function openFreeUniversalQuote(){
  selectedColor="";
  extraProcs=[];
  svcDynExtras=[];
+ visitedQuoteSecs={};
  if($("qInv"))$("qInv").value="";
  if($("qDeductWrap"))$("qDeductWrap").style.display="none";
  if($("qProd"))$("qProd").value="";
@@ -2596,7 +2609,7 @@ function renderStep1Machines(){
  if(other){
   var provCnt=(db.products||[]).filter(function(p){return (p.tech||"")==="provider"}).length;
   var svcCnt=(db.products||[]).filter(function(p){return (p.tech||"")==="service"}).length;
-  var freeSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  var freeSvg='<span class="nt-em" aria-hidden="true">📝</span>';
   other.innerHTML=
    '<button class="st-card st-pastel-peach" data-t="provider" type="button" onclick="openStation(\'provider\')">'+
     '<div class="st-top"><div class="st-top-l"><span class="st-ico">'+machineIconSvg("bag")+'</span>'+
@@ -2624,6 +2637,7 @@ function openStation(t){
  step2CatFilter="all";
  extraProcs=[];
  svcDynExtras=[];
+ visitedQuoteSecs={};
  if($("qStep2Search"))$("qStep2Search").value="";
  if($("qQty"))$("qQty").value=0;
  applyMaestroDefaultsToQuote(true);
@@ -3899,7 +3913,7 @@ function calc(){
  }
 }
 function resetQuote(){
- step1Open=true;selectedProdId="";selectedColor="";activeVinylScrapId="";extraProcs=[];svcDynExtras=[];
+ step1Open=true;selectedProdId="";selectedColor="";activeVinylScrapId="";extraProcs=[];svcDynExtras=[];visitedQuoteSecs={};
  renderQuoteExtraProcs();renderQuoteSvcExtras();
  if($("qSvcBaseCost"))$("qSvcBaseCost").value=0;
  $("qInv").value="";$("qDeductWrap").style.display="none";$("qStockHint").classList.remove("on");
@@ -8251,7 +8265,7 @@ function applyThemeVisuals(skipParticles){
   document.documentElement.style.backgroundColor=bgCol;
   if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")&&(!isGuestPublicVisit()||pubBootRevealed)){
    localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
-    v:579,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
+    v:580,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
     sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol
    }));
   }
@@ -8506,11 +8520,11 @@ function saveWholesaleCfg(){
 }
 function syncDarkBtn(){
  var isDark=effectiveColorMode()==="dark";
- var svgSun='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>';
- var svgMoon='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>';
+ var icoSun='<span class="nt-em" aria-hidden="true">☀️</span>';
+ var icoMoon='<span class="nt-em" aria-hidden="true">🌙</span>';
  var dbBtn=$("darkBtn");
- if(dbBtn)dbBtn.innerHTML=(isDark?svgSun:svgMoon)+'<span>'+(isDark?"Claro":"Oscuro")+'</span>';
- if($("pubDarkBtn"))$("pubDarkBtn").innerHTML=isDark?svgSun:svgMoon;
+ if(dbBtn)dbBtn.innerHTML=(isDark?icoSun:icoMoon)+'<span>'+(isDark?"Claro":"Oscuro")+'</span>';
+ if($("pubDarkBtn"))$("pubDarkBtn").innerHTML=isDark?icoSun:icoMoon;
 }
 function toggleDark(){
  if(document.body.classList.contains("pub")&&db.look.pubMode!=="same"){
@@ -11040,7 +11054,7 @@ function renderPublicCardHtml(p,i,isEd){
   ?imgsList.map(function(src,si){return '<img class="pim-slide'+(si===0?' is-on':'')+'" src="'+src+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">'}).join("")
   :(imgsList[0]?'<img src="'+imgsList[0]+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">':'<span style="font-size:28px;font-weight:800;opacity:.75">'+esc(p.name.slice(0,1))+'</span>');
  var editAction=p.fromStock?("openInv('"+p.stockSourceId+"')"):(isSvc?("openServiceWizard('"+p.id+"')"):("openProduct('"+p.id+"')"));
- var trashSvg='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+ var trashSvg='🗑️';
  var admRow=isEd?(p.fromStock
   ?('<div class="pp-adm-row"><button type="button" onclick="event.stopPropagation();'+editAction+'">✎ Stock</button><button class="del" type="button" title="Eliminar artículo" aria-label="Eliminar" onclick="event.stopPropagation();delInv(\''+p.stockSourceId+'\')">'+trashSvg+'</button></div>')
   :('<div class="pp-adm-row">'+
@@ -11056,7 +11070,7 @@ function renderPublicCardHtml(p,i,isEd){
  '<div class="pim'+(imgsList.length?'':' no-img')+(hasSlides?' has-slides':'')+'"'+(hasSlides?' data-sidx="0"':'')+'>'+(badgesHtml?'<div class="fb-stack">'+badgesHtml+'</div>':'')+
  (isEd&&!p.vis?'<span class="pp-hid-tag">Oculto</span>':'')+
  '<div class="pacts">'+
- '<button class="pact" type="button" title="Compartir enlace del producto" onclick="event.stopPropagation();sharePubProduct(\''+p.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>'+
+ '<button class="pact" type="button" title="Compartir enlace del producto" onclick="event.stopPropagation();sharePubProduct(\''+p.id+'\')">🔗</button>'+
  '<button class="pact'+(isFav?' fav-on':'')+'" type="button" title="Guardar en favoritos" onclick="event.stopPropagation();togglePubFav(\''+p.id+'\')">'+(isFav?'♥':'♡')+'</button>'+
  '<button class="pact'+(isCmp?' cmp-on':'')+'" type="button" title="Comparar lado a lado" onclick="event.stopPropagation();togglePubCompare(\''+p.id+'\')">⇄</button>'+
  '</div>'+

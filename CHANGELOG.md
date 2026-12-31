@@ -1237,3 +1237,13 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Cotización Formal y Ticket Digital corregidos**:
   - **`@media print` blindado**: fuerza fondo blanco, oculta todas las capas de la app/modales y aplica colores legibles de alto contraste (`--p-acc`), evitando partes en blanco o desalineadas; espera la carga del logo/QR antes de abrir impresión.
   - **Ticket Digital (`downloadQuoteJpeg` / `renderQuoteJpegCanvas`)**: soporte `crossOrigin="anonymous"`, contraste automático del encabezado según el tema, exportación segura con `toBlob` + `toDataURL`, enlace añadido al DOM antes de `.click()` y reintento automático sin logo si el navegador bloquea el canvas por CORS.
+
+## v5.80 — Barra del cotizador unificada, alineación Paso 2, apartados minimizados y emojis en toda la app
+- **Barra inferior del cotizador (`#qStepDock`) unificada con `#shPillBar`**:
+  - Ahora `.q-dock-home` y `.q-step-pill` usan exactamente el mismo fondo, borde (`--pc-bd-col`), desenfoque y sombra del tema que la barra principal, con pestaña activa en `var(--a)` y texto de alto contraste.
+- **Alineación pulida en Paso 2 / Sección 1 (`Producto y ganancia`)**:
+  - Mejorados el espaciado y divisores de `.q-ess-strip` (*Precio unitario*, *Tu costo real*, *Tu ganancia*), la alineación y bordes de `.q-step-qty` (`−` / cantidad / `+`), el campo de margen y la separación superior del deslizador.
+- **Apartados llenados minimizados (`número + emoji`)**:
+  - En la barra superior `#qSecNav` del cotizador, cada sección que vas completando se minimiza automáticamente mostrando solo **número + emoji** (ej. `1 📦`, `2 🧱`) con tooltip y clic para volver a abrirla.
+- **Emojis en toda la app**:
+  - Reemplazados los íconos SVG lineales por emojis claros y proporcionados (`.nt-em`) en cabeceras, Dashboard, Cotizador, máquinas (`MACHINE_ICONS`), Configuración, Apariencia, Catálogo Público, **Configuración del catálogo**, barra inferior y **Acciones rápidas**.

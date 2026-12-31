@@ -8517,4 +8517,220 @@ input[type="checkbox"]:not(.nt-sw):checked{
   #printSheet .psf{margin-top:20px!important;padding-top:10px!important;border-top:1px solid #D1D5DB!important;color:#4B5563!important;font-size:10px!important;display:flex!important;justify-content:space-between!important}
 }
 
+/* =========================================================================
+   v5.80 BARRA COTIZADOR UNIFICADA + ALINEACIÓN PASO 2 + PILLS MINIMIZADAS + EMOJIS
+   ========================================================================= */
+
+/* A) UNIFICAR #qStepDock (.q-dock-home + .q-step-pill) CON #shPillBar */
+.q-dock-home,
+.q-step-pill,
+body:not(.pub)[data-mode="dark"] .q-dock-home,
+body:not(.pub)[data-mode="dark"] .q-step-pill{
+ background:var(--pc-card-bg)!important;
+ backdrop-filter:var(--pc-card-blur)!important;
+ -webkit-backdrop-filter:var(--pc-card-blur)!important;
+ border:var(--pc-bd-w) solid var(--pc-bd-col)!important;
+ box-shadow:var(--pc-sh-lg)!important;
+ color:var(--pc-ink)!important;
+}
+.q-dock-home span{
+ color:var(--pc-muted)!important;
+ font-weight:800!important;
+}
+.q-sp-btn{
+ background:transparent!important;
+ color:var(--pc-muted)!important;
+ border:1px solid transparent!important;
+ border-radius:999px!important;
+ transition:background .16s ease,color .16s ease,box-shadow .16s ease!important;
+}
+.q-sp-btn .q-sp-lbl{color:var(--pc-muted)!important;font-weight:700!important}
+.q-sp-btn .q-sp-num{
+ background:var(--pc-cream)!important;
+ color:var(--pc-ink)!important;
+ border:1px solid var(--pc-sub-bd)!important;
+}
+.q-sp-btn.on{
+ background:var(--a)!important;
+ color:var(--a-fg)!important;
+ border:1.5px solid color-mix(in srgb,var(--a) 68%,var(--pc-ink))!important;
+ box-shadow:var(--pc-sh-sm)!important;
+}
+.q-sp-btn.on .q-sp-lbl{
+ color:var(--a-fg)!important;
+ font-weight:800!important;
+}
+.q-sp-btn.on .q-sp-num{
+ background:rgba(255,255,255,0.26)!important;
+ color:var(--a-fg)!important;
+ border-color:transparent!important;
+}
+.q-sp-btn.done .q-sp-lbl{color:var(--pc-ink)!important;font-weight:700!important}
+.q-sp-btn.done .q-sp-num{
+ background:var(--a)!important;
+ color:var(--a-fg)!important;
+ border-color:color-mix(in srgb,var(--a) 68%,var(--pc-ink))!important;
+}
+.q-sp-res-btn{
+ background:var(--a)!important;
+ color:var(--a-fg)!important;
+ border:1.5px solid color-mix(in srgb,var(--a) 68%,var(--pc-ink))!important;
+ box-shadow:var(--pc-sh-sm)!important;
+ border-radius:999px!important;
+ font-weight:800!important;
+}
+.q-sp-tot-box strong{color:var(--pc-ink)!important}
+.q-sp-tot-box span{color:var(--pc-muted)!important}
+.q-sp-mdot.done{
+ background:var(--a)!important;
+ color:var(--a-fg)!important;
+ border-color:color-mix(in srgb,var(--a) 68%,var(--pc-ink))!important;
+}
+.q-sp-mdot.on{
+ background:var(--pc-cream)!important;
+ color:var(--pc-ink)!important;
+ border:1.5px solid var(--a)!important;
+}
+
+/* B) ALINEACIÓN PERFECTA EN COTIZADOR (PASO 2 / SECCIÓN 1) */
+#accQEss .fg.two{
+ align-items:end!important;
+ gap:14px 18px!important;
+}
+#accQEss .fd:not(.q-step-qty .fd){
+ min-height:44px!important;
+ border-radius:12px!important;
+ border:1px solid var(--pc-sub-bd)!important;
+}
+body:not(.pub) .q-step-qty{
+ display:flex!important;
+ align-items:center!important;
+ gap:4px!important;
+ min-height:44px!important;
+ padding:3px 4px!important;
+ border-radius:12px!important;
+ border:1px solid var(--pc-sub-bd)!important;
+ background:var(--pc-surface)!important;
+ box-shadow:none!important;
+}
+body:not(.pub) .q-step-qty .fd{
+ min-height:36px!important;
+ height:36px!important;
+ padding:0 6px!important;
+ border:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ font-size:17px!important;
+ text-align:center!important;
+}
+body:not(.pub) .q-step-qty button{
+ width:36px!important;
+ height:36px!important;
+ border-radius:9px!important;
+ background:var(--pc-cream)!important;
+ border:1px solid var(--pc-sub-bd)!important;
+ color:var(--pc-ink)!important;
+ font-size:18px!important;
+ font-weight:800!important;
+ flex-shrink:0!important;
+ box-shadow:none!important;
+}
+.q-mar-wrap{
+ margin-top:16px!important;
+ padding-top:12px!important;
+ border-top:1px dashed var(--l)!important;
+}
+#qMar.q-mar-num{
+ width:68px!important;
+ min-height:38px!important;
+ text-align:center!important;
+ border-radius:11px!important;
+ border:1px solid var(--pc-sub-bd)!important;
+}
+.q-ess-strip{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:12px!important;
+ margin-top:16px!important;
+ padding:14px 16px!important;
+ align-items:center!important;
+}
+.q-ess-i{
+ padding:0 10px!important;
+ min-width:0!important;
+ text-align:left!important;
+}
+.q-ess-i:first-child{padding-left:2px!important}
+.q-ess-i:not(:last-child){border-right:1px solid var(--l)!important}
+.q-ess-i span{
+ display:block!important;
+ font-size:11px!important;
+ font-weight:700!important;
+ color:var(--pc-muted)!important;
+ margin-bottom:4px!important;
+ line-height:1.2!important;
+}
+.q-ess-i b{
+ display:block!important;
+ font-size:18px!important;
+ font-weight:800!important;
+ line-height:1.15!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+ white-space:nowrap!important;
+}
+@media(max-width:460px){
+ .q-ess-strip{padding:12px!important;gap:8px!important}
+ .q-ess-i{padding:0 6px!important}
+ .q-ess-i b{font-size:15.5px!important}
+}
+
+/* C) SECCIONES COMPLETADAS MINIMIZADAS (SOLO NÚMERO + EMOJI) */
+.q-sec-tab .q-st-em{
+ font-size:15px;
+ line-height:1;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+}
+.q-sec-tab.is-mini{
+ padding:6px 10px!important;
+ gap:5px!important;
+ min-width:0!important;
+ min-height:38px!important;
+ background:var(--pc-sel)!important;
+ border-color:color-mix(in srgb,var(--a) 42%,var(--pc-bd-col))!important;
+}
+.q-sec-tab.is-mini .q-st-n{
+ width:18px!important;
+ height:18px!important;
+ font-size:10px!important;
+}
+
+/* D) EMOJIS NÍTIDOS Y BIEN PROPORCIONADOS EN TODA LA APP */
+.nt-em{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ font-style:normal;
+ line-height:1;
+ font-size:18px;
+ flex-shrink:0;
+ font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+#shPillBar .nt-em,#qDockHomeBtn .nt-em{font-size:19px}
+.q-top-chip .nt-em,#sfSyncBtn .nt-em,#pwaInstallBtn .nt-em,#sbLockBtn .nt-em,#darkBtn .nt-em,#btnQuickCloudSync .nt-em{font-size:14px}
+.db-tile-ico .nt-em,.st-ico .nt-em,.oui-acc-ico .nt-em,.sh-sheet-ico .nt-em,.adm-row-ico .nt-em{font-size:18px}
+#setStrip .mico .nt-em{font-size:16px}
+.pub-sbar-ico.nt-em{font-size:15px;opacity:.75;margin-right:2px}
+#setStrip .mac-btn.on .mico,
+#setStrip .mac-btn.on .nt-em,
+.mac-strip .mac-btn.on .nt-em{
+ stroke:none!important;
+ filter:none!important;
+ transform:none!important;
+}
+#pubDarkBtn .nt-em,#pubAdmEditBtn .nt-em,#pubAdmGearBtn .nt-em,#pubSearchBtn .nt-em,#pubFavBtn .nt-em,#pubShareFab .nt-em{font-size:17px}
+.pub-wa-dot .nt-em{font-size:16px}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
