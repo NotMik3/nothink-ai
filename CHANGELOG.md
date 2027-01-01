@@ -1267,3 +1267,16 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Catálogo Público: Hero más compacto + Carrusel tipo barajas rotando constantemente**:
   - Se redujo la altura del encabezado superior (`.pub-hero-stage.pc-hero`) y de la tira de datos clave (`.pc-specs-strip`) tanto en escritorio como en móvil para mostrar antes los productos.
   - El carrusel ahora funciona como un **mazo de barajas en abanico 3D** (`.pc-deck-stage` / `.pc-deck-card`) que rota constantemente cada 3.2 s con animación fluida de carta saliendo hacia el lado y pasando al fondo del mazo, pausa al pasar el cursor, permite tocar la carta frontal para bajar al catálogo o las traseras/puntitos para girar al instante.
+
+## v5.83 — Productos editoriales + Bloques destacados editables + Anti-caché blindado
+- **Productos del Catálogo Público en formato editorial horizontal**:
+  - Ahora cada producto y servicio se presenta en 2 columnas limpias (foto redondeada a la izquierda; título grande, valoración, viñetas con puntitos, precio grande, botón **Ver detalles** y enlace **Pedir por WhatsApp** a la derecha).
+  - En móvil se apila elegantemente manteniendo todos los controles rápidos (`🔗`, `♡`, `⇄`) y el modo edición admin.
+- **Bloques destacados 100% editables (`.pc-fband` + `#pubFeatureBandsModal`)**:
+  - Nueva sección de bandas a todo lo ancho con tarjetas editables para stickers, tamaños, materiales, acabados o extras.
+  - Accesible desde **Configuración del catálogo → Bloques destacados** y el botón rápido **`+ Bloque`** de la cinta de edición.
+  - Permite crear (en blanco o con plantilla editable de stickers), editar títulos, textos, color de fondo (6 tonos), tarjetas (emoji, título, descripción, precio/etiqueta, reordenar), activar/ocultar, reordenar y eliminar bloques con sincronización inmediata a Supabase.
+- **Anti-caché blindado para clientes**:
+  - `sbFetchPublicCatalog` ahora envía `Cache-Control: no-cache, no-store, max-age=0` y `Pragma: no-cache`.
+  - Auto-recarga segura si el catálogo remoto reporta una `appVersion` más nueva que la cargada (protegido por `sessionStorage`).
+  - Revalidación automática en `pageshow` (bfcache), `focus` y actualización del Service Worker al volver a primer plano; respaldo del boot curtain ampliado a `3500 ms` y `nothink_pub_boot_v1` subido a `v: 583`.
