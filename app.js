@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.81";
+var KEY="nothink_ai_v4",APP_VERSION="v5.82";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -6894,6 +6894,38 @@ function syncInvToolIcons(){
  var ps=document.querySelectorAll("#invStatePills [data-isf]");
  for(var i=0;i<ps.length;i++)ps[i].classList.toggle("on",ps[i].getAttribute("data-isf")===fl);
 }
+function invProfitInfo(i){
+ var cost=Math.max(0,+(i&&i.cost)||0);
+ var sale=Math.max(0,+(i&&i.salePrice)||0);
+ var qty=Math.max(0,+(i&&i.stock)||0);
+ if(sale<=0)return {hasPrice:false,unit:0,pct:0,total:0,cls:"is-empty"};
+ var unit=+(sale-cost).toFixed(2);
+ var pct=Math.round((unit/sale)*100);
+ var total=+(unit*qty).toFixed(2);
+ var cls=unit>0?"is-pos":(unit===0?"is-warn":"is-neg");
+ return {hasPrice:true,unit:unit,pct:pct,total:total,cls:cls};
+}
+function fmtSignedMoney(val){
+ var abs=Math.abs(+val||0);
+ var s=(+val<0)?"-":"+";
+ return s+((abs>0&&abs<10)?("$"+abs.toFixed(2)):mx(abs));
+}
+function updateInvProfitPreview(){
+ var el=$("invProfitPrev");if(!el)return;
+ var cost=Math.max(0,+($("iCost")?$("iCost").value:0)||0);
+ var sale=Math.max(0,+($("iSalePrice")?$("iSalePrice").value:0)||0);
+ var qty=Math.max(0,+($("iStock")?$("iStock").value:0)||0);
+ var uShort=esc(($("iUnit")?$("iUnit").value:"pz")||"pz");
+ var p=invProfitInfo({cost:cost,salePrice:sale,stock:qty});
+ if(!p.hasPrice){
+  el.className="stk-profit-bar stk-profit-prev is-empty";
+  el.innerHTML='<span>💡 Pon tu precio de venta para ver cuánto le ganas por '+uShort+'.</span>';
+  return;
+ }
+ var right=qty>0?('<span class="stk-pf-tot">Stock: <b class="mono">'+fmtSignedMoney(p.total)+'</b></span>'):"";
+ el.className="stk-profit-bar stk-profit-prev "+p.cls;
+ el.innerHTML='<span class="stk-pf-l">💰 Ganancia <b class="mono">'+fmtSignedMoney(p.unit)+'/'+uShort+'</b> <span class="stk-pf-badge mono">'+p.pct+'%</span></span>'+right;
+}
 function renderInvRowHtml(i){
  var s=invState(i);
  var step=i.matType==="filament"?50:(i.matType==="vinyl"?10:1);
@@ -6905,7 +6937,11 @@ function renderInvRowHtml(i){
  if(i.matType==="standard"){
   if(i.size)subParts.unshift(esc(i.size));
   if(i.color)subParts.unshift(esc(i.color));
-  if(invItemKind(i)==="stock"&&+i.salePrice>0)subParts.push("Catálogo: "+mx(i.salePrice));
+  if(invItemKind(i)==="stock"&&+i.salePrice>0){
+   subParts.push("Catálogo: "+mx(i.salePrice));
+   var rp=invProfitInfo(i);
+   if(rp.hasPrice)subParts.push("Ganancia: "+fmtSignedMoney(rp.unit)+" ("+rp.pct+"%)");
+  }
  }
  if(i.matType==="vinyl"&&Array.isArray(i.scraps)&&i.scraps.length)subParts.push('<span style="color:var(--a-ink);font-weight:700">♻️ '+i.scraps.length+'</span>');
  var h=invHealthInfo(i);
@@ -6940,6 +6976,8 @@ function renderStockCardHtml(i){
  }).join("")+(clrs.length>9?'<span class="stk-clr-more">+'+(clrs.length-9)+'</span>':'')+'</div>'):"";
  var costFmt=(+i.cost<10&&+i.cost>0)?("$"+Number(i.cost).toFixed(2)):mx(+i.cost||0);
  var pubPrHtml=+i.salePrice>0?('<div class="stk-pub-pr">Catálogo <b>'+mx(i.salePrice)+'</b></div>'):('<div style="color:var(--f)">Catálogo: Cotizar</div>');
+ var pf=invProfitInfo(i);
+ var pfHtml=pf.hasPrice?('<div class="stk-profit-bar '+pf.cls+'"><span class="stk-pf-l">💰 Ganancia <b class="mono">'+fmtSignedMoney(pf.unit)+'/'+uShort+'</b> <span class="stk-pf-badge mono">'+pf.pct+'%</span></span>'+((+i.stock>0)?'<span class="stk-pf-tot">Stock: <b class="mono">'+fmtSignedMoney(pf.total)+'</b></span>':'')+'</div>'):'<div class="stk-profit-bar is-empty"><span>💡 Sin precio de venta · toca para fijar y ver tu ganancia</span></div>';
  return '<article class="stk-card" onclick="openInv(\''+i.id+'\')">'+
  '<div class="stk-card-top"><div class="stk-thumb">'+thumb+'</div>'+
  '<div class="stk-info"><div class="stk-head"><div class="stk-name">'+esc(i.name)+'</div><span class="bg '+s.c+'">'+s.t+'</span></div>'+
@@ -6948,6 +6986,7 @@ function renderStockCardHtml(i){
  '<div><div class="oui-stk-meta" style="margin-top:0"><span>Salud: '+h.pct+'%</span><span class="mono">'+i.stock+' / '+h.cap+' '+uShort+'</span></div>'+
  '<div class="oui-stk-bar"><i class="'+h.cls+'" style="width:'+Math.max(4,h.pct)+'%"></i></div></div>'+
  '<div class="stk-prices"><div>Costo <b class="mono">'+costFmt+'/'+uShort+'</b></div>'+pubPrHtml+'</div>'+
+ pfHtml+
  '<div class="stk-foot" onclick="event.stopPropagation()">'+
  '<div class="stk-step"><button type="button" onclick="adj(\''+i.id+'\',-1)">−</button><b class="mono">'+i.stock+' '+uShort+'</b><button type="button" onclick="adj(\''+i.id+'\',1)">+</button></div>'+
  '<div class="stk-acts"><button class="gh sm" type="button" onclick="openInv(\''+i.id+'\')">✎ Editar</button><button class="ctx-btn" type="button" title="Más acciones" onclick="openInvMenu(event,\''+i.id+'\')">···</button></div>'+
@@ -7013,6 +7052,19 @@ function renderInv(){
  if($("invKpiTot"))$("invKpiTot").textContent=all.length;
  if($("invKpiLow"))$("invKpiLow").textContent=lowN;
  if($("invKpiCap"))$("invKpiCap").textContent=mx(capSum);
+ if($("invKpiCapSub")){
+  if(invKindTab==="stock"){
+   var priced=all.filter(function(i){return +i.salePrice>0});
+   if(priced.length){
+    var profitSum=priced.reduce(function(a,i){return a+((+i.salePrice||0)-(+i.cost||0))*(+i.stock||0)},0);
+    $("invKpiCapSub").textContent="Ganancia est. "+fmtSignedMoney(profitSum);
+   }else{
+    $("invKpiCapSub").textContent="Valor actual";
+   }
+  }else{
+   $("invKpiCapSub").textContent="Valor actual";
+  }
+ }
  var list=all.filter(function(i){
   var s=invState(i);
   if(fl!=="all"&&s.c!==fl)return false;
@@ -7154,6 +7206,7 @@ function openInv(id,preTech,preCat){
  setInvKind(kind);
  setInvMatType(invCustomMatLabel?("custom:"+invCustomMatLabel):detectedMt);
  syncInvMatPillsForTech();
+ updateInvProfitPreview();
  openDrawer("invDrawer");
 }
 function adj(id,d){
@@ -10476,29 +10529,106 @@ function savePubMirrorModal(){
  if(typeof fillSettings==="function")fillSettings();
  toast("Tarifas de Renta de Espejo actualizadas");
 }
-/* PORTAFOLIO DE TRABAJOS REALIZADOS (TARJETAS ENMARCADAS POP-CRAFT EN HERO) */
-var portDraftImg="",activePortItem=null,pubHeroSlideTimer=null,pubHeroSlideIdx=0;
-function stopPubHeroSlide(){if(pubHeroSlideTimer){clearInterval(pubHeroSlideTimer);pubHeroSlideTimer=null}}
-function renderHeroShowcaseCards(strip,srcList){
+/* PORTAFOLIO DE TRABAJOS REALIZADOS (MAZO DE BARAJAS ROTANDO CONSTANTEMENTE EN HERO) */
+var portDraftImg="",activePortItem=null,pubHeroSlideTimer=null,pubHeroDeckTimeout=null,pubHeroSlideIdx=0,pubHeroDeckList=[],pubHeroDeckPaused=false,pubHeroDeckBusy=false;
+function stopPubHeroSlide(){
+ if(pubHeroSlideTimer){clearInterval(pubHeroSlideTimer);pubHeroSlideTimer=null}
+ if(pubHeroDeckTimeout){clearTimeout(pubHeroDeckTimeout);pubHeroDeckTimeout=null}
+ pubHeroDeckBusy=false;
+}
+function buildDeckItems(srcList){
  var brand=(db&&db.settings&&db.settings.name)||"Nothink";
- if(!srcList.length){
-  var av=(db&&db.settings&&db.settings.avatar)||"";
-  var mark=av?'<img src="'+av+'" alt="'+esc(brand)+'">':'<span>'+esc(brand.slice(0,1).toUpperCase())+'</span>';
-  strip.innerHTML='<div class="pc-hero-cards pc-single">'+
-   '<button class="pc-hero-card" type="button" onclick="scrollToPubCatalog()">'+
-    '<div class="pc-hero-card-media is-brand">'+mark+'</div>'+
-    '<div class="pc-hero-card-ft"><span>'+esc(brand)+'</span><i>↓</i></div>'+
-   '</button></div>';
-  return;
+ var av=(db&&db.settings&&db.settings.avatar)||"";
+ if(srcList.length>=3)return srcList.slice();
+ if(srcList.length===2)return [srcList[0],srcList[1],srcList[0],srcList[1]];
+ if(srcList.length===1){
+  var extras=allCatalogProducts(false).filter(function(p){
+   var im=p.img||(Array.isArray(p.imgs)&&p.imgs[0]);
+   return im&&im!==srcList[0].img;
+  }).slice(0,2).map(function(p){return {id:p.id,title:p.name||"Destacado",img:p.img||p.imgs[0]}});
+  var out=[srcList[0]].concat(extras);
+  while(out.length<3){
+   out.push({id:"brand-"+out.length,title:out.length===1?brand:"Piezas a tu medida",img:av,isBrand:true});
+  }
+  return out;
  }
- var pair=srcList.length===1?[srcList[0]]:[srcList[pubHeroSlideIdx%srcList.length],srcList[(pubHeroSlideIdx+1)%srcList.length]];
- strip.innerHTML='<div class="pc-hero-cards'+(pair.length===1?' pc-single':'')+'">'+pair.map(function(it){
+ return [
+  {id:"brand-0",title:brand,img:av,isBrand:true},
+  {id:"brand-1",title:"Hecho a tu medida",img:av,isBrand:true},
+  {id:"brand-2",title:"Explorar catálogo",img:av,isBrand:true}
+ ];
+}
+function syncHeroDeckPositions(strip){
+ if(!strip)return;
+ var cards=strip.querySelectorAll(".pc-deck-card");
+ var total=cards.length;if(!total)return;
+ for(var i=0;i<total;i++){
+  var rel=(i-pubHeroSlideIdx+total)%total;
+  var pos=rel<=3?String(rel):"back";
+  cards[i].setAttribute("data-pos",pos);
+ }
+ var dots=strip.querySelectorAll(".pc-deck-dot");
+ var activeDot=pubHeroSlideIdx%Math.max(1,dots.length);
+ for(var d=0;d<dots.length;d++)dots[d].classList.toggle("on",d===activeDot);
+}
+function advancePubHeroDeck(force){
+ if(!force&&(document.hidden||pubHeroDeckPaused||!document.body.classList.contains("pub"))){return}
+ var strip=$("pubPortfolioStrip");
+ if(!strip||!strip.isConnected){stopPubHeroSlide();return}
+ var cards=strip.querySelectorAll(".pc-deck-card");
+ var total=cards.length;if(total<2)return;
+ if(pubHeroDeckBusy)return;
+ pubHeroDeckBusy=true;
+ var front=strip.querySelector('.pc-deck-card[data-pos="0"]');
+ if(front)front.classList.add("is-deal-out");
+ if(pubHeroDeckTimeout)clearTimeout(pubHeroDeckTimeout);
+ pubHeroDeckTimeout=setTimeout(function(){
+  if(front)front.classList.remove("is-deal-out");
+  pubHeroSlideIdx=(pubHeroSlideIdx+1)%total;
+  syncHeroDeckPositions(strip);
+  pubHeroDeckBusy=false;
+  pubHeroDeckTimeout=null;
+ },340);
+}
+function onHeroDeckCardClick(idx){
+ var strip=$("pubPortfolioStrip");if(!strip)return;
+ var card=strip.querySelector('.pc-deck-card[data-idx="'+idx+'"]');
+ if(card&&card.getAttribute("data-pos")==="0"){
+  scrollToPubCatalog();
+ }else{
+  advancePubHeroDeck(true);
+ }
+}
+function jumpHeroDeckTo(idx){
+ var strip=$("pubPortfolioStrip");if(!strip)return;
+ var cards=strip.querySelectorAll(".pc-deck-card");if(!cards.length)return;
+ if(pubHeroDeckTimeout){clearTimeout(pubHeroDeckTimeout);pubHeroDeckTimeout=null}
+ var prev=strip.querySelector(".pc-deck-card.is-deal-out");if(prev)prev.classList.remove("is-deal-out");
+ pubHeroDeckBusy=false;
+ pubHeroSlideIdx=((+idx||0)%cards.length+cards.length)%cards.length;
+ syncHeroDeckPositions(strip);
+}
+function renderHeroDeck(strip,srcList){
+ pubHeroDeckList=buildDeckItems(srcList);
+ var total=pubHeroDeckList.length;
+ if(pubHeroSlideIdx>=total)pubHeroSlideIdx=0;
+ var dotCount=Math.min(6,total);
+ var brand=(db&&db.settings&&db.settings.name)||"Nothink";
+ var cardsHtml=pubHeroDeckList.map(function(it,idx){
   var cap=String(it.title||"Trabajo personalizado").trim();
-  return '<button class="pc-hero-card" type="button" onclick="scrollToPubCatalog()">'+
-   '<div class="pc-hero-card-media"><img src="'+it.img+'" alt="'+esc(cap)+'" decoding="async"></div>'+
-   '<div class="pc-hero-card-ft"><span>'+esc(cap)+'</span><i>↓</i></div>'+
+  var mediaHtml=it.isBrand?(it.img?'<div class="pc-deck-media is-brand"><img src="'+it.img+'" alt="'+esc(cap)+'" decoding="async"></div>':'<div class="pc-deck-media is-brand"><span>'+esc(brand.slice(0,1).toUpperCase())+'</span></div>'):('<div class="pc-deck-media"><img src="'+it.img+'" alt="'+esc(cap)+'" decoding="async"></div>');
+  return '<button class="pc-deck-card" type="button" data-idx="'+idx+'" data-pos="back" onclick="onHeroDeckCardClick('+idx+')" aria-label="'+esc(cap)+'">'+
+   mediaHtml+
+   '<div class="pc-deck-ft"><span>'+esc(cap)+'</span><i>↓</i></div>'+
   '</button>';
- }).join("")+'</div>';
+ }).join("");
+ var dotsHtml=total>1?('<div class="pc-deck-meta">'+Array.apply(null,Array(dotCount)).map(function(_,i){
+  return '<button class="pc-deck-dot" type="button" aria-label="Ver carta '+(i+1)+'" onclick="jumpHeroDeckTo('+i+')"></button>';
+ }).join("")+'</div>'):"";
+ strip.innerHTML='<div class="pc-deck-wrap" onmouseenter="pubHeroDeckPaused=true" onmouseleave="pubHeroDeckPaused=false">'+
+  '<div class="pc-deck-stage">'+cardsHtml+'</div>'+dotsHtml+
+ '</div>';
+ syncHeroDeckPositions(strip);
 }
 function renderPublicPortfolio(){
  var wrap=$("pubPortfolioWrap"),strip=$("pubPortfolioStrip"),stage=$("pubHeroStage"),mgr=$("pubHeroPortMgr");
@@ -10531,14 +10661,11 @@ function renderPublicPortfolio(){
    mgr.style.display="none";mgr.innerHTML="";
   }
  }
- if(pubHeroSlideIdx>=srcList.length)pubHeroSlideIdx=0;
- renderHeroShowcaseCards(strip,srcList);
- if(srcList.length>2){
+ renderHeroDeck(strip,srcList);
+ if(pubHeroDeckList.length>=2){
   pubHeroSlideTimer=setInterval(function(){
-   if(document.hidden||!document.body.classList.contains("pub")||!strip.isConnected){stopPubHeroSlide();return}
-   pubHeroSlideIdx=(pubHeroSlideIdx+1)%srcList.length;
-   renderHeroShowcaseCards(strip,srcList);
-  },5000);
+   advancePubHeroDeck(false);
+  },3200);
  }
 }
 function renderPortModalList(){

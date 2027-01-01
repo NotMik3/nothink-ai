@@ -1258,3 +1258,12 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - Barra de salto rápido (`🛠️ Mis máquinas (N) ↓` + `+ Nueva máquina`) en la parte superior del modal.
   - Cada tarjeta de máquina incluye switch rápido de activar/desactivar y barra de acciones directa: **Editar** (drawer completo con ícono, tipo, costos, switch activo y botón eliminar), **Ajustes** (edición en vivo + insumos por máquina ahora visibles), **Duplicar** y **Eliminar** (con confirmación segura).
   - Capas `z-index` blindadas (`#empModal` 55, `#machineDrawer` 80, `#quickAddOptModal` 115, `#confirmModal` 130).
+
+## v5.82 — Ganancia por producto en Inventario + Hero compacto y carrusel tipo barajas
+- **Inventario con ganancia visible por producto**:
+  - Cada tarjeta de **Stock (Catálogo)** ahora muestra una banda clara de **ganancia por unidad**, **% de margen** y **ganancia total del stock actual** (en verde cuando ganas, ámbar en punto de equilibrio y rojo si está por debajo del costo), o un aviso para fijar precio de venta si aún falta.
+  - La vista en fila y el KPI **Capital en stock** también reflejan la ganancia estimada total.
+  - Al crear o editar un producto en `#invDrawer`, se muestra una vista previa en vivo (`#invProfitPrev`) que se actualiza al cambiar existencia, costo o precio de venta.
+- **Catálogo Público: Hero más compacto + Carrusel tipo barajas rotando constantemente**:
+  - Se redujo la altura del encabezado superior (`.pub-hero-stage.pc-hero`) y de la tira de datos clave (`.pc-specs-strip`) tanto en escritorio como en móvil para mostrar antes los productos.
+  - El carrusel ahora funciona como un **mazo de barajas en abanico 3D** (`.pc-deck-stage` / `.pc-deck-card`) que rota constantemente cada 3.2 s con animación fluida de carta saliendo hacia el lado y pasando al fondo del mazo, pausa al pasar el cursor, permite tocar la carta frontal para bajar al catálogo o las traseras/puntitos para girar al instante.
