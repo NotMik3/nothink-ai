@@ -1280,3 +1280,12 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - `sbFetchPublicCatalog` ahora envía `Cache-Control: no-cache, no-store, max-age=0` y `Pragma: no-cache`.
   - Auto-recarga segura si el catálogo remoto reporta una `appVersion` más nueva que la cargada (protegido por `sessionStorage`).
   - Revalidación automática en `pageshow` (bfcache), `focus` y actualización del Service Worker al volver a primer plano; respaldo del boot curtain ampliado a `3500 ms` y `nothink_pub_boot_v1` subido a `v: 583`.
+
+## v5.84 — Fix de productos ocultos en la misma categoría + Carrusel editorial automático por categoría
+- **Corrección en deduplicación de Stock (`getVirtualStockCatalogProducts`)**:
+  - Eliminado el filtro parcial que ocultaba artículos de Stock cuyo nombre contenía el de un producto manual (ej. *Esfera 3D* vs *Esfera*).
+  - Ahora solo se agrupan variantes con el **mismo nombre exacto** dentro de la **misma categoría** (`stockCat + sec + name`), mostrando cada producto distinto como su propio slide.
+- **Carrusel editorial automático por categoría (`.pc-cat-car`)**:
+  - Cuando una categoría, **Favoritos**, **Sin categoría** o **Servicios y rentas** tiene 2 o más productos, se muestran en un carrusel editorial suave con deslizamiento automático cada **5 segundos**.
+  - Incluye **flechas `‹` / `›`**, **puntitos interactivos**, contador `1 / N`, **swipe táctil en celular**, pausa al pasar el cursor y retención de **8 segundos** tras tocar controles manuales.
+  - En **Modo edición** el auto-deslizamiento se pausa automáticamente para editar cómodo (manteniendo flechas y puntitos).

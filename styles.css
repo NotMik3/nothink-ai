@@ -9648,4 +9648,98 @@ body[data-mode="dark"] .pc-fband--yellow{background:#241F12}
  display:grid;grid-template-columns:68px minmax(0,1fr);gap:8px;
 }
 
+/* v5.84 CARRUSEL EDITORIAL AUTOMÁTICO POR CATEGORÍA */
+.pc-cat-car{
+ width:100%;
+ max-width:960px;
+ margin:0 auto;
+ position:relative;
+}
+.pc-cat-viewport{
+ overflow:hidden;
+ width:100%;
+ padding:8px 2px 12px;
+}
+.pc-cat-track{
+ display:flex;
+ width:100%;
+ transition:transform .58s cubic-bezier(.22,1,.36,1);
+ will-change:transform;
+}
+.pc-cat-slide{
+ flex:0 0 100%;
+ min-width:100%;
+ box-sizing:border-box;
+ padding:0 6px;
+}
+.pc-cat-ctrl{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ margin-top:10px;
+ flex-wrap:wrap;
+}
+.pc-cat-arrow{
+ width:38px;
+ height:38px;
+ padding:0;
+ border-radius:50%;
+ background:var(--pc-surface);
+ color:var(--pc-ink);
+ border:1px solid var(--pc-sub-bd);
+ box-shadow:var(--pc-sh-sm);
+ font-size:20px;
+ font-weight:800;
+ line-height:1;
+ display:grid;
+ place-items:center;
+ cursor:pointer;
+ transition:transform .14s ease,background .14s ease,color .14s ease,border-color .14s ease;
+}
+.pc-cat-arrow:hover{
+ background:var(--a);
+ color:var(--a-fg);
+ border-color:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
+}
+.pc-cat-arrow:active{
+ transform:scale(.93);
+}
+.pc-cat-dots{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+}
+.pc-cat-dot{
+ width:8px;
+ height:8px;
+ padding:0;
+ border:0;
+ border-radius:999px;
+ background:color-mix(in srgb,var(--pc-ink) 24%,transparent);
+ cursor:pointer;
+ transition:width .24s ease,background .24s ease;
+}
+.pc-cat-dot.on{
+ width:24px;
+ background:var(--a);
+}
+.pc-cat-cnt{
+ font-size:11.5px;
+ font-weight:700;
+ color:var(--pc-muted);
+ min-width:34px;
+ text-align:center;
+}
+body.pub #pubServicesGrid .pc-cat-car{
+ width:100%;
+ max-width:960px;
+ margin:0 auto;
+}
+@media(max-width:720px){
+ .pc-cat-slide{padding:0 2px}
+ .pc-cat-arrow{width:34px;height:34px;font-size:18px}
+ .pc-cat-ctrl{gap:10px;margin-top:8px}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
