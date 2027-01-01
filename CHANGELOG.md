@@ -1247,3 +1247,14 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - En la barra superior `#qSecNav` del cotizador, cada sección que vas completando se minimiza automáticamente mostrando solo **número + emoji** (ej. `1 📦`, `2 🧱`) con tooltip y clic para volver a abrirla.
 - **Emojis en toda la app**:
   - Reemplazados los íconos SVG lineales por emojis claros y proporcionados (`.nt-em`) en cabeceras, Dashboard, Cotizador, máquinas (`MACHINE_ICONS`), Configuración, Apariencia, Catálogo Público, **Configuración del catálogo**, barra inferior y **Acciones rápidas**.
+
+## v5.81 — Bordes unificados en toda la app + Gestión completa de Mis máquinas
+- **Cero bordes negros sueltos**:
+  - Actualizados `--gb`, `--gbh` y `--a-btn-bd` para seguir en vivo el tema y **Estilo de cuadros** (`soft`, `glass`, `crystal`, `solid`, `outline`) en modo claro y oscuro.
+  - Unificadas islas y tarjetas de **Inventario**, **Finanzas · Gastos y Cobros**, **Clientes** y **Acciones rápidas** (`.kp.kp-row3`, `.cli-top-card`, `.emp`, `.bud-wrap`, `.flt`, `.inv-kind-tabs`, `.mac-fpill`, `.sh-sheet-ico`, `.prow`, `.mac-card-wrap`, `.set-sub-card`).
+  - Eliminada la cápsula exterior residual en `#expStrip` y `#catStrip`; corregido el contraste del texto en pestañas activas (`.inv-ktab.on`, `#shPillBar .sh-pbtn.on`, `.mac-fpill.on`).
+  - Reemplazados los SVG restantes de las barras superiores de Inventario, Finanzas, Clientes y `#catStrip` por emojis `.nt-em`.
+- **Gestión completa de Mis máquinas (`Apartado Maestro`)**:
+  - Barra de salto rápido (`🛠️ Mis máquinas (N) ↓` + `+ Nueva máquina`) en la parte superior del modal.
+  - Cada tarjeta de máquina incluye switch rápido de activar/desactivar y barra de acciones directa: **Editar** (drawer completo con ícono, tipo, costos, switch activo y botón eliminar), **Ajustes** (edición en vivo + insumos por máquina ahora visibles), **Duplicar** y **Eliminar** (con confirmación segura).
+  - Capas `z-index` blindadas (`#empModal` 55, `#machineDrawer` 80, `#quickAddOptModal` 115, `#confirmModal` 130).

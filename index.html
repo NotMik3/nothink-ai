@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
 <style id="critCss">html{background-color:#ffffff;overflow-x:clip}body.pub #oneuiHeader,body.pub #shPillBar,body.pub #qbDock,body.pub .v:not(#pubView){display:none!important}.v:not(.on){display:none}#pubBootCurtain{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#ffffff;transition:opacity .24s ease;pointer-events:none}body[data-mode="dark"] #pubBootCurtain{background:#090B0E}body.pub-booting #pubBootCurtain{display:flex;opacity:1;pointer-events:auto}body.pub-booting #bgFx,body.pub-booting #par,body.pub-booting .shell{opacity:0!important;visibility:hidden!important}body.pub-boot-out #pubBootCurtain{display:flex;opacity:0}#pubBootCurtain .pbc-mark{width:50px;height:50px;border-radius:16px;border:2px solid #16130F;background:#F2C230;box-shadow:4px 4px 0 #16130F;display:grid;place-items:center;color:#16130F;font:800 20px/1 Archivo,system-ui,sans-serif;letter-spacing:-.02em;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}</style>
-<link rel="stylesheet" href="./styles.css?v=5.80">
+<link rel="stylesheet" href="./styles.css?v=5.81">
 </head>
 <body data-theme="popcraft" data-mode="light" data-surface="solid" data-shadow="medium" data-bg="dots">
 <div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
@@ -1007,21 +1007,21 @@
       </div>
       <div class="inv-head-acts">
         <button class="inv-ico-btn" id="invSearchBtn" type="button" title="Buscar en inventario" onclick="toggleInvTool('search')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="nt-em" aria-hidden="true">🔍</span>
         </button>
         <button class="inv-ico-btn" id="invStateBtn" type="button" title="Filtrar por estado (Sano / Bajo / Crítico)" onclick="toggleInvTool('state')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+          <span class="nt-em" aria-hidden="true">🎛️</span>
           <span class="inv-st-dot" id="invStateDot"></span>
         </button>
         <button class="inv-ico-btn pri" type="button" title="Nuevo insumo / stock" onclick="openInv()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="nt-em" aria-hidden="true">➕</span>
         </button>
       </div>
     </div>
 
     <div class="inv-tray" id="invSearchTray">
       <div class="inv-tray-search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="nt-em" aria-hidden="true" style="font-size:15px;opacity:.72">🔍</span>
         <input id="invSearch" class="fd" placeholder="Buscar..." oninput="renderInv()">
         <button class="gh sm" type="button" onclick="clearInvSearch()">✕</button>
       </div>
@@ -1082,11 +1082,11 @@
       </div>
       <div class="inv-head-acts">
         <button class="inv-ico-btn" id="expPeriodBtn" type="button" title="Cambiar periodo / historial" onclick="toggleExpPeriodTray()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <span class="nt-em" aria-hidden="true">📅</span>
           <span class="inv-st-dot" id="expPeriodDot"></span>
         </button>
         <button class="inv-ico-btn pri" id="expAddBtn" type="button" title="Registrar gasto" onclick="openExpense()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="nt-em" aria-hidden="true">➕</span>
         </button>
       </div>
     </div>
@@ -1250,21 +1250,21 @@
       </div>
       <div class="inv-head-acts">
         <button class="inv-ico-btn" id="cliSearchBtn" type="button" title="Buscar cliente" onclick="toggleCliTool('search')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="nt-em" aria-hidden="true">🔍</span>
         </button>
         <button class="inv-ico-btn" id="cliFilterBtn" type="button" title="Filtrar por estatus / segmento" onclick="toggleCliTool('filter')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+          <span class="nt-em" aria-hidden="true">🎛️</span>
           <span class="inv-st-dot" id="cliFilterDot"></span>
         </button>
         <button class="inv-ico-btn pri" type="button" title="Agregar nuevo cliente" onclick="openClient()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="nt-em" aria-hidden="true">➕</span>
         </button>
       </div>
     </div>
 
     <div class="inv-tray" id="cliSearchTray">
       <div class="inv-tray-search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--m)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="nt-em" aria-hidden="true" style="font-size:15px;opacity:.72">🔍</span>
         <input id="cliSearch" class="fd" placeholder="Buscar..." oninput="renderClients()">
         <button class="gh sm" type="button" onclick="clearCliSearch()">✕</button>
       </div>
@@ -1318,15 +1318,15 @@
 
     <div class="mac-strip has-pick" id="catStrip">
       <button class="mac-btn on" data-tab="products" type="button" onclick="tab('products',this)">
-        <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9m0-9L4 7.5"/></svg></span>
+        <span class="mico is-em"><span class="nt-em" aria-hidden="true">📦</span></span>
         <strong>Productos</strong>
       </button>
       <button class="mac-btn" data-tab="combos" type="button" onclick="tab('combos',this)">
-        <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+        <span class="mico is-em"><span class="nt-em" aria-hidden="true">🎁</span></span>
         <strong>Combos</strong>
       </button>
       <button class="mac-btn" data-tab="requests" type="button" onclick="tab('requests',this)">
-        <span class="mico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H7l-3 3V5Z"/></svg></span>
+        <span class="mico is-em"><span class="nt-em" aria-hidden="true">💬</span></span>
         <strong>Solicitudes</strong>
       </button>
       <button class="mac-btn" data-tab="reviews" type="button" onclick="tab('reviews',this)">
@@ -1428,7 +1428,7 @@
         <button class="emp-row" type="button" onclick="openEmpModal('machines')">
           <div class="emp-row-l">
             <span class="oui-acc-ico" aria-hidden="true"><span class="nt-em">🛠️</span></span>
-            <div class="emp-row-t"><b>Apartado Maestro</b><span id="wsGenSummary">Máquinas, costos, SAT y terminal</span></div>
+            <div class="emp-row-t"><b>Apartado Maestro</b><span id="wsGenSummary">Mis máquinas (editar/eliminar), costos, SAT y terminal</span></div>
           </div>
           <span class="acc-chev">›</span>
         </button>
@@ -1572,7 +1572,7 @@
         <div class="acc-body">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;border:1px solid var(--gb);background:var(--sr);margin-bottom:12px">
             <div>
-              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.80</span></div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--t)">Versión activa: <span class="mono" id="appVerBadge">v5.81</span></div>
               <div class="ss">Fotos en Storage CDN y respaldo automático.</div>
             </div>
             <button class="p2 sm" type="button" onclick="forceRefreshApp()">Actualizar app</button>
@@ -2780,8 +2780,13 @@
       <div><label class="lb">Intervalo mantenimiento (h)</label><input id="mService" class="fd" type="number" min="1" value="1500"></div>
     </div>
     <div class="info-pill" id="mDepPreview" style="margin-top:0">Depreciación automática: $0.00/h</div>
+    <div class="set-row" style="padding:10px 12px;border-radius:14px;background:var(--sr)">
+      <div><b style="font-size:12.5px">Máquina activa en el Cotizador</b><div class="ss">Apágala para ocultarla temporalmente sin borrarla</div></div>
+      <input class="nt-sw" id="mActive" type="checkbox" checked>
+    </div>
   </div>
   <button class="p1" style="width:100%" onclick="saveMachine()">Guardar máquina</button>
+  <button class="gh" id="btnDelMachineDr" type="button" style="display:none;width:100%;margin-top:8px;color:var(--b)" onclick="deleteEditingMachine()">🗑️ Eliminar esta máquina</button>
 </aside>
 
 <button class="cfab" id="cartFab" onclick="openCart()">🛒 Tu pedido · <span id="cartFabCount">0</span></button>
@@ -2955,7 +2960,7 @@
     </div>
     <div class="sh-sheet-foot">
       <div class="sh-foot-ver">
-        <span id="sfText">v5.80 · Datos locales · Auto-guardado</span>
+        <span id="sfText">v5.81 · Datos locales · Auto-guardado</span>
         <button class="sh-foot-sync" id="sfSyncBtn" type="button" onclick="closeMobQuickMenu();manualCloudSync()">
           <span class="nt-em" aria-hidden="true">🔄</span>
           <span>Sincronizar</span>
@@ -3129,6 +3134,10 @@
 
     <!-- 1. APARTADO MAESTRO (PARÁMETROS GLOBALES + MIS MÁQUINAS) -->
     <div class="emp-sec" id="empSec-machines" style="display:none">
+      <div class="mac-jump-bar">
+        <button class="p2 sm" type="button" onclick="scrollToEmpMachines()">🛠️ Mis máquinas (<span id="empMacCountBadge">0</span>) ↓</button>
+        <button class="p1 sm" type="button" onclick="openMachineDrawer()">+ Nueva máquina</button>
+      </div>
       <div class="set-sub-card" id="accWsGeneral">
         <div class="set-sub-hd">
           <div><strong>Parámetros globales del Cotizador</strong><br><span>Valores base editables que aplican a tus cotizaciones y puedes ajustar en cada pedido</span></div>
@@ -3196,7 +3205,7 @@
         </div>
       </div>
 
-      <div class="set-sub-hd" style="margin-bottom:10px">
+      <div class="set-sub-hd" id="empMachinesAnchor" style="margin-bottom:10px">
         <div><strong>Mis máquinas</strong><br><span>Activa, desactiva, edita depreciación, kW, tarifas e insumos</span></div>
         <button class="p1 sm" type="button" onclick="openMachineDrawer()">+ Agregar</button>
       </div>
@@ -4480,6 +4489,6 @@
   </div>
 </div>
 
-<script src="./app.js?v=5.80"></script>
+<script src="./app.js?v=5.81"></script>
 </body>
 </html>

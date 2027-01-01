@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.80";
+var KEY="nothink_ai_v4",APP_VERSION="v5.81";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -9463,6 +9463,7 @@ function closeEmpModal(){
 function renderMachineSettings(){
  var el=$("machineSettings");if(!el)return;
  var list=db.machines||[];
+ if($("empMacCountBadge"))$("empMacCountBadge").textContent=list.length;
  if(!list.length){
   el.innerHTML='<div class="emp" style="background:none">No tienes máquinas configuradas. Toca "+ Agregar".</div>';
   syncTechCards();return;
@@ -9473,23 +9474,33 @@ function renderMachineSettings(){
   var rate=(m.rateMin!=null?m.rateMin:1.5),dep=machineDepHr(m);
   var pCls=stationPastelClass(m);
   var head='<div class="mac-card-wrap'+(isOpen?' on':'')+(isActive?'':' is-off')+'">'+
-   '<button class="mac-card-btn" type="button" onclick="toggleSetMac(\''+m.id+'\')">'+
-    '<div class="mac-card-top">'+
-     '<div class="mac-card-id">'+
-      '<span class="mac-card-ico '+pCls+'" style="background:var(--p-bg);color:var(--p-acc);border:1px solid var(--p-bd)">'+machineIconSvg(m.icon)+'</span>'+
-      '<div class="mac-card-nm"><b data-smn="'+m.id+'">'+esc(m.name)+'</b><small>'+(isActive?'Activa':'Inactiva')+' · '+stationTagLabel(m)+'</small></div>'+
+   '<div class="mac-card-head-row">'+
+    '<button class="mac-card-btn" type="button" onclick="toggleSetMac(\''+m.id+'\')">'+
+     '<div class="mac-card-top">'+
+      '<div class="mac-card-id">'+
+       '<span class="mac-card-ico '+pCls+'" style="background:var(--p-bg);color:var(--p-acc);border:1px solid var(--p-bd)">'+machineIconSvg(m.icon)+'</span>'+
+       '<div class="mac-card-nm"><b data-smn="'+m.id+'">'+esc(m.name)+'</b><small>'+(isActive?'Activa':'Inactiva')+' · '+stationTagLabel(m)+'</small></div>'+
+      '</div>'+
+      '<div class="mac-card-r">'+
+       '<span class="mac-card-hrs mono" data-smh="'+m.id+'">'+Number(m.used||0).toFixed(1)+' / '+m.service+' h</span>'+
+      '</div>'+
      '</div>'+
-     '<div class="mac-card-r">'+
-      '<span class="mac-card-hrs mono" data-smh="'+m.id+'">'+Number(m.used).toFixed(1)+' / '+m.service+' h</span>'+
-      '<span class="mac-chev">›</span>'+
-     '</div>'+
-    '</div>'+
+    '</button>'+
+    '<button class="sw sm'+(isActive?' on':'')+'" type="button" title="'+(isActive?'Desactivar máquina':'Activar máquina')+'" aria-label="'+(isActive?'Desactivar máquina':'Activar máquina')+'" onclick="event.stopPropagation();toggleMachineActive('+idx+')"></button>'+
+   '</div>'+
+   '<div class="mac-card-stats-wrap">'+
     '<div class="mac-card-stats">'+
      '<div class="mac-stat"><span>Tarifa</span><b class="mono" data-smr="'+m.id+'">$'+rate+'/min</b></div>'+
      '<div class="mac-stat"><span>Luz</span><b class="mono" data-smk="'+m.id+'">'+m.kw+' kW</b></div>'+
      '<div class="mac-stat"><span>Deprec.</span><b class="mono" data-smw="'+m.id+'">$'+dep.toFixed(2)+'/h</b></div>'+
     '</div>'+
-   '</button>';
+   '</div>'+
+   '<div class="mac-card-actions">'+
+    '<button class="mac-act-btn" type="button" onclick="openMachineDrawer(\''+m.id+'\')">✏️ Editar</button>'+
+    '<button class="mac-act-btn" type="button" onclick="toggleSetMac(\''+m.id+'\')">'+(isOpen?'▲ Cerrar':'⚙️ Ajustes')+'</button>'+
+    '<button class="mac-act-btn" type="button" onclick="duplicateMachine(\''+m.id+'\')">📋 Duplicar</button>'+
+    '<button class="mac-act-btn danger" type="button" onclick="deleteMachine(\''+m.id+'\')">🗑️ Eliminar</button>'+
+   '</div>';
   if(!isOpen)return head+'</div>';
   return head+'<div class="mac-ed">'+
    '<div class="mac-active-row">'+
@@ -9507,13 +9518,39 @@ function renderMachineSettings(){
    '<div><label class="lb">Intervalo servicio (h)</label><input class="fd" type="number" min="1" value="'+m.service+'" oninput="updateMachine('+idx+',\'service\',+this.value||100)"></div>'+
    '</div>'+
    '<div class="info-pill" style="margin-top:10px" data-smdep="'+m.id+'">Depreciación automática: <b>$'+dep.toFixed(2)+'/h</b>'+((+m.purchaseCost>0)?(' ('+mx(+m.purchaseCost)+' ÷ '+Math.max(1,+m.lifeHours||2000)+' h)'):' (usando desgaste manual)')+'</div>'+
+   renderMachineSupplyTypesHtml(m,idx)+
    renderStationCostsHtml(m.calcType||"piece")+
    '<div class="mac-ed-act">'+
-   '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p2 sm" type="button" onclick="openMachineDrawer(\''+m.id+'\')">Cambiar ícono / tipo</button><button class="gh sm" type="button" onclick="resetMachineService('+idx+')">Reiniciar horas</button></div>'+
-   '<button class="gh sm" type="button" style="color:var(--b)" onclick="deleteMachine(\''+m.id+'\')">Eliminar máquina</button>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p2 sm" type="button" onclick="openMachineDrawer(\''+m.id+'\')">✏️ Editar ícono / tipo</button><button class="gh sm" type="button" onclick="resetMachineService('+idx+')">Reiniciar horas</button></div>'+
+   '<button class="gh sm" type="button" style="color:var(--b)" onclick="deleteMachine(\''+m.id+'\')">🗑️ Eliminar máquina</button>'+
    '</div></div></div>';
  }).join("");
  syncTechCards();
+}
+function scrollToEmpMachines(){
+ var anc=$("empMachinesAnchor");
+ if(anc)anc.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function duplicateMachine(id){
+ var m=(db.machines||[]).filter(function(x){return x.id===id})[0];if(!m)return;
+ var nk="m_"+uid();
+ var copy=JSON.parse(JSON.stringify(m));
+ copy.id=uid();
+ copy.tech=nk;
+ copy.name=(m.name||"Máquina")+" (copia)";
+ copy.used=0;
+ copy.active=true;
+ if(!Array.isArray(copy.supplyTypes))copy.supplyTypes=defaultSupplyTypesFor(copy.calcType||"piece",nk).slice();
+ db.machines.push(copy);
+ save();
+ syncMachineSelects();renderMachineSettings();renderInv();renderExpenses();renderBoard();syncAllCatalogConsumers();
+ toast("Máquina duplicada ✓");
+}
+function deleteEditingMachine(){
+ if(!editMachineId)return;
+ var id=editMachineId;
+ closeDrawers();
+ deleteMachine(id);
 }
 function toggleMachineActive(idx){
  var m=db.machines&&db.machines[idx];if(!m)return;
@@ -9549,6 +9586,8 @@ function openMachineDrawer(id){
  $("mKw").value=m&&m.kw!=null?m.kw:0.5;
  $("mWearHr").value=m&&m.wearHr!=null?m.wearHr:10;
  $("mService").value=m&&m.service?m.service:1500;
+ if($("mActive"))$("mActive").checked=m?(m.active!==false):true;
+ if($("btnDelMachineDr"))$("btnDelMachineDr").style.display=m?"":"none";
  syncMachineDrDep();
  renderIconPicker();
  openDrawer("machineDrawer");
@@ -9587,17 +9626,18 @@ function saveMachine(){
  var kw=Math.max(0,+$("mKw").value||0);
  var wearHr=Math.max(0,+$("mWearHr").value||0);
  var service=Math.max(1,+$("mService").value||1500);
+ var active=$("mActive")?$("mActive").checked:true;
  if(editMachineId){
   var m=(db.machines||[]).filter(function(x){return x.id===editMachineId})[0];
   if(m){
-   m.name=name;m.calcType=calcType;m.icon=mIconPick;m.purchaseCost=purchaseCost;m.lifeHours=lifeHours;m.rateMin=rateMin;m.kw=kw;m.wearHr=wearHr;m.service=service;
+   m.name=name;m.calcType=calcType;m.icon=mIconPick;m.purchaseCost=purchaseCost;m.lifeHours=lifeHours;m.rateMin=rateMin;m.kw=kw;m.wearHr=wearHr;m.service=service;m.active=active;
    if(m.tech==="laser")db.settings.laser=rateMin;
    if(m.tech==="vinyl")db.settings.vinyl=rateMin;
    if(m.tech==="3d")db.settings.td=rateMin;
   }
  }else{
   var tk="m_"+uid();
-  db.machines.push({id:uid(),tech:tk,calcType:calcType,icon:mIconPick,name:name,purchaseCost:purchaseCost,lifeHours:lifeHours,active:true,rateMin:rateMin,used:0,service:service,kw:kw,wearHr:wearHr,supplyTypes:defaultSupplyTypesFor(calcType,tk)});
+  db.machines.push({id:uid(),tech:tk,calcType:calcType,icon:mIconPick,name:name,purchaseCost:purchaseCost,lifeHours:lifeHours,active:active,rateMin:rateMin,used:0,service:service,kw:kw,wearHr:wearHr,supplyTypes:defaultSupplyTypesFor(calcType,tk)});
  }
  save();closeDrawers();
  syncMachineSelects();renderMachineSettings();renderInv();renderExpenses();renderBoard();syncAllCatalogConsumers();

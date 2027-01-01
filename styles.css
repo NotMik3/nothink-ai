@@ -5701,8 +5701,8 @@ body[data-mode="light"]{
  --m:#5A5349;
  --f:#7A7165;
  --l:rgba(22,19,15,0.14);
- --gb:#16130F;
- --gbh:#433A2E;
+ --gb:var(--pc-bd-col,rgba(22,19,15,0.18));
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col,rgba(22,19,15,0.28)));
  --a:#F2C230;
  --ar:242,194,48;
  --a2:#F26A4B;
@@ -5710,7 +5710,7 @@ body[data-mode="light"]{
  --a-ink:#16130F;
  --a-ink-rgb:22,19,15;
  --a-fg:#16130F;
- --a-btn-bd:#16130F;
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
  --sh:4px 4px 0 #16130F;
 }
 
@@ -7823,52 +7823,82 @@ body[data-mode="light"][data-surface="soft"]{
  --pc-bd-w:1px;
  --pc-bd-col:rgba(var(--ar),0.14);
  --pc-sub-bd:rgba(var(--ar),0.16);
+ --gb:var(--pc-bd-col);
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col));
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
 }
 body[data-mode="light"][data-surface="glass"]{
  --pc-bd-w:1px;
  --pc-bd-col:rgba(var(--ar),0.20);
  --pc-sub-bd:rgba(var(--ar),0.20);
+ --gb:var(--pc-bd-col);
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col));
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
 }
 body[data-mode="light"][data-surface="crystal"]{
  --pc-bd-w:1px;
  --pc-bd-col:rgba(var(--ar),0.24);
  --pc-sub-bd:rgba(var(--ar),0.22);
+ --gb:var(--pc-bd-col);
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col));
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
 }
 body[data-mode="light"][data-surface="solid"]{
  --pc-bd-w:1.5px;
  --pc-bd-col:rgba(var(--ar),0.28);
  --pc-sub-bd:rgba(var(--ar),0.22);
+ --gb:var(--pc-bd-col);
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col));
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
 }
 body[data-mode="light"][data-surface="outline"]{
  --pc-bd-w:2px;
  --pc-bd-col:color-mix(in srgb,var(--a) 62%,var(--pc-ink));
  --pc-sub-bd:color-mix(in srgb,var(--a) 45%,var(--pc-ink));
+ --gb:var(--pc-bd-col);
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col));
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
 }
 
 body[data-mode="dark"][data-surface="soft"]{
  --pc-bd-w:1px;
  --pc-bd-col:rgba(255,255,255,0.08);
  --pc-sub-bd:rgba(255,255,255,0.10);
+ --gb:var(--pc-bd-col);
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col));
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
 }
 body[data-mode="dark"][data-surface="glass"]{
  --pc-bd-w:1px;
  --pc-bd-col:rgba(255,255,255,0.12);
  --pc-sub-bd:rgba(255,255,255,0.13);
+ --gb:var(--pc-bd-col);
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col));
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
 }
 body[data-mode="dark"][data-surface="crystal"]{
  --pc-bd-w:1px;
  --pc-bd-col:rgba(255,255,255,0.15);
  --pc-sub-bd:rgba(255,255,255,0.15);
+ --gb:var(--pc-bd-col);
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col));
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
 }
 body[data-mode="dark"][data-surface="solid"]{
  --pc-bd-w:1.5px;
  --pc-bd-col:color-mix(in srgb,var(--a) 28%,rgba(255,255,255,0.12));
  --pc-sub-bd:rgba(255,255,255,0.14);
+ --gb:var(--pc-bd-col);
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col));
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
 }
 body[data-mode="dark"][data-surface="outline"]{
  --pc-bd-w:2px;
  --pc-bd-col:color-mix(in srgb,var(--a) 55%,rgba(255,255,255,0.22));
  --pc-sub-bd:color-mix(in srgb,var(--a) 40%,rgba(255,255,255,0.18));
+ --gb:var(--pc-bd-col);
+ --gbh:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col));
+ --a-btn-bd:color-mix(in srgb,var(--a) 68%,var(--pc-ink));
 }
 
 /* TODAS las tarjetas principales obedecen exactamente el mismo borde configurado */
@@ -8732,5 +8762,251 @@ body:not(.pub) .q-step-qty button{
 }
 #pubDarkBtn .nt-em,#pubAdmEditBtn .nt-em,#pubAdmGearBtn .nt-em,#pubSearchBtn .nt-em,#pubFavBtn .nt-em,#pubShareFab .nt-em{font-size:17px}
 .pub-wa-dot .nt-em{font-size:16px}
+
+/* v5.81 BORDES 100% UNIFICADOS + INVENTARIO + ACCIONES RÁPIDAS + MIS MÁQUINAS */
+
+/* A) Tarjetas e islas principales obedecen siempre el estilo y borde configurado */
+body:not(.pub) .kp.kp-row3,
+.kp.kp-row3,
+body:not(.pub) .cli-top-card,
+.cli-top-card,
+.emp,
+.bud-wrap,
+.flt,
+.inv-kind-tabs,
+.mac-card-wrap,
+.set-sub-card,
+.inv-tray,
+.inv-tray-search,
+body[data-mode="dark"] .kp.kp-row3,
+body[data-mode="dark"] .cli-top-card,
+body[data-mode="dark"] .emp,
+body[data-mode="dark"] .bud-wrap,
+body[data-mode="dark"] .flt,
+body[data-mode="dark"] .inv-kind-tabs,
+body[data-mode="dark"] .mac-card-wrap,
+body[data-mode="dark"] .set-sub-card,
+body[data-mode="dark"] .inv-tray,
+body[data-mode="dark"] .inv-tray-search{
+ background:var(--pc-card-bg)!important;
+ backdrop-filter:var(--pc-card-blur)!important;
+ -webkit-backdrop-filter:var(--pc-card-blur)!important;
+ border:var(--pc-bd-w) solid var(--pc-bd-col)!important;
+ box-shadow:var(--pc-sh-md)!important;
+}
+.bud-wrap{
+ padding:14px 16px!important;
+ border-radius:20px!important;
+}
+.flt{
+ padding:10px 12px!important;
+ border-radius:20px!important;
+}
+.inv-kind-tabs{
+ border-radius:20px!important;
+ padding:5px!important;
+ gap:6px!important;
+}
+.emp{
+ border-radius:20px!important;
+}
+.inv-tray-search{
+ box-shadow:none!important;
+ border-radius:16px!important;
+ padding:8px 12px!important;
+}
+
+/* B) Quitar cápsula exterior en .mac-strip (#expStrip, #catStrip, #setStrip, .fin-strip) */
+body:not(.pub) .mac-strip,
+body:not(.pub) #expStrip,
+body:not(.pub) #catStrip,
+body:not(.pub) #setStrip,
+body:not(.pub) .fin-strip{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ padding:0!important;
+ border-radius:0!important;
+ gap:10px!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+
+/* C) Sub-elementos, íconos, filtros y botones secundarios con borde fino acorde al tema */
+.sh-sheet-ico,
+body[data-mode="dark"] .sh-sheet-ico,
+.inv-ico-btn:not(.pri):not(.on),
+body[data-mode="dark"] .inv-ico-btn:not(.pri):not(.on),
+.mac-pills-bar button:not(.on),
+.mac-fpill:not(.on),
+.mac-pill:not(.on),
+.inv-st-pill:not(.on),
+body[data-mode="dark"] .mac-fpill:not(.on),
+body[data-mode="dark"] .inv-st-pill:not(.on),
+.set-row,
+.exp-bottom-bar button,
+.flt .fd,
+.flt input.fd,
+.flt select.fd,
+.sup-chip,
+.mac-card-hrs,
+.mac-stat,
+.ico-opt:not(.on),
+.prow{
+ border:1px solid var(--pc-sub-bd)!important;
+ box-shadow:none!important;
+}
+.sh-sheet-ico,
+body[data-mode="dark"] .sh-sheet-ico{
+ background:var(--pc-surface)!important;
+ color:var(--pc-ink)!important;
+}
+.inv-ico-btn:not(.pri):not(.on),
+.mac-fpill:not(.on),
+.mac-pill:not(.on),
+.inv-st-pill:not(.on),
+.exp-bottom-bar button{
+ background:var(--pc-card-bg)!important;
+ color:var(--pc-ink)!important;
+ box-shadow:var(--pc-sh-sm)!important;
+}
+.flt .fd,
+.flt input.fd,
+.flt select.fd{
+ background:var(--pc-surface)!important;
+ color:var(--pc-ink)!important;
+}
+.prow{
+ background:var(--pc-card-bg)!important;
+ border-radius:16px!important;
+}
+
+/* D) Estados activos con acento del tema + borde armonizado + texto siempre legible */
+#shPillBar .sh-pbtn.on,
+.oneui-bottom-dock .sh-pbtn.on,
+.sh-pbtn.on,
+.inv-ktab.on,
+.inv-ico-btn.pri,
+.inv-ico-btn.on,
+.mac-pills-bar button.on,
+.mac-fpill.on,
+.mac-pill.on,
+.inv-st-pill.on,
+.ico-opt.on{
+ background:var(--a)!important;
+ color:var(--a-fg)!important;
+ border:1.5px solid color-mix(in srgb,var(--a) 68%,var(--pc-ink))!important;
+ box-shadow:var(--pc-sh-sm)!important;
+}
+#shPillBar .sh-pbtn.on span,
+.oneui-bottom-dock .sh-pbtn.on span,
+.inv-ktab.on span,
+.inv-ktab.on .inv-ktab-c,
+.mac-fpill.on span,
+.inv-ico-btn.pri .nt-em,
+.inv-ico-btn.pri svg,
+.ico-opt.on span{
+ color:var(--a-fg)!important;
+}
+.inv-ktab.on .inv-ktab-c{
+ background:rgba(255,255,255,0.22)!important;
+}
+.inv-ktab:not(.on){
+ color:var(--pc-ink)!important;
+ background:transparent!important;
+}
+.inv-ico-btn .nt-em{
+ font-size:16px;
+ line-height:1;
+}
+
+/* E) Mis máquinas — Barra de salto rápido + acciones siempre visibles */
+.mac-jump-bar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:0 0 14px;
+ padding:10px 12px;
+ border-radius:16px;
+ background:var(--pc-cream);
+ border:1px solid var(--pc-sub-bd);
+}
+.mac-card-wrap{
+ border-radius:18px!important;
+ overflow:hidden;
+}
+.mac-card-wrap.on{
+ border-color:color-mix(in srgb,var(--a) 55%,var(--pc-bd-col))!important;
+}
+.mac-card-head-row{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:12px 14px 8px;
+}
+.mac-card-head-row .mac-card-btn{
+ flex:1;
+ min-width:0;
+ padding:0!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ text-align:left;
+ cursor:pointer;
+}
+.mac-card-stats-wrap{
+ padding:0 14px 12px;
+}
+.mac-card-actions{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:6px;
+ padding:10px 14px 12px;
+ border-top:1px solid var(--l);
+ background:rgba(var(--ar),0.025);
+}
+.mac-act-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ min-height:32px;
+ padding:0 11px;
+ border-radius:999px;
+ background:var(--pc-surface);
+ color:var(--pc-ink);
+ border:1px solid var(--pc-sub-bd);
+ font-size:11.5px;
+ font-weight:700;
+ cursor:pointer;
+ transition:transform .12s ease,background .14s ease,border-color .14s ease;
+}
+.mac-act-btn:hover{
+ background:var(--pc-sel);
+ border-color:color-mix(in srgb,var(--a) 45%,var(--pc-sub-bd));
+}
+.mac-act-btn:active{transform:scale(.96)}
+.mac-act-btn.danger{
+ color:var(--b);
+ margin-left:auto;
+}
+.mac-act-btn.danger:hover{
+ background:color-mix(in srgb,var(--b) 12%,var(--pc-surface));
+ border-color:color-mix(in srgb,var(--b) 42%,var(--pc-sub-bd));
+}
+.mac-card-wrap .mac-card-ico .nt-em{font-size:19px}
+@media(max-width:460px){
+ .mac-act-btn.danger{margin-left:0}
+ .mac-act-btn{padding:0 10px;font-size:11px}
+}
+
+/* F) Capas z-index blindadas para editar / crear máquinas sobre el modal de Configuración */
+#empModal{z-index:55!important}
+#machineDrawer{z-index:80!important}
+#quickAddOptModal{z-index:115!important}
+#confirmModal{z-index:130!important}
 
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
