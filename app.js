@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.84";
+var KEY="nothink_ai_v4",APP_VERSION="v5.86";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -8318,7 +8318,7 @@ function applyThemeVisuals(skipParticles){
   document.documentElement.style.backgroundColor=bgCol;
   if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")&&(!isGuestPublicVisit()||pubBootRevealed)){
    localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
-    v:584,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
+    v:586,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
     sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol
    }));
   }
@@ -11652,16 +11652,17 @@ function renderPubCarouselBlock(items,carId,isEd){
  var total=items.length;
  var curIdx=Math.min(total-1,Math.max(0,+pubCatCarState[carId]||0));
  pubCatCarState[carId]=curIdx;
+ var isLast=(curIdx===total-1)?1:0;
  var safeCarId=esc(String(carId));
  var slidesHtml=items.map(function(p,i){
-  return '<div class="pc-cat-slide">'+renderPublicCardHtml(p,i,isEd)+'</div>';
+  return '<div class="pc-cat-slide'+(i===curIdx?' is-cur':'')+'" data-sidx="'+i+'">'+renderPublicCardHtml(p,i,isEd)+'</div>';
  }).join("");
  var dotsHtml=items.map(function(_,i){
   return '<button class="pc-cat-dot'+(i===curIdx?' on':'')+'" type="button" aria-label="Ver producto '+(i+1)+'" onclick="goPubCatCar(this,'+i+')"></button>';
  }).join("");
- return '<div class="pc-cat-car" data-car-id="'+safeCarId+'" data-idx="'+curIdx+'" data-total="'+total+'" data-paused="0" data-hold-until="0" onmouseenter="setPubCatCarHover(this,true)" onmouseleave="setPubCatCarHover(this,false)">'+
+ return '<div class="pc-cat-car" style="--car-idx:'+curIdx+';--car-last:'+isLast+'" data-car-id="'+safeCarId+'" data-idx="'+curIdx+'" data-total="'+total+'" data-paused="0" data-hold-until="0" onmouseenter="setPubCatCarHover(this,true)" onmouseleave="setPubCatCarHover(this,false)">'+
   '<div class="pc-cat-viewport">'+
-   '<div class="pc-cat-track" style="transform:translate3d(-'+(curIdx*100)+'%,0,0)">'+slidesHtml+'</div>'+
+   '<div class="pc-cat-track">'+slidesHtml+'</div>'+
   '</div>'+
   '<div class="pc-cat-ctrl">'+
    '<button class="pc-cat-arrow" type="button" aria-label="Anterior" onclick="stepPubCatCar(this,-1)">‹</button>'+
@@ -11679,8 +11680,10 @@ function applyPubCatCarIndex(carEl,newIdx,isManual){
  var carId=carEl.getAttribute("data-car-id")||"";
  if(carId)pubCatCarState[carId]=idx;
  carEl.setAttribute("data-idx",String(idx));
- var track=carEl.querySelector(".pc-cat-track");
- if(track)track.style.transform="translate3d(-"+(idx*100)+"%,0,0)";
+ carEl.style.setProperty("--car-idx",String(idx));
+ carEl.style.setProperty("--car-last",(idx===total-1)?"1":"0");
+ var slides=carEl.querySelectorAll(".pc-cat-slide");
+ for(var s=0;s<slides.length;s++)slides[s].classList.toggle("is-cur",s===idx);
  var dots=carEl.querySelectorAll(".pc-cat-dot");
  for(var i=0;i<dots.length;i++)dots[i].classList.toggle("on",i===idx);
  var cnt=carEl.querySelector(".pc-cat-cnt");

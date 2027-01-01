@@ -9742,4 +9742,235 @@ body.pub #pubServicesGrid .pc-cat-car{
  .pc-cat-ctrl{gap:10px;margin-top:8px}
 }
 
+/* v5.85 HERO Y BARRA SUPERIOR COMPACTOS EN CELULAR (LAPTOP INTACTO) */
+
+/* A) Líneas de borde limpias del Hero y tira de especificaciones */
+.pub-hero-stage.pc-hero,
+.pub-hero-stage.pc-hero.has-bg{
+ border-bottom:var(--pc-bd-w) solid var(--pc-bd-col)!important;
+}
+.pc-specs-strip{
+ border-bottom:var(--pc-bd-w) solid var(--pc-bd-col)!important;
+}
+.pc-spec-item{
+ border-right:1px solid var(--pc-sub-bd)!important;
+}
+
+/* B) Solo celular (<= 820px): laptop intacto */
+@media(max-width:820px){
+ .tb.ptb{
+  padding:8px 12px!important;
+  gap:6px!important;
+ }
+ .tb.ptb .pbr-av{
+  width:34px!important;
+  height:34px!important;
+ }
+ .tb.ptb .pbr{
+  font-size:14.5px!important;
+ }
+ .tb.ptb .ta{
+  gap:6px!important;
+ }
+ .tb.ptb .ic{
+  width:34px!important;
+  height:34px!important;
+ }
+ .tb.ptb .p1.sm{
+  padding:0 11px!important;
+  min-height:34px!important;
+  font-size:12px!important;
+ }
+
+ .pub-hero-stage.pc-hero,
+ .pub-hero-stage.pc-hero.has-bg{
+  padding:14px 14px 14px!important;
+ }
+ .pub-hero-stage.pc-hero .pc-hero-inner{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.18fr) 124px!important;
+  gap:10px 12px!important;
+  align-items:center!important;
+ }
+ .pub-hero-stage.pc-hero .pub-hero-fg.pc-hero-copy{
+  align-items:flex-start!important;
+  text-align:left!important;
+  min-width:0!important;
+ }
+ .pub-hero-stage.pc-hero .pc-hero-showcase{
+  width:124px!important;
+  justify-self:center!important;
+ }
+ .pub-hero-stage.pc-hero .zstep-num.pc-eyebrow{
+  font-size:8.5px!important;
+  padding:2px 8px!important;
+  margin-bottom:6px!important;
+  box-shadow:none!important;
+ }
+ .pub-hero-stage.pc-hero .ztitle.pc-hero-h1{
+  font-size:21px!important;
+  line-height:1.08!important;
+  letter-spacing:-.03em!important;
+ }
+ .pub-hero-stage.pc-hero .pc-sticker-line{
+  color:var(--pc-ink)!important;
+  text-shadow:none!important;
+  text-decoration:underline;
+  text-decoration-color:var(--a);
+  text-decoration-thickness:3px;
+  text-underline-offset:3px;
+ }
+ .pub-hero-stage.pc-hero .zdesc.pc-hero-sub{
+  font-size:11.5px!important;
+  line-height:1.35!important;
+  margin-top:6px!important;
+  display:-webkit-box!important;
+  -webkit-line-clamp:2!important;
+  -webkit-box-orient:vertical!important;
+  overflow:hidden!important;
+ }
+ .pub-hero-stage.pc-hero .pc-hero-ctas{
+  margin-top:10px!important;
+  gap:6px!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+ }
+ .pub-hero-stage.pc-hero .pc-hero-ctas .pc-btn-yellow,
+ .pub-hero-stage.pc-hero .pc-hero-ctas .pc-btn-white{
+  min-height:32px!important;
+  padding:0 11px!important;
+  font-size:11.5px!important;
+  box-shadow:var(--pc-sh-sm)!important;
+ }
+ .pub-hero-stage.pc-hero .pub-hero-acts{
+  justify-content:flex-start!important;
+  margin-top:8px!important;
+ }
+
+ /* Barajas mini compactas a la derecha */
+ .pc-deck-wrap{
+  gap:6px!important;
+  padding:2px 0!important;
+ }
+ .pc-deck-stage{
+  width:112px!important;
+  height:142px!important;
+ }
+ .pc-deck-card{
+  border-radius:14px!important;
+ }
+ .pc-deck-card[data-pos="1"]{
+  transform:translate3d(12px,4px,0) rotate(5deg) scale(0.93)!important;
+ }
+ .pc-deck-card[data-pos="2"]{
+  transform:translate3d(-10px,6px,0) rotate(-5.5deg) scale(0.88)!important;
+ }
+ .pc-deck-card[data-pos="3"]{
+  transform:translate3d(6px,9px,0) rotate(7deg) scale(0.83)!important;
+ }
+ .pc-deck-card.is-deal-out{
+  transform:translate3d(60px,-10px,0) rotate(12deg) scale(0.9)!important;
+ }
+ .pc-deck-ft{
+  padding:5px 7px!important;
+  gap:4px!important;
+ }
+ .pc-deck-ft span{
+  font-size:9.5px!important;
+ }
+ .pc-deck-ft i{
+  flex:0 0 18px!important;
+  width:18px!important;
+  height:18px!important;
+  font-size:10px!important;
+ }
+ .pc-deck-dot{
+  width:5px!important;
+  height:5px!important;
+ }
+ .pc-deck-dot.on{
+  width:14px!important;
+ }
+
+ .pub-div-search{
+  margin-top:8px!important;
+  margin-bottom:14px!important;
+ }
+ .pub-sbar{
+  min-height:40px!important;
+ }
+}
+
+@media(max-width:640px){
+ .pc-specs-strip{
+  display:flex!important;
+  overflow-x:auto!important;
+  scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch;
+  margin-bottom:10px!important;
+ }
+ .pc-specs-strip::-webkit-scrollbar{
+  display:none;
+ }
+ .pc-spec-item{
+  flex:0 0 auto!important;
+  min-width:max-content!important;
+  padding:7px 12px!important;
+  border-bottom:0!important;
+  border-right:1px solid var(--pc-sub-bd)!important;
+  text-align:left!important;
+ }
+ .pc-spec-item:last-child{
+  border-right:0!important;
+ }
+ .pc-spec-item dt{
+  font-size:8.5px!important;
+  margin-bottom:1px!important;
+ }
+ .pc-spec-item dd{
+  font-size:11.5px!important;
+ }
+}
+
+@media(max-width:360px){
+ .pub-hero-stage.pc-hero .pc-hero-inner{
+  grid-template-columns:minmax(0,1fr) 104px!important;
+  gap:8px!important;
+ }
+ .pub-hero-stage.pc-hero .pc-hero-showcase{
+  width:104px!important;
+ }
+ .pc-deck-stage{
+  width:100px!important;
+  height:128px!important;
+ }
+}
+
+/* v5.86 PEEK DEL SIGUIENTE PRODUCTO EN CELULAR */
+.pc-cat-track{
+ transform:translate3d(calc(var(--car-idx,0) * -100%),0,0);
+}
+@media(max-width:720px){
+ .pc-cat-viewport{
+  padding:8px 0 12px!important;
+ }
+ .pc-cat-track{
+  transform:translate3d(calc(var(--car-idx,0) * -86% + var(--car-last,0) * 14%),0,0)!important;
+ }
+ .pc-cat-slide{
+  flex:0 0 86%!important;
+  min-width:86%!important;
+  padding:0 10px 0 2px!important;
+  transition:opacity .35s ease,transform .35s ease!important;
+ }
+ .pc-cat-slide:not(.is-cur){
+  opacity:.68;
+  transform:scale(0.965);
+ }
+ .pc-cat-slide.is-cur{
+  opacity:1;
+  transform:scale(1);
+ }
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

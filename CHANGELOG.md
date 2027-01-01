@@ -1289,3 +1289,20 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - Cuando una categoría, **Favoritos**, **Sin categoría** o **Servicios y rentas** tiene 2 o más productos, se muestran en un carrusel editorial suave con deslizamiento automático cada **5 segundos**.
   - Incluye **flechas `‹` / `›`**, **puntitos interactivos**, contador `1 / N`, **swipe táctil en celular**, pausa al pasar el cursor y retención de **8 segundos** tras tocar controles manuales.
   - En **Modo edición** el auto-deslizamiento se pausa automáticamente para editar cómodo (manteniendo flechas y puntitos).
+
+## v5.85 — Parte superior del Catálogo compacta en celular (laptop intacto)
+- **Cabecera móvil más clara y compacta**:
+  - Agregado ícono `🛒` al botón de carrito para que en móvil no muestre solo `(0)`.
+  - Reducidos sutilmente paddings, logo y tamaño de iconos en `.tb.ptb` para celular.
+- **Hero móvil en 2 columnas equilibradas (sin afectar escritorio)**:
+  - Texto limpio a la izquierda (eyebrow compacto, título `21px`, línea destacada sin sombra negra borrosa y subrayada con el color de acento, subtítulo en 2 líneas y botones compactos).
+  - Mazo de barajas rotando en tamaño mini (`112 × 142 px`) a la derecha (con ajuste extra para pantallas `<= 360px`).
+- **Tira de datos clave en 1 sola fila deslizable en móvil**:
+  - `.pc-specs-strip` pasa de bloque `2×2` alto a una cinta horizontal deslizable (`~44px` de alto) con bordes acordes a tu tema (`--pc-bd-col` / `--pc-sub-bd`).
+  - Buscador `.pub-div-search` ligeramente más compacto y cercano al Hero para mostrar antes los productos.
+
+## v5.86 — Efecto "peek" del siguiente producto en el carrusel móvil
+- **Control responsivo por variables CSS (`--car-idx`, `--car-last`) y clase `.is-cur`**:
+  - En escritorio se mantiene el slide al `100%` sin cambios.
+  - En celular (`<= 720px`) cada slide ocupa el **`86%`** para dejar asomar el **`14%`** del siguiente producto (con ligera escala y opacidad `0.68`) indicando claramente que se puede deslizar.
+  - Al llegar al último producto, se alinea al borde derecho y deja asomar el anterior a la izquierda para evitar huecos vacíos.
