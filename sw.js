@@ -1,6 +1,6 @@
-/* Nothink AI PWA Service Worker — v5.89 (Network-only con respaldo offline, Supabase manda) */
-const SHELL_CACHE = "nothink-shell-v589";
-const CORE_FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png?v=3", "./icon-512.png?v=3"];
+/* Nothink AI PWA Service Worker — v6.0 (Catálogo y Taller separados, Network-only) */
+const SHELL_CACHE = "nothink-shell-v600";
+const CORE_FILES = ["./", "./index.html", "./admin.html", "./manifest.json", "./manifest-admin.json", "./icon-192.png?v=3", "./icon-512.png?v=3"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -22,6 +22,7 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   const isOwnAsset = e.request.mode === "navigate" || /\.(html|css|js|json|png|svg|webp)$/i.test(url.pathname);
+  const isAdminNav = e.request.mode === "navigate" && /admin\.html$/i.test(url.pathname);
   e.respondWith(
     fetch(e.request, { cache: "no-store" })
       .then((res) => {
@@ -31,6 +32,6 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request).then((hit) => hit || caches.match("./index.html")))
+      .catch(() => caches.match(e.request).then((hit) => hit || caches.match(isAdminNav ? "./admin.html" : "./index.html")))
   );
 });

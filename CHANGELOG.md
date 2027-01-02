@@ -1336,3 +1336,26 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - `#shPillBar`, `.q-dock-home` y `.q-step-pill` en `rgba(20,20,23,0.92)` con `backdrop-filter: blur(16px)`.
   - Bandas `.pc-fband--*` en tonos grafito neutros elegantes; switches apagados en `#27272C` con pulgar `#D4D4D8`.
   - `#critCss`, `#prePaint` y `metaThemeColor` actualizados a `#0A0A0C`.
+
+## v5.90 — Limpieza técnica segura
+- **Código JavaScript (`app.js`)**:
+  - Corregido el resto inofensivo `;+pubCurrentMonthKicker()+")` en `openPubLookModal()`.
+  - Eliminadas las variables y clases muertas del antiguo mazo de barajas (`pubHeroDeck*`, `pc-no-deck`), manteniendo `stopPubHeroSlide()` para compatibilidad.
+- **Limpieza de CSS muerto (`styles.css`)**:
+  - Eliminados los bloques de selectores retirados que ya no existían en HTML ni JS (`.pc-hero-card*`, `.pc-deck-*`, `.pc-no-deck`, `.pc-specs-strip`, `.pc-spec-item`), reduciendo líneas y facilitando el mantenimiento.
+- **PWA e íconos internos (`manifest.json`, `index.html`)**:
+  - Alineados `background_color` y `theme_color` de `manifest.json` a `#0A0A0C` (OLED neutro).
+  - Unificados los últimos 8 íconos SVG de interfaz internos (Dashboard `+` / engrane, pestañas de `#v-board` y *Reseñas* / *Precios* de `#catStrip`) a emojis `.nt-em`.
+
+## v6.0 — Separación real (Catálogo ultra-ligero + Taller en `admin.html`) y Modo Edición pulido
+- **Catálogo Público dedicado (`index.html`, `catalog.css`, `catalog.js`)**:
+  - Ahora tus clientes en `nothink.cc` descargan únicamente el catálogo público limpio (~60 KB totales frente a ~1.5 MB antes) sin cotizador, finanzas ni modales internos.
+  - Mantiene **paridad visual y funcional**: banner de fotos full-bleed, cinta de mensajes sincronizada, productos editoriales con carruseles automáticos y *peek* móvil, bloques destacados editables, servicios con extras y contrato, combos, carrito WhatsApp, favoritos, comparador, QR, reseñas, FAQs, términos dinámicos, mantenimiento, modo oscuro OLED neutro, anti-caché blindado y analítica.
+  - Mantener el logo **5 s** o presionar **`Ctrl + Shift + E`** te lleva directo a `./admin.html` (y `?admin=1` redirige inmediato).
+- **Taller completo en `admin.html` + `manifest-admin.json`**:
+  - PWA independiente instalable en `/admin.html` (`Nothink AI · Taller`).
+  - `copyPublicLink()`, `getCatalogQrUrl()` y el nuevo botón **`🌐 Ver real` / `Abrir catálogo real`** apuntan siempre al catálogo público limpio (`nothink.cc`).
+- **Modo Edición pulido**:
+  - Cinta sticky `#pubEditModeRibbon` adaptada al tema claro y OLED oscuro con indicador de sincronización en vivo (`⏳ Publicando...` → `✓ Publicado` / `● Guardado local`).
+  - Botones rápidos en 1 fila desplazable en móvil: `➕ Producto`, `✨ Servicio`, `🧩 Bloque`, `🖼️ Banner`, `⚙️ Opciones`, `🌐 Ver real` y `Listo ✓`.
+  - Etiqueta flotante `✏️ Editar mensajes` en la cinta de mensajes, botones del banner legibles sobre cualquier foto, contorno punteado limpio y barra de acciones uniforme en cada tarjeta de producto.

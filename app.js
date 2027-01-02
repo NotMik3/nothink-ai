@@ -1,5 +1,6 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.89";
+var KEY="nothink_ai_v4",APP_VERSION="v6.0";
+var IS_ADMIN_PAGE=(typeof document!=="undefined"&&document.body&&document.body.getAttribute("data-app-role")==="admin")||/admin\.html$/i.test(location.pathname||"");
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -633,6 +634,7 @@ function save(){
   if(pack.toStore.length)ntMediaPutBatch(pack.toStore).then(renderStorageMeter);
   renderStorageMeter();
   renderBackupReminder();
+  if(typeof setPubEditSyncState==="function")setPubEditSyncState(sbHasActiveSession()?"saving":"local");
   if(typeof scheduleCloudAutoPush==="function")scheduleCloudAutoPush();
   return true;
  }catch(e){
@@ -945,7 +947,8 @@ function parseLocalDate(iso){
 }
 function copyPublicLink(){
  var custom=(db.settings&&db.settings.catalogUrl||"").trim();
- var url=custom||(isHostedWeb()?location.origin:(location.href.split("?")[0].split("#")[0]+"?catalogo=1"));
+ var baseLocal=location.href.split("?")[0].split("#")[0].replace(/admin\.html$/i,"index.html");
+ var url=custom||(isHostedWeb()?location.origin:baseLocal);
  if(navigator.clipboard&&navigator.clipboard.writeText){
   navigator.clipboard.writeText(url).then(function(){toast("Enlace público copiado")},function(){toast(url)});
  }else{
@@ -1157,6 +1160,24 @@ function renderPubAdminDrawer(){
    '<button class="gh sm" type="button" style="color:var(--b)" onclick="delReview(\''+r.id+'\')">Eliminar</button></div></div>';
   }).join(""):'<div class="emp">Aún no hay reseñas de clientes.</div>';
   foot.innerHTML='<button class="p2" type="button" onclick="closeDrawers()">Cerrar</button>';
+ }
+}
+function openRealPublicCatalog(){
+ var custom=(db.settings&&db.settings.catalogUrl||"").trim();
+ var url=custom?custom:(isHostedWeb()?(location.origin+"/?t="+Date.now()):"./index.html");
+ window.open(url,"_blank","noopener");
+}
+function setPubEditSyncState(state){
+ var pill=$("pubEditSyncPill");if(!pill)return;
+ if(state==="saving"){
+  pill.className="pub-ed-sync is-saving";
+  pill.textContent="⏳ Publicando...";
+ }else if(state==="local"){
+  pill.className="pub-ed-sync is-local";
+  pill.textContent="● Guardado local";
+ }else{
+  pill.className="pub-ed-sync is-saved";
+  pill.textContent="✓ Publicado";
  }
 }
 function syncPubAdminAfterMutation(){
@@ -4746,7 +4767,7 @@ function getCatalogQrUrl(){
  var custom=(db.settings&&db.settings.catalogUrl||"").trim();
  if(custom)return custom;
  if(isHostedWeb())return location.origin;
- if(location.protocol.indexOf("http")===0)return location.origin+location.pathname+"?catalogo=1";
+ if(location.protocol.indexOf("http")===0)return location.origin+location.pathname.replace(/admin\.html$/i,"index.html");
  return "https://nothink.cc";
 }
 function drawQrOnCtx(ctx,text,x,y,size,fg){
@@ -8318,7 +8339,7 @@ function applyThemeVisuals(skipParticles){
   document.documentElement.style.backgroundColor=bgCol;
   if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")&&(!isGuestPublicVisit()||pubBootRevealed)){
    localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
-    v:589,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
+    v:600,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
     sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol
    }));
   }
@@ -10406,7 +10427,7 @@ function toggleSwEl(id){
 /* EDICIÓN EN VIVO EN MODO ADMIN (SIN SALIR DEL CATÁLOGO) */
 function openPubLookModal(){
  var rawK=String(db.look.pubKicker||"").trim();
- if($("plKicker")){$("plKicker").value=(rawK==="Catálogo personalizado")?"":rawK;+pubCurrentMonthKicker()+")"}
+ if($("plKicker"))$("plKicker").value=(rawK==="Catálogo personalizado")?"":rawK;
  if($("plSub"))$("plSub").value=db.look.pubSub||"";
  if($("plPhraseMode"))$("plPhraseMode").value=db.look.pubPhraseMode||"auto";
  if($("plPhrases"))$("plPhrases").value=db.look.pubPhrases||"";
@@ -10542,11 +10563,9 @@ function savePubMirrorModal(){
  toast("Tarifas de Renta de Espejo actualizadas");
 }
 /* PORTAFOLIO / BANNER FULL-BLEED DE FOTOS DE LADO A LADO + CINTA DE MENSAJES SINCRONIZADA (v5.88) */
-var portDraftImg="",activePortItem=null,portProdChoices=[],pubHeroSlideTimer=null,pubHeroDeckTimeout=null,pubHeroSlideIdx=0,pubHeroDeckList=[],pubHeroDeckPaused=false,pubHeroDeckBusy=false;
+var portDraftImg="",activePortItem=null,portProdChoices=[],pubHeroSlideTimer=null;
 function stopPubHeroSlide(){
  if(pubHeroSlideTimer){clearInterval(pubHeroSlideTimer);pubHeroSlideTimer=null}
- if(pubHeroDeckTimeout){clearTimeout(pubHeroDeckTimeout);pubHeroDeckTimeout=null}
- pubHeroDeckBusy=false;
 }
 function getPubMarqueeDur(){
  var v=+(db&&db.look&&db.look.pubMarqueeSpeed)||26;
@@ -10629,7 +10648,6 @@ function renderPublicPortfolio(){
  wrap.style.display=hasBg?"block":"none";
  if(stage){
   stage.classList.toggle("has-bg",hasBg);
-  stage.classList.remove("pc-no-deck");
  }
  if($("pubAddPortBtn"))$("pubAddPortBtn").style.display=isEd?"inline-flex":"none";
  if(mgr){
@@ -12251,6 +12269,7 @@ function isHostedWeb(){
  return location.protocol.indexOf("http")===0&&!/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname);
 }
 function isGuestPublicVisit(){
+ if(IS_ADMIN_PAGE&&!isPublicUrlMode)return false;
  return isPublicUrlMode||(isHostedWeb()&&!sbHasActiveSession());
 }
 function hasAdminPin(){return false}
@@ -13243,6 +13262,7 @@ function cloudPushAll(silent){
   cloudSyncBusy=true;
   setSyncSpinning(true);
   if($("cloudStatusBadge"))$("cloudStatusBadge").textContent="Subiendo...";
+  if(typeof setPubEditSyncState==="function")setPubEditSyncState("saving");
   return sbMigratePublicMediaToStorage({silent:silent}).then(function(mig){
    return sbMigratePrivateReceiptsToStorage().then(function(){return mig});
   }).then(function(mig){
@@ -13263,6 +13283,7 @@ function cloudPushAll(silent){
     saveCloudCfgObj(c);
     var extra=(mig&&mig.uploaded>0)?(" ("+mig.uploaded+" foto"+(mig.uploaded===1?"":"s")+" migrada"+(mig.uploaded===1?"":"s")+" a CDN)"):"";
     if($("clSyncMsg"))$("clSyncMsg").textContent="✓ Datos privados y Catálogo Público actualizados en vivo"+extra+".";
+    if(typeof setPubEditSyncState==="function")setPubEditSyncState("saved");
     if(!silent)toast("Nube y Catálogo actualizados"+extra+" ✓");
     return true;
    });
@@ -13272,6 +13293,7 @@ function cloudPushAll(silent){
    syncCloudUI();
    logAppError("cloudPush",err&&err.message?err.message:String(err));
    if($("clSyncMsg"))$("clSyncMsg").textContent="Error al sincronizar: "+(err&&err.message||"revisa tu conexión");
+   if(typeof setPubEditSyncState==="function")setPubEditSyncState("local");
    if(!silent)toast("Error al subir a la nube");
    return false;
   }).finally(function(){
