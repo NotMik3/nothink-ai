@@ -37,11 +37,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
 <style id="critCss">html{background:#fff;overflow-x:clip}body{margin:0}#pubBootCurtain{display:flex;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:#fff;transition:opacity .24s ease;pointer-events:auto}body[data-mode="dark"] #pubBootCurtain{background:#0A0A0C}body.boot-ready #pubBootCurtain{opacity:0;pointer-events:none}body.boot-gone #pubBootCurtain{display:none!important}body:not(.boot-ready) .pub-shell{opacity:0;visibility:hidden}#pubBootCurtain .pbc-mark{width:50px;height:50px;border-radius:16px;border:2px solid #16130F;background:#F2C230;box-shadow:4px 4px 0 #16130F;display:grid;place-items:center;color:#16130F;font:800 20px/1 Archivo,system-ui,sans-serif;animation:pbcPulse 1.3s ease-in-out infinite}@keyframes pbcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}</style>
-<link rel="stylesheet" href="./catalog.css?v=6.3">
+<link rel="stylesheet" href="./catalog.css?v=6.4">
 </head>
 <body class="pub" data-theme="popcraft" data-mode="light" data-surface="solid" data-shadow="medium" data-bg="dots">
 <div id="pubBootCurtain" aria-hidden="true"><div class="pbc-mark">N</div></div>
-<script id="prePaint">(function(){try{if(/[?&]editar=1(?:&|$)/.test(location.search)){location.replace("./editor.html");return}if(/[?&]admin=1(?:&|$)/.test(location.search)){location.replace("./admin.html");return}var pb=JSON.parse(localStorage.getItem("nothink_pub_boot_v1")||"null");if(pb&&pb.m){document.body.setAttribute("data-mode",pb.m);document.body.setAttribute("data-theme",pb.t||"popcraft");document.body.setAttribute("data-surface",pb.sf||"solid");document.body.setAttribute("data-shadow",pb.sh||"medium");document.body.setAttribute("data-bg",pb.bg||"dots");document.body.setAttribute("data-bg-int",pb.bgInt||"normal");document.documentElement.style.backgroundColor=(pb.m==="dark"?"#0A0A0C":"#ffffff");if(pb.a)document.documentElement.style.setProperty("--a",pb.a);if(pb.a2)document.documentElement.style.setProperty("--a2",pb.a2);}}catch(e){}})();</script>
+<script id="prePaint">(function(){try{if(/[?&]admin=1(?:&|$)/.test(location.search)){location.replace("./admin.html");return}var pb=JSON.parse(localStorage.getItem("nothink_pub_boot_v1")||"null");if(pb&&pb.m){document.body.setAttribute("data-mode",pb.m);document.body.setAttribute("data-theme",pb.t||"popcraft");document.body.setAttribute("data-surface",pb.sf||"solid");document.body.setAttribute("data-shadow",pb.sh||"medium");document.body.setAttribute("data-bg",pb.bg||"dots");document.body.setAttribute("data-bg-int",pb.bgInt||"normal");document.documentElement.style.backgroundColor=(pb.m==="dark"?"#0A0A0C":"#ffffff");if(pb.a)document.documentElement.style.setProperty("--a",pb.a);if(pb.a2)document.documentElement.style.setProperty("--a2",pb.a2);}}catch(e){}})();</script>
 <div id="bgFx" aria-hidden="true"><span></span><span></span><span></span></div>
 <div id="par" aria-hidden="true"></div>
 
@@ -57,7 +57,10 @@
     <div class="ta">
       <select id="pubCurSel" class="cur-sel" style="display:none" aria-label="Moneda" onchange="setPubCurrency(this.value)"></select>
       <button class="ic" id="pubDarkBtn" type="button" title="Cambiar modo oscuro / claro" aria-label="Cambiar modo oscuro o claro" onclick="toggleDark()"><span class="nt-em" aria-hidden="true">🌙</span></button>
-      <button class="p1 sm" type="button" onclick="openCart()"><span class="nt-em" aria-hidden="true">🛒</span><span class="mob-hide"> Tu pedido</span> (<span id="cartCount">0</span>)</button>
+      <button class="p1 sm" id="pubCartBtn" type="button" onclick="openCart()"><span class="nt-em" aria-hidden="true">🛒</span><span class="mob-hide"> Tu pedido</span> (<span id="cartCount">0</span>)</button>
+      <button class="ic ce-only" id="pubEditSyncBtn" type="button" title="Estado de publicación" aria-label="Publicar cambios" onclick="window.__ntEditor&&window.__ntEditor.publish()">✓</button>
+      <button class="ic ce-only" id="pubEditCfgBtn" type="button" title="Configuración del catálogo" aria-label="Configuración del catálogo" onclick="window.__ntEditor&&window.__ntEditor.toggleSettings()">⚙️</button>
+      <button class="p1 sm ce-only" id="pubEditDoneBtn" type="button" onclick="window.__ntEditor&&window.__ntEditor.exit()">Listo ✓</button>
     </div>
   </header>
 
@@ -74,10 +77,17 @@
     </section>
 
     <div id="pubMainStage">
+      <div class="ce-maint-alert ce-only-block" id="pubEditMaintNotice" style="display:none">
+        <span>🚧 <b>Mantenimiento activo:</b> tus clientes ven el aviso temporal.</span>
+        <button class="p2 sm" type="button" onclick="window.__ntEditor&&window.__ntEditor.openModal('maint')">Editar</button>
+      </div>
       <!-- Banner full-bleed con carrusel de fotos de lado a lado y texto encima -->
       <section class="pc-hero" id="pubHeroStage">
         <div class="pc-hero-bg-full" id="pubPortfolioWrap" style="display:none">
           <div class="pc-hero-bg-strip" id="pubPortfolioStrip"></div>
+        </div>
+        <div class="ce-float-top ce-only">
+          <button class="ce-chip on-photo" type="button" onclick="window.__ntEditor&&window.__ntEditor.openModal('hero')">🖼️ Fotos y textos</button>
         </div>
         <div class="pc-hero-inner">
           <div class="pc-hero-copy">
@@ -95,6 +105,7 @@
       <!-- Cinta de mensajes importantes sincronizada a la misma velocidad -->
       <div class="pc-msg-marquee" id="pubMsgMarquee" role="region" aria-label="Mensajes importantes del catálogo">
         <div class="pc-msg-track" id="pubMsgTrack"></div>
+        <button class="ce-chip ce-msg-chip ce-only" type="button" onclick="window.__ntEditor&&window.__ntEditor.openModal('hero')">✏️ Mensajes</button>
       </div>
 
       <div class="pub-cn">
@@ -105,6 +116,9 @@
             <span class="pub-ann-txt" id="pubAnnTxt"></span>
             <span class="pub-ann-cta" id="pubAnnCta" style="display:none">WhatsApp →</span>
           </div>
+        </div>
+        <div id="pubEditAnnEmpty" class="ce-only-block" style="display:none;margin-bottom:14px">
+          <button class="ce-dashed-btn" type="button" onclick="window.__ntEditor&&window.__ntEditor.openModal('ann')">+ Activar banner de anuncios</button>
         </div>
 
         <!-- Buscador + filtro + favoritos -->
@@ -295,6 +309,35 @@
 </div>
 <div class="tst" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./catalog.js?v=6.3"></script>
+<!-- Notificación discreta de instalación (5 s, solo en web) -->
+<div class="pub-pwa-pill" id="pubPwaPill" role="status" aria-live="polite">
+  <img class="pub-pwa-ico" src="./icon-192.png?v=3" alt="Nothink">
+  <span class="pub-pwa-txt">Instala el catálogo como app</span>
+  <button class="pub-pwa-btn" type="button" onclick="triggerPubInstall()">Instalar</button>
+  <button class="pub-pwa-x" type="button" aria-label="Cerrar" onclick="hidePubPwaPill()">✕</button>
+</div>
+
+<!-- Guía de instalación PWA (solo si el navegador no muestra el prompt nativo) -->
+<div class="modal" id="pubPwaModal" onclick="if(event.target===this)closePubPwaModal()">
+  <div class="mbox" style="max-width:440px">
+    <div class="m-hd">
+      <div><h3>📲 Instalar Catálogo Nothink</h3><div class="dd" id="pubPwaSub" style="margin:2px 0 0">Funciona como app en tu pantalla de inicio</div></div>
+      <button class="ic" type="button" onclick="closePubPwaModal()">✕</button>
+    </div>
+    <div id="pubPwaSteps" class="pub-pwa-steps"></div>
+    <div class="mact"><button class="p1" type="button" style="width:100%" onclick="closePubPwaModal()">Entendido ✓</button></div>
+  </div>
+</div>
+
+<!-- Botón flotante + (solo en modo edición en vivo, sin barra superior) -->
+<button class="ce-add-fab ce-only" id="ceAddFab" type="button" aria-label="Agregar elemento" onclick="window.__ntEditor&&window.__ntEditor.toggleAddMenu()">+</button>
+<div class="ce-add-menu" id="ceAddMenu" role="menu">
+  <button type="button" onclick="window.__ntEditor&&window.__ntEditor.openProdModal()">➕ Nuevo producto</button>
+  <button type="button" onclick="window.__ntEditor&&window.__ntEditor.openSvcModal()">✨ Nuevo servicio</button>
+  <button type="button" onclick="window.__ntEditor&&window.__ntEditor.openBandModal('blank')">🧩 Bloque destacado</button>
+  <button type="button" onclick="window.__ntEditor&&window.__ntEditor.openBandModal('stickers')">🎨 Plantilla Stickers</button>
+</div>
+
+<script src="./catalog.js?v=6.4"></script>
 </body>
 </html>

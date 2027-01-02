@@ -1401,3 +1401,18 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - Banner flotante superior en **Nothink Taller** y **Nothink Editor** que aparece en cada visita web mientras la app no esté instalada (el catálogo público `index.html` permanece limpio sin avisos para tus clientes).
 - **Service Worker (`sw.js`)**:
   - Actualizado a `nothink-shell-v630`.
+
+
+## v6.4 — Catálogo y Editor unificados en vivo (3 s en logo, sin barra superior) + aviso discreto de 5 s
+- **Catálogo y Editor en un solo lugar (`index.html`, `catalog.css`, `catalog.js`, `catalog-editor.css`, `catalog-editor.js`)**:
+  - Ahora el editor visual vive **directamente dentro de `nothink.cc`** y solo se descarga bajo demanda (*lazy-load*) al **mantener presionada la foto de perfil / logo durante 3 segundos** (también `Ctrl+Shift+E` o `?editar=1`).
+  - **Sin barra superior extra**: la misma cabecera del catálogo muestra solo 3 controles discretos cuando entras a editar (`✓`/`⏳` estado, `⚙️` Configuración, **`Listo ✓`**) y un botón flotante **`+`** abajo a la izquierda para agregar productos, servicios o bloques.
+  - Edición en vivo sobre las tarjetas reales del catálogo (`↑`, `↓`, `✏️ Editar`, `👁️`/`🚫`, `🗑️`), banner de fotos, cinta de mensajes, anuncio, combos, reseñas, FAQs y footer — con resaltado visual y auto-publicación a Supabase (`nothink_public_catalog`).
+  - Panel de **Configuración estilo Taller con 3 pestañas** (**`🛍️ Catálogo`**, **`🎨 Apariencia`**, **`📊 Analítica`**).
+- **Notificación discreta de instalación en el catálogo (5 segundos)**:
+  - Píldora inferior compacta en `index.html` (`Instala el catálogo como app`) que dura **5 segundos** y se oculta sola (se pausa si el usuario toca o pasa el cursor encima; no aparece si ya está instalada o en modo edición).
+- **Taller 100% independiente (`admin.html`, `styles.css`, `app.js`)**:
+  - Retirado el banner superior persistente del Taller (sigue instalable como app independiente desde Acciones rápidas → **`📲 Instalar Taller`**).
+  - `editor.html` quedó como redirección limpia hacia `./index.html?editar=1`.
+- **Service Worker (`sw.js`)**:
+  - Actualizado a `nothink-shell-v640`.

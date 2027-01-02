@@ -1,6 +1,6 @@
-/* Nothink AI PWA Service Worker — v6.3 (Editor en vivo + Config 3 pestañas + aviso instalación) */
-const SHELL_CACHE = "nothink-shell-v630";
-const CORE_FILES = ["./", "./index.html", "./editor.html", "./admin.html", "./manifest.json", "./manifest-editor.json", "./manifest-admin.json", "./icon-192.png?v=3", "./icon-512.png?v=3", "./icon-editor-192.png?v=1", "./icon-editor-512.png?v=1"];
+/* Nothink AI PWA Service Worker — v6.4 (Catálogo + Editor en vivo unificados · Taller independiente) */
+const SHELL_CACHE = "nothink-shell-v640";
+const CORE_FILES = ["./", "./index.html", "./catalog.css?v=6.4", "./catalog.js?v=6.4", "./catalog-editor.css?v=6.4", "./catalog-editor.js?v=6.4", "./admin.html", "./manifest.json", "./manifest-admin.json", "./icon-192.png?v=3", "./icon-512.png?v=3"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
