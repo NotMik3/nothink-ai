@@ -1,5 +1,5 @@
-/* Nothink AI PWA Service Worker — v6.2 (3 apps 100% independientes, doble PWA instalable) */
-const SHELL_CACHE = "nothink-shell-v620";
+/* Nothink AI PWA Service Worker — v6.3 (Editor en vivo + Config 3 pestañas + aviso instalación) */
+const SHELL_CACHE = "nothink-shell-v630";
 const CORE_FILES = ["./", "./index.html", "./editor.html", "./admin.html", "./manifest.json", "./manifest-editor.json", "./manifest-admin.json", "./icon-192.png?v=3", "./icon-512.png?v=3", "./icon-editor-192.png?v=1", "./icon-editor-512.png?v=1"];
 
 self.addEventListener("install", (e) => {

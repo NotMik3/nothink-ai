@@ -1386,3 +1386,18 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - `apple-mobile-web-app-title`, `#pwaInstallBtn` y `#pwaGuideModal` actualizados a **Nothink Taller** con instrucciones apuntando explícitamente a `nothink.cc/admin.html`.
 - **Service Worker (`sw.js`)**:
   - Actualizado a `nothink-shell-v620` incluyendo los nuevos íconos del Editor.
+
+
+## v6.3 — Editor visual en vivo + Configuración estilo Taller (3 pestañas) + aviso de instalación siempre visible
+- **Editor visual en vivo (`editor.html`, `editor.css`, `editor.js`)**:
+  - Ahora `editor.html` carga `catalog.css` y renderiza el **catálogo real en vivo** (cabecera, banner full-bleed de fotos, cinta de mensajes, banner de anuncios, productos en formato editorial agrupados por categoría, bloques destacados, servicios y footer).
+  - Cada producto, servicio y bloque muestra su orden (`#1`, `#2`...) y controles directos: **`↑`**, **`↓`**, **`✏️ Editar`**, **`👁️ Ocultar / Mostrar`** y **`🗑️`**, con resaltado animado al mover o guardar y auto-publicación a Supabase (`nothink_public_catalog`).
+  - **Vista dividida en computadora**: lienzo en vivo a la izquierda y panel de Configuración a la derecha; en celular abre como hoja completa.
+- **Configuración del catálogo idéntica al Taller (3 pestañas)**:
+  - **`🛍️ Catálogo`**: Marca y contacto, Portada y banner, Banner de anuncios, Términos y precios, Combos / reseñas / FAQs y Modo mantenimiento (con confirmación al apagar).
+  - **`🎨 Apariencia`**: tarjeta de **Vista previa en vivo** + 4 burbujas One UI (**Modo visual**, **Paleta de color**, **Efecto de fondo**, **Partículas y opciones**) con botones de selección limpios de igual altura y cambios al instante sobre el lienzo.
+  - **`📊 Analítica`**: métricas reales (`7d`/`30d`), QR, enlace compartible, **Publicar y sincronizar ahora**, **Exportar respaldo JSON** e **Instalar Editor**.
+- **Notificación de instalación siempre visible en web (`admin.html`, `styles.css`, `app.js`, `editor.html`, `editor.css`, `editor.js`)**:
+  - Banner flotante superior en **Nothink Taller** y **Nothink Editor** que aparece en cada visita web mientras la app no esté instalada (el catálogo público `index.html` permanece limpio sin avisos para tus clientes).
+- **Service Worker (`sw.js`)**:
+  - Actualizado a `nothink-shell-v630`.

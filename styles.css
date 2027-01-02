@@ -10195,3 +10195,22 @@ body.pub.pub-adm-editing .pp.pp-editorial .pp-adm-row button.del{
 }
 
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Banner flotante de instalación PWA (siempre visible en web hasta instalar) */
+.pwa-notif-bar{
+ display:none;position:fixed;left:50%;transform:translateX(-50%) translateY(-10px);
+ top:calc(env(safe-area-inset-top,0px) + 64px);z-index:52;
+ width:min(420px,calc(100vw - 24px));padding:9px 10px 9px 12px;border-radius:18px;
+ background:var(--s);color:var(--t);border:1px solid var(--gb);box-shadow:0 12px 32px rgba(0,0,0,0.18);
+ align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+}
+body[data-mode="dark"] .pwa-notif-bar{background:#141417;border-color:rgba(255,255,255,0.12);box-shadow:0 14px 36px rgba(0,0,0,0.58)}
+body.pub .pwa-notif-bar{display:none!important}
+.pwa-notif-bar.on{display:flex;opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.pwa-notif-ico{width:38px;height:38px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.pwa-notif-txt{flex:1;min-width:0;line-height:1.25}
+.pwa-notif-txt b{display:block;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwa-notif-txt span{display:block;font-size:11px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwa-notif-cta{flex-shrink:0;min-height:32px!important;padding:0 12px!important;font-size:12px!important}
+.pwa-notif-x{width:28px;height:28px;border-radius:50%;border:0;background:var(--sr);color:var(--m);font-size:12px;font-weight:800;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+@media(max-width:520px){.pwa-notif-bar{top:calc(env(safe-area-inset-top,0px) + 58px)}}

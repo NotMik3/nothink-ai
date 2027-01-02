@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v6.2";
+var KEY="nothink_ai_v4",APP_VERSION="v6.3";
 var IS_ADMIN_PAGE=(typeof document!=="undefined"&&document.body&&document.body.getAttribute("data-app-role")==="admin")||/admin\.html$/i.test(location.pathname||"");
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
@@ -12388,6 +12388,11 @@ function lockAdminNow(){
  openPublic(false);
  toast("Panel bloqueado con contraseña");
 }
+var pwaBannerDismissed=false;
+function dismissPwaBanner(){
+ pwaBannerDismissed=true;
+ if($("pwaInstallBanner"))$("pwaInstallBanner").classList.remove("on");
+}
 function isPwaStandalone(){
  try{return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}catch(e){return false}
 }
@@ -12395,6 +12400,7 @@ function syncPwaInstallButtons(){
  var installed=isPwaStandalone();
  if($("pwaInstallBtn"))$("pwaInstallBtn").style.display=installed?"none":"inline-flex";
  if($("pubShareInstallBtn"))$("pubShareInstallBtn").style.display=installed?"none":"inline-flex";
+ if($("pwaInstallBanner"))$("pwaInstallBanner").classList.toggle("on",!installed&&!pwaBannerDismissed);
 }
 function openPwaGuideModal(){
  var ua=navigator.userAgent||"";

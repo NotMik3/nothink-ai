@@ -1,7 +1,7 @@
 /* Nothink Catálogo Público v6.0 — JS ligero conectado en vivo a Supabase */
 (function(){
 "use strict";
-var APP_VERSION="v6.2";
+var APP_VERSION="v6.3";
 var DEFAULT_SB_URL="https://algktlkhcmgwffjfmqwb.supabase.co";
 var DEFAULT_SB_KEY="sb_publishable_EqoN7A44IO0ma3BVCRKqog_0zWmUPwA";
 var THEMES={
