@@ -1,6 +1,6 @@
-/* Nothink AI PWA Service Worker — v6.0 (Catálogo y Taller separados, Network-only) */
-const SHELL_CACHE = "nothink-shell-v600";
-const CORE_FILES = ["./", "./index.html", "./admin.html", "./manifest.json", "./manifest-admin.json", "./icon-192.png?v=3", "./icon-512.png?v=3"];
+/* Nothink AI PWA Service Worker — v6.2 (3 apps 100% independientes, doble PWA instalable) */
+const SHELL_CACHE = "nothink-shell-v620";
+const CORE_FILES = ["./", "./index.html", "./editor.html", "./admin.html", "./manifest.json", "./manifest-editor.json", "./manifest-admin.json", "./icon-192.png?v=3", "./icon-512.png?v=3", "./icon-editor-192.png?v=1", "./icon-editor-512.png?v=1"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -22,7 +22,7 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   const isOwnAsset = e.request.mode === "navigate" || /\.(html|css|js|json|png|svg|webp)$/i.test(url.pathname);
-  const isAdminNav = e.request.mode === "navigate" && /admin\.html$/i.test(url.pathname);
+  const fallbackPage = /admin\.html$/i.test(url.pathname) ? "./admin.html" : (/editor\.html$/i.test(url.pathname) ? "./editor.html" : "./index.html");
   e.respondWith(
     fetch(e.request, { cache: "no-store" })
       .then((res) => {
@@ -32,6 +32,6 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request).then((hit) => hit || caches.match(isAdminNav ? "./admin.html" : "./index.html")))
+      .catch(() => caches.match(e.request).then((hit) => hit || caches.match(fallbackPage)))
   );
 });

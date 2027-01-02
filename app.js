@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v6.0";
+var KEY="nothink_ai_v4",APP_VERSION="v6.2";
 var IS_ADMIN_PAGE=(typeof document!=="undefined"&&document.body&&document.body.getAttribute("data-app-role")==="admin")||/admin\.html$/i.test(location.pathname||"");
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
@@ -1593,7 +1593,7 @@ function startDash(){
  lineIntro=0;donutT=0;renderDashRadar();renderLegend();
  startDashLoop();
  cycleAI();
- if(typeof loadCatalogAnalytics==="function")loadCatalogAnalytics(false);
+ if(typeof loadCatalogAnalytics==="function"&&$("dbAnalyticsCard")&&$("dbAnalyticsCard").style.display!=="none")loadCatalogAnalytics(false);
 }
 function renderDashRadar(){
  var el=$("dashRadar");
@@ -7068,8 +7068,8 @@ function renderInv(){
  var all=(invKindTab==="supply")?supplyAll:stockAll;
  var lowN=all.filter(function(i){return i.stock<i.min}).length;
  var capSum=all.reduce(function(a,i){return a+(+i.stock||0)*(+i.cost||0)},0);
- if($("invKpiTotLbl"))$("invKpiTotLbl").textContent=(invKindTab==="supply")?"Insumos internos":"Stock en catálogo";
- if($("invKpiTotSub"))$("invKpiTotSub").textContent=(invKindTab==="supply")?"Solo uso interno":"Conectados al catálogo";
+ if($("invKpiTotLbl"))$("invKpiTotLbl").textContent=(invKindTab==="supply")?"Insumos internos":"Productos / Stock";
+ if($("invKpiTotSub"))$("invKpiTotSub").textContent=(invKindTab==="supply")?"Solo uso interno":"En inventario";
  if($("invKpiTot"))$("invKpiTot").textContent=all.length;
  if($("invKpiLow"))$("invKpiLow").textContent=lowN;
  if($("invKpiCap"))$("invKpiCap").textContent=mx(capSum);
@@ -7095,7 +7095,7 @@ function renderInv(){
   return true;
  });
  if(!list.length){
-  var emptyMsg=all.length?"No hay artículos que coincidan con la búsqueda.":(invKindTab==="supply"?"Sin insumos internos todavía. Aquí van filamentos, viniles, hojas y consumibles que NO salen en el catálogo.":"Sin artículos en Stock todavía. Todo lo que registres aquí aparecerá con sus colores, categorías y tamaños en tu Catálogo Público.");
+  var emptyMsg=all.length?"No hay artículos que coincidan con la búsqueda.":(invKindTab==="supply"?"Sin insumos internos todavía. Aquí van filamentos, viniles, hojas y consumibles de uso interno.":"Sin artículos en Stock todavía. Agrega tus productos aquí para controlar existencias, costos y ganancia.");
   $("invRows").innerHTML='<div class="emp" style="background:none">'+emptyMsg+'</div>';
   return;
  }
@@ -8339,7 +8339,7 @@ function applyThemeVisuals(skipParticles){
   document.documentElement.style.backgroundColor=bgCol;
   if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")&&(!isGuestPublicVisit()||pubBootRevealed)){
    localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
-    v:600,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
+    v:610,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
     sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol
    }));
   }
@@ -12404,21 +12404,21 @@ function openPwaGuideModal(){
  if(isIos){
   if($("pwaGuideSub"))$("pwaGuideSub").textContent="Instalación en iPhone / iPad (Safari)";
   steps=[
-   "Abre <b>nothink.cc</b> en <b>Safari</b> (si estás en Instagram o WhatsApp, elige primero <i>Abrir en Safari</i>).",
+   "Abre <b>nothink.cc/admin.html</b> en <b>Safari</b> (si estás en Instagram o WhatsApp, elige primero <i>Abrir en Safari</i>).",
    "Toca el botón de <b>Compartir</b> (cuadro con flecha hacia arriba) en la barra inferior.",
    "Desliza y toca <b>Agregar a pantalla de inicio</b> → <b>Agregar</b>. Quedará instalada con tu logo."
   ];
  }else if(isAndroid){
   if($("pwaGuideSub"))$("pwaGuideSub").textContent="Instalación en Android (Chrome / Samsung Internet)";
   steps=[
-   "Abre <b>nothink.cc</b> en <b>Chrome</b> o <b>Samsung Internet</b>.",
+   "Abre <b>nothink.cc/admin.html</b> en <b>Chrome</b> o <b>Samsung Internet</b>.",
    "Toca el menú <b>⋮</b> (arriba a la derecha).",
    "Selecciona <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b> → <b>Instalar</b>."
   ];
  }else{
   if($("pwaGuideSub"))$("pwaGuideSub").textContent="Instalación en computadora (Chrome / Edge)";
   steps=[
-   "Abre <b>nothink.cc</b> en <b>Chrome</b> o <b>Edge</b>.",
+   "Abre <b>nothink.cc/admin.html</b> en <b>Chrome</b> o <b>Edge</b>.",
    "Haz clic en el ícono de <b>Instalar</b> (pantalla con flecha) al final de la barra de direcciones, o en el menú <b>⋮ → Guardar y compartir → Instalar página como app</b>."
   ];
  }
@@ -13263,28 +13263,24 @@ function cloudPushAll(silent){
   setSyncSpinning(true);
   if($("cloudStatusBadge"))$("cloudStatusBadge").textContent="Subiendo...";
   if(typeof setPubEditSyncState==="function")setPubEditSyncState("saving");
-  return sbMigratePublicMediaToStorage({silent:silent}).then(function(mig){
-   return sbMigratePrivateReceiptsToStorage().then(function(){return mig});
-  }).then(function(mig){
+  return sbMigratePrivateReceiptsToStorage().then(function(){return {uploaded:0}}).then(function(mig){
    var nowIso=new Date().toISOString();
    if(!db.meta)db.meta={};
    db.meta.localUpdatedAt=nowIso;
-   var pubPayload=buildPublicCatalogPayload();
    var h=Object.assign({"Prefer":"resolution=merge-duplicates,return=minimal"},sbHeaders(c.publishableKey,sess.access_token));
    return Promise.all([
-    fetch(c.url+"/rest/v1/nothink_workspaces?on_conflict=user_id",{method:"POST",headers:h,body:JSON.stringify({user_id:sess.user.id,payload:db,updated_at:nowIso})}),
-    fetch(c.url+"/rest/v1/nothink_public_catalog?on_conflict=id",{method:"POST",headers:h,body:JSON.stringify({id:"main",owner_id:sess.user.id,payload:pubPayload,updated_at:nowIso})})
+    fetch(c.url+"/rest/v1/nothink_workspaces?on_conflict=user_id",{method:"POST",headers:h,body:JSON.stringify({user_id:sess.user.id,payload:db,updated_at:nowIso})})
    ]).then(function(res){
-    if(!res[0].ok||!res[1].ok)throw new Error("HTTP "+res[0].status+"/"+res[1].status);
+    if(!res[0].ok)throw new Error("HTTP "+res[0].status);
     try{var pk=extractMediaForStorage(db);localStorage.setItem(KEY,JSON.stringify(pk.slim))}catch(eL){}
     cloudOfflinePending=false;
     setSyncDirtyDot(false);
     c.lastSyncIso=nowIso;
     saveCloudCfgObj(c);
     var extra=(mig&&mig.uploaded>0)?(" ("+mig.uploaded+" foto"+(mig.uploaded===1?"":"s")+" migrada"+(mig.uploaded===1?"":"s")+" a CDN)"):"";
-    if($("clSyncMsg"))$("clSyncMsg").textContent="✓ Datos privados y Catálogo Público actualizados en vivo"+extra+".";
+    if($("clSyncMsg"))$("clSyncMsg").textContent="✓ Datos privados de tu taller sincronizados en la nube"+extra+".";
     if(typeof setPubEditSyncState==="function")setPubEditSyncState("saved");
-    if(!silent)toast("Nube y Catálogo actualizados"+extra+" ✓");
+    if(!silent)toast("Taller sincronizado en la nube"+extra+" ✓");
     return true;
    });
   }).catch(function(err){
@@ -13342,7 +13338,7 @@ function cloudPullPrivate(silent){
    var row=Array.isArray(rows)&&rows[0]?rows[0]:null;
    var wsPayload=(row&&row.payload&&Object.keys(row.payload).length)?row.payload:null;
    var wsEmpty=!wsPayload||!((wsPayload.products&&wsPayload.products.length)||(wsPayload.inv&&wsPayload.inv.length)||(wsPayload.quotes&&wsPayload.quotes.length));
-   var pubCheck=wsEmpty?sbFetchPublicCatalog({url:c.url,publishableKey:c.publishableKey}).catch(function(){return null}):Promise.resolve(null);
+   var pubCheck=Promise.resolve(null);
    return pubCheck.then(function(pubPl){
     var fromPublic=false;
     var nextPayload=wsPayload;

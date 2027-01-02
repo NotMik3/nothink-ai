@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nothink Editor">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" id="metaThemeColor" content="#0A0A0C">
+<link rel="manifest" href="./manifest-editor.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-editor-192.png?v=1">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-editor-192.png?v=1">
+<title>Nothink · Editor del Catálogo</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./editor.css?v=6.2">
+</head>
+<body data-mode="dark">
+
+<!-- LOGIN SUPABASE -->
+<section class="ed-login" id="edLoginView">
+  <div class="ed-login-card">
+    <div class="ed-logo-lg">N</div>
+    <h1>Editor del Catálogo</h1>
+    <p class="ed-sub">Independiente del taller. Inicia sesión con tu cuenta Supabase para editar <b>nothink.cc</b>.</p>
+    <form class="fg" onsubmit="edSignIn(event)">
+      <div><label class="lb">Correo</label><input id="edEmail" class="fd" type="email" autocomplete="username" required></div>
+      <div><label class="lb">Contraseña</label><input id="edPass" class="fd" type="password" autocomplete="current-password" required></div>
+      <div class="ed-err" id="edLoginErr" style="display:none"></div>
+      <button class="p1" type="submit" id="edLoginBtn">Entrar al editor</button>
+    </form>
+    <div style="margin-top:14px;text-align:center">
+      <button class="p2 sm" type="button" id="edLoginInstallBtn" style="margin-bottom:10px;width:100%" onclick="edTriggerInstall()">📲 Instalar Editor como app</button>
+      <a class="ed-lnk" href="./index.html">← Volver al catálogo público</a>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL PRINCIPAL -->
+<div class="ed-app" id="edAppView" style="display:none">
+  <header class="ed-top">
+    <div class="ed-top-in">
+      <div class="ed-brand">
+        <span class="ed-logo">N</span>
+        <div>
+          <div class="ed-title">Editor Catálogo</div>
+          <span class="ed-pill is-saved" id="edSyncPill">✓ Sincronizado</span>
+        </div>
+      </div>
+      <div class="ed-top-acts">
+        <button class="p2 sm" type="button" id="edInstallBtn" onclick="edTriggerInstall()">📲 Instalar</button>
+        <button class="p2 sm" type="button" onclick="edOpenPublic()">🌐 Ver catálogo</button>
+        <button class="p1 sm" type="button" id="edPushBtn" onclick="edPublish()">☁️ Publicar</button>
+        <button class="ic" type="button" id="edThemeBtn" title="Cambiar modo oscuro / claro" onclick="edToggleMode()">☀️</button>
+        <button class="p2 sm" type="button" onclick="edSignOut()">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="ed-tabs" id="edTabs">
+    <button class="ed-tab on" data-t="products" type="button" onclick="edSwitchTab('products')">📦 Productos</button>
+    <button class="ed-tab" data-t="services" type="button" onclick="edSwitchTab('services')">✨ Servicios</button>
+    <button class="ed-tab" data-t="bands" type="button" onclick="edSwitchTab('bands')">🧩 Bloques</button>
+    <button class="ed-tab" data-t="hero" type="button" onclick="edSwitchTab('hero')">🖼️ Portada</button>
+    <button class="ed-tab" data-t="style" type="button" onclick="edSwitchTab('style')">🎨 Estilo y Datos</button>
+    <button class="ed-tab" data-t="analytics" type="button" onclick="edSwitchTab('analytics')">📊 Analítica</button>
+  </nav>
+
+  <main class="ed-main">
+    <!-- 1. PRODUCTOS -->
+    <section class="ed-sec on" id="edSec-products">
+      <div class="ed-sec-hd">
+        <div><h2>Productos</h2><p>Se muestran en formato editorial con carrusel automático por categoría.</p></div>
+        <button class="p1 sm" type="button" onclick="edOpenProdModal()">+ Nuevo producto</button>
+      </div>
+      <div class="ed-cats-bar" id="edCatsBar"></div>
+      <div class="ed-list" id="edProdsList"></div>
+    </section>
+
+    <!-- 2. SERVICIOS -->
+    <section class="ed-sec" id="edSec-services">
+      <div class="ed-sec-hd">
+        <div><h2>Servicios y rentas</h2><p>Con extras opcionales y contrato visible para tus clientes.</p></div>
+        <button class="p1 sm" type="button" onclick="edOpenSvcModal()">+ Nuevo servicio</button>
+      </div>
+      <div class="ed-list" id="edSvcsList"></div>
+    </section>
+
+    <!-- 3. BLOQUES DESTACADOS -->
+    <section class="ed-sec" id="edSec-bands">
+      <div class="ed-sec-hd">
+        <div><h2>Bloques destacados</h2><p>Bandas a todo lo ancho para stickers, tamaños, materiales o extras.</p></div>
+        <div class="ed-row-acts">
+          <button class="p2 sm" type="button" onclick="edOpenBandModal('stickers')">✨ Plantilla Stickers</button>
+          <button class="p1 sm" type="button" onclick="edOpenBandModal('blank')">+ Nuevo bloque</button>
+        </div>
+      </div>
+      <div class="ed-list" id="edBandsList"></div>
+    </section>
+
+    <!-- 4. PORTADA -->
+    <section class="ed-sec" id="edSec-hero">
+      <div class="ed-card">
+        <div class="ed-sec-hd" style="margin-bottom:10px">
+          <div><h3>Fotos del banner</h3><p>Pasan de lado a lado detrás del título principal.</p></div>
+          <label class="p1 sm" style="cursor:pointer">+ Subir foto<input type="file" accept="image/*" style="display:none" onchange="edUploadBannerImg(event)"></label>
+        </div>
+        <label class="lb">Fotos activas en el banner</label>
+        <div class="ed-img-grid" id="edBannerImgs"></div>
+        <label class="lb" style="margin-top:14px">Elegir de tus productos (1 toque)</label>
+        <div class="ed-img-grid" id="edBannerPick"></div>
+      </div>
+
+      <div class="ed-card">
+        <h3>Textos y cinta de mensajes</h3>
+        <div class="fg" style="margin-top:10px">
+          <div class="fg two">
+            <div><label class="lb">Etiqueta superior</label><input id="edKicker" class="fd" oninput="edSaveHeroFields()"></div>
+            <div>
+              <label class="lb">Velocidad de fotos y mensajes</label>
+              <select id="edSpeed" class="fd" onchange="edSaveHeroFields()">
+                <option value="38">Suave / lenta</option>
+                <option value="26">Normal</option>
+                <option value="17">Ágil / rápida</option>
+              </select>
+            </div>
+          </div>
+          <div><label class="lb">Subtítulo opcional</label><input id="edSub" class="fd" oninput="edSaveHeroFields()"></div>
+          <div>
+            <label class="lb">Modo de frases del título</label>
+            <select id="edPhraseMode" class="fd" onchange="edSaveHeroFields()">
+              <option value="auto">Automáticas</option>
+              <option value="mix">Combinar con mis frases</option>
+              <option value="custom">Solo mis frases</option>
+            </select>
+          </div>
+          <div><label class="lb">Mis frases del título (una por línea)</label><textarea id="edPhrases" class="fd" style="min-height:74px" oninput="edSaveHeroFields()"></textarea></div>
+          <div><label class="lb">Mensajes de la cinta inferior (uno por línea)</label><textarea id="edTicker" class="fd" style="min-height:82px" oninput="edSaveHeroFields()"></textarea></div>
+          <div class="ed-sw-row"><span>Mostrar fotos en el banner</span><input class="nt-sw" id="edShowPort" type="checkbox" onchange="edSaveHeroFields()"></div>
+        </div>
+      </div>
+
+      <div class="ed-card">
+        <h3>Banner de anuncios</h3>
+        <div class="fg" style="margin-top:10px">
+          <div class="ed-sw-row"><span>Activar anuncio</span><input class="nt-sw" id="edAnnOn" type="checkbox" onchange="edSaveAnn()"></div>
+          <div class="fg two">
+            <div><label class="lb">Etiqueta corta</label><input id="edAnnBadge" class="fd" oninput="edSaveAnn()"></div>
+            <div>
+              <label class="lb">Acción al tocar</label>
+              <select id="edAnnAct" class="fd" onchange="edSaveAnn()">
+                <option value="catalog">Bajar a productos</option>
+                <option value="wa">Abrir WhatsApp</option>
+                <option value="url">Abrir enlace externo</option>
+              </select>
+            </div>
+          </div>
+          <div><label class="lb">Texto del anuncio</label><input id="edAnnTxt" class="fd" oninput="edSaveAnn()"></div>
+          <div class="fg two">
+            <div><label class="lb">Color fondo</label><input id="edAnnBg" class="fd" type="color" style="padding:4px" onchange="edSaveAnn()"></div>
+            <div><label class="lb">Color texto</label><input id="edAnnCol" class="fd" type="color" style="padding:4px" onchange="edSaveAnn()"></div>
+          </div>
+          <div><label class="lb">Mensaje WhatsApp / URL</label><input id="edAnnTarget" class="fd" oninput="edSaveAnn()"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ESTILO Y DATOS -->
+    <section class="ed-sec" id="edSec-style">
+      <div class="ed-card">
+        <h3>Marca y reglas</h3>
+        <div class="fg" style="margin-top:10px">
+          <div class="ed-logo-row">
+            <div class="ed-logo-prev" id="edBrandLogoPrev">N</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <label class="p2 sm" style="cursor:pointer">📷 Subir logo<input type="file" accept="image/*" style="display:none" onchange="edUploadLogo(event)"></label>
+              <button class="gh sm" type="button" style="color:var(--b)" onclick="edClearLogo()">Quitar logo</button>
+            </div>
+          </div>
+          <div class="fg two">
+            <div><label class="lb">Nombre de marca</label><input id="edName" class="fd" oninput="edSaveBrand()"></div>
+            <div><label class="lb">WhatsApp (10 dígitos o con 52)</label><input id="edWa" class="fd mono" oninput="edSaveBrand()"></div>
+            <div><label class="lb">Anticipo habitual (%)</label><input id="edDep" class="fd mono" type="number" min="0" max="100" oninput="edSaveBrand()"></div>
+            <div><label class="lb">Vigencia cotización (días)</label><input id="edDays" class="fd mono" type="number" min="1" oninput="edSaveBrand()"></div>
+            <div>
+              <label class="lb">Moneda principal</label>
+              <select id="edCur" class="fd" onchange="edSaveBrand()">
+                <option value="MXN">MXN ($)</option>
+                <option value="USD">USD (US$)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+            </div>
+            <div>
+              <label class="lb">Fecha precios vigentes</label>
+              <div style="display:flex;gap:6px"><input id="edPriceDate" class="fd" type="date" onchange="edSaveBrand()"><button class="p2 sm" type="button" onclick="edPriceToday()">Hoy</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ed-card">
+        <h3>Apariencia del catálogo público</h3>
+        <div class="fg" style="margin-top:10px">
+          <div class="fg two">
+            <div>
+              <label class="lb">Modo por defecto</label>
+              <select id="edPubMode" class="fd" onchange="edSaveStyle()">
+                <option value="light">Claro</option>
+                <option value="dark">Oscuro OLED</option>
+              </select>
+            </div>
+            <div>
+              <label class="lb">Paleta de color</label>
+              <select id="edTheme" class="fd" onchange="edSaveStyle()">
+                <option value="popcraft">Pop Craft</option>
+                <option value="midnight">Midnight</option>
+                <option value="aurora">Esmeralda</option>
+                <option value="graphite">Grafito</option>
+                <option value="indigo">Índigo</option>
+                <option value="ocean">Océano</option>
+                <option value="sunset">Atardecer</option>
+                <option value="velvet">Amatista</option>
+                <option value="rose">Frambuesa</option>
+                <option value="amber">Ámbar</option>
+                <option value="custom">Personalizado</option>
+              </select>
+            </div>
+            <div><label class="lb">Color principal (si personalizado)</label><input id="edColA" class="fd" type="color" style="padding:4px" onchange="edSaveStyle()"></div>
+            <div><label class="lb">Color secundario (si personalizado)</label><input id="edColA2" class="fd" type="color" style="padding:4px" onchange="edSaveStyle()"></div>
+            <div>
+              <label class="lb">Estilo de cuadros</label>
+              <select id="edSurface" class="fd" onchange="edSaveStyle()">
+                <option value="soft">Elevado suave</option>
+                <option value="glass">Glass Blur</option>
+                <option value="crystal">Cristal ultra</option>
+                <option value="solid">Sólido mate</option>
+                <option value="outline">Contorno fino</option>
+              </select>
+            </div>
+            <div>
+              <label class="lb">Sombras</label>
+              <select id="edShadow" class="fd" onchange="edSaveStyle()">
+                <option value="none">Sin sombra</option>
+                <option value="soft">Sutil</option>
+                <option value="medium">Media</option>
+                <option value="deep">Profunda</option>
+              </select>
+            </div>
+            <div>
+              <label class="lb">Efecto de fondo</label>
+              <select id="edBg" class="fd" onchange="edSaveStyle()">
+                <option value="dots">Puntitos</option>
+                <option value="clean">Limpio</option>
+                <option value="aurora">Aurora</option>
+                <option value="grid">Cuadrícula</option>
+                <option value="prism">Prisma</option>
+                <option value="horizon">Horizonte</option>
+              </select>
+            </div>
+            <div>
+              <label class="lb">Partículas</label>
+              <select id="edParticles" class="fd" onchange="edSaveStyle()">
+                <option value="none">Ninguna</option>
+                <option value="dots">Flotantes suaves</option>
+              </select>
+            </div>
+          </div>
+          <div class="ed-sw-row"><span>Mostrar anticipos en tarjetas</span><input class="nt-sw" id="edShowDep" type="checkbox" onchange="edSaveStyle()"></div>
+          <div class="ed-sw-row"><span>Mostrar botón flotante WhatsApp</span><input class="nt-sw" id="edShowWa" type="checkbox" onchange="edSaveStyle()"></div>
+        </div>
+      </div>
+
+      <div class="ed-card">
+        <h3>Términos y condiciones</h3>
+        <p class="dd">Si lo dejas vacío, se genera automático con tu anticipo y días de vigencia.</p>
+        <textarea id="edTerms" class="fd" style="min-height:110px" oninput="edSaveBrand()"></textarea>
+      </div>
+
+      <div class="ed-card">
+        <div class="ed-sec-hd" style="margin-bottom:8px">
+          <div><h3>Preguntas frecuentes</h3></div>
+          <button class="p2 sm" type="button" onclick="edAddFaq()">+ Pregunta</button>
+        </div>
+        <div id="edFaqsList" class="fg"></div>
+      </div>
+
+      <div class="ed-card">
+        <div class="ed-sec-hd" style="margin-bottom:8px">
+          <div><h3>Combos especiales</h3></div>
+          <button class="p2 sm" type="button" onclick="edAddCombo()">+ Combo</button>
+        </div>
+        <div id="edCombosList" class="fg"></div>
+      </div>
+
+      <div class="ed-card">
+        <div class="ed-sec-hd" style="margin-bottom:8px">
+          <div><h3>Reseñas visibles</h3></div>
+          <button class="p2 sm" type="button" onclick="edAddReview()">+ Reseña</button>
+        </div>
+        <div id="edRevsList" class="fg"></div>
+      </div>
+
+      <div class="ed-card">
+        <h3>Modo mantenimiento</h3>
+        <div class="fg" style="margin-top:10px">
+          <div class="ed-sw-row"><span>Apagar catálogo público</span><input class="nt-sw" id="edMaintOn" type="checkbox" onchange="edSaveMaint()"></div>
+          <div class="fg two">
+            <div><label class="lb">Título</label><input id="edMaintTitle" class="fd" oninput="edSaveMaint()"></div>
+            <div><label class="lb">Vuelve disponible aprox.</label><input id="edMaintEta" class="fd" oninput="edSaveMaint()"></div>
+          </div>
+          <div><label class="lb">Mensaje</label><textarea id="edMaintMsg" class="fd" style="min-height:66px" oninput="edSaveMaint()"></textarea></div>
+          <div class="ed-sw-row"><span>Mostrar botón de WhatsApp</span><input class="nt-sw" id="edMaintWa" type="checkbox" onchange="edSaveMaint()"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ANALÍTICA -->
+    <section class="ed-sec" id="edSec-analytics">
+      <div class="ed-card">
+        <div class="ed-sec-hd" style="margin-bottom:10px">
+          <div><h3>Analítica de nothink.cc</h3><p id="edAnSub">Eventos reales registrados en Supabase</p></div>
+          <button class="p2 sm mono" id="edAnRangeBtn" type="button" onclick="edToggleAnRange()">7d</button>
+        </div>
+        <div class="ed-kpi-grid">
+          <div class="ed-kpi"><span>Visitas</span><b class="mono" id="edAnVisits">0</b></div>
+          <div class="ed-kpi"><span>Vistas prod.</span><b class="mono" id="edAnViews">0</b></div>
+          <div class="ed-kpi"><span>WhatsApp</span><b class="mono" id="edAnWa">0</b></div>
+          <div class="ed-kpi"><span>Compartidos</span><b class="mono" id="edAnShares">0</b></div>
+        </div>
+        <div id="edAnTop" class="ed-list" style="margin-top:14px"></div>
+      </div>
+
+      <div class="ed-card" style="text-align:center">
+        <h3>Compartir catálogo</h3>
+        <div class="ed-qr-wrap"><img id="edQrImg" src="" alt="Código QR"></div>
+        <div class="ed-url mono" id="edShareUrlTxt">https://nothink.cc/</div>
+        <div class="ed-row-acts" style="justify-content:center;margin-top:12px">
+          <button class="p2 sm" type="button" onclick="edCopyShareUrl()">📋 Copiar enlace</button>
+          <button class="p1 sm" type="button" onclick="edOpenPublic()">🌐 Abrir</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL PRODUCTO -->
+<div class="modal" id="edProdModal" onclick="if(event.target===this)edCloseModal('edProdModal')">
+  <div class="mbox">
+    <div class="m-hd"><h3 id="edProdMTitle">Nuevo producto</h3><button class="ic" type="button" onclick="edCloseModal('edProdModal')">✕</button></div>
+    <div class="fg">
+      <div class="ed-sw-row"><span>Visible en catálogo</span><input class="nt-sw" id="epVis" type="checkbox" checked></div>
+      <div class="fg two">
+        <div><label class="lb">Nombre</label><input id="epName" class="fd"></div>
+        <div><label class="lb">Categoría</label><input id="epCat" class="fd" list="epCatList"><datalist id="epCatList"></datalist></div>
+      </div>
+      <div><label class="lb">Descripción breve</label><textarea id="epDesc" class="fd" style="min-height:68px"></textarea></div>
+      <div>
+        <div class="ed-sec-hd" style="margin-bottom:6px"><label class="lb" style="margin:0">Fotos del producto</label><label class="p2 sm" style="cursor:pointer">+ Subir<input type="file" accept="image/*" multiple style="display:none" onchange="edUploadProdImgs(event)"></label></div>
+        <div class="ed-img-grid" id="epImgsGrid"></div>
+      </div>
+      <div class="fg two">
+        <div>
+          <label class="lb">Modo de precio</label>
+          <select id="epMode" class="fd">
+            <option value="from">Desde</option>
+            <option value="fixed">Precio fijo</option>
+            <option value="quote">A cotizar</option>
+          </select>
+        </div>
+        <div><label class="lb">Precio ($)</label><input id="epPrice" class="fd mono" type="number" min="0" step="1"></div>
+        <div><label class="lb">Entrega (días)</label><input id="epDays" class="fd mono" type="number" min="1" value="3"></div>
+        <div><label class="lb">Anticipo (%)</label><input id="epDep" class="fd mono" type="number" min="0" max="100" value="50"></div>
+      </div>
+      <div><label class="lb">Tamaños disponibles (separados por coma)</label><input id="epSizes" class="fd"></div>
+      <div><label class="lb">Etiquetas / badges (separadas por coma)</label><input id="epBadges" class="fd"></div>
+      <div>
+        <div class="ed-sec-hd" style="margin-bottom:6px"><label class="lb" style="margin:0">Colores disponibles</label><button class="p2 sm" type="button" onclick="edAddProdColor()">+ Color</button></div>
+        <div id="epColorsList" class="fg"></div>
+      </div>
+    </div>
+    <div class="mact">
+      <button class="gh" id="epDelBtn" type="button" style="display:none;color:var(--b);margin-right:auto" onclick="edDeleteProd()">🗑️ Eliminar</button>
+      <button class="p2" type="button" onclick="edCloseModal('edProdModal')">Cancelar</button>
+      <button class="p1" type="button" onclick="edSaveProd()">Guardar producto</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SERVICIO -->
+<div class="modal" id="edSvcModal" onclick="if(event.target===this)edCloseModal('edSvcModal')">
+  <div class="mbox">
+    <div class="m-hd"><h3 id="edSvcMTitle">Nuevo servicio</h3><button class="ic" type="button" onclick="edCloseModal('edSvcModal')">✕</button></div>
+    <div class="fg">
+      <div class="ed-sw-row"><span>Visible en catálogo</span><input class="nt-sw" id="esVis" type="checkbox" checked></div>
+      <div class="fg two">
+        <div><label class="lb">Nombre</label><input id="esName" class="fd"></div>
+        <div><label class="lb">Modalidad</label><input id="esUnit" class="fd"></div>
+      </div>
+      <div><label class="lb">Descripción</label><textarea id="esDesc" class="fd" style="min-height:68px"></textarea></div>
+      <div>
+        <div class="ed-sec-hd" style="margin-bottom:6px"><label class="lb" style="margin:0">Fotos del servicio</label><label class="p2 sm" style="cursor:pointer">+ Subir<input type="file" accept="image/*" multiple style="display:none" onchange="edUploadSvcImgs(event)"></label></div>
+        <div class="ed-img-grid" id="esImgsGrid"></div>
+      </div>
+      <div class="fg two">
+        <div><label class="lb">Precio base ($)</label><input id="esPrice" class="fd mono" type="number" min="0"></div>
+        <div><label class="lb">Anticipo (%)</label><input id="esDep" class="fd mono" type="number" min="0" max="100" value="50"></div>
+      </div>
+      <div>
+        <div class="ed-sec-hd" style="margin-bottom:6px"><label class="lb" style="margin:0">Extras opcionales</label><button class="p2 sm" type="button" onclick="edAddSvcExtra()">+ Extra</button></div>
+        <div id="esExtrasList" class="fg"></div>
+      </div>
+      <div class="ed-sw-row"><span>Mostrar botón de contrato</span><input class="nt-sw" id="esShowContract" type="checkbox" checked></div>
+      <div><label class="lb">Texto del contrato</label><textarea id="esContract" class="fd" style="min-height:110px"></textarea></div>
+    </div>
+    <div class="mact">
+      <button class="gh" id="esDelBtn" type="button" style="display:none;color:var(--b);margin-right:auto" onclick="edDeleteSvc()">🗑️ Eliminar</button>
+      <button class="p2" type="button" onclick="edCloseModal('edSvcModal')">Cancelar</button>
+      <button class="p1" type="button" onclick="edSaveSvc()">Guardar servicio</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BLOQUE DESTACADO -->
+<div class="modal" id="edBandModal" onclick="if(event.target===this)edCloseModal('edBandModal')">
+  <div class="mbox">
+    <div class="m-hd"><h3 id="edBandMTitle">Bloque destacado</h3><button class="ic" type="button" onclick="edCloseModal('edBandModal')">✕</button></div>
+    <div class="fg">
+      <div class="ed-sw-row"><span>Visible en catálogo</span><input class="nt-sw" id="ebOn" type="checkbox" checked></div>
+      <div class="fg two">
+        <div><label class="lb">Etiqueta superior</label><input id="ebEye" class="fd"></div>
+        <div>
+          <label class="lb">Fondo</label>
+          <select id="ebBg" class="fd">
+            <option value="sky">Celeste</option><option value="cream">Crema</option><option value="mint">Menta</option>
+            <option value="rose">Rosa</option><option value="lav">Lavanda</option><option value="yellow">Amarillo</option>
+          </select>
+        </div>
+      </div>
+      <div><label class="lb">Título</label><input id="ebTitle" class="fd"></div>
+      <div><label class="lb">Descripción</label><textarea id="ebDesc" class="fd" style="min-height:60px"></textarea></div>
+      <div class="fg two">
+        <div><label class="lb">Texto del botón</label><input id="ebCta" class="fd"></div>
+        <div><label class="lb">Mensaje WhatsApp</label><input id="ebWa" class="fd"></div>
+      </div>
+      <div>
+        <div class="ed-sec-hd" style="margin-bottom:6px"><label class="lb" style="margin:0">Tarjetas</label><button class="p2 sm" type="button" onclick="edAddBandCard()">+ Tarjeta</button></div>
+        <div id="ebCardsList" class="fg"></div>
+      </div>
+    </div>
+    <div class="mact">
+      <button class="gh" id="ebDelBtn" type="button" style="display:none;color:var(--b);margin-right:auto" onclick="edDeleteBand()">🗑️ Eliminar</button>
+      <button class="p2" type="button" onclick="edCloseModal('edBandModal')">Cancelar</button>
+      <button class="p1" type="button" onclick="edSaveBand()">Guardar bloque</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GUÍA DE INSTALACIÓN PWA (EDITOR) -->
+<div class="modal" id="edPwaModal" onclick="if(event.target===this)edCloseModal('edPwaModal')">
+  <div class="mbox" style="max-width:440px">
+    <div class="m-hd">
+      <div><h3>📲 Instalar Nothink Editor</h3><div class="ed-sub" id="edPwaSub" style="margin:2px 0 0">Funciona como app independiente en tu pantalla</div></div>
+      <button class="ic" type="button" onclick="edCloseModal('edPwaModal')">✕</button>
+    </div>
+    <div id="edPwaSteps" class="ed-pwa-steps"></div>
+    <div class="mact">
+      <button class="p1" type="button" style="width:100%" onclick="edCloseModal('edPwaModal')">Entendido ✓</button>
+    </div>
+  </div>
+</div>
+
+<div class="tst" id="toast" role="status" aria-live="polite"></div>
+<script src="./editor.js?v=6.2"></script>
+</body>
+</html>

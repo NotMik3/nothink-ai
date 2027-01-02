@@ -1359,3 +1359,30 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - Cinta sticky `#pubEditModeRibbon` adaptada al tema claro y OLED oscuro con indicador de sincronización en vivo (`⏳ Publicando...` → `✓ Publicado` / `● Guardado local`).
   - Botones rápidos en 1 fila desplazable en móvil: `➕ Producto`, `✨ Servicio`, `🧩 Bloque`, `🖼️ Banner`, `⚙️ Opciones`, `🌐 Ver real` y `Listo ✓`.
   - Etiqueta flotante `✏️ Editar mensajes` en la cinta de mensajes, botones del banner legibles sobre cualquier foto, contorno punteado limpio y barra de acciones uniforme en cada tarjeta de producto.
+
+## v6.1 — Separación total (0 conexión entre Taller y Catálogo) + Editor independiente (`editor.html`)
+- **Taller 100% independiente (`admin.html` / `app.js`)**:
+  - `cloudPushAll()` ahora guarda **únicamente** en `nothink_workspaces` (ya nunca escribe ni modifica `nothink_public_catalog`).
+  - Eliminado el fallback `pubCheck` en `cloudPullPrivate()` para que el taller nunca lea datos del catálogo.
+  - Ocultados accesos de catálogo/analítica/mantenimiento del taller; en **Acciones rápidas** se reemplazaron por **Registrar venta** y **Nuevo cliente**.
+  - Inventario ahora dice **Productos / Stock** (*En inventario*) con precio sugerido estrictamente interno.
+- **Catálogo Público 100% independiente (`index.html` / `catalog.js`)**:
+  - `allCatalogProducts()` lee únicamente los productos publicados propios del catálogo (eliminada la mezcla con `publicStock` del taller).
+  - Mantener el logo **5 s**, **`Ctrl + Shift + E`** o `?editar=1` llevan directo al **Editor del Catálogo (`./editor.html`)**.
+- **Nuevo Editor Independiente del Catálogo (`editor.html`, `editor.css`, `editor.js`, `manifest-editor.json`)**:
+  - PWA independiente con login de Supabase Auth, modo claro y oscuro OLED neutro, subida WebP a `nothink-media` y publicación exclusiva en `nothink_public_catalog`.
+  - **6 pestañas completas**: **Productos**, **Servicios**, **Bloques destacados**, **Portada** (fotos banner, selector de fotos de productos, textos, cinta de mensajes y anuncio), **Estilo y Datos** (marca, logo, WhatsApp, paleta, bordes, sombras, fondos, términos, FAQs, combos, reseñas y modo mantenimiento) y **Analítica** (`7d`/`30d` + QR).
+
+
+## v6.2 — Doble PWA independiente (Taller y Editor instalables lado a lado)
+- **Identidad y alcance separados (`manifest-admin.json`, `manifest-editor.json`)**:
+  - **Nothink Taller** (`/admin.html`) y **Nothink Editor** (`/editor.html`) ahora tienen `id`, `start_url`, `scope` y `short_name` propios para poder instalar ambas apps lado a lado en el mismo celular o computadora sin colisión.
+  - **Catálogo público (`index.html`)** se mantiene intacto y sin avisos de instalación para tus clientes.
+- **Íconos distintos en pantalla de inicio**:
+  - Generados `icon-editor-192.png` y `icon-editor-512.png` con tu logo Nothink y una insignia **`CAT`** en la zona segura (`#F2C230`) para diferenciar el Editor del Taller al instante.
+- **Instalación completa en el Editor (`editor.html`, `editor.css`, `editor.js`)**:
+  - Agregados meta tags iOS/Android, registro de `sw.js`, captura de `beforeinstallprompt` / `appinstalled`, botón **`📲 Instalar`** en cabecera y pantalla de login (se oculta automáticamente si ya está instalada), y guía paso a paso `#edPwaModal` para iPhone, Android y PC.
+- **Taller refinado (`admin.html`, `app.js`)**:
+  - `apple-mobile-web-app-title`, `#pwaInstallBtn` y `#pwaGuideModal` actualizados a **Nothink Taller** con instrucciones apuntando explícitamente a `nothink.cc/admin.html`.
+- **Service Worker (`sw.js`)**:
+  - Actualizado a `nothink-shell-v620` incluyendo los nuevos íconos del Editor.
