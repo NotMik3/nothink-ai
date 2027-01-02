@@ -1306,3 +1306,12 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - En escritorio se mantiene el slide al `100%` sin cambios.
   - En celular (`<= 720px`) cada slide ocupa el **`86%`** para dejar asomar el **`14%`** del siguiente producto (con ligera escala y opacidad `0.68`) indicando claramente que se puede deslizar.
   - Al llegar al último producto, se alinea al borde derecho y deja asomar el anterior a la izquierda para evitar huecos vacíos.
+
+## v5.87 — Hero editorial boutique limpio (Opción 1)
+- **Fondo limpio sin patrón geométrico**: en modo claro el Hero ahora usa un degradado suave acorde a tu tema (`--a` / `--a2`).
+- **Botones alineados en 1 sola fila en celular**: `Ver productos ↓` y `Cotizar por WhatsApp` ahora ocupan el ancho completo en 2 columnas iguales (`1fr 1fr`) debajo del título y las barajas (en escritorio siguen alineados bajo el texto).
+- **Barajas solo con fotos reales y sin texto traslapado**:
+  - Se oculta el pie de las cartas traseras (`visibility: hidden`) y se elimina la semitransparencia que dejaba ver texto detrás de la carta frontal.
+  - Cuando no hay fotos reales cargadas aún, el mazo se oculta automáticamente (`pc-no-deck`) para no repetir el logo que ya está en la barra superior.
+- **Subtítulo genérico oculto automáticamente**: solo se muestra `#pubHeroSub` cuando escribes un texto propio.
+- **Tira de 3 datos centrada sin cortes**: `Anticipo`, `Entrega` y `Precios` en 3 columnas iguales (`1fr 1fr 1fr`) que caben completas en cualquier celular.

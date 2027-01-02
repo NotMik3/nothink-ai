@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.86";
+var KEY="nothink_ai_v4",APP_VERSION="v5.87";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -8318,7 +8318,7 @@ function applyThemeVisuals(skipParticles){
   document.documentElement.style.backgroundColor=bgCol;
   if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")&&(!isGuestPublicVisit()||pubBootRevealed)){
    localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
-    v:586,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
+    v:587,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
     sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol
    }));
   }
@@ -10230,7 +10230,13 @@ function renderPublicAll(){
  var rawK=String(db.look.pubKicker||"").trim();
  var effK=(!rawK||rawK==="Catálogo personalizado")?pubCurrentMonthKicker():rawK;
  if($("pubHeroKicker"))$("pubHeroKicker").textContent="[ "+effK.toUpperCase()+" ]";
- if($("pubHeroSub"))$("pubHeroSub").textContent=db.look.pubSub||"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.";
+ if($("pubHeroSub")){
+  var defSub="Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.";
+  var rawSub=String(db.look.pubSub||"").trim();
+  var customSub=(rawSub&&rawSub!==defSub)?rawSub:"";
+  $("pubHeroSub").textContent=customSub;
+  $("pubHeroSub").style.display=customSub?"":"none";
+ }
  if($("pubHeroPhrase"))renderStickerPhrase($("pubHeroPhrase"),$("pubHeroPhrase").textContent||"Piezas hechas a tu medida");
  var visAll=allCatalogProducts(false);
  var depPct=50;
@@ -10242,7 +10248,7 @@ function renderPublicAll(){
   Object.keys(depCounts).forEach(function(k){if(depCounts[k]>bestC){bestC=depCounts[k];bestK=k}});
   if(bestK)depPct=+bestK;
  }
- if($("pcSpecDep"))$("pcSpecDep").textContent=(db.look.dep!==false)?(depPct+"% al confirmar"):"Al entregar";
+ if($("pcSpecDep"))$("pcSpecDep").textContent=(db.look.dep!==false)?(depPct+"%"):"Al entregar";
  var dayNums=visAll.filter(function(it){return !(it.tech==="service"||it.isService)&&+it.days>0}).map(function(it){return Math.round(+it.days)});
  if($("pcSpecDays")){
   if(dayNums.length){
@@ -10538,26 +10544,18 @@ function stopPubHeroSlide(){
  pubHeroDeckBusy=false;
 }
 function buildDeckItems(srcList){
- var brand=(db&&db.settings&&db.settings.name)||"Nothink";
- var av=(db&&db.settings&&db.settings.avatar)||"";
+ if(!srcList.length)return [];
  if(srcList.length>=3)return srcList.slice();
  if(srcList.length===2)return [srcList[0],srcList[1],srcList[0],srcList[1]];
- if(srcList.length===1){
-  var extras=allCatalogProducts(false).filter(function(p){
-   var im=p.img||(Array.isArray(p.imgs)&&p.imgs[0]);
-   return im&&im!==srcList[0].img;
-  }).slice(0,2).map(function(p){return {id:p.id,title:p.name||"Destacado",img:p.img||p.imgs[0]}});
-  var out=[srcList[0]].concat(extras);
-  while(out.length<3){
-   out.push({id:"brand-"+out.length,title:out.length===1?brand:"Piezas a tu medida",img:av,isBrand:true});
-  }
-  return out;
+ var extras=allCatalogProducts(false).filter(function(p){
+  var im=p.img||(Array.isArray(p.imgs)&&p.imgs[0]);
+  return im&&im!==srcList[0].img;
+ }).slice(0,2).map(function(p){return {id:p.id,title:p.name||"Destacado",img:p.img||p.imgs[0]}});
+ var out=[srcList[0]].concat(extras);
+ while(out.length<3){
+  out.push(Object.assign({},srcList[0],{id:srcList[0].id+"_c"+out.length}));
  }
- return [
-  {id:"brand-0",title:brand,img:av,isBrand:true},
-  {id:"brand-1",title:"Hecho a tu medida",img:av,isBrand:true},
-  {id:"brand-2",title:"Explorar catálogo",img:av,isBrand:true}
- ];
+ return out;
 }
 function syncHeroDeckPositions(strip){
  if(!strip)return;
@@ -10647,8 +10645,12 @@ function renderPublicPortfolio(){
    return {id:p.id,title:p.name||"Destacado",img:p.img||p.imgs[0]};
   });
  }
- wrap.style.display="block";
- if(stage)stage.classList.toggle("has-bg",srcList.length>0);
+ var hasDeck=srcList.length>0;
+ wrap.style.display=hasDeck?"block":"none";
+ if(stage){
+  stage.classList.toggle("has-bg",hasDeck);
+  stage.classList.toggle("pc-no-deck",!hasDeck);
+ }
  if($("pubAddPortBtn"))$("pubAddPortBtn").style.display=isEd?"inline-flex":"none";
  if(mgr){
   if(isEd&&list.length){
@@ -10661,6 +10663,11 @@ function renderPublicPortfolio(){
   }else{
    mgr.style.display="none";mgr.innerHTML="";
   }
+ }
+ if(!hasDeck){
+  pubHeroDeckList=[];
+  strip.innerHTML="";
+  return;
  }
  renderHeroDeck(strip,srcList);
  if(pubHeroDeckList.length>=2){
