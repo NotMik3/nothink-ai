@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.87";
+var KEY="nothink_ai_v4",APP_VERSION="v5.88";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -8318,7 +8318,7 @@ function applyThemeVisuals(skipParticles){
   document.documentElement.style.backgroundColor=bgCol;
   if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")&&(!isGuestPublicVisit()||pubBootRevealed)){
    localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
-    v:587,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
+    v:588,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
     sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol
    }));
   }
@@ -10298,6 +10298,7 @@ function renderPublicAll(){
  renderPublicFeatureBands();
  renderPublicCombos();
  renderPublicPortfolio();
+ renderPublicMsgMarquee();
  renderPublicFaqs();
  renderPublicPodium();
  renderPublicReviews();
@@ -10409,6 +10410,8 @@ function openPubLookModal(){
  if($("plSub"))$("plSub").value=db.look.pubSub||"";
  if($("plPhraseMode"))$("plPhraseMode").value=db.look.pubPhraseMode||"auto";
  if($("plPhrases"))$("plPhrases").value=db.look.pubPhrases||"";
+ if($("plTickerMsgs"))$("plTickerMsgs").value=db.look.pubTickerMsgs||"";
+ if($("plMarqueeSpeed"))$("plMarqueeSpeed").value=String(getPubMarqueeDur());
  if($("plPromo"))$("plPromo").value=db.look.pubPromo||"";
  if($("swPlDep"))$("swPlDep").classList.toggle("on",db.look.dep!==false);
  if($("swPlPod"))$("swPlPod").classList.toggle("on",db.look.showPodium!==false);
@@ -10432,6 +10435,8 @@ function savePubLookModal(){
  db.look.pubSub=($("plSub")?$("plSub").value.trim():"")||"Explora nuestros productos, marca tus favoritos con ♡ o compara opciones lado a lado con ⇄.";
  db.look.pubPhraseMode=$("plPhraseMode")?$("plPhraseMode").value:"auto";
  db.look.pubPhrases=$("plPhrases")?$("plPhrases").value:"";
+ if($("plTickerMsgs"))db.look.pubTickerMsgs=$("plTickerMsgs").value;
+ if($("plMarqueeSpeed"))db.look.pubMarqueeSpeed=+$("plMarqueeSpeed").value||26;
  db.look.pubPromo=$("plPromo")?$("plPromo").value.trim():"";
  db.look.dep=$("swPlDep")?$("swPlDep").classList.contains("on"):true;
  db.look.showPodium=$("swPlPod")?$("swPlPod").classList.contains("on"):true;
@@ -10536,145 +10541,155 @@ function savePubMirrorModal(){
  if(typeof fillSettings==="function")fillSettings();
  toast("Tarifas de Renta de Espejo actualizadas");
 }
-/* PORTAFOLIO DE TRABAJOS REALIZADOS (MAZO DE BARAJAS ROTANDO CONSTANTEMENTE EN HERO) */
-var portDraftImg="",activePortItem=null,pubHeroSlideTimer=null,pubHeroDeckTimeout=null,pubHeroSlideIdx=0,pubHeroDeckList=[],pubHeroDeckPaused=false,pubHeroDeckBusy=false;
+/* PORTAFOLIO / BANNER FULL-BLEED DE FOTOS DE LADO A LADO + CINTA DE MENSAJES SINCRONIZADA (v5.88) */
+var portDraftImg="",activePortItem=null,portProdChoices=[],pubHeroSlideTimer=null,pubHeroDeckTimeout=null,pubHeroSlideIdx=0,pubHeroDeckList=[],pubHeroDeckPaused=false,pubHeroDeckBusy=false;
 function stopPubHeroSlide(){
  if(pubHeroSlideTimer){clearInterval(pubHeroSlideTimer);pubHeroSlideTimer=null}
  if(pubHeroDeckTimeout){clearTimeout(pubHeroDeckTimeout);pubHeroDeckTimeout=null}
  pubHeroDeckBusy=false;
 }
-function buildDeckItems(srcList){
- if(!srcList.length)return [];
- if(srcList.length>=3)return srcList.slice();
- if(srcList.length===2)return [srcList[0],srcList[1],srcList[0],srcList[1]];
- var extras=allCatalogProducts(false).filter(function(p){
-  var im=p.img||(Array.isArray(p.imgs)&&p.imgs[0]);
-  return im&&im!==srcList[0].img;
- }).slice(0,2).map(function(p){return {id:p.id,title:p.name||"Destacado",img:p.img||p.imgs[0]}});
- var out=[srcList[0]].concat(extras);
- while(out.length<3){
-  out.push(Object.assign({},srcList[0],{id:srcList[0].id+"_c"+out.length}));
+function getPubMarqueeDur(){
+ var v=+(db&&db.look&&db.look.pubMarqueeSpeed)||26;
+ return (v===38||v===17)?v:26;
+}
+function syncPubMarqueeSpeed(){
+ var dur=getPubMarqueeDur()+"s";
+ if($("pubHeroStage"))$("pubHeroStage").style.setProperty("--pub-marquee-dur",dur);
+ if($("pubMsgMarquee"))$("pubMsgMarquee").style.setProperty("--pub-marquee-dur",dur);
+}
+function renderHeroBannerMarquee(strip,srcList){
+ if(!strip||!srcList.length){if(strip)strip.innerHTML="";return}
+ var base=[];
+ var minPanels=6;
+ while(base.length<minPanels){
+  for(var i=0;i<srcList.length&&base.length<Math.max(minPanels,srcList.length);i++){
+   base.push(srcList[i]);
+  }
+  if(base.length>=srcList.length&&base.length>=minPanels)break;
  }
- return out;
-}
-function syncHeroDeckPositions(strip){
- if(!strip)return;
- var cards=strip.querySelectorAll(".pc-deck-card");
- var total=cards.length;if(!total)return;
- for(var i=0;i<total;i++){
-  var rel=(i-pubHeroSlideIdx+total)%total;
-  var pos=rel<=3?String(rel):"back";
-  cards[i].setAttribute("data-pos",pos);
- }
- var dots=strip.querySelectorAll(".pc-deck-dot");
- var activeDot=pubHeroSlideIdx%Math.max(1,dots.length);
- for(var d=0;d<dots.length;d++)dots[d].classList.toggle("on",d===activeDot);
-}
-function advancePubHeroDeck(force){
- if(!force&&(document.hidden||pubHeroDeckPaused||!document.body.classList.contains("pub"))){return}
- var strip=$("pubPortfolioStrip");
- if(!strip||!strip.isConnected){stopPubHeroSlide();return}
- var cards=strip.querySelectorAll(".pc-deck-card");
- var total=cards.length;if(total<2)return;
- if(pubHeroDeckBusy)return;
- pubHeroDeckBusy=true;
- var front=strip.querySelector('.pc-deck-card[data-pos="0"]');
- if(front)front.classList.add("is-deal-out");
- if(pubHeroDeckTimeout)clearTimeout(pubHeroDeckTimeout);
- pubHeroDeckTimeout=setTimeout(function(){
-  if(front)front.classList.remove("is-deal-out");
-  pubHeroSlideIdx=(pubHeroSlideIdx+1)%total;
-  syncHeroDeckPositions(strip);
-  pubHeroDeckBusy=false;
-  pubHeroDeckTimeout=null;
- },340);
-}
-function onHeroDeckCardClick(idx){
- var strip=$("pubPortfolioStrip");if(!strip)return;
- var card=strip.querySelector('.pc-deck-card[data-idx="'+idx+'"]');
- if(card&&card.getAttribute("data-pos")==="0"){
-  scrollToPubCatalog();
- }else{
-  advancePubHeroDeck(true);
- }
-}
-function jumpHeroDeckTo(idx){
- var strip=$("pubPortfolioStrip");if(!strip)return;
- var cards=strip.querySelectorAll(".pc-deck-card");if(!cards.length)return;
- if(pubHeroDeckTimeout){clearTimeout(pubHeroDeckTimeout);pubHeroDeckTimeout=null}
- var prev=strip.querySelector(".pc-deck-card.is-deal-out");if(prev)prev.classList.remove("is-deal-out");
- pubHeroDeckBusy=false;
- pubHeroSlideIdx=((+idx||0)%cards.length+cards.length)%cards.length;
- syncHeroDeckPositions(strip);
-}
-function renderHeroDeck(strip,srcList){
- pubHeroDeckList=buildDeckItems(srcList);
- var total=pubHeroDeckList.length;
- if(pubHeroSlideIdx>=total)pubHeroSlideIdx=0;
- var dotCount=Math.min(6,total);
- var brand=(db&&db.settings&&db.settings.name)||"Nothink";
- var cardsHtml=pubHeroDeckList.map(function(it,idx){
+ var loop=base.concat(base);
+ strip.innerHTML='<div class="pc-hero-bg-track">'+loop.map(function(it){
   var cap=String(it.title||"Trabajo personalizado").trim();
-  var mediaHtml=it.isBrand?(it.img?'<div class="pc-deck-media is-brand"><img src="'+it.img+'" alt="'+esc(cap)+'" decoding="async"></div>':'<div class="pc-deck-media is-brand"><span>'+esc(brand.slice(0,1).toUpperCase())+'</span></div>'):('<div class="pc-deck-media"><img src="'+it.img+'" alt="'+esc(cap)+'" decoding="async"></div>');
-  return '<button class="pc-deck-card" type="button" data-idx="'+idx+'" data-pos="back" onclick="onHeroDeckCardClick('+idx+')" aria-label="'+esc(cap)+'">'+
-   mediaHtml+
-   '<div class="pc-deck-ft"><span>'+esc(cap)+'</span><i>↓</i></div>'+
-  '</button>';
+  return '<div class="pc-hero-bg-slide"><img src="'+it.img+'" alt="'+esc(cap)+'" decoding="async"></div>';
+ }).join("")+'</div><div class="pc-hero-scrim" aria-hidden="true"></div>';
+}
+function renderPublicMsgMarquee(){
+ var bar=$("pubMsgMarquee"),track=$("pubMsgTrack");
+ if(!bar||!track)return;
+ syncPubMarqueeSpeed();
+ var customRaw=String((db.look&&db.look.pubTickerMsgs)||"").trim();
+ var msgs=[];
+ if(customRaw){
+  msgs=customRaw.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);
+ }
+ if(!msgs.length){
+  var depTxt=($("pcSpecDep")&&$("pcSpecDep").textContent)||"50%";
+  var daysTxt=($("pcSpecDays")&&$("pcSpecDays").textContent)||"Según pieza";
+  var prTxt=($("pcSpecPrices")&&$("pcSpecPrices").textContent)||"Precios vigentes";
+  msgs=[
+   (db.look&&db.look.dep!==false)?("💳 Anticipo "+depTxt+" al confirmar"):"💳 Pago al entregar",
+   "🚀 Entrega estimada: "+daysTxt,
+   "🏷️ "+prTxt,
+   "✨ Piezas 100% personalizadas a tu medida",
+   "🎨 Vista previa digital antes de fabricar",
+   "💬 Cotiza directo por WhatsApp"
+  ];
+ }
+ var base=[];
+ while(base.length<6){
+  for(var i=0;i<msgs.length;i++)base.push(msgs[i]);
+  if(msgs.length>=6)break;
+ }
+ var loop=base.concat(base);
+ track.innerHTML=loop.map(function(m){
+  return '<span class="pc-msg-item">'+esc(m)+'</span><span class="pc-msg-sep" aria-hidden="true"></span>';
  }).join("");
- var dotsHtml=total>1?('<div class="pc-deck-meta">'+Array.apply(null,Array(dotCount)).map(function(_,i){
-  return '<button class="pc-deck-dot" type="button" aria-label="Ver carta '+(i+1)+'" onclick="jumpHeroDeckTo('+i+')"></button>';
- }).join("")+'</div>'):"";
- strip.innerHTML='<div class="pc-deck-wrap" onmouseenter="pubHeroDeckPaused=true" onmouseleave="pubHeroDeckPaused=false">'+
-  '<div class="pc-deck-stage">'+cardsHtml+'</div>'+dotsHtml+
- '</div>';
- syncHeroDeckPositions(strip);
+}
+function onPubMsgMarqueeClick(){
+ if(pubAdminEditMode&&canUsePubAdmin())openPubLookModal();
 }
 function renderPublicPortfolio(){
  var wrap=$("pubPortfolioWrap"),strip=$("pubPortfolioStrip"),stage=$("pubHeroStage"),mgr=$("pubHeroPortMgr");
  if(!wrap||!strip)return;
  stopPubHeroSlide();
+ syncPubMarqueeSpeed();
  var isEd=pubAdminEditMode&&canUsePubAdmin();
  var list=Array.isArray(db.portfolio)?db.portfolio.filter(function(it){return it&&it.img}):[];
  var enabled=db.look.showPortfolio!==false;
  var srcList=(enabled&&list.length)?list:[];
- if(!srcList.length){
+ if(!srcList.length&&enabled){
   var fallbackProds=allCatalogProducts(false).filter(function(p){
    return (p.img||(Array.isArray(p.imgs)&&p.imgs[0]));
-  }).slice(0,6);
+  }).slice(0,8);
   srcList=fallbackProds.map(function(p){
    return {id:p.id,title:p.name||"Destacado",img:p.img||p.imgs[0]};
   });
  }
- var hasDeck=srcList.length>0;
- wrap.style.display=hasDeck?"block":"none";
+ var hasBg=srcList.length>0;
+ wrap.style.display=hasBg?"block":"none";
  if(stage){
-  stage.classList.toggle("has-bg",hasDeck);
-  stage.classList.toggle("pc-no-deck",!hasDeck);
+  stage.classList.toggle("has-bg",hasBg);
+  stage.classList.remove("pc-no-deck");
  }
  if($("pubAddPortBtn"))$("pubAddPortBtn").style.display=isEd?"inline-flex":"none";
  if(mgr){
   if(isEd&&list.length){
    mgr.style.display="inline-flex";
-   mgr.innerHTML='<span style="font-size:10.5px;font-weight:800;padding:0 4px">Portada ('+list.length+'):</span>'+list.map(function(it){
+   mgr.innerHTML='<span style="font-size:10.5px;font-weight:800;padding:0 4px">Banner ('+list.length+'):</span>'+list.map(function(it){
     return '<span class="pub-hero-port-chip" title="'+esc(it.title||"Foto")+'">'+
      '<img src="'+it.img+'" alt="">'+
-     '<button type="button" title="Quitar del carrusel" onclick="event.stopPropagation();delPortItem(\''+it.id+'\')">×</button></span>';
+     '<button type="button" title="Quitar del banner" onclick="event.stopPropagation();delPortItem(\''+it.id+'\')">×</button></span>';
    }).join("");
   }else{
    mgr.style.display="none";mgr.innerHTML="";
   }
  }
- if(!hasDeck){
-  pubHeroDeckList=[];
+ if(!hasBg){
   strip.innerHTML="";
   return;
  }
- renderHeroDeck(strip,srcList);
- if(pubHeroDeckList.length>=2){
-  pubHeroSlideTimer=setInterval(function(){
-   advancePubHeroDeck(false);
-  },3200);
+ renderHeroBannerMarquee(strip,srcList);
+}
+function renderPortProdPicker(){
+ var wrap=$("portProdPickWrap"),grid=$("portProdPickGrid");
+ if(!wrap||!grid)return;
+ var seen={};portProdChoices=[];
+ allCatalogProducts(true).forEach(function(p){
+  var arr=(Array.isArray(p.imgs)&&p.imgs.length)?p.imgs:(p.img?[p.img]:[]);
+  arr.forEach(function(im){
+   if(!im||seen[im])return;
+   seen[im]=true;
+   portProdChoices.push({img:im,title:p.name||"Producto"});
+  });
+ });
+ if(!portProdChoices.length){wrap.style.display="none";grid.innerHTML="";return}
+ wrap.style.display="block";
+ var activeImgs={};
+ (db.portfolio||[]).forEach(function(it){if(it&&it.img)activeImgs[it.img]=true});
+ grid.innerHTML=portProdChoices.map(function(c,idx){
+  var isOn=!!activeImgs[c.img];
+  return '<button class="port-prod-pick'+(isOn?' on':'')+'" type="button" title="'+esc(c.title)+'" onclick="togglePortFromProd('+idx+')">'+
+   '<img src="'+c.img+'" alt="'+esc(c.title)+'" loading="lazy">'+
+   (isOn?'<span class="port-prod-chk" aria-hidden="true">✓</span>':'')+
+  '</button>';
+ }).join("");
+}
+function togglePortFromProd(idx){
+ var c=portProdChoices[idx];if(!c||!c.img)return;
+ if(!Array.isArray(db.portfolio))db.portfolio=[];
+ var existing=-1;
+ for(var i=0;i<db.portfolio.length;i++){
+  if(db.portfolio[i]&&db.portfolio[i].img===c.img){existing=i;break}
  }
+ if(existing>=0){
+  db.portfolio.splice(existing,1);
+  toast("Foto quitada del banner");
+ }else{
+  db.portfolio.unshift({id:uid(),title:c.title||"Producto",sec:"laser",img:c.img});
+  db.look.showPortfolio=true;
+  toast("Foto agregada al banner ✓");
+ }
+ save();renderPublicPortfolio();renderPortModalList();renderPortProdPicker();
 }
 function renderPortModalList(){
  var mgr=$("portModalMgr"),box=$("portModalList");if(!mgr||!box)return;
@@ -10682,7 +10697,7 @@ function renderPortModalList(){
  mgr.style.display=list.length?"block":"none";
  box.innerHTML=list.map(function(it){
   return '<div class="port-mgr-item"><img src="'+it.img+'" alt="'+esc(it.title||"Foto")+'">'+
-   '<button class="port-mgr-del" type="button" title="Quitar del carrusel" onclick="event.stopPropagation();delPortItem(\''+it.id+'\')">×</button></div>';
+   '<button class="port-mgr-del" type="button" title="Quitar del banner" onclick="event.stopPropagation();delPortItem(\''+it.id+'\')">×</button></div>';
  }).join("");
 }
 function openPortAddModal(){
@@ -10692,13 +10707,14 @@ function openPortAddModal(){
  if($("portFileIn"))$("portFileIn").value="";
  if($("portPreviewBox"))$("portPreviewBox").innerHTML='<span style="font-size:12.5px;font-weight:700;color:var(--m)">+ Toca para elegir foto nueva</span>';
  renderPortModalList();
+ renderPortProdPicker();
  if($("portAddModal"))$("portAddModal").classList.add("on");
 }
 function closePortAddModal(){if($("portAddModal"))$("portAddModal").classList.remove("on")}
 function handlePortImgUpload(e){
  var f=e&&e.target&&e.target.files&&e.target.files[0];if(!f)return;
  e.target.value="";
- openImgCropper(f,{aspect:"4:5",storageFolder:"portfolio",title:"Acomodar foto del trabajo"},function(data){
+ openImgCropper(f,{aspect:"16:9",storageFolder:"portfolio",title:"Acomodar foto del banner"},function(data){
   portDraftImg=data;
   if($("portPreviewBox"))$("portPreviewBox").innerHTML='<img src="'+portDraftImg+'" alt="Vista previa">';
  });
@@ -10713,13 +10729,13 @@ function savePortItem(){
  portDraftImg="";
  if($("paTitle"))$("paTitle").value="";
  if($("portPreviewBox"))$("portPreviewBox").innerHTML='<span style="font-size:12.5px;font-weight:700;color:var(--m)">+ Toca para elegir foto nueva</span>';
- save();renderPublicPortfolio();renderPortModalList();
- toast("Foto agregada al carrusel ✓");
+ save();renderPublicPortfolio();renderPortModalList();renderPortProdPicker();
+ toast("Foto agregada al banner ✓");
 }
 function delPortItem(id){
- confirmAction("Eliminar foto","¿Quitar esta foto del carrusel de portada?","Eliminar foto",function(){
+ confirmAction("Eliminar foto","¿Quitar esta foto del banner de portada?","Eliminar foto",function(){
   db.portfolio=(db.portfolio||[]).filter(function(x){return x.id!==id});
-  save();renderPublicPortfolio();renderPortModalList();toast("Foto eliminada del carrusel");
+  save();renderPublicPortfolio();renderPortModalList();renderPortProdPicker();toast("Foto eliminada del banner");
  });
 }
 function openPortView(id){

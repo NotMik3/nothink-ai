@@ -1315,3 +1315,13 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
   - Cuando no hay fotos reales cargadas aún, el mazo se oculta automáticamente (`pc-no-deck`) para no repetir el logo que ya está en la barra superior.
 - **Subtítulo genérico oculto automáticamente**: solo se muestra `#pubHeroSub` cuando escribes un texto propio.
 - **Tira de 3 datos centrada sin cortes**: `Anticipo`, `Entrega` y `Precios` en 3 columnas iguales (`1fr 1fr 1fr`) que caben completas en cualquier celular.
+
+## v5.88 — Banner full-bleed de fotos de lado a lado + Selector de fotos + Carrusel de mensajes sincronizado
+- **Banner superior de lado a lado con texto legible encima**:
+  - Reemplazado el mazo de barajas por un carrusel horizontal continuo (`pcBannerMarquee`) ocupando todo el ancho y alto del banner detrás de la etiqueta, frase principal y botones.
+  - Velo oscuro degradado (`.pc-hero-scrim`) y texto blanco de alto contraste cuando hay fotos activas para que nunca se pierda la legibilidad.
+- **Selector de fotos en `Fotos del banner` (`#portAddModal`)**:
+  - Ahora puedes **elegir o quitar fotos de tus propios productos en 1 toque** (con indicador `✓`) además de subir fotos nuevas (con recorte `16:9` panorámico).
+- **Carrusel de mensajes importantes sincronizado a la misma velocidad**:
+  - Eliminada la tira fija de 3 columnas y reemplazada por `#pubMsgMarquee`, una cinta continua con tus mensajes importantes (o generados automáticamente con tu anticipo, entrega y vigencia si lo dejas vacío).
+  - Ambos carruseles (fotos y mensajes) comparten `--pub-marquee-dur`, configurable en **Portada y mensajes** (`Suave / lenta`, `Normal`, `Ágil / rápida`).
