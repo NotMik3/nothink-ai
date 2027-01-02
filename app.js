@@ -1,5 +1,5 @@
 /* Nothink AI — app.js (v5.59) */
-var KEY="nothink_ai_v4",APP_VERSION="v5.88";
+var KEY="nothink_ai_v4",APP_VERSION="v5.89";
 var CURRENCIES=[
  {code:"MXN",name:"Peso mexicano",sym:"$",dec:0,defRate:1},
  {code:"USD",name:"Dólar (EE.UU.)",sym:"US$",dec:2,defRate:20},
@@ -8312,13 +8312,13 @@ function applyThemeVisuals(skipParticles){
  if(!skipParticles)particles();
  updateApLivePreview();
  var mt=$("metaThemeColor");
- if(mt)mt.setAttribute("content",mode==="dark"?"#090B0E":"#FFFFFF");
+ if(mt)mt.setAttribute("content",mode==="dark"?"#0A0A0C":"#FFFFFF");
  try{
-  var bgCol=mode==="dark"?"#090B0E":"#FFFFFF";
+  var bgCol=mode==="dark"?"#0A0A0C":"#FFFFFF";
   document.documentElement.style.backgroundColor=bgCol;
   if(document.body.classList.contains("pub")&&!document.body.classList.contains("pub-booting")&&(!isGuestPublicVisit()||pubBootRevealed)){
    localStorage.setItem("nothink_pub_boot_v1",JSON.stringify({
-    v:588,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
+    v:589,m:mode,t:(k==="custom"||useFestCols)?"custom":k,bg:src.bg||"dots",bgInt:bgInt,
     sf:surf,sh:shd,a:(k==="custom"||useFestCols)?colA:"",a2:(k==="custom"||useFestCols)?colA2:"",bgHex:bgCol
    }));
   }

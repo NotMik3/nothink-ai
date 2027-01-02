@@ -1325,3 +1325,14 @@ Si algo se rompe, podemos restaurar cualquier versión anterior copiándola de v
 - **Carrusel de mensajes importantes sincronizado a la misma velocidad**:
   - Eliminada la tira fija de 3 columnas y reemplazada por `#pubMsgMarquee`, una cinta continua con tus mensajes importantes (o generados automáticamente con tu anticipo, entrega y vigencia si lo dejas vacío).
   - Ambos carruseles (fotos y mensajes) comparten `--pub-marquee-dur`, configurable en **Portada y mensajes** (`Suave / lenta`, `Normal`, `Ágil / rápida`).
+
+## v5.89 — Modo oscuro Negro Puro OLED / Grafito Neutro
+- **Eliminado todo tinte azulado en modo oscuro**:
+  - Fondo general **`#0A0A0C`**, cabeceras/footer **`#0E0E11`**, tarjetas/modales **`#141417`**, superficies secundarias **`#1C1C21`**, inputs **`#18181C`**, texto principal **`#FAFAFA`**, secundario **`#A1A1AA`** y terciario **`#71717A`**.
+- **Bordes hairline y sombras suaves OLED**:
+  - Reemplazadas las sombras desplazadas pesadas por elevación limpia y sutil (`0 4px 14px` / `0 8px 24px` / `0 14px 36px` en `rgba(0,0,0,...)`) según tu nivel elegido en **Apariencia**.
+  - `data-surface` (`soft`, `glass`, `crystal`, `solid`, `outline`) calibrados con bordes neutros finos y coherentes en toda la app y catálogo público.
+- **Barras flotantes, bloques destacados y Hero refinados**:
+  - `#shPillBar`, `.q-dock-home` y `.q-step-pill` en `rgba(20,20,23,0.92)` con `backdrop-filter: blur(16px)`.
+  - Bandas `.pc-fband--*` en tonos grafito neutros elegantes; switches apagados en `#27272C` con pulgar `#D4D4D8`.
+  - `#critCss`, `#prePaint` y `metaThemeColor` actualizados a `#0A0A0C`.
